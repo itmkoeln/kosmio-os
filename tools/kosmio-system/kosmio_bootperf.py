@@ -86,23 +86,26 @@ def cmd_plot(out_svg: Path, dry_run: bool) -> int:
     if dry_run:
         return 0
     out_svg.parent.mkdir(parents=True, exist_ok=True)
-    if not shutil.which("systemd-analyze"):
-        svg = (
-            '<?xml version="1.0" encoding="UTF-8"?>\n'
-            '<svg xmlns="http://www.w3.org/2000/svg" width="800" height="120">\n'
-            '  <rect width="100%" height="100%" fill="#0d1424"/>\n'
-            '  <text x="24" y="66" fill="#00D4FF" font-family="sans-serif" font-size="18">'
-            'Kosmio BootPerf: systemd-analyze nur auf laufendem Linux-System verfuegbar.</text>\n'
-            '</svg>\n'
-        )
-        out_svg.write_text(svg, encoding="utf-8", newline="\n")
-        return 0
-    res = subprocess.run(["systemd-analyze", "plot"], capture_output=True, text=True, check=False)
-    if res.returncode != 0:
-        print(f"[FEHLER] systemd-analyze plot fehlgeschlagen (Exit {res.returncode})", file=sys.stderr)
-        return res.returncode
-    out_svg.write_text(res.stdout, encoding="utf-8", newline="\n")
-    print(f"[BootPerf] Flamegraph gespeichert: {out_svg}")
+    fallback_msg = "Kosmio BootPerf: systemd-analyze nur auf laufendem Linux-System verfuegbar."
+    if shutil.which("systemd-analyze"):
+        res = subprocess.run(["systemd-analyze", "plot"], capture_output=True, text=True, check=False)
+        if res.returncode == 0 and "<svg" in res.stdout:
+            out_svg.write_text(res.stdout, encoding="utf-8", newline="\n")
+            print(f"[BootPerf] Flamegraph gespeichert: {out_svg}")
+            return 0
+        reason = (res.stderr or res.stdout or f"Exit {res.returncode}").strip().splitlines()[0][:110]
+        reason_safe = reason.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+        fallback_msg = f"Kosmio BootPerf: systemd-analyze plot derzeit nicht bereit ({reason_safe})."
+    svg = (
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<svg xmlns="http://www.w3.org/2000/svg" width="960" height="120">\n'
+        '  <rect width="100%" height="100%" fill="#0d1424"/>\n'
+        '  <text x="24" y="66" fill="#00D4FF" font-family="sans-serif" font-size="16">'
+        f"{fallback_msg}</text>\n"
+        "</svg>\n"
+    )
+    out_svg.write_text(svg, encoding="utf-8", newline="\n")
+    print(f"[BootPerf] Fallback-SVG gespeichert: {out_svg}")
     return 0
 
 
