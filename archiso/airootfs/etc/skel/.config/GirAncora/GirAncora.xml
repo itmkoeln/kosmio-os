@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<GirAncora SavedBy="kosmio-os-default">
+  <Settings>
+    <Language></Language>
+    <Shape>Circle</Shape>
+    <IconSize>56</IconSize>
+    <InnerRadius>120</InnerRadius>
+    <IconSpacing>18</IconSpacing>
+    <RingSpacing>22</RingSpacing>
+    <Design>Glow</Design>
+    <SystemIcons>Auto</SystemIcons>
+    <Labels>Hover</Labels>
+    <Theme>Custom</Theme>
+    <BackColorRgb>988970</BackColorRgb>
+    <AccentColorRgb>58879</AccentColorRgb>
+    <BackOpacity>92</BackOpacity>
+    <CheckContrast>true</CheckContrast>
+    <ShowAtStartup>true</ShowAtStartup>
+    <Animations>true</Animations>
+    <AnimateGlow>true</AnimateGlow>
+  </Settings>
+  <Root Kind="Group" Name="Kosmio">
+    <Children>
+      <DockItem Kind="Shortcut" Name="Kosmio Control Center">
+        <Target>/usr/local/bin/kosmio-control</Target>
+        <IconPath>preferences-system</IconPath>
+      </DockItem>
+      <DockItem Kind="Shortcut" Name="Kosmio App Store">
+        <Target>/usr/local/bin/kosmio-store</Target>
+        <IconPath>system-software-install</IconPath>
+      </DockItem>
+      <DockItem Kind="Shortcut" Name="LuxoraView">
+        <Target>/usr/bin/luxoraview</Target>
+        <IconPath>io.luxoraview.LuxoraView</IconPath>
+      </DockItem>
+      <DockItem Kind="Shortcut" Name="Dateien">
+        <Target>cosmic-files</Target>
+        <IconPath>system-file-manager</IconPath>
+      </DockItem>
+      <DockItem Kind="Shortcut" Name="Terminal">
+        <Target>cosmic-term</Target>
+        <IconPath>utilities-terminal</IconPath>
+      </DockItem>
+      <DockItem Kind="Shortcut" Name="Kosmio Themes">
+        <Target>/usr/local/bin/kosmio-theme</Target>
+        <IconPath>preferences-desktop-theme</IconPath>
+      </DockItem>
+      <DockItem Kind="System" Name="Aufgaben">
+        <Target>Helper.Tasks</Target>
+      </DockItem>
+      <DockItem Kind="System" Name="Notizen">
+        <Target>Helper.Notes</Target>
+      </DockItem>
+    </Children>
+  </Root>
+</GirAncora>

@@ -8,11 +8,14 @@ this repository.
 
 1. Third-party software packages downloaded and aggregated during ISO builds
    (including Arch Linux Mainline, Linux Kernel, COSMIC Desktop, PipeWire, Wine,
-   QEMU, Waydroid, Darling, RustDesk, Vivaldi, Steam, Discord, NVIDIA drivers,
-   and 460+ Arch packages) remain governed by their own respective licenses
-   (GPL-2.0, GPL-3.0, AGPL-3.0, LGPL, MPL-2.0, Apache-2.0, BSD, MIT, and
-   proprietary EULAs). See docs/LICENSES.md and
-   archiso/airootfs/usr/share/kosmio/third-party-notices.json for full details.
+   QEMU, Waydroid, Darling, RustDesk, Firefox, GirAncora v1.23.0 [MIT],
+   LuxoraView v1.33.0 [MIT], NVIDIA drivers, and 462+ Arch packages) remain
+   governed by their own respective licenses (GPL-2.0, GPL-3.0, AGPL-3.0, LGPL,
+   MPL-2.0, Apache-2.0, BSD, MIT). Public redistributable Slim ISOs exclude
+   non-redistributable proprietary EULA packages (Discord, Vivaldi, Steam,
+   Docker Desktop), which remain user-installable via kosmio-store. See
+   docs/LICENSES.md and archiso/airootfs/usr/share/kosmio/third-party-notices.json
+   for full details.
 
 2. Wildlife codename wallpaper imagery under wallpapers/codenames/ includes
    photographs sourced from Wikimedia Commons under CC0 / Public Domain /

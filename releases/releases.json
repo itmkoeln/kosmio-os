@@ -2,7 +2,7 @@
   "schema_version": 1,
   "project": "Kosmio OS",
   "copyright": "Copyright © 2026 Thomas Müller (itm)",
-  "current_version": "2026.79.1",
+  "current_version": "2026.79.2",
   "current_codename": "Erinaco",
   "releases": [
     {
@@ -2155,6 +2155,24 @@
       "decision_rationale": "Explizit als FixShipping angefordert (gleicher Milestone & Tier-Codename).",
       "highlights": [
         "Adversarial No-Stubs & No-Dummy-Commands Abschluss (2026.79.1 Erinaco): Alle 12 Dummy-Dateinamen (in.mp4, song.flac, neg.tif...) und 44 --version/status-Probes aus PRESETS bereinigt, echte wireplumber/udev-Reloads + chmod +x fuer Skript-Artefakte aktiviert & harten [Pass1/NoDummyPresetCmds]-Gate in kosmio-audit verankert (108/108 Tests)"
+      ]
+    },
+    {
+      "version": "2026.79.2",
+      "year": 2026,
+      "milestone": 79,
+      "fix_shipping": 2,
+      "codename": "Erinaco",
+      "codename_german": "Igel",
+      "release_type": "fix",
+      "released_at": "2026-12-26T18:39:34+01:00",
+      "requires_previous_milestone": "2026.78.0",
+      "bootscreen_asset": "erinaco.png",
+      "accent_primary": "#00E5FF",
+      "accent_secondary": "#76FF03",
+      "decision_rationale": "Explizit als FixShipping angefordert (gleicher Milestone & Tier-Codename).",
+      "highlights": [
+        "Redistribuierbare Slim-ISO (ohne Discord/Vivaldi/Steam/Docker Desktop, mit Firefox MPL-2.0) + automatische Vorinstallation von GirAncora v1.23.0 (MIT) & LuxoraView v1.33.0 (MIT) inkl. Live-Synchronisation der GirAncora-Oberfläche an alle 11 Kosmio OS Light/Dark-Themes"
       ]
     }
   ]

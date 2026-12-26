@@ -1,6 +1,6 @@
 # Kosmio OS — Vollständige Lizenz-Übersicht & MIT-Veröffentlichungsprüfung
 
-*Copyright © 2026 Thomas Müller (itm) • Stand: Kosmio OS 2026.79.1 („Erinaco“)*
+*Copyright © 2026 Thomas Müller (itm) • Stand: Kosmio OS 2026.79.2 („Erinaco“)*
 
 ---
 
@@ -12,24 +12,26 @@
 | --- | --- | --- |
 | **Eigener Quellcode (`tools/`, `installer/`, `bootscreen/*.script`, `docker/`, `archiso/`-Configs, `pkgbuilds/*/PKGBUILD`, `tests/`, `docs/`, `gaming/`)** | **JA — 100 % MIT** | Vollständig eigenständig erstellter Code (`Copyright © 2026 Thomas Müller (itm)`), enthält keinen einkompilierten GPL-Fremdcode; ruft externe Linux-Tools nur lose per CLI/Konfiguration auf. |
 | **Aggregierte Arch-/OS-Pakete im fertigen ISO (`562` Einträge in `third-party-notices.json`)** | **Eigene Lizenzen bleiben bestehen** | Ein ISO ist eine *Aggregation / Collective Work*: Jedes Paket behält seine Original-Lizenz (GPL-2.0/3.0, AGPL-3.0, LGPL, MPL-2.0, Apache-2.0, BSD, MIT). Das Git-Repo speichert nur Paketnamen (`packages.x86_64`) und Build-Skripte — **keine** Binärpakete. |
-| **Proprietäre Pakete im ISO (`vivaldi`, `steam`, `discord`, `nvidia-utils`, `docker-desktop`)** | **Im Git-Repo unkritisch; bei öffentlichen ISO-Downloads beachten** | Das Git-Repo enthält nur die Paketnamen bzw. den PKGBUILD-Downloader, **keine** proprietären Binärdateien. Beim öffentlichen Hosten fertiger ISOs (z. B. über GitHub Releases) sollten proprietäre Weiterverbreitungs-Klauseln (insb. Discord, Vivaldi, Steam, Docker Desktop) beachtet werden; die `slim`-Edition oder nutzerseitiges Nachladen via `kosmio-store` vermeidet Weiterverbreitungs-Risiken. |
+| **Proprietäre EULA-Pakete (`vivaldi`, `vivaldi-ffmpeg-codecs`, `steam`, `discord`, `docker-desktop`)** | **In öffentlichen Slim-ISOs ausgeschlossen** | Das Git-Repo enthält keine proprietären Binärdateien. Öffentliche GitHub-Actions-Builds erzeugen ausschließlich **redistribuierbare `slim`-ISOs**: `discord`, `vivaldi`, `vivaldi-ffmpeg-codecs`, `steam` und `docker-desktop` werden automatisch ausgeschlossen, stattdessen sind **Firefox** (`MPL-2.0`), **GirAncora v1.23.0** (`MIT`) & **LuxoraView v1.33.0** (`MIT`) vorinstalliert. Proprietäre Apps bleiben nutzerseitig via `kosmio-store` / `kosmio-first-run` nachinstallierbar. |
 | **Tier-Wallpapers (`wallpapers/codenames/`)** | **Separate Medien-Lizenzen (CC0/PD/CC-BY/CC-BY-SA)** | Die gerenderten Tier-Wallpapers basieren teilweise auf Wikimedia-Commons-Naturfotos (CC0, Public Domain, CC-BY, CC-BY-SA). Sie sind in `LICENSE` ausdrücklich vom MIT-Quellcode getrennt und behalten ihre jeweiligen Creative-Commons-/PD-Lizenzen. |
 
 ---
 
-## 2. Lizenz-Zusammenfassung der 102 Haupt-Stacks & 460 Arch-Pakete
+## 2. Lizenz-Zusammenfassung der 108 Haupt-Stacks & 462 Arch-Pakete
 
-- **Gesamt in `third-party-notices.json`:** **565** Einträge (`105` kuratierte Haupt-Stacks + `460` automatisch synchronisierte Arch-Mainline-Pakete via `pacman -Qi`)
+- **Gesamt in `third-party-notices.json`:** **570** Einträge (`108` kuratierte Haupt-Stacks + `462` automatisch synchronisierte Arch-Mainline-Pakete via `pacman -Qi`)
 - **GPL (Copyleft):** 85 Stacks
-- **Permissiv (MIT / BSD / Apache / OFL / CC0):** 11 Stacks
-- **Proprietär / EULA / Custom:** 5 Stacks
+- **Permissiv (MIT / BSD / Apache / OFL / CC0 / MPL):** 14 Stacks (inkl. Kosmio OS, GirAncora v1.23.0 MIT, LuxoraView v1.33.0 MIT, Firefox MPL-2.0)
+- **Proprietär / EULA / Custom:** 5 Stacks (davon `discord`, `vivaldi`, `steam`, `docker-desktop` in `slim`-ISOs ausgeschlossen!)
 - **AGPL (Starkes Netzwerk-Copyleft):** 4 Stacks
 
-### Lokale PKGBUILD-Rezepte in `pkgbuilds/` (7 Rezepte — Skripte MIT, Zielsoftware unter eigener Lizenz)
+### Lokale PKGBUILD-Rezepte in `pkgbuilds/` (9 Rezepte — Skripte MIT, Zielsoftware unter eigener Lizenz)
 | Paket | Upstream-Lizenz der Zielsoftware |
 | --- | --- |
 | `kosmio-darling` | `('GPL-3.0-only' 'APSL-2.0')` |
-| `kosmio-docker-desktop` | `('custom:Docker Subscription Service Agreement')` |
+| `kosmio-docker-desktop` | `('custom:Docker Subscription Service Agreement')` *(nur lokal in Full-ISO)* |
+| `kosmio-girancora` | `('MIT')` — Copyright © 2026 Thomas Müller (itm) (`v1.23.0`) |
+| `kosmio-luxoraview` | `('MIT')` — Copyright © 2026 Thomas Müller (itm) (`v1.33.0`) |
 | `kosmio-mailcraft` | `('MIT' 'Apache-2.0')` |
 | `kosmio-refs` | `('GPL-2.0-or-later')` |
 | `kosmio-rustdesk` | `('AGPL-3.0-only')` |
@@ -156,10 +158,13 @@
 | 103 | Kosmio OS (Eigenentwicklung) | Kosmio OS Eigenentwicklungen (250 Tools, Control Center, Guided Installer, Themes & Build-System) | `MIT` |
 | 104 | System, Audio, Display & Retro | Native-Engine CLI-Suite (scx-scheds, ArgyllCMS, MAME chdman, CAVA, libcec, wl-mirror, swayidle, brightnessctl, SoX, xdelta3, alsa-utils, cdrdao, gptfdisk, psmisc) | `GPL-2.0-only / GPL-2.0-or-later / GPL-3.0-or-later / AGPL-3.0-only (ArgyllCMS) / Apache-2.0 / MIT` |
 | 105 | Medien & Wallpapers | Wikimedia Commons Naturfotografie (Codename-Tier-Wallpapers) | `CC0-1.0 / Public Domain / CC-BY / CC-BY-SA` |
+| 106 | Anwendungen | Mozilla Firefox (Standardbrowser der redistribuierbaren Slim-ISO) | `MPL-2.0` |
+| 107 | Kosmio OS & Partner-Apps | GirAncora v1.23.0 (Kreisförmiger Programmstarter mit Kosmio-Oberflächen-Sync) | `MIT` |
+| 108 | Kosmio OS & Partner-Apps | LuxoraView v1.33.0 (Moderner Foto-, RAW-, PSD- & Affinity-Viewer) | `MIT` |
 
 ---
 
-## 4. Alle 460 Arch-Mainline-Pakete (`archiso/packages.x86_64`)
+## 4. Alle 462 Arch-Mainline-Pakete (`archiso/packages.x86_64`)
 
-Jedes der 460 Pakete wird beim ISO-Build live über `pacman -Qi` mit seiner exakten SPDX-Lizenz & Versionsnummer in `third-party-notices.json` (abrufbar im GTK4-Dialog *Über Kosmio OS*) eingetragen.
+Jedes der 462 Pakete (bzw. das redistribuierbare Slim-Subset inkl. `firefox`, `girancora`, `luxoraview`) wird beim ISO-Build live über `pacman -Qi` mit seiner exakten SPDX-Lizenz & Versionsnummer in `third-party-notices.json` (abrufbar im GTK4-Dialog *Über Kosmio OS*) eingetragen.
 

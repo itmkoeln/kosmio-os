@@ -450,10 +450,10 @@ class TestKosmioOS(unittest.TestCase):
     def test_17_retrospective_releases_and_changelog_delivery(self) -> None:
         rel_data = json.loads((REPO_ROOT / "releases" / "releases.json").read_text(encoding="utf-8"))
         versions = [r["version"] for r in rel_data["releases"]]
-        self.assertEqual(versions, ["2026.1.0", "2026.1.1", "2026.2.0", "2026.3.0", "2026.4.0", "2026.5.0", "2026.5.1", "2026.6.0", "2026.6.1", "2026.7.0", "2026.7.1", "2026.7.2", "2026.7.3", "2026.8.0", "2026.9.0", "2026.10.0", "2026.11.0", "2026.11.1", "2026.12.0", "2026.12.1", "2026.13.0", "2026.14.0", "2026.14.1", "2026.14.2", "2026.14.3", "2026.14.4", "2026.14.5", "2026.14.6", "2026.15.0", "2026.15.1", "2026.16.0", "2026.17.0", "2026.17.1", "2026.17.2", "2026.17.3", "2026.17.4", "2026.18.0", "2026.18.1", "2026.19.0", "2026.20.0", "2026.21.0", "2026.22.0", "2026.23.0", "2026.24.0", "2026.25.0", "2026.25.1", "2026.26.0", "2026.27.0", "2026.28.0", "2026.28.1", "2026.28.2", "2026.28.3", "2026.28.4", "2026.29.0", "2026.30.0", "2026.31.0", "2026.32.0", "2026.33.0", "2026.34.0", "2026.35.0", "2026.36.0", "2026.37.0", "2026.38.0", "2026.38.1", "2026.38.2", "2026.38.3", "2026.38.4", "2026.39.0", "2026.40.0", "2026.41.0", "2026.41.1", "2026.42.0", "2026.43.0", "2026.44.0", "2026.45.0", "2026.46.0", "2026.47.0", "2026.48.0", "2026.49.0", "2026.50.0", "2026.51.0", "2026.52.0", "2026.53.0", "2026.54.0", "2026.55.0", "2026.56.0", "2026.57.0", "2026.58.0", "2026.59.0", "2026.60.0", "2026.61.0", "2026.62.0", "2026.63.0", "2026.64.0", "2026.65.0", "2026.66.0", "2026.67.0", "2026.68.0", "2026.69.0", "2026.70.0", "2026.71.0", "2026.72.0", "2026.73.0", "2026.74.0", "2026.75.0", "2026.76.0", "2026.77.0", "2026.77.1", "2026.78.0", "2026.78.1", "2026.78.2", "2026.78.3", "2026.78.4", "2026.79.0", "2026.79.1"])
+        self.assertEqual(versions, ["2026.1.0", "2026.1.1", "2026.2.0", "2026.3.0", "2026.4.0", "2026.5.0", "2026.5.1", "2026.6.0", "2026.6.1", "2026.7.0", "2026.7.1", "2026.7.2", "2026.7.3", "2026.8.0", "2026.9.0", "2026.10.0", "2026.11.0", "2026.11.1", "2026.12.0", "2026.12.1", "2026.13.0", "2026.14.0", "2026.14.1", "2026.14.2", "2026.14.3", "2026.14.4", "2026.14.5", "2026.14.6", "2026.15.0", "2026.15.1", "2026.16.0", "2026.17.0", "2026.17.1", "2026.17.2", "2026.17.3", "2026.17.4", "2026.18.0", "2026.18.1", "2026.19.0", "2026.20.0", "2026.21.0", "2026.22.0", "2026.23.0", "2026.24.0", "2026.25.0", "2026.25.1", "2026.26.0", "2026.27.0", "2026.28.0", "2026.28.1", "2026.28.2", "2026.28.3", "2026.28.4", "2026.29.0", "2026.30.0", "2026.31.0", "2026.32.0", "2026.33.0", "2026.34.0", "2026.35.0", "2026.36.0", "2026.37.0", "2026.38.0", "2026.38.1", "2026.38.2", "2026.38.3", "2026.38.4", "2026.39.0", "2026.40.0", "2026.41.0", "2026.41.1", "2026.42.0", "2026.43.0", "2026.44.0", "2026.45.0", "2026.46.0", "2026.47.0", "2026.48.0", "2026.49.0", "2026.50.0", "2026.51.0", "2026.52.0", "2026.53.0", "2026.54.0", "2026.55.0", "2026.56.0", "2026.57.0", "2026.58.0", "2026.59.0", "2026.60.0", "2026.61.0", "2026.62.0", "2026.63.0", "2026.64.0", "2026.65.0", "2026.66.0", "2026.67.0", "2026.68.0", "2026.69.0", "2026.70.0", "2026.71.0", "2026.72.0", "2026.73.0", "2026.74.0", "2026.75.0", "2026.76.0", "2026.77.0", "2026.77.1", "2026.78.0", "2026.78.1", "2026.78.2", "2026.78.3", "2026.78.4", "2026.79.0", "2026.79.1", "2026.79.2"])
         codenames = [r["codename"] for r in rel_data["releases"]]
-        self.assertEqual(codenames, ["Lupo", "Lupo", "Aglo", "Vulpo", "Pantero", "Urso", "Urso", "Delfeno", "Delfeno", "Strigo", "Strigo", "Strigo", "Strigo", "Linko", "Falko", "Leono", "Tigro", "Tigro", "Cervo", "Cervo", "Jaguaro", "Orko", "Orko", "Orko", "Orko", "Orko", "Orko", "Orko", "Kondoro", "Kondoro", "Pumo", "Kastoro", "Kastoro", "Kastoro", "Kastoro", "Kastoro", "Lutro", "Lutro", "Kolibro", "Fenikso", "Papilio", "Drako", "Pegazo", "Cigno", "Korvo", "Korvo", "Gepardo", "Kameleono", "Albatroso", "Albatroso", "Albatroso", "Albatroso", "Albatroso", "Oktopo", "Flamingo", "Pingveno", "Narvalo", "Hirundo", "Testudo", "Pavo", "Gazelo", "Bizono", "Salamandro", "Salamandro", "Salamandro", "Salamandro", "Salamandro", "Tukano", "Pando", "Koalo", "Koalo", "Baleno", "Elefanto", "Kanguruo", "Zebro", "Pelikano", "Leopardo", "Alko", "Krokodilo", "Rinoceronto", "Hipopotamo", "Foko", "Meduzo", "Skorpio", "Manto", "Oceloto", "Kamelo", "Lamo", "Hieno", "Kormorano", "Iguano", "Vombato", "Kapibaro", "Tapiro", "Lemuro", "Surikato", "Antilopo", "Ardeo", "Reno", "Melo", "Marteso", "Ibekso", "Belugo", "Kivio", "Marmoto", "Pufino", "Cikonio", "Cikonio", "Kojoto", "Kojoto", "Kojoto", "Kojoto", "Kojoto", "Erinaco", "Erinaco"])
-        self.assertEqual(rel_data["current_version"], "2026.79.1")
+        self.assertEqual(codenames, ["Lupo", "Lupo", "Aglo", "Vulpo", "Pantero", "Urso", "Urso", "Delfeno", "Delfeno", "Strigo", "Strigo", "Strigo", "Strigo", "Linko", "Falko", "Leono", "Tigro", "Tigro", "Cervo", "Cervo", "Jaguaro", "Orko", "Orko", "Orko", "Orko", "Orko", "Orko", "Orko", "Kondoro", "Kondoro", "Pumo", "Kastoro", "Kastoro", "Kastoro", "Kastoro", "Kastoro", "Lutro", "Lutro", "Kolibro", "Fenikso", "Papilio", "Drako", "Pegazo", "Cigno", "Korvo", "Korvo", "Gepardo", "Kameleono", "Albatroso", "Albatroso", "Albatroso", "Albatroso", "Albatroso", "Oktopo", "Flamingo", "Pingveno", "Narvalo", "Hirundo", "Testudo", "Pavo", "Gazelo", "Bizono", "Salamandro", "Salamandro", "Salamandro", "Salamandro", "Salamandro", "Tukano", "Pando", "Koalo", "Koalo", "Baleno", "Elefanto", "Kanguruo", "Zebro", "Pelikano", "Leopardo", "Alko", "Krokodilo", "Rinoceronto", "Hipopotamo", "Foko", "Meduzo", "Skorpio", "Manto", "Oceloto", "Kamelo", "Lamo", "Hieno", "Kormorano", "Iguano", "Vombato", "Kapibaro", "Tapiro", "Lemuro", "Surikato", "Antilopo", "Ardeo", "Reno", "Melo", "Marteso", "Ibekso", "Belugo", "Kivio", "Marmoto", "Pufino", "Cikonio", "Cikonio", "Kojoto", "Kojoto", "Kojoto", "Kojoto", "Kojoto", "Erinaco", "Erinaco", "Erinaco"])
+        self.assertEqual(rel_data["current_version"], "2026.79.2")
         self.assertEqual(rel_data["current_codename"], "Erinaco")
 
         for cl_path in (
@@ -463,7 +463,7 @@ class TestKosmioOS(unittest.TestCase):
         ):
             self.assertTrue(cl_path.exists(), f"Changelog fehlt: {cl_path}")
             txt = cl_path.read_text(encoding="utf-8")
-            for ver in ("2026.1.0", "2026.45.0", "2026.79.0", "2026.79.1", "Erinaco"):
+            for ver in ("2026.1.0", "2026.45.0", "2026.79.0", "2026.79.1", "2026.79.2", "Erinaco"):
                 self.assertIn(ver, txt)
 
         about_html = (REPO_ROOT / "docs" / "about-preview.html").read_text(encoding="utf-8")
@@ -5242,6 +5242,97 @@ class TestKosmioOS(unittest.TestCase):
 
             res = ka.run_pass_1(fake_repo)
             self.assertTrue(any("[Pass1/NoDummyPresetCmds]" in e for e in res["errors"]))
+
+    def test_109_slim_redistributable_girancora_luxoraview_and_theme_sync(self) -> None:
+        import xml.etree.ElementTree as ET
+
+        # 1. Redistribuierbare Slim-ISO: keine proprietären EULA-Pakete (Discord, Vivaldi, Steam, Docker Desktop)
+        slim_ex = {
+            l.strip()
+            for l in (REPO_ROOT / "archiso" / "slim-exclude.txt").read_text(encoding="utf-8").splitlines()
+            if l.strip() and not l.strip().startswith("#")
+        }
+        for banned in ("discord", "vivaldi", "vivaldi-ffmpeg-codecs", "steam"):
+            self.assertIn(banned, slim_ex, f"{banned} fehlt in slim-exclude.txt")
+
+        build_sh = (REPO_ROOT / "docker" / "build-iso.sh").read_text(encoding="utf-8")
+        self.assertIn('if [[ "${EDITION}" != "slim" ]]; then', build_sh)
+        self.assertIn("firefox.desktop", build_sh)
+        self.assertIn('GIRANCORA_VER="1.23.0"', build_sh)
+        self.assertIn("GirAncora-${GIRANCORA_VER}-arch-manjaro-x86_64.pkg.tar.zst", build_sh)
+        self.assertIn("28ae702dcf60f6af041785f411d4f9cc2388dd76b0f3e3b373529ef36f8d5917", build_sh)
+        self.assertIn('LUXORA_VER="1.33.0"', build_sh)
+        self.assertIn("luxoraview-${LUXORA_VER}-arch-manjaro-x86_64.pkg.tar.zst", build_sh)
+        self.assertIn("6cc0342a20b5d9cc58e164f71088a01231f3d171399a5ea6b6769d522c7eb26b", build_sh)
+
+        wf_yml = (REPO_ROOT / ".github" / "workflows" / "build-iso-mainline.yml").read_text(encoding="utf-8")
+        self.assertIn("--edition slim", wf_yml)
+        self.assertNotIn("options:\n          - slim\n          - full", wf_yml)
+
+        # 2. Lokale PKGBUILDs, MIME-Defaults & Third-Party Notices prüfen
+        self.assertTrue((REPO_ROOT / "pkgbuilds" / "kosmio-girancora" / "PKGBUILD").exists())
+        self.assertTrue((REPO_ROOT / "pkgbuilds" / "kosmio-luxoraview" / "PKGBUILD").exists())
+        mime = (REPO_ROOT / "archiso" / "airootfs" / "etc" / "xdg" / "mimeapps.list").read_text(encoding="utf-8")
+        self.assertIn("image/jpeg=io.luxoraview.LuxoraView.desktop", mime)
+        self.assertIn("image/png=io.luxoraview.LuxoraView.desktop", mime)
+
+        # 3. Vorkonfigurierte Kosmio-Oberfläche für GirAncora in /etc/skel prüfen
+        skel_xml = REPO_ROOT / "archiso" / "airootfs" / "etc" / "skel" / ".config" / "GirAncora" / "GirAncora.xml"
+        self.assertTrue(skel_xml.exists())
+        skel_root = ET.parse(skel_xml).getroot()
+        self.assertEqual(skel_root.tag, "GirAncora")
+        self.assertEqual(skel_root.findtext("Settings/Design"), "Glow")
+        self.assertEqual(skel_root.findtext("Settings/Theme"), "Custom")
+        self.assertEqual(skel_root.findtext("Settings/AccentColorRgb"), str(0x00E5FF))
+
+        # 4. Live-Theme-Sync (kosmio-theme apply & sync-girancora) inkl. Erhalt eigener Benutzer-Shortcuts prüfen
+        theme_py = REPO_ROOT / "tools" / "kosmio-theme" / "kosmio_theme.py"
+        with tempfile.TemporaryDirectory() as td:
+            fake_home = Path(td)
+            env = dict(os.environ)
+            env["HOME"] = str(fake_home)
+            env["USERPROFILE"] = str(fake_home)
+            env.pop("XDG_CONFIG_HOME", None)
+
+            # Erst Standard-Kosmio-Sync erzeugen & eigenen Benutzer-Shortcut einfügen
+            r_sg = subprocess.run(
+                [sys.executable, "-W", "error", str(theme_py), "--repo-root", str(REPO_ROOT), "sync-girancora", "--theme", "kosmio-default", "--mode", "dark", "--home", str(fake_home), "--json"],
+                check=True, capture_output=True, text=True, env=env,
+            )
+            sg_data = json.loads(r_sg.stdout)
+            self.assertEqual(sg_data["design"], "Glow")
+            xml_p = fake_home / ".config" / "GirAncora" / "GirAncora.xml"
+            self.assertTrue(xml_p.exists())
+            tree = ET.parse(xml_p)
+            ch = tree.getroot().find("Root/Children")
+            assert ch is not None
+            custom_item = ET.SubElement(ch, "DockItem", {"Kind": "Shortcut", "Name": "MeinTestShortcut"})
+            ET.SubElement(custom_item, "Target").text = "/usr/bin/echo"
+            tree.write(xml_p, encoding="utf-8", xml_declaration=True)
+
+            # Danach kosmio-theme apply windows-xp --mode light ausführen -> Design=Luna & Benutzer-Shortcut bleibt erhalten!
+            subprocess.run(
+                [sys.executable, "-W", "error", str(theme_py), "--repo-root", str(REPO_ROOT), "apply", "windows-xp", "--mode", "light"],
+                check=True, capture_output=True, text=True, env=env,
+            )
+            root2 = ET.parse(xml_p).getroot()
+            self.assertEqual(root2.findtext("Settings/Design"), "Luna")
+            self.assertEqual(root2.findtext("Settings/Theme"), "Custom")
+            names = [el.attrib.get("Name") for el in root2.findall("Root/Children/DockItem")]
+            self.assertIn("MeinTestShortcut", names)
+
+            # Danach macos-x dark -> Design=Liquid
+            subprocess.run(
+                [sys.executable, "-W", "error", str(theme_py), "--repo-root", str(REPO_ROOT), "apply", "macos-x", "--mode", "dark"],
+                check=True, capture_output=True, text=True, env=env,
+            )
+            self.assertEqual(ET.parse(xml_p).getroot().findtext("Settings/Design"), "Liquid")
+
+        # 5. Notices-Prüfung (GirAncora & LuxoraView MIT enthalten)
+        notices_txt = (REPO_ROOT / "THIRD_PARTY_NOTICES.md").read_text(encoding="utf-8")
+        self.assertIn("GirAncora v1.23.0", notices_txt)
+        self.assertIn("LuxoraView v1.33.0", notices_txt)
+        self.assertIn("Mozilla Firefox", notices_txt)
 
 
 if __name__ == "__main__":

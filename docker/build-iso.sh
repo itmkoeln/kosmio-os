@@ -117,10 +117,19 @@ source "${BUILD_ROOT}/releases/current.env"
 echo "[Info] Ziel-Release: ${KOSMIO_NAME} ${KOSMIO_VERSION} — Codename '${KOSMIO_CODENAME}' (${KOSMIO_CODENAME_DE}) • Edition: ${EDITION}"
 
 if [[ "${EDITION}" == "slim" && -f "${BUILD_ROOT}/archiso/slim-exclude.txt" ]]; then
-    echo "[Edition] Slim-Modus aktiv (~4 GB): filtere Schwergewicht-Pakete aus packages.x86_64..."
+    echo "[Edition] Slim-Modus aktiv (redistribuierbar, ~4 GB): filtere proprietäre EULA- & Schwergewicht-Pakete aus packages.x86_64..."
     grep -vxFf <(grep -vE '^\s*(#|$)' "${BUILD_ROOT}/archiso/slim-exclude.txt") \
         "${BUILD_ROOT}/archiso/packages.x86_64" > "${BUILD_ROOT}/archiso/packages.x86_64.slim"
     mv "${BUILD_ROOT}/archiso/packages.x86_64.slim" "${BUILD_ROOT}/archiso/packages.x86_64"
+    # Redistribuierbarer Open-Source-Browser (MPL-2.0) statt Vivaldi in der Slim-ISO
+    if ! grep -qx "firefox" "${BUILD_ROOT}/archiso/packages.x86_64"; then
+        echo "firefox" >> "${BUILD_ROOT}/archiso/packages.x86_64"
+        echo "[Edition] Slim-Modus: 'firefox' (MPL-2.0) als Open-Source-Standardbrowser eingebunden."
+    fi
+    if [[ -f "${BUILD_ROOT}/archiso/airootfs/etc/xdg/mimeapps.list" ]]; then
+        sed -i 's/vivaldi-stable\.desktop/firefox.desktop/g' "${BUILD_ROOT}/archiso/airootfs/etc/xdg/mimeapps.list"
+        echo "[Edition] Slim-Modus: mimeapps.list Standardbrowser auf firefox.desktop umgestellt."
+    fi
 fi
 
 # 3. Kosmio Tools, grafischer Installer, Assets, Units, Desktop-Einträge & PKGBUILDs einbetten
@@ -719,15 +728,19 @@ if [[ "${CHECK_ONLY}" -eq 0 ]]; then
     curl -fL --retry 2 "https://dl.flathub.org/repo/flathub.flatpakrepo" \
         -o "${AIROOTFS}/etc/flatpak/remotes.d/flathub.flatpakrepo" || true
 
-    echo "[Step] Lade offizielles Docker Desktop Arch-Paket (x86_64) für die ISO herunter..."
-    if curl -fL --retry 2 "https://desktop.docker.com/linux/main/amd64/docker-desktop-x86_64.pkg.tar.zst" \
-        -o "/tmp/docker-desktop-x86_64.pkg.tar.zst"; then
-        register_local_pkg "/tmp/docker-desktop-x86_64.pkg.tar.zst" "docker-desktop"
-        # docker-desktop liefert /usr/lib/docker/cli-plugins/docker-compose & docker-buildx bereits selbst mit
-        sed -i '/^docker-compose$/d; /^docker-buildx$/d' "${BUILD_ROOT}/archiso/packages.x86_64"
-        echo "[OK] docker-compose & docker-buildx aus packages.x86_64 entfernt (bereits in docker-desktop enthalten)."
+    if [[ "${EDITION}" != "slim" ]]; then
+        echo "[Step] Lade offizielles Docker Desktop Arch-Paket (x86_64) für die Full-ISO herunter..."
+        if curl -fL --retry 2 "https://desktop.docker.com/linux/main/amd64/docker-desktop-x86_64.pkg.tar.zst" \
+            -o "/tmp/docker-desktop-x86_64.pkg.tar.zst"; then
+            register_local_pkg "/tmp/docker-desktop-x86_64.pkg.tar.zst" "docker-desktop"
+            # docker-desktop liefert /usr/lib/docker/cli-plugins/docker-compose & docker-buildx bereits selbst mit
+            sed -i '/^docker-compose$/d; /^docker-buildx$/d' "${BUILD_ROOT}/archiso/packages.x86_64"
+            echo "[OK] docker-compose & docker-buildx aus packages.x86_64 entfernt (bereits in docker-desktop enthalten)."
+        else
+            echo "[Hinweis] Docker Desktop Download aktuell nicht erreichbar – bleibt via 'kosmio-containers setup-docker-desktop' nachinstallierbar."
+        fi
     else
-        echo "[Hinweis] Docker Desktop Download aktuell nicht erreichbar – bleibt via 'kosmio-containers setup-docker-desktop' nachinstallierbar."
+        echo "[Edition] Slim-Modus: überspringe proprietäres Docker Desktop (Open-Source docker/docker-compose/docker-buildx bleiben enthalten; optional via 'kosmio-containers setup-docker-desktop')."
     fi
 
     echo "[Step] Lade aktuelles offizielles RustDesk Arch-Paket (x86_64) für die ISO herunter..."
@@ -847,6 +860,38 @@ if [[ "${CHECK_ONLY}" -eq 0 ]]; then
         register_local_pkg "${MC_PKG}" "mailcraft-bin"
     else
         echo "[Hinweis] MailCraft Download aktuell nicht erreichbar – bleibt via 'kosmio-containers setup-mailcraft' nachinstallierbar."
+    fi
+
+    echo "[Step] Integriere GirAncora v1.23.0 (MIT — kreisförmiger Programmstarter mit Kosmio-Oberfläche)..."
+    GIRANCORA_VER="1.23.0"
+    GIRANCORA_URL="https://github.com/itmkoeln/GirAncora-Releases/releases/download/v${GIRANCORA_VER}/GirAncora-${GIRANCORA_VER}-arch-manjaro-x86_64.pkg.tar.zst"
+    GIRANCORA_SHA="28ae702dcf60f6af041785f411d4f9cc2388dd76b0f3e3b373529ef36f8d5917"
+    GIRANCORA_PKG="/tmp/GirAncora-${GIRANCORA_VER}-arch-manjaro-x86_64.pkg.tar.zst"
+    if curl -fL --retry 3 "${GIRANCORA_URL}" -o "${GIRANCORA_PKG}"; then
+        if echo "${GIRANCORA_SHA}  ${GIRANCORA_PKG}" | sha256sum -c - >/dev/null 2>&1; then
+            register_local_pkg "${GIRANCORA_PKG}" "girancora"
+            echo "[OK] GirAncora v${GIRANCORA_VER} (MIT, SHA-256 verifiziert) direkt in die ISO eingebunden."
+        else
+            echo "[Warnung] SHA-256-Prüfung für GirAncora v${GIRANCORA_VER} fehlgeschlagen – Paket übersprungen."
+        fi
+    else
+        echo "[Hinweis] GirAncora v${GIRANCORA_VER} GitHub-Download aktuell nicht erreichbar – PKGBUILD liegt unter /usr/share/kosmio/pkgbuilds/kosmio-girancora."
+    fi
+
+    echo "[Step] Integriere LuxoraView v1.33.0 (MIT — moderner Foto-, RAW-, PSD- & Affinity-Viewer)..."
+    LUXORA_VER="1.33.0"
+    LUXORA_URL="https://github.com/itmkoeln/LuxoraView-Linux/releases/download/v${LUXORA_VER}/luxoraview-${LUXORA_VER}-arch-manjaro-x86_64.pkg.tar.zst"
+    LUXORA_SHA="6cc0342a20b5d9cc58e164f71088a01231f3d171399a5ea6b6769d522c7eb26b"
+    LUXORA_PKG="/tmp/luxoraview-${LUXORA_VER}-arch-manjaro-x86_64.pkg.tar.zst"
+    if curl -fL --retry 3 "${LUXORA_URL}" -o "${LUXORA_PKG}"; then
+        if echo "${LUXORA_SHA}  ${LUXORA_PKG}" | sha256sum -c - >/dev/null 2>&1; then
+            register_local_pkg "${LUXORA_PKG}" "luxoraview"
+            echo "[OK] LuxoraView v${LUXORA_VER} (MIT, SHA-256 verifiziert) direkt in die ISO eingebunden."
+        else
+            echo "[Warnung] SHA-256-Prüfung für LuxoraView v${LUXORA_VER} fehlgeschlagen – Paket übersprungen."
+        fi
+    else
+        echo "[Hinweis] LuxoraView v${LUXORA_VER} GitHub-Download aktuell nicht erreichbar – PKGBUILD liegt unter /usr/share/kosmio/pkgbuilds/kosmio-luxoraview."
     fi
 
     echo "[Step] Baue OpenReFS (kosmio-refs / refs-fuse) für ReFS R/W-Unterstützung..."

@@ -594,3 +594,7 @@ sox
 swayidle
 wl-mirror
 xdelta3
+
+# --- Laufzeit- & Fenster-Integration für LuxoraView (RAW) & GirAncora ---
+libraw
+wmctrl

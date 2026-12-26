@@ -1,10 +1,10 @@
-# Kosmio OS 2026.79.1 (Erinaco) — Third-Party Notices
+# Kosmio OS 2026.79.2 (Erinaco) — Third-Party Notices
 
 - **Copyright:** `Copyright © 2026 Thomas Müller (itm)`
-- **Aktualisiert am:** `2026-12-26T18:10:33+01:00`
+- **Aktualisiert am:** `2026-12-26T18:39:39+01:00`
 - **Quelle:** `iso-manifest+snapshot`
-- **Einträge gesamt:** `565` (davon `105` Kernkomponenten, `0` Flatpak-Apps)
-- **Integritäts-SHA256:** `5f3bc62eeb216019…`
+- **Einträge gesamt:** `570` (davon `108` Kernkomponenten, `0` Flatpak-Apps)
+- **Integritäts-SHA256:** `665c6e54018733fd…`
 
 ## Kernkomponenten, Treiber, Virtualisierung, Container & Subsysteme
 
@@ -14,7 +14,10 @@
 | Arch Linux Base, Pacman & Archiso | Kernel & Basis | GPL-2.0-or-later | https://archlinux.org/ |
 | COSMIC Desktop Environment & COSMIC Store (System76) | Desktop (Wayland) | GPL-3.0-only / MPL-2.0 | https://github.com/pop-os/cosmic-epoch |
 | PipeWire, WirePlumber, BlueZ (OBEX), Blueman & Hi-Res/LE Audio (LDAC, aptX, LC3) | Audio & Konnektivität | MIT / GPL-2.0-or-later / GPL-3.0-or-later / Apache-2.0 / LGPL-2.1-or-later | https://pipewire.org/ |
-| Vivaldi Browser & FFmpeg Codecs | Anwendungen | Proprietary (Vivaldi EULA) + Chromium BSD-3-Clause | https://vivaldi.com/ |
+| Vivaldi Browser & FFmpeg Codecs (nur lokale Full-ISO / optional via kosmio-store) | Anwendungen | Proprietary (Vivaldi EULA) + Chromium BSD-3-Clause | https://vivaldi.com/ |
+| Mozilla Firefox (Open-Source Standardbrowser der redistribuierbaren Slim-ISO) | Anwendungen | MPL-2.0 | https://www.mozilla.org/firefox/ |
+| GirAncora v1.23.0 (Kreisförmiger Programmstarter mit Kosmio-Oberflächen-Sync) | Kosmio OS & Partner-Apps | MIT | https://github.com/itmkoeln/GirAncora-Releases |
+| LuxoraView v1.33.0 (Moderner Foto-, RAW-, PSD- & Affinity-Viewer) | Kosmio OS & Partner-Apps | MIT | https://github.com/itmkoeln/LuxoraView-Linux |
 | RustDesk Remote Desktop | Anwendungen | AGPL-3.0-only | https://rustdesk.com/ |
 | LibreOffice Fresh & Hunspell Dictionaries | Anwendungen | MPL-2.0 / LGPL-3.0-or-later | https://www.libreoffice.org/ |
 | Bitwarden Desktop Password Manager | Sicherheit & Anwendungen | GPL-3.0-only | https://bitwarden.com/ |
@@ -578,3 +581,5 @@
 - **swayidle** (`latest-at-build`) — Siehe Arch-Paketmetadaten (live via pacman -Qi synchronisiert)
 - **wl-mirror** (`latest-at-build`) — Siehe Arch-Paketmetadaten (live via pacman -Qi synchronisiert)
 - **xdelta3** (`latest-at-build`) — Siehe Arch-Paketmetadaten (live via pacman -Qi synchronisiert)
+- **libraw** (`arch-mainline-latest`) — Siehe Arch-Paketmetadaten (live via pacman -Qi synchronisiert)
+- **wmctrl** (`arch-mainline-latest`) — Siehe Arch-Paketmetadaten (live via pacman -Qi synchronisiert)

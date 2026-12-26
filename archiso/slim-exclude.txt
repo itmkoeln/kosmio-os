@@ -1,8 +1,15 @@
 # ==============================================================================
-# Kosmio OS Slim Edition — Ausgeschlossene Schwergewicht-Pakete (~4 GB Ziel-ISO)
-# Alle diese Pakete bleiben im installierten System jederzeit per
-# 'kosmio-profiles install dev|creative' oder 'pacman -S' nachinstallierbar.
+# Kosmio OS Slim Edition — Redistribuierbare Mainline-ISO (~4 GB Ziel-ISO)
+# Schließt nicht frei weiterverbreitbare proprietäre EULA-Pakete sowie
+# Schwergewicht-Pakete aus. Alle Pakete bleiben im installierten System
+# jederzeit per 'kosmio-store', 'kosmio-profiles' oder 'pacman -S' nachladbar.
 # ==============================================================================
+# Nicht frei weiterverbreitbare proprietäre EULA-Pakete (Redistribution-Schutz)
+# Hinweis: Slim-ISO installiert automatisch Firefox (MPL-2.0) als Open-Source-Browser
+# und überspringt Docker Desktop (Open-Source docker/compose/buildx bleiben enthalten).
+discord
+vivaldi
+vivaldi-ffmpeg-codecs
 # Schwere Kreativ- & Medien-Suite
 blender
 krita

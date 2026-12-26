@@ -1,0 +1,28 @@
+# Maintainer: Thomas Müller (itm) <https://github.com/itmkoeln/kosmio-os>
+pkgname=kosmio-luxoraview
+pkgver=1.33.0
+pkgrel=1
+pkgdesc='LuxoraView — schneller, moderner Fotoviewer für Standard-, RAW-, PSD- und Affinity-Bilder (MIT)'
+arch=('x86_64')
+url='https://github.com/itmkoeln/LuxoraView-Linux'
+license=('MIT')
+provides=('luxoraview')
+conflicts=('luxoraview')
+depends=('libraw' 'gcc-libs' 'fontconfig' 'libx11' 'libice' 'libsm' 'libxrandr' 'libxi' 'libxcursor' 'icu' 'openssl')
+optdepends=(
+  'ghostscript: EPS, PDF, AI und PS in voller Auflösung rendern'
+  'tesseract: Texterkennung (OCR) für Schwärzen'
+  'sane: Dokumenten- und Fotoscannen'
+  'libsecret: Passwörter im System-Schlüsselbund speichern'
+  'xdg-utils: Dateien und Ordner im Dateimanager öffnen'
+  'cups: Druckunterstützung'
+)
+options=('!strip' '!debug')
+source=("https://github.com/itmkoeln/LuxoraView-Linux/releases/download/v${pkgver}/luxoraview-${pkgver}-arch-manjaro-x86_64.pkg.tar.zst")
+sha256sums=('6cc0342a20b5d9cc58e164f71088a01231f3d171399a5ea6b6769d522c7eb26b')
+
+package() {
+  if [[ -d "${srcdir}/usr" ]]; then
+    cp -a "${srcdir}/usr" "${pkgdir}/usr"
+  fi
+}

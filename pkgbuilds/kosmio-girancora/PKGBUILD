@@ -1,0 +1,27 @@
+# Maintainer: Thomas Müller (itm) <https://github.com/itmkoeln/kosmio-os>
+pkgname=kosmio-girancora
+pkgver=1.23.0
+pkgrel=1
+pkgdesc='GirAncora — kreisförmiger Programmstarter mit Kosmio OS Oberflächen-Integration (MIT)'
+arch=('x86_64')
+url='https://github.com/itmkoeln/GirAncora-Releases'
+license=('MIT')
+provides=('girancora')
+conflicts=('girancora')
+depends=('fontconfig' 'libx11' 'libice' 'libsm')
+optdepends=(
+  'wmctrl: Fensterwechsel und Fensterverwaltung'
+  'xdotool: X11-Eingabe- & Fenstersteuerung'
+  'playerctl: Mediensteuerung im Hub'
+)
+options=('!strip' '!debug')
+source=("https://github.com/itmkoeln/GirAncora-Releases/releases/download/v${pkgver}/GirAncora-${pkgver}-arch-manjaro-x86_64.pkg.tar.zst")
+sha256sums=('28ae702dcf60f6af041785f411d4f9cc2388dd76b0f3e3b373529ef36f8d5917')
+
+package() {
+  for d in opt usr; do
+    if [[ -d "${srcdir}/${d}" ]]; then
+      cp -a "${srcdir}/${d}" "${pkgdir}/${d}"
+    fi
+  done
+}

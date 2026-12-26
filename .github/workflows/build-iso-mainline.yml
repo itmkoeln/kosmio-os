@@ -1,4 +1,4 @@
-name: Kosmio OS — Mainline ISO Build & Audit
+name: Kosmio OS — Mainline Slim ISO Build & Audit
 
 on:
   push:
@@ -7,17 +7,10 @@ on:
   pull_request:
     branches: [main]
   schedule:
-    # Wöchentlicher Arch-Mainline Frische-Build (Sonntag 03:00 UTC)
+    # Wöchentlicher redistribuierbarer Arch-Mainline Slim-ISO Frische-Build (Sonntag 03:00 UTC)
     - cron: "0 3 * * 0"
   workflow_dispatch:
     inputs:
-      edition:
-        description: "ISO-Edition (slim = ~4 GB ohne Offline-Repo, full = Komplett-ISO)"
-        type: choice
-        default: slim
-        options:
-          - slim
-          - full
       check_only:
         description: "Nur Profil-, Audit- & Staging-Validierung ohne mkarchiso"
         type: boolean
@@ -27,7 +20,7 @@ on:
         type: boolean
         default: false
       publish_release:
-        description: "Fertige ISO als GitHub Release veröffentlichen (splittet >1,9 GiB automatisch)"
+        description: "Fertige redistribuierbare Slim-ISO als GitHub Release veröffentlichen (splittet >1,9 GiB automatisch)"
         type: boolean
         default: false
 
@@ -36,13 +29,13 @@ permissions:
 
 jobs:
   audit-gate:
-    name: 3-Runden Release-Audit & 108 Regressionstests
+    name: 3-Runden Release-Audit & Regressionstests
     runs-on: ubuntu-latest
     steps:
       - name: Repository auschecken
         uses: actions/checkout@v4
 
-      - name: Python 3.12+ einrichten
+      - name: Python 3.13 einrichten
         uses: actions/setup-python@v5
         with:
           python-version: "3.13"
@@ -59,10 +52,9 @@ jobs:
           RC=$?
           if [[ -f docs/AUDIT_REPORT.md ]]; then
             cat docs/AUDIT_REPORT.md >> "$GITHUB_STEP_SUMMARY"
-            if [[ "$RC" -ne 0 ]]; then
-              SUMMARY_ERR="$(tail -n 25 docs/AUDIT_REPORT.md | tr '\n' ' ' | cut -c1-900)"
-              echo "::error::${SUMMARY_ERR}"
-            fi
+          fi
+          if [[ "$RC" -ne 0 && -f docs/audit-report.json ]]; then
+            python3 -c 'import json; d=json.load(open("docs/audit-report.json",encoding="utf-8")); [print("::error::" + e.replace("\n"," | ")[:1200]) for r in d.get("passes",[]) for e in r.get("errors",[])]'
           fi
           exit $RC
 
@@ -77,7 +69,7 @@ jobs:
           retention-days: 14
 
   build-mainline-iso:
-    name: Arch Mainline ISO Build (${{ inputs.edition || 'slim' }})
+    name: Arch Mainline Slim ISO Build (Redistribuierbar)
     needs: audit-gate
     if: >-
       github.event_name == 'workflow_dispatch' ||
@@ -102,24 +94,21 @@ jobs:
           source releases/current.env
           echo "version=${KOSMIO_VERSION}" >> "$GITHUB_OUTPUT"
           echo "codename=${KOSMIO_CODENAME}" >> "$GITHUB_OUTPUT"
-          echo "edition=${{ inputs.edition || 'slim' }}" >> "$GITHUB_OUTPUT"
+          echo "edition=slim" >> "$GITHUB_OUTPUT"
 
       - name: Kosmio Arch-Mainline Docker-Builder bauen
         run: |
           docker build -f docker/Dockerfile.builder -t kosmio-os-builder:latest docker
 
-      - name: Bootfähige Kosmio OS Mainline ISO bauen
+      - name: Bootfähige redistribuierbare Kosmio OS Mainline Slim-ISO bauen
         run: |
           mkdir -p out
-          FLAGS="--edition ${{ steps.meta.outputs.edition }}"
+          FLAGS="--edition slim --no-offline-repo --no-waydroid-images"
           if [[ "${{ inputs.check_only }}" == "true" ]]; then
             FLAGS="$FLAGS --check-only"
           fi
           if [[ "${{ inputs.with_aur }}" == "true" ]]; then
             FLAGS="$FLAGS --with-aur"
-          fi
-          if [[ "${{ steps.meta.outputs.edition }}" == "slim" ]]; then
-            FLAGS="$FLAGS --no-offline-repo --no-waydroid-images"
           fi
           docker run --rm --privileged \
             -v "$PWD:/workspace" \
@@ -143,11 +132,11 @@ jobs:
           done
           ls -lh
 
-      - name: ISO-Artifacts hochladen (SHA256 + ISO/Teile)
+      - name: Slim-ISO-Artifacts hochladen (SHA256 + ISO/Teile)
         if: inputs.check_only != true
         uses: actions/upload-artifact@v4
         with:
-          name: kosmio-os-${{ steps.meta.outputs.version }}-${{ steps.meta.outputs.codename }}-${{ steps.meta.outputs.edition }}
+          name: kosmio-os-${{ steps.meta.outputs.version }}-${{ steps.meta.outputs.codename }}-slim
           path: |
             out/*.sha256
             out/SHA256SUMS.txt
@@ -162,11 +151,16 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: v${{ steps.meta.outputs.version }}
-          name: Kosmio OS ${{ steps.meta.outputs.version }} („${{ steps.meta.outputs.codename }}“) — Arch Mainline
+          name: Kosmio OS ${{ steps.meta.outputs.version }} („${{ steps.meta.outputs.codename }}“) — Mainline Slim ISO
           body: |
-            **Kosmio OS ${{ steps.meta.outputs.version }} („${{ steps.meta.outputs.codename }}“)** — Arch Mainline + COSMIC Wayland
+            **Kosmio OS ${{ steps.meta.outputs.version }} („${{ steps.meta.outputs.codename }}“)** — Redistribuierbare Arch Mainline Slim-ISO + COSMIC Wayland
 
             *Copyright © 2026 Thomas Müller (itm) • Build-System lizenziert unter MIT (Drittpakete gemäß `docs/LICENSES.md` & `third-party-notices.json`).*
+
+            ### Hinweis zur Slim-ISO (Redistribution-Compliance)
+            - Enthält **keine** nicht weiterverbreitbaren proprietären EULA-Pakete (`discord`, `vivaldi`, `steam`, `docker-desktop`).
+            - Vorinstalliert: **Firefox** (MPL-2.0), **GirAncora v1.23.0** (MIT, optisch an Kosmio OS angeglichen) & **LuxoraView v1.33.0** (MIT).
+            - Discord, Vivaldi, Steam & Docker Desktop bleiben im installierten System jederzeit per 1-Klick über **Kosmio App Store** (`kosmio-store`) oder `kosmio-first-run` nachinstallierbar.
 
             Falls die ISO größer als 1,9 GiB ist, wurde sie automatisch in `.iso.part*`-Teile aufgeteilt:
             ```bash

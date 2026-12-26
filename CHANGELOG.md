@@ -1,10 +1,18 @@
 # Kosmio OS — Changelog
 
-- **Aktuelles Release:** `2026.79.1` — Esperanto-Codename **„Erinaco“**
+- **Aktuelles Release:** `2026.79.2` — Esperanto-Codename **„Erinaco“**
 - **Versionsschema:** `Jahr.NewFeature.Fix` (neues Feature = neuer Esperanto-Tiername & Bootscreen; Fix = gleicher Tiername, Fix + 1)
 - **Copyright:** `Copyright © 2026 Thomas Müller (itm)`
 
 ---
+
+## 2026.79.2 — „Erinaco“ (Igel) · `FIX SHIPPING` · 2026-12-26
+
+> Explizit als FixShipping angefordert (gleicher Milestone & Tier-Codename).
+
+*Bootscreen-Tier:* `erinaco.png` (`#00E5FF` / `#76FF03`)
+
+- Redistribuierbare Slim-ISO (ohne Discord/Vivaldi/Steam/Docker Desktop, mit Firefox MPL-2.0) + automatische Vorinstallation von GirAncora v1.23.0 (MIT) & LuxoraView v1.33.0 (MIT) inkl. Live-Synchronisation der GirAncora-Oberfläche an alle 11 Kosmio OS Light/Dark-Themes
 
 ## 2026.79.1 — „Erinaco“ (Igel) · `FIX SHIPPING` · 2026-12-26
 

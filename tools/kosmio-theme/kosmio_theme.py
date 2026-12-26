@@ -17,8 +17,178 @@ import re
 import shutil
 import subprocess
 import sys
+import xml.etree.ElementTree as ET
 from pathlib import Path
 from typing import Any
+
+KOSMIO_DEFAULT_PALETTE: dict[str, dict[str, str]] = {
+    "dark": {"bg": "#090E1A", "surface": "#0F172A", "panel": "#131B2E", "accent": "#00E5FF", "fg": "#EAF1FC"},
+    "light": {"bg": "#EEF3FA", "surface": "#F8FAFC", "panel": "#E2E8F0", "accent": "#0284C7", "fg": "#0F172A"},
+}
+
+GIRANCORA_DESIGN_MAP: dict[str, dict[str, Any]] = {
+    "kosmio-default": {"dark": "Glow", "light": "Windows11", "opacity": 92, "glow": True},
+    "macos-x": {"dark": "Liquid", "light": "Aqua", "opacity": 74, "glow": False},
+    "classic-macos": {"dark": "Platinum", "light": "Platinum", "opacity": 100, "glow": False},
+    "windows-98": {"dark": "Win95", "light": "Win95", "opacity": 100, "glow": False},
+    "windows-2000": {"dark": "Win2000", "light": "Win2000", "opacity": 100, "glow": False},
+    "windows-xp": {"dark": "RoyaleNoir", "light": "Luna", "opacity": 100, "glow": False},
+    "windows-vista": {"dark": "Aero", "light": "Aero", "opacity": 68, "glow": True},
+    "windows-7": {"dark": "Aero", "light": "Aero", "opacity": 72, "glow": True},
+    "windows-8": {"dark": "Flat", "light": "Flat", "opacity": 96, "glow": False},
+    "windows-10": {"dark": "Standard", "light": "Standard", "opacity": 92, "glow": False},
+    "windows-11": {"dark": "Windows11", "light": "Windows11", "opacity": 78, "glow": True},
+    "ubuntu": {"dark": "Standard", "light": "Standard", "opacity": 92, "glow": True},
+}
+
+
+def hex_to_rgb_int(hex_color: str, fallback: int = 0x00E5FF) -> int:
+    c = hex_color.strip().lstrip("#")
+    if len(c) == 6:
+        try:
+            return int(c, 16)
+        except ValueError:
+            pass
+    return fallback
+
+
+def _build_default_girancora_xml(design: str, back_rgb: int, accent_rgb: int, opacity: int, glow: bool) -> str:
+    glow_s = "true" if glow else "false"
+    return (
+        '<?xml version="1.0" encoding="utf-8"?>\n'
+        '<GirAncora SavedBy="kosmio-theme">\n'
+        "  <Settings>\n"
+        "    <Language></Language>\n"
+        "    <Shape>Circle</Shape>\n"
+        "    <IconSize>56</IconSize>\n"
+        "    <InnerRadius>120</InnerRadius>\n"
+        "    <IconSpacing>18</IconSpacing>\n"
+        "    <RingSpacing>22</RingSpacing>\n"
+        f"    <Design>{design}</Design>\n"
+        "    <SystemIcons>Auto</SystemIcons>\n"
+        "    <Labels>Hover</Labels>\n"
+        "    <Theme>Custom</Theme>\n"
+        f"    <BackColorRgb>{back_rgb}</BackColorRgb>\n"
+        f"    <AccentColorRgb>{accent_rgb}</AccentColorRgb>\n"
+        f"    <BackOpacity>{opacity}</BackOpacity>\n"
+        "    <CheckContrast>true</CheckContrast>\n"
+        "    <ShowAtStartup>true</ShowAtStartup>\n"
+        "    <Animations>true</Animations>\n"
+        f"    <AnimateGlow>{glow_s}</AnimateGlow>\n"
+        "  </Settings>\n"
+        '  <Root Kind="Group" Name="Kosmio">\n'
+        "    <Children>\n"
+        '      <DockItem Kind="Shortcut" Name="Kosmio Control Center">\n'
+        "        <Target>/usr/local/bin/kosmio-control</Target>\n"
+        "        <IconPath>preferences-system</IconPath>\n"
+        "      </DockItem>\n"
+        '      <DockItem Kind="Shortcut" Name="Kosmio App Store">\n'
+        "        <Target>/usr/local/bin/kosmio-store</Target>\n"
+        "        <IconPath>system-software-install</IconPath>\n"
+        "      </DockItem>\n"
+        '      <DockItem Kind="Shortcut" Name="LuxoraView">\n'
+        "        <Target>/usr/bin/luxoraview</Target>\n"
+        "        <IconPath>io.luxoraview.LuxoraView</IconPath>\n"
+        "      </DockItem>\n"
+        '      <DockItem Kind="Shortcut" Name="Dateien">\n'
+        "        <Target>cosmic-files</Target>\n"
+        "        <IconPath>system-file-manager</IconPath>\n"
+        "      </DockItem>\n"
+        '      <DockItem Kind="Shortcut" Name="Terminal">\n'
+        "        <Target>cosmic-term</Target>\n"
+        "        <IconPath>utilities-terminal</IconPath>\n"
+        "      </DockItem>\n"
+        '      <DockItem Kind="Shortcut" Name="Kosmio Themes">\n'
+        "        <Target>/usr/local/bin/kosmio-theme</Target>\n"
+        "        <IconPath>preferences-desktop-theme</IconPath>\n"
+        "      </DockItem>\n"
+        '      <DockItem Kind="System" Name="Aufgaben">\n'
+        "        <Target>Helper.Tasks</Target>\n"
+        "      </DockItem>\n"
+        '      <DockItem Kind="System" Name="Notizen">\n'
+        "        <Target>Helper.Notes</Target>\n"
+        "      </DockItem>\n"
+        "    </Children>\n"
+        "  </Root>\n"
+        "</GirAncora>\n"
+    )
+
+
+def sync_girancora_theme(
+    theme: dict[str, Any] | None,
+    mode: str = "dark",
+    home: Path | None = None,
+    dry_run: bool = False,
+) -> dict[str, Any]:
+    """Gleicht GirAncora (GirAncora.xml) optisch an die aktive Kosmio OS Oberfläche an."""
+    theme_id = theme["id"] if theme else "kosmio-default"
+    pal = theme[mode] if theme else KOSMIO_DEFAULT_PALETTE.get(mode, KOSMIO_DEFAULT_PALETTE["dark"])
+    spec = GIRANCORA_DESIGN_MAP.get(theme_id, GIRANCORA_DESIGN_MAP["kosmio-default"])
+    design = str(spec["dark"] if mode == "dark" else spec["light"])
+    opacity = int(spec["opacity"])
+    glow = bool(spec["glow"])
+    back_rgb = hex_to_rgb_int(pal.get("surface", "#0F172A"), 0x0F172A)
+    accent_rgb = hex_to_rgb_int(pal.get("accent", "#00E5FF"), 0x00E5FF)
+
+    if home is not None:
+        cfg_dir = home / ".config" / "GirAncora"
+    elif os.environ.get("XDG_CONFIG_HOME"):
+        cfg_dir = Path(os.environ["XDG_CONFIG_HOME"]) / "GirAncora"
+    else:
+        cfg_dir = Path.home() / ".config" / "GirAncora"
+    xml_path = cfg_dir / "GirAncora.xml"
+
+    info = {
+        "theme_id": theme_id,
+        "mode": mode,
+        "design": design,
+        "theme_mode": "Custom",
+        "back_color_hex": pal.get("surface", "#0F172A"),
+        "back_color_rgb": back_rgb,
+        "accent_color_hex": pal.get("accent", "#00E5FF"),
+        "accent_color_rgb": accent_rgb,
+        "back_opacity": opacity,
+        "animate_glow": glow,
+        "config_path": str(xml_path),
+    }
+    if dry_run:
+        return info
+
+    cfg_dir.mkdir(parents=True, exist_ok=True)
+    if xml_path.exists():
+        try:
+            tree = ET.parse(xml_path)
+            root = tree.getroot()
+            settings = root.find("Settings")
+            if settings is None:
+                settings = ET.SubElement(root, "Settings")
+            updates = {
+                "Design": design,
+                "Theme": "Custom",
+                "BackColorRgb": str(back_rgb),
+                "AccentColorRgb": str(accent_rgb),
+                "BackOpacity": str(opacity),
+                "CheckContrast": "true",
+                "AnimateGlow": "true" if glow else "false",
+            }
+            for tag, val in updates.items():
+                el = settings.find(tag)
+                if el is None:
+                    el = ET.SubElement(settings, tag)
+                el.text = val
+            root.set("SavedBy", "kosmio-theme")
+            ET.indent(tree, space="  ")
+            tmp_path = xml_path.with_suffix(".xml.tmp")
+            tree.write(tmp_path, encoding="utf-8", xml_declaration=True)
+            os.replace(tmp_path, xml_path)
+            return info
+        except ET.ParseError:
+            pass
+
+    tmp_path = xml_path.with_suffix(".xml.tmp")
+    tmp_path.write_text(_build_default_girancora_xml(design, back_rgb, accent_rgb, opacity, glow), encoding="utf-8", newline="\n")
+    os.replace(tmp_path, xml_path)
+    return info
 
 
 def resolve_dirs(repo_root: Path | None) -> tuple[Path, Path]:
@@ -282,6 +452,9 @@ def apply_surface_theme(
     _update_gtk_settings_ini(home / ".config" / "gtk-4.0" / "settings.ini", is_dark)
     _update_gtk_settings_ini(home / ".config" / "gtk-3.0" / "settings.ini", is_dark)
 
+    # GirAncora visuell an die aktive Kosmio OS Oberfläche & Akzentfarbe angleichen
+    gir_res = sync_girancora_theme(theme, mode, home=home, dry_run=False)
+
     # XDG Desktop Portal / GNOME / Electron / Vivaldi Light/Dark-Signal setzen
     if shutil.which("gsettings"):
         scheme = "prefer-dark" if is_dark else "default"
@@ -293,9 +466,9 @@ def apply_surface_theme(
 
     print(
         f"[Theme] Angewendet: {theme['name']} ({mode.upper()}) • Panel: {layout['panel_anchor']} • "
-        f"Akzent {pal['accent']} • Wallpaper {wp_file.name}"
+        f"Akzent {pal['accent']} • GirAncora: {gir_res['design']} • Wallpaper {wp_file.name}"
     )
-    return {"theme": theme["id"], "mode": mode, "wallpaper": str(wp_file)}
+    return {"theme": theme["id"], "mode": mode, "wallpaper": str(wp_file), "girancora": gir_res["design"]}
 
 
 def export_html_preview(catalog: dict[str, Any], out_path: Path) -> int:
@@ -499,10 +672,16 @@ def main(argv: list[str] | None = None) -> int:
     sub = parser.add_subparsers(dest="command")
 
     sub.add_parser("list", help="Alle 11 Light/Dark-Oberflächen-Themes anzeigen")
-    ap = sub.add_parser("apply", help="Oberflächen-Theme inkl. Light/Dark-Wallpaper anwenden")
+    ap = sub.add_parser("apply", help="Oberflächen-Theme inkl. Light/Dark-Wallpaper & GirAncora-Sync anwenden")
     ap.add_argument("theme_id", help="Theme-ID (z. B. macos-x, windows-98, windows-2000, windows-xp, windows-11)")
     ap.add_argument("--mode", choices=["light", "dark"], default="dark", help="Light oder Dark Mode")
     ap.add_argument("--resolution", default=None, help="Auflösung überschreiben (z. B. 3440x1440 oder 3840x2160)")
+
+    sg = sub.add_parser("sync-girancora", help="GirAncora (GirAncora.xml) optisch an die Kosmio OS Oberfläche angleichen")
+    sg.add_argument("--theme", default="kosmio-default", help="Kosmio-Theme-ID oder 'kosmio-default' (COSMIC Glow)")
+    sg.add_argument("--mode", choices=["light", "dark"], default="dark", help="Light oder Dark Mode")
+    sg.add_argument("--home", type=Path, default=None, help="Alternatives Benutzer-Home-Verzeichnis")
+    sg.add_argument("--json", action="store_true", help="Ergebnis als JSON ausgeben")
 
     args = parser.parse_args(argv)
     cat_path, wp_dir = resolve_dirs(args.repo_root.resolve() if args.repo_root else None)
@@ -524,6 +703,21 @@ def main(argv: list[str] | None = None) -> int:
             print(f"[FEHLER] Unbekanntes Theme '{args.theme_id}'. Siehe 'kosmio-theme list'.", file=sys.stderr)
             return 2
         apply_surface_theme(match, args.mode, wp_dir, res_override=args.resolution, dry_run=args.dry_run)
+        return 0
+
+    if args.command == "sync-girancora":
+        match = None if args.theme == "kosmio-default" else next((t for t in catalog["themes"] if t["id"] == args.theme), None)
+        if args.theme != "kosmio-default" and not match:
+            print(f"[FEHLER] Unbekanntes Theme '{args.theme}'. Siehe 'kosmio-theme list'.", file=sys.stderr)
+            return 2
+        res = sync_girancora_theme(match, args.mode, home=args.home, dry_run=args.dry_run)
+        if args.json:
+            print(json.dumps(res, indent=2, ensure_ascii=False))
+        else:
+            print(
+                f"[GirAncora-Theme] Angeglichen: {res['theme_id']} ({res['mode'].upper()}) -> "
+                f"Design={res['design']}, Fläche={res['back_color_hex']}, Akzent={res['accent_color_hex']} -> {res['config_path']}"
+            )
         return 0
 
     if not os.environ.get("DISPLAY") and not os.environ.get("WAYLAND_DISPLAY"):

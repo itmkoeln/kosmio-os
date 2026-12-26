@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
   "mode": "check-only",
-  "built_at": "2026-12-26T17:51:59+01:00",
+  "built_at": "2026-12-26T18:43:24+01:00",
   "repo_path": "/opt/kosmio-offline-repo",
   "repo_db": "/opt/kosmio-offline-repo/kosmio-offline.db.tar.gz",
-  "package_count": 460,
+  "package_count": 462,
   "total_size_bytes": 0,
   "total_size_mb": 0.0,
   "packages": [
@@ -2307,6 +2307,16 @@
       "name": "xdelta3",
       "version": "latest-at-build",
       "filename": "xdelta3.pkg.tar.zst"
+    },
+    {
+      "name": "libraw",
+      "version": "latest-at-build",
+      "filename": "libraw.pkg.tar.zst"
+    },
+    {
+      "name": "wmctrl",
+      "version": "latest-at-build",
+      "filename": "wmctrl.pkg.tar.zst"
     }
   ]
 }
