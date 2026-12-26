@@ -96,6 +96,67 @@ def cmd_status(as_json: bool) -> int:
     return 0
 
 
+def sync_boot_entries(
+    entries_dir: Path = Path("/boot/loader/entries"),
+    max_entries: int = 3,
+    root_opts: str | None = None,
+    snapshots_override: list[dict[str, str]] | None = None,
+    dry_run: bool = False,
+) -> dict[str, Any]:
+    """Synchronisiert die letzten N Btrfs-Snapshots als direkt bootbare systemd-boot-Einträge."""
+    snaps = snapshots_override if snapshots_override is not None else list_snapshots()
+    base_opts = root_opts
+    if not base_opts and entries_dir.exists():
+        for cand in ("kosmio-slot-a+3.conf", "kosmio-slot-a.conf", "kosmio-slot-b+3.conf"):
+            cf = entries_dir / cand
+            if cf.exists():
+                for ln in cf.read_text(encoding="utf-8", errors="ignore").splitlines():
+                    if ln.strip().startswith("options "):
+                        base_opts = ln.strip()[len("options "):].strip()
+                        break
+            if base_opts:
+                break
+    if not base_opts:
+        base_opts = "root=LABEL=KOSMIO_SYS rootflags=subvol=@root-a rw quiet splash"
+
+    chosen = [s for s in snaps if str(s.get("id", "")).strip() not in ("", "0")][-max(1, max_entries):]
+    written: list[str] = []
+    removed: list[str] = []
+    if not dry_run:
+        entries_dir.mkdir(parents=True, exist_ok=True)
+        keep_names = {f"kosmio-snap-{s['id']}.conf" for s in chosen}
+        for old in sorted(entries_dir.glob("kosmio-snap-*.conf")):
+            if old.name not in keep_names:
+                old.unlink(missing_ok=True)
+                removed.append(old.name)
+        import re as _re
+
+        for s in chosen:
+            sid = str(s["id"]).strip()
+            desc = str(s.get("description") or f"Snapshot #{sid}").replace("\n", " ")[:60]
+            date_s = str(s.get("date") or "")[:16]
+            snap_opts = _re.sub(r"rootflags=subvol=[^\s]+", f"rootflags=subvol=@snapshots/{sid}/snapshot", base_opts)
+            if "rootflags=subvol=" not in snap_opts:
+                snap_opts = f"{snap_opts} rootflags=subvol=@snapshots/{sid}/snapshot"
+            snap_opts = _re.sub(r"\brw\b", "ro", snap_opts)
+            fname = f"kosmio-snap-{sid}.conf"
+            body = (
+                f"title   Kosmio OS Snapshot #{sid} ({date_s} — {desc})\n"
+                "linux   /vmlinuz-linux\n"
+                "initrd  /initramfs-linux.img\n"
+                f"options {snap_opts}\n"
+            )
+            (entries_dir / fname).write_text(body, encoding="utf-8", newline="\n")
+            written.append(fname)
+    return {
+        "entries_dir": str(entries_dir),
+        "max_entries": max_entries,
+        "written": written,
+        "removed": removed,
+        "dry_run": dry_run,
+    }
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="kosmio-timemachine", description="Kosmio OS Btrfs-Zeitreise & 1-Klick-Rollback")
     parser.add_argument("--dry-run", action="store_true", help="Befehle nur anzeigen")
@@ -115,7 +176,20 @@ def main(argv: list[str] | None = None) -> int:
 
     sub.add_parser("cleanup", help="Alte Snapshots nach Zeitplan bereinigen")
 
+    sb = sub.add_parser("sync-boot-entries", help="Letzte Btrfs-Snapshots als bootbare systemd-boot-Einträge pflegen")
+    sb.add_argument("--entries-dir", type=Path, default=Path("/boot/loader/entries"))
+    sb.add_argument("--max", type=int, default=3, help="Maximale Anzahl Snapshot-Boot-Einträge")
+    sb.add_argument("--root-opts", default=None, help="Optionale Kernel-Root-Optionen")
+    sb.add_argument("--json", action="store_true", default=argparse.SUPPRESS)
+
     args = parser.parse_args(argv)
+    if args.command == "sync-boot-entries":
+        res = sync_boot_entries(entries_dir=args.entries_dir, max_entries=args.max, root_opts=args.root_opts, dry_run=args.dry_run)
+        if args.json:
+            print(json.dumps(res, indent=2, ensure_ascii=False))
+        else:
+            print(f"[Zeitreise] {len(res['written'])} Snapshot-Boot-Einträge synchronisiert -> {res['entries_dir']}")
+        return 0
     if args.command == "status":
         return cmd_status(args.json)
 

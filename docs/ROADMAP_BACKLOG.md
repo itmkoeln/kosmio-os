@@ -236,21 +236,21 @@ Dieses Dokument hält alle großen Architektur-Ideen fest, die bewusst für kün
   - ✅ **#43:** Live-Passwort-Stärke-Indikator (`evaluate_password_strength`) & Bestätigungsfeld im Guided Installer Schritt 5 + praxisnahes `/etc/security/faillock.conf` (`deny = 6, unlock_time = 120`).
   - ✅ **#56:** CMOS-Uhrzeit- & `systemd-timesyncd`-NTP-Schutz in `kosmio-profiles hw-check` (9. Hardware-Ampel-Prüfung) & vor dem ersten Online-Download in `kosmio-firstlogin-init.sh`.
 
+- **2026.81.0 („Fureto“ / Frettchen — Generation 3 Milestone 2: Boot-Sicherheit, Btrfs-Langlebigkeit & Kernel-/System-Schutz):**
+  - ✅ **#17:** Bootbare Btrfs-Snapshots direkt im `systemd-boot`-Menü (`95-kosmio-boot-snapshots.hook` + `kosmio-timemachine sync-boot-entries`).
+  - ✅ **#18:** Automatische DKMS-Modul-Signierung für UEFI Secure Boot (`/etc/dkms/framework.conf.d/kosmio-sign.conf`, `kosmio-secureboot sign-modules` & `check-mok` im Welcome/KCC).
+  - ✅ **#19:** Automatische „Letzter Absturz“-Diagnose beim Login (`kosmio-logs check-last-boot` für Kernel-Panic, GPU-Hang, OOM & I/O-Fehler).
+  - ✅ **#22:** Automatischer Arch-`paccache`- & Btrfs-Volllaufschutz (`kosmio-storage-guard.timer`, `kosmio-storage storage-guard --keep 2 --warn-pct 10`).
+  - ✅ **#35:** Automatische SSD- & Btrfs-Langlebigkeits-Wartung (`fstrim.timer` + monatlicher `btrfs-scrub@-.timer` mit `ConditionACPower=true` + `kosmio-storage maintenance-status`).
+  - ✅ **#39:** SteamOS-/Dev-Kernel-Limits ab Werk (`/etc/sysctl.d/90-kosmio-gaming-vm.conf`: `vm.max_map_count = 2147483642`, `fs.inotify.max_user_watches = 524288`).
+  - ✅ **#44 *(Vielleicht)*:** Vorgefertigter „Safe Graphics (`nomodeset`)“-Boot-Eintrag (`/boot/loader/entries/kosmio-safe-graphics.conf`) in `systemd-boot`.
+  - ✅ **#47:** USB-Stick-Kopier- & Auswerf-Schutz (`/etc/sysctl.d/90-kosmio-io-responsiveness.conf`: `vm.dirty_background_bytes = 64 MiB`, `vm.dirty_bytes = 256 MiB`).
+  - ✅ **#50:** Btrfs `nodatacow` (`chattr +C`) automatisch für VM-Images (`/var/lib/libvirt/images` & `~/.local/share/kosmio/vms`).
+  - ✅ **#53:** Journald- (`256 MiB / 30 Tage`) & Coredump-Speicherdeckel (`512 MiB`) ab Werk.
+
 ---
 
-## Geplante thematische Milestones (Generation 3 — verbleibende 4 Milestones: M2–M5)
-
-### Milestone 2 — `2026.81.0` („Fureto“ / Frettchen): *Boot-Sicherheit, Btrfs-Langlebigkeit & Kernel-/System-Schutz* (9 Ja + 1 Vielleicht)
-- **#17:** Bootbare Btrfs-Snapshots direkt im `systemd-boot`-Menü (`95-kosmio-boot-snapshots.hook` + `kosmio-timemachine sync-boot-entries`).
-- **#18:** Automatische DKMS-Modul-Signierung für UEFI Secure Boot (`nvidia-dkms`, `v4l2loopback-dkms`) + MOK-Check im Welcome-Assistenten.
-- **#19:** Automatische „Letzter Absturz“-Diagnose beim Login (`kosmio-logs check-last-boot` + `kosmio-hwdoc` Fix-Vorschlag).
-- **#22:** Automatischer Arch-`paccache`- & Btrfs-Volllaufschutz (`kosmio-storage-guard.timer`, `paccache -rk2` + `< 10 %`-Warnung).
-- **#35:** Automatische SSD- & Btrfs-Langlebigkeits-Wartung (`fstrim.timer` + monatlicher `btrfs-scrub` bei Netzbetrieb).
-- **#39:** SteamOS-/Dev-Kernel-Limits ab Werk (`vm.max_map_count = 2147483642`, `fs.inotify.max_user_watches = 524288`).
-- **#47:** USB-Stick-Kopier- & Auswerf-Schutz (`vm.dirty_background_bytes = 64 MiB`, `vm.dirty_bytes = 256 MiB`).
-- **#50:** Btrfs `nodatacow` (`chattr +C`) automatisch für VM-Images (`/var/lib/libvirt/images` & `~/.local/share/kosmio/vms`).
-- **#53:** Journald- (`256 MiB / 30 Tage`) & Coredump-Speicherdeckel (`512 MiB`) ab Werk.
-- **#44 *(Vielleicht)*:** Vorgefertigter „Safe Graphics (`nomodeset`)“-Boot-Eintrag (`/boot/loader/entries/kosmio-safe-graphics.conf`) in `systemd-boot`.
+## Geplante thematische Milestones (Generation 3 — verbleibende 3 Milestones: M3–M5)
 
 ### Milestone 3 — `2026.82.0` („Mustelo“ / Wiesel): *Hardware, Wayland, Audio, Funk & Treiber-Heiler* (8 Ja + 1 Vielleicht)
 - **#24:** 15-Sekunden-Bestätigungs-Schutz (`kosmio-hidpi apply --confirm`) & Notfall-Reset (`kosmio-hidpi reset`).

@@ -2,8 +2,8 @@
   "schema_version": 1,
   "project": "Kosmio OS",
   "copyright": "Copyright © 2026 Thomas Müller (itm)",
-  "current_version": "2026.80.0",
-  "current_codename": "Sciuro",
+  "current_version": "2026.81.0",
+  "current_codename": "Fureto",
   "releases": [
     {
       "version": "2026.1.0",
@@ -2227,6 +2227,24 @@
       "decision_rationale": "Explizit als neues Milestone-Release angefordert.",
       "highlights": [
         "Generation 3 Milestone 1 (Sciuro / Eichhörnchen): Installer, Dual-Boot, Sicherheit & Live-Medium (#21 opt. LUKS2-Recovery-Key-Export, #23 Vollbild-Installer-WLAN nmcli, #29 Dual-Boot RTC & NTFS Fast-Startup-Check, #31 Ventoy- & Live-ISO-Guard, #40 Zielsystem-pacman.conf, #43 Passwort-Stärke & faillock, #56 CMOS/NTP-Schutz + Sciuro Bootscreen & 8 echte Eichhörnchen-Wallpapers)"
+      ]
+    },
+    {
+      "version": "2026.81.0",
+      "year": 2026,
+      "milestone": 81,
+      "fix_shipping": 0,
+      "codename": "Fureto",
+      "codename_german": "Frettchen",
+      "release_type": "milestone",
+      "released_at": "2026-12-26T22:47:11+01:00",
+      "requires_previous_milestone": "2026.80.0",
+      "bootscreen_asset": "fureto.png",
+      "accent_primary": "#00E676",
+      "accent_secondary": "#00E5FF",
+      "decision_rationale": "Explizit als neues Milestone-Release angefordert.",
+      "highlights": [
+        "Generation 3 Milestone 2 (Fureto / Frettchen): Boot-Sicherheit, Btrfs-Langlebigkeit & Kernel-Schutz (#17 bootbare Btrfs-Snapshots in systemd-boot, #18 DKMS Secure-Boot-Signierung, #19 Letzter-Absturz-Diagnose, #22 paccache/Btrfs-Volllaufschutz, #35 fstrim + monatlicher btrfs-scrub AC-only, #39 SteamOS max_map_count + inotify, #44 Safe-Graphics nomodeset, #47 USB Dirty-Cache-Schutz, #50 VM-nodatacow chattr +C, #53 Journald/Coredump-Limits + Fureto Bootscreen & 8 echte Frettchen-Wallpapers)"
       ]
     }
   ]

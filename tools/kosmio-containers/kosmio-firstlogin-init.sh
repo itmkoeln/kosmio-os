@@ -89,7 +89,12 @@ else
     fi
 fi
 
-# 6. Flathub User-Repository non-blocking im Hintergrund absichern (für Heroic, Sunshine, LocalSend, Flatseal)
+# 6. Letzter-Absturz-Diagnose (meldet sich nur bei Kernel-Panic, GPU-Hang oder OOM beim vorherigen Boot)
+if [[ -x /usr/local/bin/kosmio-logs ]]; then
+    /usr/local/bin/kosmio-logs check-last-boot --notify >> "${LOG_DIR}/first-run.log" 2>&1 || true
+fi
+
+# 7. Flathub User-Repository non-blocking im Hintergrund absichern (für Heroic, Sunshine, LocalSend, Flatseal)
 if command -v flatpak >/dev/null 2>&1; then
     (timeout 12 flatpak remote-add --user --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo >/dev/null 2>&1 || true) &
 fi

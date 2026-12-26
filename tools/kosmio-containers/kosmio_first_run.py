@@ -584,7 +584,10 @@ def _provision_vm_dirs(home: Path, sel: dict[str, bool], dry_run: bool) -> str:
         return "dry-run"
     for d in dirs:
         d.mkdir(parents=True, exist_ok=True)
-    return f"ok ({len(dirs)} dirs)"
+        # Btrfs nodatacow (chattr +C) gegen Fragmentierung großer VM-Images aktivieren
+        if shutil.which("chattr"):
+            subprocess.run(["chattr", "+C", str(d)], capture_output=True, check=False)
+    return f"ok ({len(dirs)} dirs, nodatacow)"
 
 
 def _provision_flathub_and_apps(sel: dict[str, bool], with_online_flatpaks: bool, dry_run: bool) -> str:

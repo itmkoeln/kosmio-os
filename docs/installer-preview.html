@@ -2,22 +2,22 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<title>Kosmio OS 2026.80.0 — Grafischer Installer</title>
+<title>Kosmio OS 2026.81.0 — Grafischer Installer</title>
 <style>
   * { box-sizing: border-box; }
   body { margin:0; font-family:'Segoe UI',system-ui,sans-serif; background:#070b14; color:#e9f0fb; min-height:100vh; display:flex; align-items:center; justify-content:center; padding:1.5rem; }
   .window { width:1120px; max-width:100%; min-height:690px; background:#0f1626; border:1px solid #24324d; border-radius:20px; overflow:hidden; display:grid; grid-template-columns:280px 1fr; box-shadow:0 30px 90px rgba(0,0,0,.65); }
   .sidebar { background:#0b101d; border-right:1px solid #1e2a42; padding:1.4rem; display:flex; flex-direction:column; gap:.55rem; }
   .brand { display:flex; align-items:center; gap:.85rem; padding-bottom:1rem; margin-bottom:.6rem; border-bottom:1px solid #1e2a42; }
-  .brand img { width:54px; height:54px; border-radius:12px; border:2px solid #FF8F00; background:#000; }
-  .brand h2 { margin:0; font-size:1.15rem; background:linear-gradient(90deg,#FF8F00,#FFD54F); -webkit-background-clip:text; color:transparent; }
+  .brand img { width:54px; height:54px; border-radius:12px; border:2px solid #00E676; background:#000; }
+  .brand h2 { margin:0; font-size:1.15rem; background:linear-gradient(90deg,#00E676,#00E5FF); -webkit-background-clip:text; color:transparent; }
   .brand span { font-size:.8rem; color:#96aac7; }
   .step-item { display:flex; gap:.75rem; align-items:center; padding:.6rem .7rem; border-radius:12px; cursor:pointer; transition:.2s; color:#9eb0cb; }
   .step-item:hover { background:#151f33; }
   .step-item.active { background:linear-gradient(90deg, rgba(0,229,255,.16), rgba(124,77,255,.14)); color:#fff; border:1px solid rgba(0,229,255,.35); }
   .step-item.done .dot { background:#00e676; color:#04120a; }
   .step-item .dot { width:26px; height:26px; border-radius:50%; background:#1b273e; display:grid; place-items:center; font-weight:700; font-size:.8rem; flex:none; }
-  .step-item.active .dot { background:#FF8F00; color:#041019; }
+  .step-item.active .dot { background:#00E676; color:#041019; }
   .step-item small { display:block; font-size:.73rem; color:#7f93b2; }
   .content { display:flex; flex-direction:column; justify-content:space-between; }
   .pane { display:none; padding:1.6rem 2rem; animation:fade .22s ease; }
@@ -31,26 +31,26 @@
   .card label { display:block; font-size:.82rem; color:#92a8c8; margin-bottom:.35rem; }
   select, input[type=text], input[type=password] { width:100%; padding:.6rem .75rem; border-radius:9px; border:1px solid #2d4061; background:#0a101d; color:#fff; font-size:.92rem; }
   .toggle { display:flex; align-items:flex-start; gap:.75rem; padding:.75rem; border-radius:12px; background:#141e33; border:1px solid #243451; margin-bottom:.65rem; }
-  .toggle input { margin-top:4px; transform:scale(1.2); accent-color:#FF8F00; }
+  .toggle input { margin-top:4px; transform:scale(1.2); accent-color:#00E676; }
   .bar-layout { display:flex; height:28px; border-radius:9px; overflow:hidden; margin:.8rem 0; border:1px solid #2d4163; font-size:.72rem; font-weight:700; }
   .bar-layout div { display:grid; place-items:center; color:#05101a; }
   .footer { display:flex; justify-content:space-between; align-items:center; padding:1rem 2rem; border-top:1px solid #1e2a42; background:#0c1220; }
   button { padding:.68rem 1.35rem; border-radius:10px; border:0; font-weight:600; cursor:pointer; font-size:.93rem; }
   .btn-sec { background:#1a263d; color:#d7e3f5; }
-  .btn-pri { background:linear-gradient(90deg,#FF8F00,#FFD54F); color:#04101a; }
+  .btn-pri { background:linear-gradient(90deg,#00E676,#00E5FF); color:#04101a; }
   .prog-track { width:100%; height:12px; background:#19253b; border-radius:999px; overflow:hidden; margin:1rem 0 .5rem; }
-  .prog-fill { height:100%; width:0%; background:linear-gradient(90deg,#FF8F00,#FFD54F); transition:width .35s; }
-  .badge { display:inline-block; padding:3px 9px; border-radius:999px; font-size:.78rem; background:#192842; color:#FF8F00; border:1px solid rgba(0,229,255,.3); }
+  .prog-fill { height:100%; width:0%; background:linear-gradient(90deg,#00E676,#00E5FF); transition:width .35s; }
+  .badge { display:inline-block; padding:3px 9px; border-radius:999px; font-size:.78rem; background:#192842; color:#00E676; border:1px solid rgba(0,229,255,.3); }
 </style>
 </head>
 <body>
 <div class="window">
   <aside class="sidebar">
     <div class="brand">
-      <img src="file:///C:/Users/itm/.gemini/antigravity/scratch/kosmio-os/bootscreen/assets/animals/sciuro.png" alt="Sciuro">
+      <img src="file:///C:/Users/itm/.gemini/antigravity/scratch/kosmio-os/bootscreen/assets/animals/fureto.png" alt="Fureto">
       <div>
         <h2>Kosmio OS</h2>
-        <span>2026.80.0 • „Sciuro“</span>
+        <span>2026.81.0 • „Fureto“</span>
       </div>
     </div>
     <div class='step-item' data-step='0' onclick='goStep(0)'><span class='dot'>1</span><div><strong>Willkommen</strong><small>Sprache, Tastatur &amp; Zeitzone</small></div></div><div class='step-item' data-step='1' onclick='goStep(1)'><span class='dot'>2</span><div><strong>Treiber &amp; Pakete</strong><small>GPU, WLAN, USB4/TB &amp; Pakete</small></div></div><div class='step-item' data-step='2' onclick='goStep(2)'><span class='dot'>3</span><div><strong>Subsysteme</strong><small>Android, macOS, Classic Mac, Win, DOSBox &amp; iOS</small></div></div><div class='step-item' data-step='3' onclick='goStep(3)'><span class='dot'>4</span><div><strong>Laufwerk &amp; Dual-Boot</strong><small>Koexistenz (Ubuntu-Stil) oder Btrfs A/B</small></div></div><div class='step-item' data-step='4' onclick='goStep(4)'><span class='dot'>5</span><div><strong>Benutzerkonto</strong><small>Name, Passwort &amp; Hostname</small></div></div><div class='step-item' data-step='5' onclick='goStep(5)'><span class='dot'>6</span><div><strong>Übersicht</strong><small>Einstellungen prüfen &amp; starten</small></div></div><div class='step-item' data-step='6' onclick='goStep(6)'><span class='dot'>7</span><div><strong>Installation</strong><small>System &amp; Pakete werden installiert</small></div></div><div class='step-item' data-step='7' onclick='goStep(7)'><span class='dot'>8</span><div><strong>Fertig</strong><small>Kosmio OS ist startklar</small></div></div>
@@ -60,7 +60,7 @@
       <!-- 0: Willkommen -->
       <section class="pane active" id="pane-0">
         <img class="hero-img" src="file:///C:/Users/itm/.gemini/antigravity/scratch/kosmio-os/installer/assets/welcome-banner.png" alt="Willkommen bei Kosmio OS">
-        <span class="badge">Arch Mainline • COSMIC Wayland • Esperanto-Release „Sciuro“</span>
+        <span class="badge">Arch Mainline • COSMIC Wayland • Esperanto-Release „Fureto“</span>
         <h1>Willkommen bei Kosmio OS</h1>
         <p class="lead">Dieser geführte Assistent richtet Kosmio OS mit atomarem Btrfs-A/B-System, aktuellen Build-Time-Paketen, allen Grafik-/WLAN-Treibern und deinen Wunsch-Subsystemen ein.</p>
         <div class="grid2">
@@ -131,7 +131,7 @@
             <div class="bar-layout">
               <div id="barOther" style="width:65%;background:#3b82f6">Bestehendes OS (Windows/Linux) — bleibt erhalten</div>
               <div style="width:8%;background:#ffb300">EFI</div>
-              <div id="barKosmio" style="width:27%;background:#FF8F00">Kosmio Btrfs A/B (120G)</div>
+              <div id="barKosmio" style="width:27%;background:#00E676">Kosmio Btrfs A/B (120G)</div>
             </div>
             <small style="color:#92a8c8">Nutzt die vorhandene EFI-Systempartition • <code>systemd-boot</code> &amp; <code>os-prober</code> zeigen beide Systeme im Bootmenü.</small>
           </div>
@@ -141,8 +141,8 @@
           <select id="disk"><option value='/dev/nvme0n1'>/dev/nvme0n1 — 1.0 TB (NVMe SSD (Beispiel/Live-Erkennung))</option><option value='/dev/sda'>/dev/sda — 512 GB (SATA SSD (Beispiel/Live-Erkennung))</option></select>
           <div class="bar-layout">
             <div style="width:12%;background:#ffb300">EFI 1G</div>
-            <div style="width:24%;background:#FF8F00">@root-a</div>
-            <div style="width:24%;background:#FFD54F">@root-b</div>
+            <div style="width:24%;background:#00E676">@root-a</div>
+            <div style="width:24%;background:#00E5FF">@root-b</div>
             <div style="width:25%;background:#00e676">@home</div>
             <div style="width:15%;background:#ff6d00">@snapshots</div>
           </div>
@@ -180,7 +180,7 @@
         <p class="lead" id="slideDesc">Richte atomares Btrfs A/B-Layout ein und liefere aktuelle Build-Time-Pakete aus.</p>
         <div class="prog-track"><div class="prog-fill" id="progFill"></div></div>
         <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem;margin-top:.35rem">
-          <small id="progStatus" style="color:#FF8F00">Bereit...</small>
+          <small id="progStatus" style="color:#00E676">Bereit...</small>
           <small id="progEta" style="color:#a7bddf">Voraussichtlich noch ca. 2 Min. 10 Sek.</small>
         </div>
         <small id="progPkgStats" style="display:block;color:#8fa6cb;margin-top:.3rem">Pakete: 0 von 462 • 0,0 von 0.0 MB</small>
@@ -188,9 +188,9 @@
 
       <!-- 7: Fertig -->
       <section class="pane" id="pane-7" style="text-align:center;padding-top:2.5rem">
-        <img src="file:///C:/Users/itm/.gemini/antigravity/scratch/kosmio-os/bootscreen/assets/animals/sciuro.png" style="width:148px;height:148px;border-radius:20px;border:2px solid #FF8F00;background:#000" alt="Lupo">
+        <img src="file:///C:/Users/itm/.gemini/antigravity/scratch/kosmio-os/bootscreen/assets/animals/fureto.png" style="width:148px;height:148px;border-radius:20px;border:2px solid #00E676;background:#000" alt="Lupo">
         <h1>Installation abgeschlossen!</h1>
-        <p class="lead"><strong>Kosmio OS 2026.80.0 „Sciuro“</strong> ist in Btrfs <strong>Slot A</strong> installiert – inklusive aktuellem Paket-Snapshot, farbigem Bootscreen und Third-Party Notices.</p>
+        <p class="lead"><strong>Kosmio OS 2026.81.0 „Fureto“</strong> ist in Btrfs <strong>Slot A</strong> installiert – inklusive aktuellem Paket-Snapshot, farbigem Bootscreen und Third-Party Notices.</p>
         <p><span class="badge">systemd-boot +3 Auto-Rollback aktiv</span> <span class="badge">UEFI Secure Boot signiert</span> <span class="badge">COSMIC Wayland bereit</span></p>
       </section>
     </div>
@@ -201,7 +201,7 @@
         <span style="color:#7d91b0;font-size:.85rem" id="stepCounter">Schritt 1 von 8</span>
         <span style="color:#314466">|</span>
         <button class="btn-sec" style="padding:.3rem .65rem;font-size:.8rem" onclick="stepPreviewScale(-1)" title="Kleiner">A−</button>
-        <span id="zoomBadge" style="font-size:.8rem;color:#FF8F00;min-width:52px;text-align:center">HiDPI</span>
+        <span id="zoomBadge" style="font-size:.8rem;color:#00E676;min-width:52px;text-align:center">HiDPI</span>
         <button class="btn-sec" style="padding:.3rem .65rem;font-size:.8rem" onclick="stepPreviewScale(1)" title="Größer">A+</button>
       </div>
       <button class="btn-pri" id="btnNext" onclick="nextStep()">Weiter</button>
@@ -248,7 +248,7 @@ function renderSummary() {
     ? `Dual-Boot / Koexistenz (${document.getElementById('coexistGb').value} GB Kosmio neben bestehendem OS, EFI bleibt erhalten)`
     : 'Gesamtes Laufwerk löschen (GPT + EFI + Btrfs A/B)';
   document.getElementById('summaryBox').innerHTML =
-    `<strong>Release:</strong> Kosmio OS 2026.80.0 („Sciuro“)<br>` +
+    `<strong>Release:</strong> Kosmio OS 2026.81.0 („Fureto“)<br>` +
     `<strong>Sprache / Tastatur:</strong> ${document.getElementById('locale').value} / ${document.getElementById('keymap').value}<br>` +
     `<strong>Anzeige-Skalierung (HiDPI):</strong> ${document.getElementById('displayScale').value}<br>` +
     `<strong>Installationsart:</strong> ${modeDesc}<br>` +

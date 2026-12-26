@@ -1,10 +1,18 @@
 # Kosmio OS — Changelog
 
-- **Aktuelles Release:** `2026.80.0` — Esperanto-Codename **„Sciuro“**
+- **Aktuelles Release:** `2026.81.0` — Esperanto-Codename **„Fureto“**
 - **Versionsschema:** `Jahr.NewFeature.Fix` (neues Feature = neuer Esperanto-Tiername & Bootscreen; Fix = gleicher Tiername, Fix + 1)
 - **Copyright:** `Copyright © 2026 Thomas Müller (itm)`
 
 ---
+
+## 2026.81.0 — „Fureto“ (Frettchen) · `NEW FEATURE / MILESTONE` · 2026-12-26
+
+> Explizit als neues Milestone-Release angefordert.
+
+*Bootscreen-Tier:* `fureto.png` (`#00E676` / `#00E5FF`)
+
+- Generation 3 Milestone 2 (Fureto / Frettchen): Boot-Sicherheit, Btrfs-Langlebigkeit & Kernel-Schutz (#17 bootbare Btrfs-Snapshots in systemd-boot, #18 DKMS Secure-Boot-Signierung, #19 Letzter-Absturz-Diagnose, #22 paccache/Btrfs-Volllaufschutz, #35 fstrim + monatlicher btrfs-scrub AC-only, #39 SteamOS max_map_count + inotify, #44 Safe-Graphics nomodeset, #47 USB Dirty-Cache-Schutz, #50 VM-nodatacow chattr +C, #53 Journald/Coredump-Limits + Fureto Bootscreen & 8 echte Frettchen-Wallpapers)
 
 ## 2026.80.0 — „Sciuro“ (Eichhörnchen) · `NEW FEATURE / MILESTONE` · 2026-12-26
 

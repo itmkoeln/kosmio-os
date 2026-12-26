@@ -790,6 +790,12 @@ linux   /vmlinuz-linux
 initrd  ${FALLBACK_INITRD}
 options ${ROOT_KERNEL_OPTS} rootflags=subvol=@root-a rw kosmio.rescue=1 loglevel=5 systemd.show_status=true lsm=landlock,lockdown,yama,integrity,apparmor,bpf
 EOF
+cat > /mnt/boot/loader/entries/kosmio-safe-graphics.conf <<EOF
+title   Kosmio OS — Abgesicherter Grafikmodus (Safe Graphics / nomodeset)
+linux   /vmlinuz-linux
+initrd  ${FALLBACK_INITRD}
+options ${ROOT_KERNEL_OPTS} rootflags=subvol=@root-a rw nomodeset systemd.unit=graphical.target loglevel=5 lsm=landlock,lockdown,yama,integrity,apparmor,bpf
+EOF
 
 # Legacy-BIOS-Bootloader (Syslinux auf FAT32-ESP + GPT-MBR), falls die Installation im BIOS-Modus gestartet wurde
 if [[ ! -d /sys/firmware/efi ]] && command -v syslinux >/dev/null 2>&1; then
@@ -871,6 +877,15 @@ if [[ "${WINDOWS_FOUND}" == "true" ]] && command -v lsblk >/dev/null 2>&1; then
         rmdir "${TMP_NTFS_MNT}" 2>/dev/null || true
     done
 fi
+
+# SSD-TRIM, monatlicher Btrfs-Scrub (nur Netzbetrieb), paccache-Volllaufschutz & Btrfs nodatacow für VM-Images
+mkdir -p /mnt/var/lib/libvirt/images
+if command -v chattr >/dev/null 2>&1; then
+    chattr +C /mnt/var/lib/libvirt/images 2>/dev/null || true
+fi
+arch-chroot /mnt systemctl enable fstrim.timer 2>/dev/null || true
+arch-chroot /mnt systemctl enable btrfs-scrub@-.timer 2>/dev/null || true
+arch-chroot /mnt systemctl enable kosmio-storage-guard.timer 2>/dev/null || true
 
 # Multithread-zstd (-T0 -3) im Zielsystem erzwingen (10x schnelleres mkinitcpio auf Mehrkern-CPUs!)
 if [[ -f /mnt/etc/mkinitcpio.conf ]]; then

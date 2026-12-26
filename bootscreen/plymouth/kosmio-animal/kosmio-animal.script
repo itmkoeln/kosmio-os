@@ -5,15 +5,15 @@
 // ============================================================================
 
 // --- BEGIN KOSMIO DYNAMIC METADATA ---
-kosmio_version = "2026.80.0";
-kosmio_codename = "Sciuro";
-kosmio_codename_de = "Eichhörnchen";
-accent_r = 1.00;
-accent_g = 0.56;
-accent_b = 0.00;
-accent2_r = 1.00;
-accent2_g = 0.84;
-accent2_b = 0.31;
+kosmio_version = "2026.81.0";
+kosmio_codename = "Fureto";
+kosmio_codename_de = "Frettchen";
+accent_r = 0.00;
+accent_g = 0.90;
+accent_b = 0.46;
+accent2_r = 0.00;
+accent2_g = 0.90;
+accent2_b = 1.00;
 // --- END KOSMIO DYNAMIC METADATA ---
 
 Window.SetBackgroundTopColor(0.0, 0.0, 0.0);

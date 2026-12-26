@@ -306,6 +306,7 @@ def run_gtk4_gui(paths: dict[str, Path], rel: dict[str, str], themes: list[dict[
                 ("Quad9 DNS-over-TLS aktivieren", "Verschlüsselte DNS-Anfragen mit Malware-Schutz", ["kosmio-privacy", "dns", "quad9"]),
                 ("WLAN MAC-Randomisierung aktivieren", "Schützt deine Hardware-Adresse in öffentlichen WLANs", ["kosmio-privacy", "mac-random", "on"]),
                 ("Ersten Btrfs-Zeitreise-Snapshot anlegen", "Legt einen sicheren Ausgangspunkt in @snapshots an", ["kosmio-timemachine", "create", "--desc", "First-Boot"]),
+                ("UEFI Secure Boot & DKMS MOK-Status prüfen", "Prüft MOK-Schlüssel & DKMS-Signierung für NVIDIA/v4l2loopback", ["kosmio-secureboot", "check-mok"]),
                 ("Studio Virtual Audio Cables anlegen", "Erstellt PipeWire Kabel A (OBS/Discord) & B (Game/Browser)", ["kosmio-audio-cable", "presets"]),
             ]:
                 row = Adw.ActionRow(title=html.escape(title, quote=False), subtitle=html.escape(sub, quote=False))

@@ -1,0 +1,9 @@
+[Unit]
+Description=Kosmio OS Storage Guard (paccache -rk2, Snapper Cleanup & Root-Speicherwarnung)
+ConditionPathExists=!/run/archiso
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/kosmio-storage storage-guard --keep 2 --warn-pct 10
+Nice=15
+IOSchedulingClass=idle

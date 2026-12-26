@@ -1,0 +1,15 @@
+[Trigger]
+Operation = Install
+Operation = Upgrade
+Type = Package
+Target = linux
+Target = nvidia
+Target = nvidia-dkms
+Target = nvidia-open
+Target = nvidia-open-dkms
+Target = systemd
+
+[Action]
+Description = Synchronisiere bootbare Kosmio Btrfs-Snapshots im systemd-boot Menü...
+When = PostTransaction
+Exec = /usr/local/bin/kosmio-timemachine sync-boot-entries --max 3

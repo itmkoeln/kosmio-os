@@ -282,6 +282,88 @@ def cmd_enroll(dry_run: bool) -> int:
     return 1
 
 
+def _find_kernel_sign_file() -> Path | None:
+    for cand in sorted(Path("/usr/lib/modules").glob("*/build/scripts/sign-file"), reverse=True) if Path("/usr/lib/modules").exists() else []:
+        if cand.exists():
+            return cand
+    return None
+
+
+def cmd_sign_modules(module_paths: list[Path], key_dir: Path, dry_run: bool) -> int:
+    """Signiert DKMS-/Out-of-Tree-Kernelmodule (z. B. nvidia-dkms, v4l2loopback) für UEFI Secure Boot."""
+    key_path = key_dir / "KosmioDB.key"
+    crt_path = key_dir / "KosmioDB.crt"
+    if not key_path.exists():
+        alt_key = Path("/usr/share/secureboot/keys/db/db.key")
+        alt_crt = Path("/usr/share/secureboot/keys/db/db.pem")
+        if alt_key.exists() and alt_crt.exists():
+            key_path, crt_path = alt_key, alt_crt
+
+    targets: list[Path] = []
+    if module_paths:
+        targets = [p for p in module_paths if p.exists()]
+    elif Path("/usr/lib/modules").exists():
+        for ext in ("*.ko", "*.ko.zst"):
+            targets.extend(sorted(Path("/usr/lib/modules").glob(f"*/updates/dkms/{ext}")))
+
+    sign_bin = _find_kernel_sign_file()
+    if dry_run:
+        print(f"[DRY-RUN] DKMS Modul-Signierung: {len(targets)} Module, Key={key_path}, sign-file={sign_bin or 'auto'}")
+        return 0
+    if not targets:
+        print("[SecureBoot] Keine unsignierten DKMS-Module gefunden.")
+        return 0
+    if not sign_bin or not key_path.exists() or not crt_path.exists():
+        print("[SecureBoot] Hinweis: sign-file oder Signierschlüssel noch nicht vorhanden – Modul-Signierung übersprungen.")
+        return 0
+
+    signed = 0
+    for mod in targets:
+        if mod.name.endswith(".ko.zst") and shutil.which("zstd"):
+            raw_ko = mod.with_suffix("")
+            subprocess.run(["zstd", "-d", "-f", "--rm", str(mod), "-o", str(raw_ko)], check=False, capture_output=True)
+            if raw_ko.exists():
+                subprocess.run([str(sign_bin), "sha256", str(key_path), str(crt_path), str(raw_ko)], check=False, capture_output=True)
+                subprocess.run(["zstd", "-f", "--rm", str(raw_ko), "-o", str(mod)], check=False, capture_output=True)
+                signed += 1
+        elif mod.name.endswith(".ko"):
+            subprocess.run([str(sign_bin), "sha256", str(key_path), str(crt_path), str(mod)], check=False, capture_output=True)
+            signed += 1
+    print(f"[SecureBoot] {signed} DKMS-Kernelmodul(e) mit {crt_path.name} signiert.")
+    return 0
+
+
+def cmd_check_mok(as_json: bool) -> int:
+    import json as _json
+
+    cer = Path("/usr/share/kosmio/secureboot/KosmioOS-SecureBoot.cer")
+    sb_enabled = False
+    mok_enrolled = False
+    if Path("/sys/firmware/efi/efivars").exists():
+        for v in Path("/sys/firmware/efi/efivars").glob("SecureBoot-*"):
+            try:
+                raw = v.read_bytes()
+                sb_enabled = len(raw) >= 5 and raw[-1] == 1
+            except OSError:
+                pass
+    if cer.exists() and shutil.which("mokutil"):
+        r = subprocess.run(["mokutil", "--test-key", str(cer)], capture_output=True, text=True, check=False)
+        mok_enrolled = "already enrolled" in (r.stdout + r.stderr).lower() or r.returncode == 1
+    payload = {
+        "secure_boot_enabled": sb_enabled,
+        "mok_cert_present": cer.exists(),
+        "mok_enrolled": mok_enrolled,
+        "dkms_hook_present": Path("/etc/dkms/framework.conf.d/kosmio-sign.conf").exists(),
+        "action_needed": bool(sb_enabled and not mok_enrolled),
+        "hint": "Führe 'sudo kosmio-secureboot enroll' aus und bestätige im blauen MOK-Menü." if (sb_enabled and not mok_enrolled) else "UEFI Secure Boot / DKMS-Signierung einsatzbereit.",
+    }
+    if as_json:
+        print(_json.dumps(payload, indent=2, ensure_ascii=False))
+    else:
+        print(f"[SecureBoot/MOK] SecureBoot={'AN' if sb_enabled else 'AUS'} • MOK={'Eingetragen' if mok_enrolled else 'Offen'} • {payload['hint']}")
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="kosmio-secureboot",
@@ -302,6 +384,11 @@ def build_parser() -> argparse.ArgumentParser:
 
     sub.add_parser("sign-all", help="Alle installierten Kernel & UEFI-Bootloader signieren (sbctl)")
     sub.add_parser("enroll", help="Secure-Boot-Schlüssel ins UEFI (Setup Mode / MOK) einschreiben")
+    sm_p = sub.add_parser("sign-modules", help="DKMS-Kernelmodule (nvidia-dkms, v4l2loopback) mit Kosmio-Schlüssel signieren")
+    sm_p.add_argument("--module", type=Path, action="append", default=[], help="Spezifisches .ko/.ko.zst Modul")
+    sm_p.add_argument("--key-dir", type=Path, default=Path("/var/lib/kosmio/secureboot"), help="Schlüsselverzeichnis")
+    cm_p = sub.add_parser("check-mok", help="Prüft UEFI Secure Boot & MOK-/DKMS-Signaturstatus")
+    cm_p.add_argument("--json", action="store_true", help="Als JSON ausgeben")
     return parser
 
 
@@ -323,6 +410,10 @@ def main(argv: list[str] | None = None) -> int:
         return cmd_sign_all(args.dry_run)
     if args.command == "enroll":
         return cmd_enroll(args.dry_run)
+    if args.command == "sign-modules":
+        return cmd_sign_modules(args.module, args.key_dir, args.dry_run)
+    if args.command == "check-mok":
+        return cmd_check_mok(args.json)
     return 1
 
 

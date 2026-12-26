@@ -189,6 +189,57 @@ def run_gtk4_gui() -> int:
     return int(KosmioLogsApp().run([]))
 
 
+def analyze_last_boot(lines_override: list[str] | None = None) -> dict[str, Any]:
+    """Prüft den vorherigen Boot (journalctl -b -1 -p err) auf Kernel-Panic, GPU-Hang, OOM oder I/O-Fehler."""
+    if lines_override is not None:
+        lines = [ln.strip() for ln in lines_override if ln.strip()]
+    elif shutil.which("journalctl"):
+        r = subprocess.run(["journalctl", "-b", "-1", "-p", "err", "--no-pager", "-n", "60"], capture_output=True, text=True, check=False)
+        lines = [ln.strip() for ln in r.stdout.splitlines() if ln.strip() and not ln.startswith("-- ")] if r.returncode == 0 else []
+    else:
+        lines = []
+
+    joined = "\n".join(lines).lower()
+    categories: list[dict[str, str]] = []
+    if any(k in joined for k in ("kernel panic", "bug: kernel", "oops:", "watchdog: bug")):
+        categories.append({"type": "kernel_panic", "label": "Kernel-Panic / Oops erkannt", "fix": "Im systemd-boot Menü einen früheren Btrfs-Snapshot wählen & 'kosmio-logs export-anon' erstellen."})
+    if any(k in joined for k in ("nvrm: xid", "gpu hang", "ring gfx", "amdgpu: reset", "drm:gpu_hang")):
+        categories.append({"type": "gpu_hang", "label": "GPU-Treiber-Hänger / Reset erkannt", "fix": "'kosmio-hwdoc apply-recommended' ausführen (NVIDIA/AMD Suspend- & GPU-Quirks)."})
+    if any(k in joined for k in ("out of memory", "oom-killer", "killed process")):
+        categories.append({"type": "oom_kill", "label": "RAM-Erschöpfung (OOM-Kill) erkannt", "fix": "'kosmio-appwatch' prüfen & Swap/RAM-Verbrauch großer Apps begrenzen."})
+    if any(k in joined for k in ("btrfs error", "i/o error", "nvme", "ext4-fs error")):
+        categories.append({"type": "storage_io", "label": "Speicher-/Dateisystemfehler erkannt", "fix": "'kosmio-diag status' (NVMe SMART) & Btrfs-Scrub prüfen."})
+
+    return {
+        "tool": "Kosmio Letzter-Absturz-Diagnose",
+        "previous_boot_had_crash": len(categories) > 0,
+        "error_line_count": len(lines),
+        "categories": categories,
+        "sample_errors": lines[:8],
+    }
+
+
+def cmd_check_last_boot(notify: bool, input_file: Path | None, as_json: bool) -> int:
+    override = input_file.read_text(encoding="utf-8", errors="replace").splitlines() if (input_file and input_file.exists()) else None
+    res = analyze_last_boot(override)
+    if notify and res["previous_boot_had_crash"] and shutil.which("notify-send") and (os.environ.get("WAYLAND_DISPLAY") or os.environ.get("DISPLAY")):
+        summary = ", ".join(c["label"] for c in res["categories"])
+        subprocess.run(
+            ["notify-send", "Kosmio OS — Absturz beim letzten Boot erkannt", f"{summary}. Tipp: kosmio-logs export-anon / kosmio-hwdoc"],
+            capture_output=True,
+            check=False,
+        )
+    if as_json:
+        print(json.dumps(res, indent=2, ensure_ascii=False))
+    elif res["previous_boot_had_crash"]:
+        print("=== Kosmio Letzter-Absturz-Diagnose: AUFFÄLLIGKEITEN GEFUNDEN ===")
+        for c in res["categories"]:
+            print(f"  [!] {c['label']} -> {c['fix']}")
+    else:
+        print("[Logs] Vorheriger Systemstart war sauber (0 Absturz-Signaturen).")
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
         prog="kosmio-logs",
@@ -207,6 +258,11 @@ def main(argv: list[str] | None = None) -> int:
     p_ex.add_argument("--output", type=Path, default=Path.home() / "Dokumente" / "kosmio-diagnose-anonym.txt")
     p_ex.add_argument("--input", type=Path, default=None)
 
+    p_clb = sub.add_parser("check-last-boot", help="Prüft den vorherigen Boot auf Abstürze, GPU-Hänger & OOM")
+    p_clb.add_argument("--notify", action="store_true", help="Bei erkanntem Absturz Desktop-Meldung anzeigen")
+    p_clb.add_argument("--input", type=Path, default=None, help="Optionales Logfile für Offline-Analyse/Tests")
+    p_clb.add_argument("--json", action="store_true", help="Als JSON ausgeben")
+
     args = parser.parse_args(argv)
     if args.gui or (args.command is None and (os.environ.get("WAYLAND_DISPLAY") or os.environ.get("DISPLAY"))):
         try:
@@ -221,6 +277,8 @@ def main(argv: list[str] | None = None) -> int:
         return cmd_gnome_logs(args.dry_run)
     if args.command == "export-anon":
         return cmd_export_anon(args.output.expanduser(), args.input.expanduser() if args.input else None, args.dry_run)
+    if args.command == "check-last-boot":
+        return cmd_check_last_boot(args.notify, args.input.expanduser() if args.input else None, args.json)
     return 1
 
 

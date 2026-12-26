@@ -1,8 +1,8 @@
 {
   "collection": "Kosmio OS Codename Real-Animal Wallpaper Pack (Full Color & Greyscale)",
   "copyright": "Copyright © 2026 Thomas Müller (itm)",
-  "total_animals": 80,
-  "total_files": 640,
+  "total_animals": 81,
+  "total_files": 648,
   "resolutions": [
     "1920x1080",
     "3840x2160",
@@ -1772,6 +1772,28 @@
         "3840x2160": "codenames/sciuro/greyscale/kosmio-codename-sciuro-greyscale-3840x2160.jpg",
         "1920x1080": "codenames/sciuro/greyscale/kosmio-codename-sciuro-greyscale-1920x1080.jpg",
         "5120x2160": "codenames/sciuro/greyscale/kosmio-codename-sciuro-greyscale-5120x2160.jpg"
+      }
+    },
+    {
+      "id": "fureto",
+      "codename": "Fureto",
+      "german": "Frettchen",
+      "english": "Ferret",
+      "source": "Kosmio OS",
+      "license": "CC0",
+      "artist": "Kosmio OS",
+      "url": "",
+      "color": {
+        "3440x1440": "codenames/fureto/color/kosmio-codename-fureto-color-3440x1440.jpg",
+        "3840x2160": "codenames/fureto/color/kosmio-codename-fureto-color-3840x2160.jpg",
+        "1920x1080": "codenames/fureto/color/kosmio-codename-fureto-color-1920x1080.jpg",
+        "5120x2160": "codenames/fureto/color/kosmio-codename-fureto-color-5120x2160.jpg"
+      },
+      "greyscale": {
+        "3440x1440": "codenames/fureto/greyscale/kosmio-codename-fureto-greyscale-3440x1440.jpg",
+        "3840x2160": "codenames/fureto/greyscale/kosmio-codename-fureto-greyscale-3840x2160.jpg",
+        "1920x1080": "codenames/fureto/greyscale/kosmio-codename-fureto-greyscale-1920x1080.jpg",
+        "5120x2160": "codenames/fureto/greyscale/kosmio-codename-fureto-greyscale-5120x2160.jpg"
       }
     }
   ]

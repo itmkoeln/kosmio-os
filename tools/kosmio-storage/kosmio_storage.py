@@ -278,6 +278,64 @@ def cmd_veracrypt(args: argparse.Namespace) -> int:
     return 1
 
 
+def run_storage_guard(target_path: Path = Path("/"), keep_versions: int = 2, warn_free_pct: float = 10.0, dry_run: bool = False) -> dict[str, Any]:
+    """Arch-paccache (-rkN), Snapper-Cleanup & Root-Volllaufwarnung (< warn_free_pct % frei)."""
+    check_target = target_path if target_path.exists() else Path.home()
+    usage = shutil.disk_usage(check_target)
+    free_pct = round((usage.free / max(1, usage.total)) * 100.0, 2)
+    low_space = free_pct < warn_free_pct
+    actions: list[dict[str, Any]] = []
+    if shutil.which("paccache"):
+        cmd = ["paccache", f"-rk{max(1, keep_versions)}"]
+        if dry_run:
+            actions.append({"action": "paccache", "cmd": cmd, "status": "dry-run"})
+        else:
+            r = subprocess.run(elevate_cmd(cmd), capture_output=True, text=True, check=False)
+            actions.append({"action": "paccache", "cmd": cmd, "status": "ok" if r.returncode == 0 else f"warn (rc={r.returncode})"})
+    if shutil.which("snapper") and Path("/etc/snapper/configs/root").exists():
+        cmd = ["snapper", "-c", "root", "cleanup", "number"]
+        if dry_run:
+            actions.append({"action": "snapper-cleanup", "cmd": cmd, "status": "dry-run"})
+        else:
+            r = subprocess.run(elevate_cmd(cmd), capture_output=True, text=True, check=False)
+            actions.append({"action": "snapper-cleanup", "cmd": cmd, "status": "ok" if r.returncode == 0 else f"warn (rc={r.returncode})"})
+    if low_space and not dry_run and shutil.which("notify-send") and (os.environ.get("WAYLAND_DISPLAY") or os.environ.get("DISPLAY")):
+        subprocess.run(
+            ["notify-send", "Kosmio OS — Wenig freier Speicher!", f"Nur noch {free_pct}% frei auf {check_target} (Schwellwert: {warn_free_pct}%)."],
+            capture_output=True,
+            check=False,
+        )
+    return {
+        "tool": "Kosmio Storage Guard (paccache & Btrfs Volllaufschutz)",
+        "path": str(check_target),
+        "total_gb": round(usage.total / (1024 ** 3), 2),
+        "free_gb": round(usage.free / (1024 ** 3), 2),
+        "free_pct": free_pct,
+        "warn_threshold_pct": warn_free_pct,
+        "low_space_warning": low_space,
+        "keep_pkg_versions": keep_versions,
+        "actions": actions,
+    }
+
+
+def collect_maintenance_status() -> dict[str, Any]:
+    """Prüft SSD-TRIM (fstrim.timer), monatlichen Btrfs-Scrub (AC-only) & Storage-Guard-Timer."""
+    timers = ["fstrim.timer", "btrfs-scrub@-.timer", "kosmio-storage-guard.timer"]
+    states: dict[str, str] = {}
+    for tm in timers:
+        if shutil.which("systemctl"):
+            r = subprocess.run(["systemctl", "is-enabled", tm], capture_output=True, text=True, check=False)
+            states[tm] = (r.stdout or r.stderr).strip() or "unknown"
+        else:
+            states[tm] = "configured-in-iso"
+    return {
+        "tool": "Kosmio SSD & Btrfs Langlebigkeits-Wartung",
+        "timers": states,
+        "btrfs_scrub_ac_only": Path("/etc/systemd/system/btrfs-scrub@-.service.d/kosmio-ac-only.conf").exists(),
+        "libvirt_nodatacow_dir": Path("/var/lib/libvirt/images").exists(),
+    }
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
         prog="kosmio-storage",
@@ -303,6 +361,15 @@ def main(argv: list[str] | None = None) -> int:
 
     sub.add_parser("setup-refs", help="OpenReFS (refs-fuse & mkfs.refs) für ReFS R/W-Support installieren")
 
+    sg = sub.add_parser("storage-guard", help="Arch-paccache (-rk2), Snapper-Cleanup & Speicherwarnung ausführen")
+    sg.add_argument("--path", type=Path, default=Path("/"), help="Zu prüfender Mountpoint")
+    sg.add_argument("--keep", type=int, default=2, help="Anzahl behaltener Paketversionen in paccache")
+    sg.add_argument("--warn-pct", type=float, default=10.0, help="Warn-Schwellwert in Prozent freiem Platz")
+    sg.add_argument("--json", action="store_true", default=argparse.SUPPRESS)
+
+    ms = sub.add_parser("maintenance-status", help="Status von fstrim.timer, btrfs-scrub & storage-guard anzeigen")
+    ms.add_argument("--json", action="store_true", default=argparse.SUPPRESS)
+
     vc = sub.add_parser("veracrypt", help="VeraCrypt Images (.hc/.tc) mounten, unmounten, erstellen oder GUI starten")
     vc.add_argument("vc_action", choices=["list", "gui", "mount", "unmount", "create"])
     vc.add_argument("--image", default=None, help="Pfad zur VeraCrypt Container-Datei (.hc/.tc) oder Partition")
@@ -323,6 +390,22 @@ def main(argv: list[str] | None = None) -> int:
         return cmd_format_fs(args.fs, args.device, args.label, args.dry_run)
     if args.command == "setup-refs":
         return cmd_setup_refs(args.dry_run)
+    if args.command == "storage-guard":
+        res = run_storage_guard(args.path, keep_versions=args.keep, warn_free_pct=args.warn_pct, dry_run=args.dry_run)
+        if args.json:
+            print(json.dumps(res, indent=2, ensure_ascii=False))
+        else:
+            print(f"[Storage-Guard] {res['path']}: {res['free_gb']} GiB frei ({res['free_pct']} %) | Warnung: {res['low_space_warning']}")
+        return 0
+    if args.command == "maintenance-status":
+        res = collect_maintenance_status()
+        if args.json:
+            print(json.dumps(res, indent=2, ensure_ascii=False))
+        else:
+            print("=== Kosmio SSD-TRIM & Btrfs-Scrub Wartungsstatus ===")
+            for k, v in res["timers"].items():
+                print(f"  • {k:<30} : {v}")
+        return 0
     if args.command == "veracrypt":
         return cmd_veracrypt(args)
     return 1

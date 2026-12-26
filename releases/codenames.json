@@ -803,6 +803,16 @@
       "bg_glow": "#221403",
       "asset": "sciuro.png",
       "motto": "Flink, wachsam und perfekt vorbereitet — startet Generation 3 (M1) mit optionalem LUKS2-Recovery-Key-Export, Vollbild-Installer-WLAN, Dual-Boot-RTC- & Fast-Startup-Schutz, Ventoy-/Live-Guard, Passwort-Stärke & CMOS/NTP-Check."
+    },
+    {
+      "codename": "Fureto",
+      "english": "Ferret",
+      "german": "Frettchen",
+      "accent_primary": "#00E676",
+      "accent_secondary": "#00E5FF",
+      "bg_glow": "#041F16",
+      "asset": "fureto.png",
+      "motto": "Wendiger Systemwächter — liefert Generation 3 (M2) mit bootbaren Btrfs-Snapshots & Safe-Graphics in systemd-boot, DKMS Secure-Boot-Signierung, Letzter-Absturz-Diagnose, paccache-/Btrfs-Volllaufschutz, SSD-TRIM/Scrub, SteamOS-Kernel-Limits, USB-I/O-Schutz, VM-nodatacow & Journald/Coredump-Deckeln."
     }
   ]
 }
