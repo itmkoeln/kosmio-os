@@ -89,27 +89,17 @@ systemctl enable dev-binderfs.mount || true
 systemctl enable kosmio-healthcheck.service || true
 systemctl enable systemd-timesyncd.service || true
 
-echo "[Kosmio] Setze Vivaldi als Standard-Browser..."
-mkdir -p /etc/skel/.config
-cat > /etc/skel/.config/mimeapps.list <<'EOF'
-[Default Applications]
-text/html=vivaldi-stable.desktop
-x-scheme-handler/http=vivaldi-stable.desktop
-x-scheme-handler/https=vivaldi-stable.desktop
-x-scheme-handler/about=vivaldi-stable.desktop
-x-scheme-handler/unknown=vivaldi-stable.desktop
-x-scheme-handler/mailto=mailcraft.desktop
-application/x-ms-dos-executable=kosmio-windows-runner.desktop
-application/x-msi=kosmio-windows-runner.desktop
-application/vnd.debian.binary-package=kosmio-pkg-installer.desktop
-application/x-deb=kosmio-pkg-installer.desktop
-application/x-rpm=kosmio-pkg-installer.desktop
-EOF
-mkdir -p /home/kosmio/.config
-cp /etc/skel/.config/mimeapps.list /home/kosmio/.config/mimeapps.list
-if [[ -d /etc/skel/.config/cosmic ]]; then
-    cp -a /etc/skel/.config/cosmic /home/kosmio/.config/
+echo "[Kosmio] Synchronisiere Standard-Apps (mimeapps.list) & Benutzer-Konfigurationen (COSMIC, GirAncora, mpv)..."
+mkdir -p /etc/skel/.config /home/kosmio/.config
+if [[ -f /etc/xdg/mimeapps.list ]]; then
+    cp /etc/xdg/mimeapps.list /etc/skel/.config/mimeapps.list
 fi
+cp /etc/skel/.config/mimeapps.list /home/kosmio/.config/mimeapps.list || true
+for skel_sub in cosmic GirAncora mpv; do
+    if [[ -d "/etc/skel/.config/${skel_sub}" ]]; then
+        cp -a "/etc/skel/.config/${skel_sub}" /home/kosmio/.config/
+    fi
+done
 chown -R kosmio:kosmio /home/kosmio || true
 
 echo "[Kosmio] Synchronisiere farbigen Plymouth-Bootscreen mit aktuellem Esperanto-Tiernamen..."

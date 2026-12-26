@@ -67,8 +67,11 @@ register_local_pkg() {
     local pkg_file="$1"
     local fallback_name="$2"
     [[ -f "${pkg_file}" ]] || return 1
-    mkdir -p "${AIROOTFS}/opt/kosmio-offline-repo" /kosmio-local-repo
-    cp "${pkg_file}" "${AIROOTFS}/opt/kosmio-offline-repo/"
+    mkdir -p /kosmio-local-repo
+    if [[ "${BUNDLE_OFFLINE_REPO}" -eq 1 ]]; then
+        mkdir -p "${AIROOTFS}/opt/kosmio-offline-repo"
+        cp "${pkg_file}" "${AIROOTFS}/opt/kosmio-offline-repo/"
+    fi
     cp "${pkg_file}" /kosmio-local-repo/
     repo-add -q /kosmio-local-repo/kosmio-local.db.tar.gz "/kosmio-local-repo/$(basename "${pkg_file}")"
     sed -i 's/^#\[kosmio-local\]/[kosmio-local]/; s/^#SigLevel = Optional TrustAll/SigLevel = Optional TrustAll/; s|^#Server = file:///kosmio-local-repo|Server = file:///kosmio-local-repo|' \

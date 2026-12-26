@@ -102,6 +102,7 @@ jobs:
 
       - name: Bootfähige redistribuierbare Kosmio OS Mainline Slim-ISO bauen
         run: |
+          set -o pipefail
           mkdir -p out
           FLAGS="--edition slim --no-offline-repo --no-waydroid-images"
           if [[ "${{ inputs.check_only }}" == "true" ]]; then
@@ -110,16 +111,25 @@ jobs:
           if [[ "${{ inputs.with_aur }}" == "true" ]]; then
             FLAGS="$FLAGS --with-aur"
           fi
+          set +e
           docker run --rm --privileged \
             -v "$PWD:/workspace" \
             kosmio-os-builder:latest \
-            $FLAGS
+            $FLAGS 2>&1 | tee /tmp/kosmio-iso-build.log
+          RC=${PIPESTATUS[0]}
+          set -e
+          if [[ "$RC" -ne 0 ]]; then
+            ERR_TAIL="$(tail -n 30 /tmp/kosmio-iso-build.log | tr '\n' ' ' | sed 's/  */ /g' | cut -c1-1400)"
+            echo "::error::ISO-Build fehlgeschlagen (exit $RC): ${ERR_TAIL}"
+            exit "$RC"
+          fi
           ls -lh out/
 
       - name: SHA-256 & optionalen 1,9-GiB-Split für GitHub Releases erzeugen
         if: inputs.check_only != true
         run: |
           cd out
+          rm -rf release-assets && mkdir -p release-assets
           sha256sum *.iso > SHA256SUMS.txt || true
           for iso in *.iso; do
             [[ -f "$iso" ]] || continue
@@ -128,9 +138,14 @@ jobs:
               echo "[Split] $iso ($size_bytes Bytes) > 1,9 GiB -> splitte für GitHub Release..."
               split -b 1900M "$iso" "${iso}.part"
               sha256sum "${iso}.part"* >> SHA256SUMS.txt
+              cp "${iso}.part"* release-assets/
+            else
+              cp "$iso" release-assets/
             fi
           done
-          ls -lh
+          cp SHA256SUMS.txt release-assets/ || true
+          cp *.iso.sha256 release-assets/ 2>/dev/null || true
+          ls -lh release-assets/
 
       - name: Slim-ISO-Artifacts hochladen (SHA256 + ISO/Teile)
         if: inputs.check_only != true
@@ -138,10 +153,7 @@ jobs:
         with:
           name: kosmio-os-${{ steps.meta.outputs.version }}-${{ steps.meta.outputs.codename }}-slim
           path: |
-            out/*.sha256
-            out/SHA256SUMS.txt
-            out/*.iso
-            out/*.iso.part*
+            out/release-assets/*
           retention-days: 14
 
       - name: GitHub Release veröffentlichen (bei Tag v* oder publish_release=true)
@@ -168,7 +180,5 @@ jobs:
             sha256sum -c SHA256SUMS.txt
             ```
           files: |
-            out/SHA256SUMS.txt
-            out/*.iso.sha256
-            out/*.iso.part*
+            out/release-assets/*
           fail_on_unmatched_files: false
