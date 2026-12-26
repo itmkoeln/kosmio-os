@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Kosmio Spickzettel (Super+F1)
+Comment=1-Tasten-Spickzettel für Windows- & macOS-Umsteiger (Shortcuts, Apps & 1-Klick-Heiler)
+Exec=/usr/local/bin/kosmio-cheatsheet --gui
+Icon=help-about
+Terminal=false
+Categories=System;Utility;Documentation;
+Keywords=cheatsheet;shortcuts;windows;macos;help;spickzettel;kosmio;

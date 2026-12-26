@@ -1,10 +1,18 @@
 # Kosmio OS — Changelog
 
-- **Aktuelles Release:** `2026.82.0` — Esperanto-Codename **„Mustelo“**
+- **Aktuelles Release:** `2026.83.0` — Esperanto-Codename **„Struto“**
 - **Versionsschema:** `Jahr.NewFeature.Fix` (neues Feature = neuer Esperanto-Tiername & Bootscreen; Fix = gleicher Tiername, Fix + 1)
 - **Copyright:** `Copyright © 2026 Thomas Müller (itm)`
 
 ---
+
+## 2026.83.0 — „Struto“ (Strauß) · `NEW FEATURE / MILESTONE` · 2026-12-26
+
+> Explizit als neues Milestone-Release angefordert.
+
+*Bootscreen-Tier:* `struto.png` (`#FF4081` / `#00E5FF`)
+
+- Generation 3 Milestone 4 (Struto / Strauß): Desktop-Politur, Themes, Umsteiger-UX & Profil-Backup (#14 1-Tasten-Umsteiger-Spickzettel Super+F1, #25 1-Klick Profil-Export/-Import .kosmio-profile.tar.zst inkl. SHA-256 & Backup, #28 Einheitlicher 1-Wort-Terminal-Router /usr/local/bin/kosmio, #41 /etc/skel/.zshrc mit Git-Prompt & Completion, #42 1:1 Windows-Office-Schriftmetrik Calibri/Cambria/Liberation, #45 konsistente deutsche XDG-Standardordner, #46 Qt5/Qt6 Theme-Sync in kosmio-theme, #49 Flatpak Theme-/Cursor-/Wayland-Sync, #54 Laptop-Touchpad-Defaults Tap-to-Click & Handballenschutz + Struto Bootscreen & 8 echte Strauß-Wallpapers)
 
 ## 2026.82.0 — „Mustelo“ (Wiesel) · `NEW FEATURE / MILESTONE` · 2026-12-26
 

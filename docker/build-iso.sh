@@ -435,6 +435,9 @@ cp "${BUILD_ROOT}/tools/kosmio-gaming/kosmio_splitscreen.py"            "${AIROO
 cp "${BUILD_ROOT}/tools/kosmio-gaming/kosmio_flightdeck.py"             "${AIROOTFS}/usr/local/bin/kosmio-flightdeck"
 cp "${BUILD_ROOT}/tools/kosmio-media/kosmio_montage.py"                 "${AIROOTFS}/usr/local/bin/kosmio-montage"
 cp "${BUILD_ROOT}/tools/kosmio-display/kosmio_fontpair.py"              "${AIROOTFS}/usr/local/bin/kosmio-fontpair"
+cp "${BUILD_ROOT}/tools/kosmio-system/kosmio_cli.py"                    "${AIROOTFS}/usr/local/bin/kosmio"
+cp "${BUILD_ROOT}/tools/kosmio-desktop/kosmio_cheatsheet.py"            "${AIROOTFS}/usr/local/bin/kosmio-cheatsheet"
+cp "${BUILD_ROOT}/tools/kosmio-backup/kosmio_profile_sync.py"           "${AIROOTFS}/usr/local/bin/kosmio-profile-sync"
 
 chmod +x "${AIROOTFS}/usr/local/bin/"* "${AIROOTFS}/root/customize_airootfs.sh"
 
@@ -641,6 +644,8 @@ cp "${BUILD_ROOT}/tools/kosmio-gaming/kosmio-splitscreen.desktop"       "${AIROO
 cp "${BUILD_ROOT}/tools/kosmio-gaming/kosmio-flightdeck.desktop"        "${AIROOTFS}/usr/share/applications/"
 cp "${BUILD_ROOT}/tools/kosmio-media/kosmio-montage.desktop"            "${AIROOTFS}/usr/share/applications/"
 cp "${BUILD_ROOT}/tools/kosmio-display/kosmio-fontpair.desktop"         "${AIROOTFS}/usr/share/applications/"
+cp "${BUILD_ROOT}/tools/kosmio-desktop/kosmio-cheatsheet.desktop"       "${AIROOTFS}/usr/share/applications/"
+cp "${BUILD_ROOT}/tools/kosmio-backup/kosmio-profile-sync.desktop"      "${AIROOTFS}/usr/share/applications/"
 cp "${BUILD_ROOT}/tools/kosmio-pkg/kosmio-pkg-installer.desktop"         "${AIROOTFS}/usr/share/applications/"
 cp "${BUILD_ROOT}/tools/kosmio-retro/kosmio-retro.desktop"               "${AIROOTFS}/usr/share/applications/"
 cp "${BUILD_ROOT}/tools/kosmio-wireguard/kosmio-wireguard.desktop"       "${AIROOTFS}/usr/share/applications/"

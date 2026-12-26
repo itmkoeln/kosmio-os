@@ -95,6 +95,9 @@ if [[ -f /etc/xdg/mimeapps.list ]]; then
     cp /etc/xdg/mimeapps.list /etc/skel/.config/mimeapps.list
 fi
 cp /etc/skel/.config/mimeapps.list /home/kosmio/.config/mimeapps.list || true
+if [[ -f /etc/skel/.zshrc ]]; then
+    cp -f /etc/skel/.zshrc /home/kosmio/.zshrc
+fi
 for skel_sub in cosmic GirAncora mpv; do
     if [[ -d "/etc/skel/.config/${skel_sub}" ]]; then
         cp -a "/etc/skel/.config/${skel_sub}" /home/kosmio/.config/

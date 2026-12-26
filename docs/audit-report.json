@@ -1,17 +1,17 @@
 {
-  "version": "2026.82.0",
-  "codename": "Mustelo",
+  "version": "2026.83.0",
+  "codename": "Struto",
   "passes": [
     {
       "pass": 1,
       "name": "Static, Syntax, Warnings & Line Endings",
       "stats": {
-        "python_files": 251,
-        "linux_lf_files": 492,
+        "python_files": 254,
+        "linux_lf_files": 499,
         "json_files": 15,
         "xml_files": 5,
         "shell_files": 10,
-        "nostub_checked_tools": 245
+        "nostub_checked_tools": 248
       },
       "errors": [],
       "warnings": []
@@ -23,14 +23,14 @@
         "packages_total": 462,
         "slim_exclude_entries": 54,
         "custom_systemd_symlinks": 7,
-        "build_cp_sources": 456,
-        "usr_local_bins": 250,
-        "kcc_actions": 453,
+        "build_cp_sources": 461,
+        "usr_local_bins": 253,
+        "kcc_actions": 458,
         "wave_generic_configs": 0,
-        "desktop_files": 177,
+        "desktop_files": 179,
         "installer_config_fields": 35,
         "themed_wallpapers": 44,
-        "animal_artworks": 82
+        "animal_artworks": 83
       },
       "errors": [],
       "warnings": []
@@ -41,7 +41,7 @@
       "stats": {
         "synced_release_artifacts": 8,
         "e2e_probes": 4,
-        "regression_tests_ran": 114
+        "regression_tests_ran": 115
       },
       "errors": [],
       "warnings": []

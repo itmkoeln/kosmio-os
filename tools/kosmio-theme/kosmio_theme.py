@@ -197,6 +197,143 @@ def sync_firefox_and_luxoraview_theme(
     }
 
 
+def _qt_argb(hex_color: str, alpha: str = "ff") -> str:
+    c = hex_color.strip().lstrip("#").lower()
+    if len(c) != 6:
+        c = "00e5ff"
+    return f"#{alpha}{c}"
+
+
+def sync_qt_theme(
+    theme: dict[str, Any] | None,
+    mode: str = "dark",
+    home: Path | None = None,
+    dry_run: bool = False,
+) -> dict[str, Any]:
+    """Synchronisiert Qt5 & Qt6 (qt5ct / qt6ct) Dark/Light-Farbpalette, Akzentfarbe & Umgebungsvariablen."""
+    target_home = home or Path.home()
+    theme_id = theme["id"] if theme else "kosmio-default"
+    pal = theme[mode] if theme else KOSMIO_DEFAULT_PALETTE.get(mode, KOSMIO_DEFAULT_PALETTE["dark"])
+    is_dark = mode == "dark"
+
+    fg = _qt_argb(pal["fg"])
+    bg = _qt_argb(pal["bg"])
+    surf = _qt_argb(pal["surface"])
+    panel = _qt_argb(pal["panel"])
+    acc = _qt_argb(pal["accent"])
+    acc_txt = "#ff06101a" if is_dark else "#ffffffff"
+    dim_fg = _qt_argb(pal["fg"], "88")
+    # 20 Qt QPalette ColorRoles (WindowText..PlaceholderText)
+    active_20 = ", ".join([
+        fg, panel, surf, surf, bg, panel, fg, fg, fg, surf, bg, bg, acc, acc_txt, acc, acc, panel, surf, fg, dim_fg
+    ])
+    disabled_20 = ", ".join([
+        dim_fg, panel, surf, surf, bg, panel, dim_fg, dim_fg, dim_fg, surf, bg, bg, panel, dim_fg, acc, acc, panel, surf, dim_fg, dim_fg
+    ])
+    scheme_txt = (
+        f"# Kosmio OS Qt5/Qt6 Surface Theme: {theme_id} ({mode})\n"
+        "[ColorScheme]\n"
+        f"active_colors={active_20}\n"
+        f"inactive_colors={active_20}\n"
+        f"disabled_colors={disabled_20}\n"
+    )
+
+    written: list[str] = []
+    icon_theme = "Papirus-Dark" if is_dark else "Papirus-Light"
+    for ver in ("qt5ct", "qt6ct"):
+        base = target_home / ".config" / ver
+        col_file = base / "colors" / "kosmio-active.conf"
+        cfg_file = base / f"{ver}.conf"
+        cfg_txt = (
+            "[Appearance]\n"
+            f"color_scheme_path={col_file.as_posix()}\n"
+            "custom_palette=true\n"
+            f"icon_theme={icon_theme}\n"
+            "standard_dialogs=xdgdesktopportal\n"
+            "style=Fusion\n"
+        )
+        if not dry_run:
+            col_file.parent.mkdir(parents=True, exist_ok=True)
+            col_file.write_text(scheme_txt, encoding="utf-8", newline="\n")
+            cfg_file.write_text(cfg_txt, encoding="utf-8", newline="\n")
+        written.extend([str(col_file), str(cfg_file)])
+
+    env_file = target_home / ".config" / "environment.d" / "72-kosmio-qt-theme.conf"
+    env_txt = (
+        "# Kosmio OS Qt5/Qt6 Theme Integration\n"
+        "QT_QPA_PLATFORMTHEME=qt6ct\n"
+        "QT_STYLE_OVERRIDE=Fusion\n"
+    )
+    if not dry_run:
+        env_file.parent.mkdir(parents=True, exist_ok=True)
+        env_file.write_text(env_txt, encoding="utf-8", newline="\n")
+    written.append(str(env_file))
+
+    return {
+        "theme_id": theme_id,
+        "mode": mode,
+        "accent": pal["accent"],
+        "qt6ct_conf": str(target_home / ".config" / "qt6ct" / "qt6ct.conf"),
+        "qt5ct_conf": str(target_home / ".config" / "qt5ct" / "qt5ct.conf"),
+        "env_conf": str(env_file),
+        "written": written,
+    }
+
+
+def sync_flatpak_theme(
+    theme: dict[str, Any] | None,
+    mode: str = "dark",
+    home: Path | None = None,
+    dry_run: bool = False,
+) -> dict[str, Any]:
+    """Synchronisiert GTK/Qt-Theme, Cursor & Wayland für alle Benutzer-Flatpaks (overrides/global & flatpak override)."""
+    target_home = home or Path.home()
+    theme_id = theme["id"] if theme else "kosmio-default"
+    is_dark = mode == "dark"
+    gtk_theme = "adw-gtk3-dark" if is_dark else "adw-gtk3"
+    override_file = target_home / ".local" / "share" / "flatpak" / "overrides" / "global"
+    override_txt = (
+        f"# Kosmio OS Flatpak Theme-, Cursor- & Wayland-Sync ({theme_id} / {mode})\n"
+        "[Context]\n"
+        "sockets=wayland;fallback-x11;\n"
+        "filesystems=xdg-config/gtk-3.0:ro;xdg-config/gtk-4.0:ro;xdg-config/qt5ct:ro;xdg-config/qt6ct:ro;~/.icons:ro;\n\n"
+        "[Environment]\n"
+        f"GTK_THEME={gtk_theme}\n"
+        "QT_QPA_PLATFORMTHEME=qt6ct\n"
+        "XCURSOR_THEME=Cosmic\n"
+        "ELECTRON_OZONE_PLATFORM_HINT=auto\n"
+    )
+    cli_cmd = [
+        "flatpak",
+        "override",
+        "--user",
+        "--socket=wayland",
+        "--filesystem=xdg-config/gtk-3.0:ro",
+        "--filesystem=xdg-config/gtk-4.0:ro",
+        "--filesystem=xdg-config/qt5ct:ro",
+        "--filesystem=xdg-config/qt6ct:ro",
+        "--filesystem=~/.icons:ro",
+        f"--env=GTK_THEME={gtk_theme}",
+        "--env=QT_QPA_PLATFORMTHEME=qt6ct",
+        "--env=XCURSOR_THEME=Cosmic",
+    ]
+    cli_ran = False
+    if not dry_run:
+        override_file.parent.mkdir(parents=True, exist_ok=True)
+        override_file.write_text(override_txt, encoding="utf-8", newline="\n")
+        if home is None and shutil.which("flatpak"):
+            subprocess.run(cli_cmd, capture_output=True, check=False)
+            cli_ran = True
+    return {
+        "theme_id": theme_id,
+        "mode": mode,
+        "gtk_theme": gtk_theme,
+        "override_file": str(override_file),
+        "flatpak_cli_applied": cli_ran,
+        "cmd": cli_cmd,
+    }
+
+
 def sync_girancora_theme(
     theme: dict[str, Any] | None,
     mode: str = "dark",
@@ -538,9 +675,11 @@ def apply_surface_theme(
     _update_gtk_settings_ini(home / ".config" / "gtk-4.0" / "settings.ini", is_dark)
     _update_gtk_settings_ini(home / ".config" / "gtk-3.0" / "settings.ini", is_dark)
 
-    # GirAncora, Firefox & LuxoraView visuell an die aktive Kosmio OS Oberfläche & Akzentfarbe angleichen
+    # GirAncora, Firefox, LuxoraView, Qt5/Qt6 & Flatpaks visuell an die aktive Kosmio OS Oberfläche angleichen
     gir_res = sync_girancora_theme(theme, mode, home=home, dry_run=False, reload_running=(home == Path.home()))
     ff_lux_res = sync_firefox_and_luxoraview_theme(theme, mode, home=home, dry_run=False)
+    qt_res = sync_qt_theme(theme, mode, home=home, dry_run=False)
+    fp_res = sync_flatpak_theme(theme, mode, home=home, dry_run=False)
 
     # XDG Desktop Portal / GNOME / Electron / Vivaldi Light/Dark-Signal setzen
     if shutil.which("gsettings"):
@@ -553,7 +692,7 @@ def apply_surface_theme(
 
     print(
         f"[Theme] Angewendet: {theme['name']} ({mode.upper()}) • Panel: {layout['panel_anchor']} • "
-        f"Akzent {pal['accent']} • GirAncora: {gir_res['design']} • Firefox/LuxoraView: OK • Wallpaper {wp_file.name}"
+        f"Akzent {pal['accent']} • GirAncora: {gir_res['design']} • Qt5/6 & Flatpak: OK • Wallpaper {wp_file.name}"
     )
     return {
         "theme": theme["id"],
@@ -561,6 +700,8 @@ def apply_surface_theme(
         "wallpaper": str(wp_file),
         "girancora": gir_res["design"],
         "firefox_luxoraview": ff_lux_res["luxoraview_sync"],
+        "qt6ct": qt_res["qt6ct_conf"],
+        "flatpak": fp_res["override_file"],
     }
 
 
@@ -776,6 +917,18 @@ def main(argv: list[str] | None = None) -> int:
     sg.add_argument("--home", type=Path, default=None, help="Alternatives Benutzer-Home-Verzeichnis")
     sg.add_argument("--json", action="store_true", help="Ergebnis als JSON ausgeben")
 
+    sq = sub.add_parser("sync-qt", help="Qt5/Qt6 (qt5ct/qt6ct) Dark/Light- & Akzentfarbe angleichen")
+    sq.add_argument("--theme", default="kosmio-default", help="Kosmio-Theme-ID oder 'kosmio-default'")
+    sq.add_argument("--mode", choices=["light", "dark"], default="dark")
+    sq.add_argument("--home", type=Path, default=None)
+    sq.add_argument("--json", action="store_true")
+
+    sf = sub.add_parser("sync-flatpak", help="Flatpak-Theme-, Cursor- & Wayland-Overrides synchronisieren")
+    sf.add_argument("--theme", default="kosmio-default", help="Kosmio-Theme-ID oder 'kosmio-default'")
+    sf.add_argument("--mode", choices=["light", "dark"], default="dark")
+    sf.add_argument("--home", type=Path, default=None)
+    sf.add_argument("--json", action="store_true")
+
     args = parser.parse_args(argv)
     cat_path, wp_dir = resolve_dirs(args.repo_root.resolve() if args.repo_root else None)
     catalog = json.loads(cat_path.read_text(encoding="utf-8"))
@@ -811,6 +964,30 @@ def main(argv: list[str] | None = None) -> int:
                 f"[GirAncora-Theme] Angeglichen: {res['theme_id']} ({res['mode'].upper()}) -> "
                 f"Design={res['design']}, Fläche={res['back_color_hex']}, Akzent={res['accent_color_hex']} -> {res['config_path']}"
             )
+        return 0
+
+    if args.command == "sync-qt":
+        match = None if args.theme == "kosmio-default" else next((t for t in catalog["themes"] if t["id"] == args.theme), None)
+        if args.theme != "kosmio-default" and not match:
+            print(f"[FEHLER] Unbekanntes Theme '{args.theme}'. Siehe 'kosmio-theme list'.", file=sys.stderr)
+            return 2
+        res = sync_qt_theme(match, args.mode, home=args.home, dry_run=args.dry_run)
+        if args.json:
+            print(json.dumps(res, indent=2, ensure_ascii=False))
+        else:
+            print(f"[Qt-Theme] Synchronisiert ({res['theme_id']} / {res['mode'].upper()}) -> {res['qt6ct_conf']}")
+        return 0
+
+    if args.command == "sync-flatpak":
+        match = None if args.theme == "kosmio-default" else next((t for t in catalog["themes"] if t["id"] == args.theme), None)
+        if args.theme != "kosmio-default" and not match:
+            print(f"[FEHLER] Unbekanntes Theme '{args.theme}'. Siehe 'kosmio-theme list'.", file=sys.stderr)
+            return 2
+        res = sync_flatpak_theme(match, args.mode, home=args.home, dry_run=args.dry_run)
+        if args.json:
+            print(json.dumps(res, indent=2, ensure_ascii=False))
+        else:
+            print(f"[Flatpak-Theme] Synchronisiert ({res['gtk_theme']}) -> {res['override_file']}")
         return 0
 
     if not os.environ.get("DISPLAY") and not os.environ.get("WAYLAND_DISPLAY"):

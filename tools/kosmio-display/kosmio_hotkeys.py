@@ -20,6 +20,13 @@ from typing import Any
 
 HOTKEYS: list[dict[str, Any]] = [
     {
+        "combo": "Super + F1",
+        "modifiers": ["Super"],
+        "key": "F1",
+        "label": "1-Tasten-Spickzettel für Umsteiger (Windows/macOS → Kosmio)",
+        "command": "/usr/local/bin/kosmio-cheatsheet --gui",
+    },
+    {
         "combo": "Super + Shift + O",
         "modifiers": ["Super", "Shift"],
         "key": "O",

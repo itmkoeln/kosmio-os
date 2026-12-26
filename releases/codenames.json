@@ -823,6 +823,16 @@
       "bg_glow": "#211703",
       "asset": "mustelo.png",
       "motto": "Blitzschneller Hardware- & Funk-Heiler — liefert Generation 3 (M3) mit 15s-HiDPI-Rollback & Reset, 1-Klick Audio-/Bluetooth-Heiler, Wayland-ScreenShare-Portal-Fix, NVIDIA-Wayland-Suspend-Härtung, BT-Gamepad-Turbo, Privacy-Netzwerk-Defaults, WLAN/BT-Standby-Heiler, VA-API-Check & Schlaf-Schutz."
+    },
+    {
+      "codename": "Struto",
+      "english": "Ostrich",
+      "german": "Strauß",
+      "accent_primary": "#FF4081",
+      "accent_secondary": "#00E5FF",
+      "bg_glow": "#230716",
+      "asset": "struto.png",
+      "motto": "Elegant, schnell und einsteigerfreundlich — liefert Generation 3 (M4) mit 1-Tasten-Umsteiger-Spickzettel (Super+F1), 1-Klick Profil-Export/-Import (.kosmio-profile.tar.zst), 1-Wort-Terminal-Router (kosmio), Zsh-Defaults, 1:1 Office-Schriftmetrik, deutschen XDG-Ordnern, Qt5/6- & Flatpak-Theme-Sync sowie Laptop-Touchpad-Defaults."
     }
   ]
 }

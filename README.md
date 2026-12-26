@@ -3,20 +3,20 @@
 [![Mainline ISO Build & Audit](https://github.com/itmkoeln/kosmio-os/actions/workflows/build-iso-mainline.yml/badge.svg)](https://github.com/itmkoeln/kosmio-os/actions/workflows/build-iso-mainline.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-00E5FF.svg)](LICENSE)
 
-**Aktuelles Release:** `2026.82.0` — Esperanto-Codename **„Mustelo“** *(Wiesel)*  
+**Aktuelles Release:** `2026.83.0` — Esperanto-Codename **„Struto“** *(Strauß)*  
 **Copyright © 2026 Thomas Müller (itm)**
 
-**Kosmio OS** ist ein modernes Linux-Derivat auf Basis von **Arch Mainline** und der **COSMIC Desktop-Umgebung (Wayland)** mit 462 verifizierten offiziellen Arch-Paketen, vorinstalliertem **GirAncora v1.23.0** (MIT, Autostart + optischer Live-Sync) & **LuxoraView v1.33.0** (MIT), **Firefox** (MPL-2.0, Wayland/VA-API + Kosmio-Theme-Sync), 15s-HiDPI-Rollback & Reset, 1-Klick Audio-/Bluetooth-/Wayland-Portal-/WLAN-Heilern, NVIDIA-Wayland-Suspend-Härtung, Privacy-Netzwerk-Defaults, VA-API-Check & Schlaf-Schutz, bootbaren Btrfs-Snapshots & Safe-Graphics in `systemd-boot`, 250 eigenen System- & Studio-Werkzeugen, 453 Aktionen im GTK4/Libadwaita **Kosmio Control Center**, 82 Esperanto-Tier-Bootscreens & 656 echten Tier-Wallpapers, atomarem Btrfs A/B In-Place-Upgrade und 3-Runden-Audit-Gate (`0` Stubs, `114/114` Tests).
+**Kosmio OS** ist ein modernes Linux-Derivat auf Basis von **Arch Mainline** und der **COSMIC Desktop-Umgebung (Wayland)** mit 462 verifizierten offiziellen Arch-Paketen, vorinstalliertem **GirAncora v1.23.0** (MIT, Autostart + optischer Live-Sync) & **LuxoraView v1.33.0** (MIT), **Firefox** (MPL-2.0, Wayland/VA-API + Kosmio-Theme-Sync), 1-Tasten-Umsteiger-Spickzettel (`Super + F1`), 1-Klick Profil-Export/-Import (`.kosmio-profile.tar.zst`), 1-Wort-Terminal-Router (`kosmio`), Zsh-Defaults, 1:1 Windows-Office-Schriftmetrik, Qt5/Qt6- & Flatpak-Theme-Sync, Laptop-Touchpad-Defaults, 253 eigenen System- & Studio-Werkzeugen, 458 Aktionen im GTK4/Libadwaita **Kosmio Control Center**, 83 Esperanto-Tier-Bootscreens & 664 echten Tier-Wallpapers, atomarem Btrfs A/B In-Place-Upgrade und 3-Runden-Audit-Gate (`0` Stubs, `115/115` Tests).
 
 ---
 
 ## Highlights & Architektur
 
 - **Basis:** Arch Linux Mainline (`linux`), COSMIC Desktop (Wayland), PipeWire/WirePlumber, Btrfs mit Snapper-Zeitreise, LUKS2 + TPM2, UEFI Secure Boot (`sbctl`), AppArmor & `firewalld`
-- **Kosmio Control Center (`kosmio-control`):** Zentrale GTK4/Libadwaita-Steuerung mit Live-Suche, Favoriten (★), Verlauf & 453 verdrahteten Aktionen
+- **Kosmio Control Center (`kosmio-control`):** Zentrale GTK4/Libadwaita-Steuerung mit Live-Suche, Favoriten (★), Verlauf & 458 verdrahteten Aktionen
 - **Multi-OS-Welten (`kosmio-worlds`):** Android, macOS, Classic Mac OS, Windows (Wine/Proton/DXVK/VKD3D & BYO Legacy 3.11–Vista mit 3D/DX9/DX10 & GPU-/USB-Passthrough), iOS/iDroid & DOS/Retro
 - **Unified Software-Center (`kosmio-store`):** Arch/Pacman, Flathub, Snap, `.AppImage`, `.deb` & `.rpm` mit automatischem Pre-Install Btrfs-Snapshot & 1-Klick-Undo
-- **Permanent 3-Round Release Audit (`kosmio-audit`):** Prüft Syntax, LF-Zeilenenden, 0 Stubs/Mockups, 0 Dummy-Commands, Paket-Integrität, KCC-/ISO-Verdrahtung und alle **114 Regressionstests** ([docs/AUDIT_REPORT.md](docs/AUDIT_REPORT.md))
+- **Permanent 3-Round Release Audit (`kosmio-audit`):** Prüft Syntax, LF-Zeilenenden, 0 Stubs/Mockups, 0 Dummy-Commands, Paket-Integrität, KCC-/ISO-Verdrahtung und alle **115 Regressionstests** ([docs/AUDIT_REPORT.md](docs/AUDIT_REPORT.md))
 - **First-Install Nachlade-Assistent (`kosmio-first-run --gui`):** Lädt alle nicht mitverteilten EULA-Apps (`vivaldi`, `discord`, `steam-gaming`, `docker-desktop`) und optionalen Workstation-Suiten nach und konfiguriert sie automatisch fertig (Wayland/VA-API, `SKIP_HOST_UPDATE`, Proton/Lutris/Wine, GPG/`pass`, OBS/PipeWire/Zed/Code-OSS)
 - **Vorinstallierte MIT-Apps:** **GirAncora v1.23.0** (kreisförmiger Launcher, automatisch optisch an die Kosmio-Oberfläche & alle 11 Light/Dark-Themes angeglichen) und **LuxoraView v1.33.0** (Fotoviewer für Standard-, RAW-, PSD- & Affinity-Bilder)
 

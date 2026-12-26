@@ -5,12 +5,12 @@
 // ============================================================================
 
 // --- BEGIN KOSMIO DYNAMIC METADATA ---
-kosmio_version = "2026.82.0";
-kosmio_codename = "Mustelo";
-kosmio_codename_de = "Wiesel";
+kosmio_version = "2026.83.0";
+kosmio_codename = "Struto";
+kosmio_codename_de = "Strauß";
 accent_r = 1.00;
-accent_g = 0.70;
-accent_b = 0.00;
+accent_g = 0.25;
+accent_b = 0.51;
 accent2_r = 0.00;
 accent2_g = 0.90;
 accent2_b = 1.00;

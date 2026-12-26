@@ -450,11 +450,11 @@ class TestKosmioOS(unittest.TestCase):
     def test_17_retrospective_releases_and_changelog_delivery(self) -> None:
         rel_data = json.loads((REPO_ROOT / "releases" / "releases.json").read_text(encoding="utf-8"))
         versions = [r["version"] for r in rel_data["releases"]]
-        self.assertEqual(versions, ["2026.1.0", "2026.1.1", "2026.2.0", "2026.3.0", "2026.4.0", "2026.5.0", "2026.5.1", "2026.6.0", "2026.6.1", "2026.7.0", "2026.7.1", "2026.7.2", "2026.7.3", "2026.8.0", "2026.9.0", "2026.10.0", "2026.11.0", "2026.11.1", "2026.12.0", "2026.12.1", "2026.13.0", "2026.14.0", "2026.14.1", "2026.14.2", "2026.14.3", "2026.14.4", "2026.14.5", "2026.14.6", "2026.15.0", "2026.15.1", "2026.16.0", "2026.17.0", "2026.17.1", "2026.17.2", "2026.17.3", "2026.17.4", "2026.18.0", "2026.18.1", "2026.19.0", "2026.20.0", "2026.21.0", "2026.22.0", "2026.23.0", "2026.24.0", "2026.25.0", "2026.25.1", "2026.26.0", "2026.27.0", "2026.28.0", "2026.28.1", "2026.28.2", "2026.28.3", "2026.28.4", "2026.29.0", "2026.30.0", "2026.31.0", "2026.32.0", "2026.33.0", "2026.34.0", "2026.35.0", "2026.36.0", "2026.37.0", "2026.38.0", "2026.38.1", "2026.38.2", "2026.38.3", "2026.38.4", "2026.39.0", "2026.40.0", "2026.41.0", "2026.41.1", "2026.42.0", "2026.43.0", "2026.44.0", "2026.45.0", "2026.46.0", "2026.47.0", "2026.48.0", "2026.49.0", "2026.50.0", "2026.51.0", "2026.52.0", "2026.53.0", "2026.54.0", "2026.55.0", "2026.56.0", "2026.57.0", "2026.58.0", "2026.59.0", "2026.60.0", "2026.61.0", "2026.62.0", "2026.63.0", "2026.64.0", "2026.65.0", "2026.66.0", "2026.67.0", "2026.68.0", "2026.69.0", "2026.70.0", "2026.71.0", "2026.72.0", "2026.73.0", "2026.74.0", "2026.75.0", "2026.76.0", "2026.77.0", "2026.77.1", "2026.78.0", "2026.78.1", "2026.78.2", "2026.78.3", "2026.78.4", "2026.79.0", "2026.79.1", "2026.79.2", "2026.79.3", "2026.79.4", "2026.80.0", "2026.81.0", "2026.82.0"])
+        self.assertEqual(versions, ["2026.1.0", "2026.1.1", "2026.2.0", "2026.3.0", "2026.4.0", "2026.5.0", "2026.5.1", "2026.6.0", "2026.6.1", "2026.7.0", "2026.7.1", "2026.7.2", "2026.7.3", "2026.8.0", "2026.9.0", "2026.10.0", "2026.11.0", "2026.11.1", "2026.12.0", "2026.12.1", "2026.13.0", "2026.14.0", "2026.14.1", "2026.14.2", "2026.14.3", "2026.14.4", "2026.14.5", "2026.14.6", "2026.15.0", "2026.15.1", "2026.16.0", "2026.17.0", "2026.17.1", "2026.17.2", "2026.17.3", "2026.17.4", "2026.18.0", "2026.18.1", "2026.19.0", "2026.20.0", "2026.21.0", "2026.22.0", "2026.23.0", "2026.24.0", "2026.25.0", "2026.25.1", "2026.26.0", "2026.27.0", "2026.28.0", "2026.28.1", "2026.28.2", "2026.28.3", "2026.28.4", "2026.29.0", "2026.30.0", "2026.31.0", "2026.32.0", "2026.33.0", "2026.34.0", "2026.35.0", "2026.36.0", "2026.37.0", "2026.38.0", "2026.38.1", "2026.38.2", "2026.38.3", "2026.38.4", "2026.39.0", "2026.40.0", "2026.41.0", "2026.41.1", "2026.42.0", "2026.43.0", "2026.44.0", "2026.45.0", "2026.46.0", "2026.47.0", "2026.48.0", "2026.49.0", "2026.50.0", "2026.51.0", "2026.52.0", "2026.53.0", "2026.54.0", "2026.55.0", "2026.56.0", "2026.57.0", "2026.58.0", "2026.59.0", "2026.60.0", "2026.61.0", "2026.62.0", "2026.63.0", "2026.64.0", "2026.65.0", "2026.66.0", "2026.67.0", "2026.68.0", "2026.69.0", "2026.70.0", "2026.71.0", "2026.72.0", "2026.73.0", "2026.74.0", "2026.75.0", "2026.76.0", "2026.77.0", "2026.77.1", "2026.78.0", "2026.78.1", "2026.78.2", "2026.78.3", "2026.78.4", "2026.79.0", "2026.79.1", "2026.79.2", "2026.79.3", "2026.79.4", "2026.80.0", "2026.81.0", "2026.82.0", "2026.83.0"])
         codenames = [r["codename"] for r in rel_data["releases"]]
-        self.assertEqual(codenames, ["Lupo", "Lupo", "Aglo", "Vulpo", "Pantero", "Urso", "Urso", "Delfeno", "Delfeno", "Strigo", "Strigo", "Strigo", "Strigo", "Linko", "Falko", "Leono", "Tigro", "Tigro", "Cervo", "Cervo", "Jaguaro", "Orko", "Orko", "Orko", "Orko", "Orko", "Orko", "Orko", "Kondoro", "Kondoro", "Pumo", "Kastoro", "Kastoro", "Kastoro", "Kastoro", "Kastoro", "Lutro", "Lutro", "Kolibro", "Fenikso", "Papilio", "Drako", "Pegazo", "Cigno", "Korvo", "Korvo", "Gepardo", "Kameleono", "Albatroso", "Albatroso", "Albatroso", "Albatroso", "Albatroso", "Oktopo", "Flamingo", "Pingveno", "Narvalo", "Hirundo", "Testudo", "Pavo", "Gazelo", "Bizono", "Salamandro", "Salamandro", "Salamandro", "Salamandro", "Salamandro", "Tukano", "Pando", "Koalo", "Koalo", "Baleno", "Elefanto", "Kanguruo", "Zebro", "Pelikano", "Leopardo", "Alko", "Krokodilo", "Rinoceronto", "Hipopotamo", "Foko", "Meduzo", "Skorpio", "Manto", "Oceloto", "Kamelo", "Lamo", "Hieno", "Kormorano", "Iguano", "Vombato", "Kapibaro", "Tapiro", "Lemuro", "Surikato", "Antilopo", "Ardeo", "Reno", "Melo", "Marteso", "Ibekso", "Belugo", "Kivio", "Marmoto", "Pufino", "Cikonio", "Cikonio", "Kojoto", "Kojoto", "Kojoto", "Kojoto", "Kojoto", "Erinaco", "Erinaco", "Erinaco", "Erinaco", "Erinaco", "Sciuro", "Fureto", "Mustelo"])
-        self.assertEqual(rel_data["current_version"], "2026.82.0")
-        self.assertEqual(rel_data["current_codename"], "Mustelo")
+        self.assertEqual(codenames, ["Lupo", "Lupo", "Aglo", "Vulpo", "Pantero", "Urso", "Urso", "Delfeno", "Delfeno", "Strigo", "Strigo", "Strigo", "Strigo", "Linko", "Falko", "Leono", "Tigro", "Tigro", "Cervo", "Cervo", "Jaguaro", "Orko", "Orko", "Orko", "Orko", "Orko", "Orko", "Orko", "Kondoro", "Kondoro", "Pumo", "Kastoro", "Kastoro", "Kastoro", "Kastoro", "Kastoro", "Lutro", "Lutro", "Kolibro", "Fenikso", "Papilio", "Drako", "Pegazo", "Cigno", "Korvo", "Korvo", "Gepardo", "Kameleono", "Albatroso", "Albatroso", "Albatroso", "Albatroso", "Albatroso", "Oktopo", "Flamingo", "Pingveno", "Narvalo", "Hirundo", "Testudo", "Pavo", "Gazelo", "Bizono", "Salamandro", "Salamandro", "Salamandro", "Salamandro", "Salamandro", "Tukano", "Pando", "Koalo", "Koalo", "Baleno", "Elefanto", "Kanguruo", "Zebro", "Pelikano", "Leopardo", "Alko", "Krokodilo", "Rinoceronto", "Hipopotamo", "Foko", "Meduzo", "Skorpio", "Manto", "Oceloto", "Kamelo", "Lamo", "Hieno", "Kormorano", "Iguano", "Vombato", "Kapibaro", "Tapiro", "Lemuro", "Surikato", "Antilopo", "Ardeo", "Reno", "Melo", "Marteso", "Ibekso", "Belugo", "Kivio", "Marmoto", "Pufino", "Cikonio", "Cikonio", "Kojoto", "Kojoto", "Kojoto", "Kojoto", "Kojoto", "Erinaco", "Erinaco", "Erinaco", "Erinaco", "Erinaco", "Sciuro", "Fureto", "Mustelo", "Struto"])
+        self.assertEqual(rel_data["current_version"], "2026.83.0")
+        self.assertEqual(rel_data["current_codename"], "Struto")
 
         for cl_path in (
             REPO_ROOT / "CHANGELOG.md",
@@ -463,7 +463,7 @@ class TestKosmioOS(unittest.TestCase):
         ):
             self.assertTrue(cl_path.exists(), f"Changelog fehlt: {cl_path}")
             txt = cl_path.read_text(encoding="utf-8")
-            for ver in ("2026.1.0", "2026.45.0", "2026.81.0", "2026.82.0", "Mustelo"):
+            for ver in ("2026.1.0", "2026.45.0", "2026.82.0", "2026.83.0", "Struto"):
                 self.assertIn(ver, txt)
 
         about_html = (REPO_ROOT / "docs" / "about-preview.html").read_text(encoding="utf-8")
@@ -706,7 +706,7 @@ class TestKosmioOS(unittest.TestCase):
             htxt = prev.read_text(encoding="utf-8")
             self.assertIn("Kosmio Control Center", htxt)
             self.assertIn("Copyright &copy; 2026 Thomas Müller (itm)", htxt)
-            self.assertIn("mustelo.png", htxt)
+            self.assertIn("struto.png", htxt)
 
         # Prüfen, dass alle Build- & kosmetischen Warning-Quellen bereinigt sind
         self.assertEqual((REPO_ROOT / "archiso" / "airootfs" / "etc" / "vconsole.conf").read_text(encoding="utf-8").strip().splitlines()[-1], "FONT=eurlatgr")
@@ -5761,6 +5761,100 @@ class TestKosmioOS(unittest.TestCase):
         self.assertIn("wifi.scan-rand-mac-address=yes", priv_nm)
         sleep_def = (REPO_ROOT / "archiso" / "airootfs" / "etc" / "systemd" / "sleep.conf.d" / "60-kosmio-sleep-guard.conf").read_text(encoding="utf-8")
         self.assertIn("AllowSuspendThenHibernate=yes", sleep_def)
+
+    def test_115_milestone_m4_struto_desktop_polish_cheatsheet_profile_cli_qt_flatpak(self) -> None:
+        import xml.etree.ElementTree as ET
+
+        # 1. Struto Emblem & 8 echte Strauß-Wallpapers
+        st_png = REPO_ROOT / "bootscreen" / "assets" / "animals" / "struto.png"
+        self.assertTrue(st_png.exists() and st_png.read_bytes().startswith(b"\x89PNG\r\n\x1a\n"))
+        for tone in ("color", "greyscale"):
+            for res_tag in ("1920x1080", "3840x2160", "3440x1440", "5120x2160"):
+                wp = REPO_ROOT / "wallpapers" / "codenames" / "struto" / tone / f"kosmio-codename-struto-{tone}-{res_tag}.jpg"
+                self.assertTrue(wp.exists(), f"Fehlendes Struto-Wallpaper: {wp}")
+                self.assertGreater(wp.stat().st_size, 10_000)
+
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+
+            # 2. #14 1-Tasten-Spickzettel (Super+F1) CLI, Suche, HTML-Export & COSMIC Hotkey
+            cs_py = REPO_ROOT / "tools" / "kosmio-desktop" / "kosmio_cheatsheet.py"
+            r_cs = subprocess.run([sys.executable, "-W", "error", str(cs_py), "search", "--query", "Explorer", "--json"], check=True, capture_output=True, text=True)
+            cs_d = json.loads(r_cs.stdout)
+            self.assertGreaterEqual(cs_d["entries_count"], 1)
+            html_out = root / "cheatsheet.html"
+            subprocess.run([sys.executable, "-W", "error", str(cs_py), "--export-html", str(html_out)], check=True, capture_output=True, text=True)
+            self.assertIn("Super + F1", html_out.read_text(encoding="utf-8"))
+            skel_keys = (REPO_ROOT / "archiso" / "airootfs" / "etc" / "skel" / ".config" / "cosmic" / "com.system76.CosmicSettings.Shortcuts" / "v1" / "custom").read_text(encoding="utf-8")
+            self.assertIn("kosmio-cheatsheet", skel_keys)
+
+            # 3. #25 1-Klick Profil-Export & -Import (.kosmio-profile.tar.zst inkl. SHA-256 & Auto-Backup)
+            src_home = root / "home_src"
+            dst_home = root / "home_dst"
+            (src_home / ".config" / "GirAncora").mkdir(parents=True)
+            (src_home / ".config" / "GirAncora" / "GirAncora.xml").write_text("<GirAncora><Settings><Design>Glow</Design></Settings></GirAncora>\n", encoding="utf-8")
+            (src_home / ".config" / "kosmio").mkdir(parents=True)
+            (src_home / ".config" / "kosmio" / "active-theme.json").write_text('{"theme_id":"macos-x","mode":"dark"}\n', encoding="utf-8")
+            (dst_home / ".config" / "GirAncora").mkdir(parents=True)
+            (dst_home / ".config" / "GirAncora" / "GirAncora.xml").write_text("<GirAncora><Settings><Design>Old</Design></Settings></GirAncora>\n", encoding="utf-8")
+
+            ps_py = REPO_ROOT / "tools" / "kosmio-backup" / "kosmio_profile_sync.py"
+            arc_p = root / "backup.kosmio-profile.tar.zst"
+            r_ex = subprocess.run([sys.executable, "-W", "error", str(ps_py), "export", "--home", str(src_home), "--output", str(arc_p), "--json"], check=True, capture_output=True, text=True)
+            ex_d = json.loads(r_ex.stdout)
+            self.assertEqual(ex_d["files_count"], 2)
+            self.assertTrue(arc_p.exists())
+            r_in = subprocess.run([sys.executable, "-W", "error", str(ps_py), "inspect", "--archive", str(arc_p), "--json"], check=True, capture_output=True, text=True)
+            self.assertTrue(json.loads(r_in.stdout)["integrity_ok"])
+            r_im = subprocess.run([sys.executable, "-W", "error", str(ps_py), "import", "--archive", str(arc_p), "--home", str(dst_home), "--json"], check=True, capture_output=True, text=True)
+            im_d = json.loads(r_im.stdout)
+            self.assertEqual(im_d["restored_count"], 2)
+            self.assertEqual(im_d["backed_up_count"], 1)
+            self.assertIn("<Design>Glow</Design>", (dst_home / ".config" / "GirAncora" / "GirAncora.xml").read_text(encoding="utf-8"))
+
+            # 4. #28 1-Wort-Terminal-Router (kosmio)
+            cli_py = REPO_ROOT / "tools" / "kosmio-system" / "kosmio_cli.py"
+            r_ls = subprocess.run([sys.executable, "-W", "error", str(cli_py), "--repo-root", str(REPO_ROOT), "list", "--json"], check=True, capture_output=True, text=True)
+            self.assertGreaterEqual(json.loads(r_ls.stdout)["tools_count"], 240)
+            r_dp = subprocess.run([sys.executable, "-W", "error", str(cli_py), "--repo-root", str(REPO_ROOT), "--dry-run", "--json", "heal", "--no-test-tone"], check=True, capture_output=True, text=True)
+            dp_cmd = " ".join(json.loads(r_dp.stdout)["resolved_cmd"])
+            self.assertIn("kosmio_mixer.py", dp_cmd)
+            self.assertIn("heal", dp_cmd)
+            r_zc = subprocess.run([sys.executable, "-W", "error", str(cli_py), "--repo-root", str(REPO_ROOT), "completion", "zsh"], check=True, capture_output=True, text=True)
+            self.assertIn("#compdef kosmio", r_zc.stdout)
+
+            # 5. #46 & #49 Qt5/Qt6 & Flatpak Theme-Sync in kosmio-theme
+            th_py = REPO_ROOT / "tools" / "kosmio-theme" / "kosmio_theme.py"
+            qt_home = root / "qt_home"
+            r_qt = subprocess.run([sys.executable, "-W", "error", str(th_py), "--repo-root", str(REPO_ROOT), "sync-qt", "--theme", "macos-x", "--mode", "dark", "--home", str(qt_home), "--json"], check=True, capture_output=True, text=True)
+            self.assertTrue(Path(json.loads(r_qt.stdout)["qt6ct_conf"]).exists())
+            self.assertIn("QT_QPA_PLATFORMTHEME=qt6ct", (qt_home / ".config" / "environment.d" / "72-kosmio-qt-theme.conf").read_text(encoding="utf-8"))
+            r_fp = subprocess.run([sys.executable, "-W", "error", str(th_py), "--repo-root", str(REPO_ROOT), "sync-flatpak", "--theme", "macos-x", "--mode", "dark", "--home", str(qt_home), "--json"], check=True, capture_output=True, text=True)
+            ov_txt = Path(json.loads(r_fp.stdout)["override_file"]).read_text(encoding="utf-8")
+            self.assertIn("sockets=wayland", ov_txt)
+            self.assertIn("GTK_THEME=adw-gtk3-dark", ov_txt)
+            self.assertIn("XCURSOR_THEME=Cosmic", ov_txt)
+
+        # 6. #41 .zshrc, #42 MS-Metrics Fontconfig, #45 XDG-User-Dirs, #54 Touchpad-Defaults & ISO-Verdrahtung
+        zshrc = (REPO_ROOT / "archiso" / "airootfs" / "etc" / "skel" / ".zshrc").read_text(encoding="utf-8")
+        self.assertIn("vcs_info", zshrc)
+        self.assertIn("history-incremental-search-backward", zshrc)
+        self.assertIn("_kosmio_complete", zshrc)
+        fc_path = REPO_ROOT / "archiso" / "airootfs" / "etc" / "fonts" / "conf.d" / "65-kosmio-ms-metrics.conf"
+        fc_txt = fc_path.read_text(encoding="utf-8")
+        ET.fromstring(fc_txt)
+        for fam in ("Calibri", "Carlito", "Cambria", "Caladea", "Liberation Sans"):
+            self.assertIn(fam, fc_txt)
+        self.assertIn("enabled=True", (REPO_ROOT / "archiso" / "airootfs" / "etc" / "xdg" / "user-dirs.conf").read_text(encoding="utf-8"))
+        self.assertIn("xdg-user-dirs-update", (REPO_ROOT / "tools" / "kosmio-containers" / "kosmio-firstlogin-init.sh").read_text(encoding="utf-8"))
+        tp_txt = (REPO_ROOT / "archiso" / "airootfs" / "etc" / "skel" / ".config" / "cosmic" / "com.system76.CosmicComp" / "v1" / "input_touchpad").read_text(encoding="utf-8")
+        self.assertIn("disable_while_typing: Some(true)", tp_txt)
+        self.assertIn("enabled: true", tp_txt)
+        build_sh = (REPO_ROOT / "docker" / "build-iso.sh").read_text(encoding="utf-8")
+        prof_sh = (REPO_ROOT / "archiso" / "profiledef.sh").read_text(encoding="utf-8")
+        for bname in ("kosmio", "kosmio-cheatsheet", "kosmio-profile-sync"):
+            self.assertIn(f"/usr/local/bin/{bname}", build_sh)
+            self.assertIn(f"/usr/local/bin/{bname}", prof_sh)
 
 
 if __name__ == "__main__":

@@ -259,20 +259,20 @@ Dieses Dokument hält alle großen Architektur-Ideen fest, die bewusst für kün
   - ✅ **#55:** Hardware-Video-Beschleunigungs-Check (`kosmio-hwdoc check-vaapi` für Intel/AMD/NVIDIA H.264/HEVC/VP9/AV1).
   - ✅ **#27 *(Vielleicht)*:** Laptop- & Desktop-Schlaf-Schutz in `kosmio-power` (`sleep-guard` mit `suspend-then-hibernate` gegen `s2idle`-Entladung + `/proc/acpi/wakeup` USB-/PCIe-Fehl-Aufwach-Filter + `wakeup-status`).
 
+- **2026.83.0 („Struto“ / Strauß — Generation 3 Milestone 4: Desktop-Politur, Themes, Umsteiger-UX & Profil-Backup):**
+  - ✅ **#14:** 1-Tasten-Spickzettel für Windows-/macOS-Umsteiger (`Super + F1`, `kosmio-cheatsheet --gui`, `kosmio-hotkeys` & KCC).
+  - ✅ **#25:** 1-Klick Kosmio-Profil-Export & -Import (`kosmio-profile-sync`, `.kosmio-profile.tar.zst` inkl. SHA-256-Manifest & Auto-Backup für GirAncora, Theme, COSMIC, PipeWire, OBS & Bundles).
+  - ✅ **#28:** Einheitlicher 1-Wort-Terminal-Router (`/usr/local/bin/kosmio` für alle 253 Tools inkl. Kurz-Aliase `kcc`/`heal`/`wifi`/`portal`/`profile` & Zsh-Completion).
+  - ✅ **#41:** Saubere `/etc/skel/.zshrc` ab Werk (Kosmio-Prompt mit `vcs_info` Git-Branch, 20k History, `Strg+R` & Live-`kosmio`-Completion).
+  - ✅ **#42:** 1:1 Windows-Office-Layouttreue (`/etc/fonts/conf.d/65-kosmio-ms-metrics.conf`: Calibri→Carlito, Cambria→Caladea, Arial/Times/Courier→Liberation).
+  - ✅ **#45:** Konsistente deutsche Standardordner ab erstem Login (`/etc/xdg/user-dirs.conf` + `xdg-user-dirs-update` in `kosmio-firstlogin-init.sh`).
+  - ✅ **#46:** Qt5/Qt6 Dark/Light- & Akzent-Sync in `kosmio-theme` (`sync-qt` für `qt5ct`/`qt6ct` & `72-kosmio-qt-theme.conf`).
+  - ✅ **#49:** Flatpak-Theme-, Cursor- & Wayland-Sync in `kosmio-theme` (`sync-flatpak` → `overrides/global` & `flatpak override --user`).
+  - ✅ **#54:** Laptop-Touchpad-Defaults ab Werk (`/etc/skel/.config/cosmic/com.system76.CosmicComp/v1/input_touchpad`: Tap-to-Click, Clickfinger, Two-Finger Natural Scroll & `disable_while_typing`).
+
 ---
 
-## Geplante thematische Milestones (Generation 3 — verbleibende 2 Milestones: M4–M5)
-
-### Milestone 4 — `2026.83.0` („Struto“ / Strauß): *Desktop-Politur, Themes, Umsteiger-UX & Profil-Backup* (9 Punkte)
-- **#14:** 1-Tasten-Spickzettel für Windows-/macOS-Umsteiger (`Super + F1`, GTK4 & KCC).
-- **#25:** 1-Klick Kosmio-Profil-Export & -Import (`.kosmio-profile.tar.zst` für GirAncora, Theme, COSMIC, PipeWire, OBS & Bundles).
-- **#28:** Einheitlicher 1-Wort-Terminal-Router (`/usr/local/bin/kosmio` für alle 250 Tools).
-- **#41:** Saubere `/etc/skel/.zshrc` ab Werk (Kosmio-Prompt mit Git-Branch, History, `Strg+R`, `kosmio`-Completion).
-- **#42:** 1:1 Windows-Office-Layouttreue (`65-kosmio-ms-metrics.conf`: Calibri→Carlito, Cambria→Caladea, Arial/Times/Courier→Liberation).
-- **#45:** Konsistente deutsche Standardordner ab erstem Login (`xdg-user-dirs-update`).
-- **#46:** Qt5/Qt6 Dark/Light- & Akzent-Sync in `kosmio-theme` (`qt6ct`/`qt5ct`).
-- **#49:** Flatpak-Theme-, Cursor- & Wayland-Sync (`flatpak override --user`).
-- **#54:** Laptop-Touchpad-Defaults ab Werk (`Tap-to-Click` & Handballenschutz in `/etc/skel`).
+## Geplante thematische Milestones (Generation 3 — letzter verbleibender Milestone: M5)
 
 ### Milestone 5 — `2026.84.0` („Kukolo“ / Kuckuck): *Updates, GitHub-Ökosystem, CI & Community-Release* (5 Ja + 2 Vielleicht)
 - **#4:** Automatischer GitHub-Release-Updater für **GirAncora & LuxoraView** (`kosmio-store update-partner-apps` + KCC + `kosmio-upgrade`).

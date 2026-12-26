@@ -15,6 +15,11 @@ if [[ -f "${STAMP}" ]]; then
 fi
 mkdir -p "${HOME}/.config/kosmio"
 
+# 0. Konsistente deutsche XDG-Standardordner (Dokumente, Downloads, Bilder, Musik, Videos) sofort anlegen
+if command -v xdg-user-dirs-update >/dev/null 2>&1; then
+    LC_ALL="${LANG:-de_DE.UTF-8}" xdg-user-dirs-update --force >/dev/null 2>&1 || xdg-user-dirs-update >/dev/null 2>&1 || true
+fi
+
 # 1. Standard-Browser (Vivaldi falls vorhanden, sonst Firefox in Slim), MailCraft & LuxoraView
 DEFAULT_BROWSER=""
 if [[ -f /usr/share/applications/vivaldi-stable.desktop ]]; then

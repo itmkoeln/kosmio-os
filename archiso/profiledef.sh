@@ -303,4 +303,7 @@ file_permissions=(
     ["/usr/local/bin/kosmio-flightdeck"]="0:0:755"
     ["/usr/local/bin/kosmio-montage"]="0:0:755"
     ["/usr/local/bin/kosmio-fontpair"]="0:0:755"
+    ["/usr/local/bin/kosmio"]="0:0:755"
+    ["/usr/local/bin/kosmio-cheatsheet"]="0:0:755"
+    ["/usr/local/bin/kosmio-profile-sync"]="0:0:755"
 )

@@ -2,8 +2,8 @@
   "schema_version": 1,
   "project": "Kosmio OS",
   "copyright": "Copyright © 2026 Thomas Müller (itm)",
-  "current_version": "2026.82.0",
-  "current_codename": "Mustelo",
+  "current_version": "2026.83.0",
+  "current_codename": "Struto",
   "releases": [
     {
       "version": "2026.1.0",
@@ -2263,6 +2263,24 @@
       "decision_rationale": "Explizit als neues Milestone-Release angefordert.",
       "highlights": [
         "Generation 3 Milestone 3 (Mustelo / Wiesel): Hardware, Wayland, Audio, Funk & Treiber-Heiler (#24 15s HiDPI-Bestätigung & Notfall-Reset, #26 1-Klick Audio-/Bluetooth-Blechdosen-Heiler, #32 Wayland ScreenShare- & Portal-Heiler, #33 NVIDIA-Wayland-Suspend/Resume-Härtung ab Werk, #34 Bluetooth-Gamepad- & Kopfhörer-Turbo, #36 Datenschutz-Netzwerk-Defaults, #51 1-Klick WLAN-/BT-Standby-Heiler, #55 VA-API Hardware-Video-Check, #27 Laptop-/Desktop-Schlaf-Schutz mit suspend-then-hibernate & ACPI-Wakeup-Filter + Mustelo Bootscreen & 8 echte Wiesel-Wallpapers)"
+      ]
+    },
+    {
+      "version": "2026.83.0",
+      "year": 2026,
+      "milestone": 83,
+      "fix_shipping": 0,
+      "codename": "Struto",
+      "codename_german": "Strauß",
+      "release_type": "milestone",
+      "released_at": "2026-12-26T23:14:44+01:00",
+      "requires_previous_milestone": "2026.82.0",
+      "bootscreen_asset": "struto.png",
+      "accent_primary": "#FF4081",
+      "accent_secondary": "#00E5FF",
+      "decision_rationale": "Explizit als neues Milestone-Release angefordert.",
+      "highlights": [
+        "Generation 3 Milestone 4 (Struto / Strauß): Desktop-Politur, Themes, Umsteiger-UX & Profil-Backup (#14 1-Tasten-Umsteiger-Spickzettel Super+F1, #25 1-Klick Profil-Export/-Import .kosmio-profile.tar.zst inkl. SHA-256 & Backup, #28 Einheitlicher 1-Wort-Terminal-Router /usr/local/bin/kosmio, #41 /etc/skel/.zshrc mit Git-Prompt & Completion, #42 1:1 Windows-Office-Schriftmetrik Calibri/Cambria/Liberation, #45 konsistente deutsche XDG-Standardordner, #46 Qt5/Qt6 Theme-Sync in kosmio-theme, #49 Flatpak Theme-/Cursor-/Wayland-Sync, #54 Laptop-Touchpad-Defaults Tap-to-Click & Handballenschutz + Struto Bootscreen & 8 echte Strauß-Wallpapers)"
       ]
     }
   ]

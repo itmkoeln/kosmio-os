@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Kosmio Profil-Backup & Umzug
+Comment=1-Klick Export & Import für GirAncora, Themes, COSMIC, PipeWire, OBS & Bundles (.kosmio-profile.tar.zst)
+Exec=/usr/local/bin/kosmio-profile-sync --gui
+Icon=document-save
+Terminal=false
+Categories=System;Utility;Archiving;
+Keywords=profile;backup;export;import;sync;migration;kosmio;

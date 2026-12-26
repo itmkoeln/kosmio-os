@@ -1,5 +1,9 @@
 {
     (
+        modifiers: [Super],
+        key: "F1",
+    ): Spawn("/usr/local/bin/kosmio-cheatsheet --gui"),
+    (
         modifiers: [Super, Shift],
         key: "O",
     ): Spawn("/usr/local/bin/kosmio-ocr-pdf screenshot-ocr --lang deu+eng"),
