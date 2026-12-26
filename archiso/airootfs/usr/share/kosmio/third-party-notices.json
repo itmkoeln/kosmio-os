@@ -4,10 +4,10 @@
   "copyright": "Copyright © 2026 Thomas Müller (itm)",
   "os_version": "2026.79.1",
   "os_codename": "Erinaco",
-  "generated_at": "2026-12-26T17:51:51+01:00",
+  "generated_at": "2026-12-26T18:10:33+01:00",
   "source_mode": "iso-manifest+snapshot",
-  "total_entries": 562,
-  "featured_count": 102,
+  "total_entries": 565,
+  "featured_count": 105,
   "flatpak_count": 0,
   "entries": [
     {
@@ -1028,6 +1028,36 @@
       "description": "Btrfs, SUSE Snapper, GNU Parted, and cryptsetup/LUKS contributors.",
       "category": "System & Upgrade",
       "notice": "Btrfs, SUSE Snapper, GNU Parted, and cryptsetup/LUKS contributors.",
+      "featured": true
+    },
+    {
+      "name": "Kosmio OS Eigenentwicklungen (250 Tools, Control Center, Guided Installer, Themes & Build-System)",
+      "version": "2026.79.1",
+      "license": "MIT",
+      "url": "https://github.com/itmkoeln/kosmio-os",
+      "description": "Copyright © 2026 Thomas Müller (itm). Original Kosmio OS source code, scripts, installer, PKGBUILDs, and docs licensed under the MIT License.",
+      "category": "Kosmio OS (Eigenentwicklung)",
+      "notice": "Copyright © 2026 Thomas Müller (itm). Original Kosmio OS source code, scripts, installer, PKGBUILDs, and docs licensed under the MIT License.",
+      "featured": true
+    },
+    {
+      "name": "Native-Engine CLI-Suite (scx-scheds, ArgyllCMS, MAME chdman, CAVA, libcec, wl-mirror, swayidle, brightnessctl, SoX, xdelta3, alsa-utils, cdrdao, gptfdisk, psmisc)",
+      "version": "2026.79.1",
+      "license": "GPL-2.0-only / GPL-2.0-or-later / GPL-3.0-or-later / AGPL-3.0-only (ArgyllCMS) / Apache-2.0 / MIT",
+      "url": "https://archlinux.org/packages/",
+      "description": "sched_ext (scx-scheds), ArgyllCMS (AGPL-3.0), MAME tools (chdman), CAVA, libcec, wl-mirror, swayidle, brightnessctl, SoX, xdelta3, ALSA utils, cdrdao, GPT fdisk, and psmisc contributors.",
+      "category": "System, Audio, Display & Retro",
+      "notice": "sched_ext (scx-scheds), ArgyllCMS (AGPL-3.0), MAME tools (chdman), CAVA, libcec, wl-mirror, swayidle, brightnessctl, SoX, xdelta3, ALSA utils, cdrdao, GPT fdisk, and psmisc contributors.",
+      "featured": true
+    },
+    {
+      "name": "Wikimedia Commons Naturfotografie (Codename-Tier-Wallpapers)",
+      "version": "2026.79.1",
+      "license": "CC0-1.0 / Public Domain / CC-BY / CC-BY-SA",
+      "url": "https://commons.wikimedia.org/",
+      "description": "Wildlife photographs used as codename wallpaper sources under wallpapers/codenames/ retain their respective Wikimedia Commons CC0, Public Domain, CC-BY, or CC-BY-SA licenses and attribution requirements.",
+      "category": "Medien & Wallpapers",
+      "notice": "Wildlife photographs used as codename wallpaper sources under wallpapers/codenames/ retain their respective Wikimedia Commons CC0, Public Domain, CC-BY, or CC-BY-SA licenses and attribution requirements.",
       "featured": true
     },
     {
@@ -5631,5 +5661,5 @@
       "featured": false
     }
   ],
-  "sha256": "3c70d34fe46f1d8c3a6e5bcc8e164db5789f74988db3a813b7c7e736eb38487c"
+  "sha256": "5f3bc62eeb21601951b6a5cd10bea51ee9b6026ec713ecefcf3809328d94d9b8"
 }

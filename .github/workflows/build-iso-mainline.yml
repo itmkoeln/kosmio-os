@@ -49,12 +49,21 @@ jobs:
 
       - name: Permanenten 3-Runden-Audit-Gate ausführen (0 Errors, 0 Warnings, 0 Stubs)
         run: |
+          set +e
           python3 tools/kosmio-audit/kosmio_audit.py \
             --repo-root "$PWD" \
             --passes 1,2,3 \
             --strict-warnings \
             --report-md docs/AUDIT_REPORT.md \
             --report-json docs/audit-report.json
+          RC=$?
+          if [[ -f docs/AUDIT_REPORT.md ]]; then
+            cat docs/AUDIT_REPORT.md >> "$GITHUB_STEP_SUMMARY"
+            grep -E '^\- \*\*(ERROR|WARNING)' docs/AUDIT_REPORT.md | while IFS= read -r ln; do
+              echo "::error::${ln}"
+            done || true
+          fi
+          exit $RC
 
       - name: Audit-Bericht als Artifact sichern
         if: always()

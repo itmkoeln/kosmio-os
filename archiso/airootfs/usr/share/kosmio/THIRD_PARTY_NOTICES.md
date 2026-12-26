@@ -1,10 +1,10 @@
 # Kosmio OS 2026.79.1 (Erinaco) — Third-Party Notices
 
 - **Copyright:** `Copyright © 2026 Thomas Müller (itm)`
-- **Aktualisiert am:** `2026-12-26T17:51:51+01:00`
+- **Aktualisiert am:** `2026-12-26T18:10:33+01:00`
 - **Quelle:** `iso-manifest+snapshot`
-- **Einträge gesamt:** `562` (davon `102` Kernkomponenten, `0` Flatpak-Apps)
-- **Integritäts-SHA256:** `3c70d34fe46f1d8c…`
+- **Einträge gesamt:** `565` (davon `105` Kernkomponenten, `0` Flatpak-Apps)
+- **Integritäts-SHA256:** `5f3bc62eeb216019…`
 
 ## Kernkomponenten, Treiber, Virtualisierung, Container & Subsysteme
 
@@ -112,6 +112,9 @@
 | GNOME Boxes (1-Klick-VM-Labor für KVM/Libvirt) | Virtualisierung | LGPL-2.0-or-later | https://apps.gnome.org/Boxes/ |
 | Kosmio Windows 9x / 2000 / XP Mode 3D Companion (SoftGPU & Mesa3D/WineD3D On-Demand) | Subsysteme & Retro-Gaming | MIT / LGPL-2.1-or-later | https://github.com/JHRobotics/softgpu |
 | Btrfs-Progs, Snapper, Parted & Cryptsetup (Atomic A/B Upgrade) | System & Upgrade | GPL-2.0-only / GPL-3.0-or-later | https://btrfs.readthedocs.io/ |
+| Kosmio OS Eigenentwicklungen (250 Tools, Control Center, Guided Installer, Themes & Build-System) | Kosmio OS (Eigenentwicklung) | MIT | https://github.com/itmkoeln/kosmio-os |
+| Native-Engine CLI-Suite (scx-scheds, ArgyllCMS, MAME chdman, CAVA, libcec, wl-mirror, swayidle, brightnessctl, SoX, xdelta3, alsa-utils, cdrdao, gptfdisk, psmisc) | System, Audio, Display & Retro | GPL-2.0-only / GPL-2.0-or-later / GPL-3.0-or-later / AGPL-3.0-only (ArgyllCMS) / Apache-2.0 / MIT | https://archlinux.org/packages/ |
+| Wikimedia Commons Naturfotografie (Codename-Tier-Wallpapers) | Medien & Wallpapers | CC0-1.0 / Public Domain / CC-BY / CC-BY-SA | https://commons.wikimedia.org/ |
 
 ## Paket- & App-Inventory
 

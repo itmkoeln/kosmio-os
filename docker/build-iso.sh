@@ -435,6 +435,11 @@ if [[ -f "${BUILD_ROOT}/CHANGELOG.md" ]]; then
     cp "${BUILD_ROOT}/CHANGELOG.md" "${AIROOTFS}/usr/share/kosmio/CHANGELOG.md"
     cp "${BUILD_ROOT}/CHANGELOG.md" "${AIROOTFS}/usr/share/doc/kosmio/CHANGELOG.md"
 fi
+mkdir -p "${AIROOTFS}/usr/share/licenses/kosmio" "${AIROOTFS}/usr/share/doc/kosmio"
+cp "${BUILD_ROOT}/LICENSE"                "${AIROOTFS}/usr/share/licenses/kosmio/LICENSE"
+cp "${BUILD_ROOT}/NOTICE"                 "${AIROOTFS}/usr/share/licenses/kosmio/NOTICE"
+cp "${BUILD_ROOT}/THIRD_PARTY_NOTICES.md" "${AIROOTFS}/usr/share/doc/kosmio/THIRD_PARTY_NOTICES.md"
+cp "${BUILD_ROOT}/docs/LICENSES.md"       "${AIROOTFS}/usr/share/doc/kosmio/LICENSES.md"
 cp "${BUILD_ROOT}/tools/kosmio-subsystems/macos-vm-template.xml"  "${AIROOTFS}/usr/share/kosmio/subsystems/"
 cp "${BUILD_ROOT}/tools/kosmio-subsystems/classic-mac-ppc-template.xml" "${AIROOTFS}/usr/share/kosmio/subsystems/"
 cp "${BUILD_ROOT}/tools/kosmio-subsystems/idroid-arm64-vm-template.xml" "${AIROOTFS}/usr/share/kosmio/subsystems/"

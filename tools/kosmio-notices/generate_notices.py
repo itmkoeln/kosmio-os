@@ -745,6 +745,27 @@ CORE_COMPONENTS: list[dict[str, str]] = [
         "url": "https://btrfs.readthedocs.io/",
         "notice": "Btrfs, SUSE Snapper, GNU Parted, and cryptsetup/LUKS contributors.",
     },
+    {
+        "name": "Kosmio OS Eigenentwicklungen (250 Tools, Control Center, Guided Installer, Themes & Build-System)",
+        "category": "Kosmio OS (Eigenentwicklung)",
+        "license": "MIT",
+        "url": "https://github.com/itmkoeln/kosmio-os",
+        "notice": "Copyright © 2026 Thomas Müller (itm). Original Kosmio OS source code, scripts, installer, PKGBUILDs, and docs licensed under the MIT License.",
+    },
+    {
+        "name": "Native-Engine CLI-Suite (scx-scheds, ArgyllCMS, MAME chdman, CAVA, libcec, wl-mirror, swayidle, brightnessctl, SoX, xdelta3, alsa-utils, cdrdao, gptfdisk, psmisc)",
+        "category": "System, Audio, Display & Retro",
+        "license": "GPL-2.0-only / GPL-2.0-or-later / GPL-3.0-or-later / AGPL-3.0-only (ArgyllCMS) / Apache-2.0 / MIT",
+        "url": "https://archlinux.org/packages/",
+        "notice": "sched_ext (scx-scheds), ArgyllCMS (AGPL-3.0), MAME tools (chdman), CAVA, libcec, wl-mirror, swayidle, brightnessctl, SoX, xdelta3, ALSA utils, cdrdao, GPT fdisk, and psmisc contributors.",
+    },
+    {
+        "name": "Wikimedia Commons Naturfotografie (Codename-Tier-Wallpapers)",
+        "category": "Medien & Wallpapers",
+        "license": "CC0-1.0 / Public Domain / CC-BY / CC-BY-SA",
+        "url": "https://commons.wikimedia.org/",
+        "notice": "Wildlife photographs used as codename wallpaper sources under wallpapers/codenames/ retain their respective Wikimedia Commons CC0, Public Domain, CC-BY, or CC-BY-SA licenses and attribution requirements.",
+    },
 ]
 
 

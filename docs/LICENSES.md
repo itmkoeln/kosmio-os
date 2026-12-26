@@ -19,11 +19,11 @@
 
 ## 2. Lizenz-Zusammenfassung der 102 Haupt-Stacks & 460 Arch-Pakete
 
-- **Gesamt in `third-party-notices.json`:** **562** Einträge (`102` kuratierte Haupt-Stacks + `460` automatisch synchronisierte Arch-Mainline-Pakete via `pacman -Qi`)
+- **Gesamt in `third-party-notices.json`:** **565** Einträge (`105` kuratierte Haupt-Stacks + `460` automatisch synchronisierte Arch-Mainline-Pakete via `pacman -Qi`)
 - **GPL (Copyleft):** 85 Stacks
-- **Permissiv (MIT / BSD / Apache / OFL / CC0):** 9 Stacks
+- **Permissiv (MIT / BSD / Apache / OFL / CC0):** 11 Stacks
 - **Proprietär / EULA / Custom:** 5 Stacks
-- **AGPL (Starkes Netzwerk-Copyleft):** 3 Stacks
+- **AGPL (Starkes Netzwerk-Copyleft):** 4 Stacks
 
 ### Lokale PKGBUILD-Rezepte in `pkgbuilds/` (7 Rezepte — Skripte MIT, Zielsoftware unter eigener Lizenz)
 | Paket | Upstream-Lizenz der Zielsoftware |
@@ -153,6 +153,9 @@
 | 100 | Virtualisierung | GNOME Boxes (1-Klick-VM-Labor für KVM/Libvirt) | `LGPL-2.0-or-later` |
 | 101 | Subsysteme & Retro-Gaming | Kosmio Windows 9x / 2000 / XP Mode 3D Companion (SoftGPU & Mesa3D/WineD3D On-Demand) | `MIT / LGPL-2.1-or-later` |
 | 102 | System & Upgrade | Btrfs-Progs, Snapper, Parted & Cryptsetup (Atomic A/B Upgrade) | `GPL-2.0-only / GPL-3.0-or-later` |
+| 103 | Kosmio OS (Eigenentwicklung) | Kosmio OS Eigenentwicklungen (250 Tools, Control Center, Guided Installer, Themes & Build-System) | `MIT` |
+| 104 | System, Audio, Display & Retro | Native-Engine CLI-Suite (scx-scheds, ArgyllCMS, MAME chdman, CAVA, libcec, wl-mirror, swayidle, brightnessctl, SoX, xdelta3, alsa-utils, cdrdao, gptfdisk, psmisc) | `GPL-2.0-only / GPL-2.0-or-later / GPL-3.0-or-later / AGPL-3.0-only (ArgyllCMS) / Apache-2.0 / MIT` |
+| 105 | Medien & Wallpapers | Wikimedia Commons Naturfotografie (Codename-Tier-Wallpapers) | `CC0-1.0 / Public Domain / CC-BY / CC-BY-SA` |
 
 ---
 
