@@ -1,11 +1,11 @@
 NAME="Kosmio OS"
-PRETTY_NAME="Kosmio OS 2026.83.0 (Struto)"
+PRETTY_NAME="Kosmio OS 2026.84.0 (Kukolo)"
 ID=kosmio
 ID_LIKE=arch
-VERSION="2026.83.0 (Struto)"
-VERSION_ID="2026.83.0"
-VERSION_CODENAME="struto"
-BUILD_ID="2026.83.0"
+VERSION="2026.84.0 (Kukolo)"
+VERSION_ID="2026.84.0"
+VERSION_CODENAME="kukolo"
+BUILD_ID="2026.84.0"
 ANSI_COLOR="38;2;0;229;255"
 HOME_URL="https://kosmio-os.local"
 DOCUMENTATION_URL="https://kosmio-os.local/docs"

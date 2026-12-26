@@ -23,12 +23,27 @@ import argparse
 import datetime as dt
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
+import urllib.error
+import urllib.request
+import xml.etree.ElementTree as ET
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
+
+ARCH_INTERVENTION_KEYWORDS = (
+    "manual intervention",
+    "intervention required",
+    "action required",
+    "manuelle",
+    "breaking",
+    "pacman -syu",
+    "linux-firmware",
+    "grub",
+)
 
 
 class UpgradePolicyError(Exception):
@@ -474,6 +489,156 @@ def is_live_iso() -> bool:
     return Path("/run/archiso").exists() or os.environ.get("KOSMIO_FORCE_LIVE_ISO", "") == "1"
 
 
+def parse_kosmio_github_release(current: Version, release_json: dict[str, Any]) -> dict[str, Any]:
+    """Vergleicht die installierte Kosmio-Version mit einem GitHub-Release von itmkoeln/kosmio-os."""
+    tag = str(release_json.get("tag_name") or "").strip()
+    m = re.search(r"(\d+\.\d+\.\d+)", tag)
+    latest_str = m.group(1) if m else str(current)
+    latest_ver = Version.parse(latest_str)
+    update_available = latest_ver > current
+    upgrade_kind = "none"
+    if update_available:
+        upgrade_kind = "milestone" if latest_ver.milestone_key != current.milestone_key else "fix"
+    assets = release_json.get("assets") or []
+    sbom = next((a.get("browser_download_url", "") for a in assets if "sbom.spdx.json" in str(a.get("name", "")).lower()), "")
+    sha = next((a.get("browser_download_url", "") for a in assets if "sha256" in str(a.get("name", "")).lower()), "")
+    iso_assets = [str(a.get("name", "")) for a in assets if ".iso" in str(a.get("name", "")).lower()]
+    return {
+        "current_version": str(current),
+        "latest_tag": tag,
+        "latest_version": str(latest_ver),
+        "update_available": update_available,
+        "upgrade_kind": upgrade_kind,
+        "release_name": str(release_json.get("name") or tag),
+        "release_url": str(release_json.get("html_url") or "https://github.com/itmkoeln/kosmio-os/releases/latest"),
+        "published_at": str(release_json.get("published_at") or ""),
+        "sbom_url": sbom,
+        "sha256_url": sha,
+        "iso_assets": iso_assets,
+        "recommended_cmd": f"kosmio-upgrade apply {latest_ver}" if update_available else "",
+    }
+
+
+def cmd_check_github(current: Version, repo: str, as_json: bool, sample_json: Path | None = None) -> int:
+    if sample_json and sample_json.exists():
+        rel_json = json.loads(sample_json.read_text(encoding="utf-8"))
+    else:
+        url = f"https://api.github.com/repos/{repo}/releases/latest"
+        req = urllib.request.Request(url, headers={"User-Agent": "Kosmio-OS-Upgrade/2026", "Accept": "application/vnd.github+json"})
+        try:
+            with urllib.request.urlopen(req, timeout=12) as resp:
+                rel_json = json.loads(resp.read().decode("utf-8"))
+        except (urllib.error.URLError, OSError, json.JSONDecodeError) as exc:
+            err_p = {"tool": "Kosmio GitHub-Release-Sync", "repo": repo, "current_version": str(current), "status": "offline", "error": str(exc)}
+            if as_json:
+                print(json.dumps(err_p, indent=2, ensure_ascii=False))
+            else:
+                print(f"[Upgrade/GitHub] Offline oder GitHub API nicht erreichbar ({exc}).", file=sys.stderr)
+            return 1
+
+    res = parse_kosmio_github_release(current, rel_json)
+    res["tool"] = "Kosmio GitHub-Release-Sync"
+    res["repo"] = repo
+    if as_json:
+        print(json.dumps(res, indent=2, ensure_ascii=False))
+        return 0
+    print(f"=== Kosmio OS GitHub-Release-Sync ({repo}) ===")
+    print(f"Installiert      : {res['current_version']}")
+    print(f"Aktuelles Release: {res['latest_version']} ({res['release_name']})")
+    if res["update_available"]:
+        print(f"Status           : UPDATE VERFÜGBAR ({res['upgrade_kind'].upper()}) -> {res['recommended_cmd']}")
+        print(f"Release-Link     : {res['release_url']}")
+    else:
+        print("Status           : System ist bereits auf dem neuesten GitHub-Release.")
+    return 0
+
+
+def parse_arch_news_rss(xml_text: str, max_items: int = 5) -> dict[str, Any]:
+    """Parst den offiziellen Arch-Linux-News-RSS-Feed & erkennt manuelle Eingriffe vor Updates."""
+    items: list[dict[str, Any]] = []
+    alerts: list[dict[str, Any]] = []
+    try:
+        root = ET.fromstring(xml_text)
+        for item in root.findall(".//item")[:max_items]:
+            title = (item.findtext("title") or "").strip()
+            link = (item.findtext("link") or "").strip()
+            pub = (item.findtext("pubDate") or "").strip()
+            desc = (item.findtext("description") or "").strip()
+            hay = f"{title} {desc}".lower()
+            requires_action = any(kw in hay for kw in ARCH_INTERVENTION_KEYWORDS)
+            entry = {"title": title, "link": link, "pub_date": pub, "manual_intervention": requires_action}
+            items.append(entry)
+            if requires_action:
+                alerts.append(entry)
+    except ET.ParseError as exc:
+        return {"parsed": False, "error": str(exc), "items": [], "manual_intervention_alerts": []}
+    return {
+        "parsed": True,
+        "items": items,
+        "manual_intervention_alerts": alerts,
+        "manual_intervention_detected": len(alerts) > 0,
+    }
+
+
+def cmd_preflight(as_json: bool, news_file: Path | None = None, keyring_age_days: int | None = None) -> int:
+    """Arch-News- & archlinux-keyring-Schutzbremse vor System-Updates."""
+    if news_file and news_file.exists():
+        rss_txt = news_file.read_text(encoding="utf-8", errors="replace")
+        news_res = parse_arch_news_rss(rss_txt)
+        news_res["source"] = str(news_file)
+    else:
+        url = "https://archlinux.org/feeds/news/"
+        req = urllib.request.Request(url, headers={"User-Agent": "Kosmio-OS-Upgrade/2026"})
+        try:
+            with urllib.request.urlopen(req, timeout=10) as resp:
+                news_res = parse_arch_news_rss(resp.read().decode("utf-8", errors="replace"))
+                news_res["source"] = url
+        except (urllib.error.URLError, OSError) as exc:
+            news_res = {"parsed": False, "source": url, "error": str(exc), "items": [], "manual_intervention_alerts": [], "manual_intervention_detected": False}
+
+    if keyring_age_days is None:
+        pubring = Path("/etc/pacman.d/gnupg/pubring.gpg")
+        if pubring.exists():
+            age_sec = dt.datetime.now(dt.timezone.utc).timestamp() - pubring.stat().st_mtime
+            keyring_age_days = max(0, int(age_sec // 86400))
+        else:
+            keyring_age_days = 0
+
+    keyring_stale = keyring_age_days >= 30
+    db_lock = Path("/var/lib/pacman/db.lck").exists()
+    recommendations: list[str] = []
+    if keyring_stale:
+        recommendations.append(f"archlinux-keyring ist {keyring_age_days} Tage alt -> zuerst 'sudo pacman -Sy --needed archlinux-keyring' ausführen.")
+    if news_res.get("manual_intervention_detected"):
+        recommendations.append("Arch Linux News meldet manuellen Eingriff — Hinweise vor 'pacman -Syu' prüfen!")
+    if db_lock:
+        recommendations.append("Pacman-Lockfile /var/lib/pacman/db.lck aktiv — laufende Paketoperation abwarten.")
+
+    payload = {
+        "tool": "Kosmio Arch-News- & Keyring-Schutzbremse",
+        "safe_to_proceed": (not news_res.get("manual_intervention_detected")) and (not db_lock),
+        "keyring_age_days": keyring_age_days,
+        "keyring_refresh_recommended": keyring_stale,
+        "pacman_db_locked": db_lock,
+        "arch_news": news_res,
+        "recommendations": recommendations,
+    }
+    if as_json:
+        print(json.dumps(payload, indent=2, ensure_ascii=False))
+        return 0
+    print("=== Kosmio OS Update-Schutzbremse (Arch News & archlinux-keyring) ===")
+    print(f"Keyring-Alter        : {keyring_age_days} Tage ({'Aktualisierung empfohlen' if keyring_stale else 'OK'})")
+    print(f"Pacman-Datenbank     : {'GESPERRT (/var/lib/pacman/db.lck)' if db_lock else 'Frei'}")
+    print(f"Arch-News-Warnungen  : {len(news_res.get('manual_intervention_alerts', []))}")
+    for al in news_res.get("manual_intervention_alerts", []):
+        print(f"  ! [{al['pub_date']}] {al['title']} ({al['link']})")
+    for rec in recommendations:
+        print(f"  -> {rec}")
+    if not recommendations:
+        print("  [OK] Keine Blocker erkannt — System-Upgrade kann sicher gestartet werden.")
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
         prog="kosmio-upgrade",
@@ -497,6 +662,16 @@ def main(argv: list[str] | None = None) -> int:
 
     rb_p = sub.add_parser("rollback", help="Atomares Rollback auf den vorherigen verifizierten A/B-Slot")
     rb_p.add_argument("--dry-run", action="store_true", help="Rollback nur simulieren")
+
+    gh_p = sub.add_parser("check-github", help="Prüft gegen GitHub Releases (itmkoeln/kosmio-os) auf neue Kosmio-Versionen")
+    gh_p.add_argument("--repo", default="itmkoeln/kosmio-os", help="GitHub-Repository (Standard: itmkoeln/kosmio-os)")
+    gh_p.add_argument("--sample-json", type=Path, default=None, help="Lokale JSON-Beispieldatei für Offline-/CI-Tests")
+    gh_p.add_argument("--json", action="store_true", help="Als JSON ausgeben")
+
+    pf_p = sub.add_parser("preflight", help="Arch-News- & archlinux-keyring-Schutzbremse vor System-Updates")
+    pf_p.add_argument("--news-file", type=Path, default=None, help="Lokale RSS-XML-Datei für Offline-/CI-Tests")
+    pf_p.add_argument("--keyring-age-days", type=int, default=None, help="Optionales simuliertes Keyring-Alter in Tagen")
+    pf_p.add_argument("--json", action="store_true", help="Als JSON ausgeben")
 
     args = parser.parse_args(argv)
     repo_root = args.repo_root.resolve() if args.repo_root else None
@@ -537,6 +712,12 @@ def main(argv: list[str] | None = None) -> int:
         next_fix = Version(current_ver.year, current_ver.milestone, current_ver.fix + 1)
         plan = build_upgrade_plan(current_ver, next_fix, catalog)
         return execute_atomic_upgrade(plan, dry_run=True)
+
+    if args.command == "check-github":
+        return cmd_check_github(current_ver, args.repo, args.json, sample_json=args.sample_json)
+
+    if args.command == "preflight":
+        return cmd_preflight(args.json, news_file=args.news_file, keyring_age_days=args.keyring_age_days)
 
     try:
         target_ver = Version.parse(args.target)

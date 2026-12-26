@@ -450,11 +450,11 @@ class TestKosmioOS(unittest.TestCase):
     def test_17_retrospective_releases_and_changelog_delivery(self) -> None:
         rel_data = json.loads((REPO_ROOT / "releases" / "releases.json").read_text(encoding="utf-8"))
         versions = [r["version"] for r in rel_data["releases"]]
-        self.assertEqual(versions, ["2026.1.0", "2026.1.1", "2026.2.0", "2026.3.0", "2026.4.0", "2026.5.0", "2026.5.1", "2026.6.0", "2026.6.1", "2026.7.0", "2026.7.1", "2026.7.2", "2026.7.3", "2026.8.0", "2026.9.0", "2026.10.0", "2026.11.0", "2026.11.1", "2026.12.0", "2026.12.1", "2026.13.0", "2026.14.0", "2026.14.1", "2026.14.2", "2026.14.3", "2026.14.4", "2026.14.5", "2026.14.6", "2026.15.0", "2026.15.1", "2026.16.0", "2026.17.0", "2026.17.1", "2026.17.2", "2026.17.3", "2026.17.4", "2026.18.0", "2026.18.1", "2026.19.0", "2026.20.0", "2026.21.0", "2026.22.0", "2026.23.0", "2026.24.0", "2026.25.0", "2026.25.1", "2026.26.0", "2026.27.0", "2026.28.0", "2026.28.1", "2026.28.2", "2026.28.3", "2026.28.4", "2026.29.0", "2026.30.0", "2026.31.0", "2026.32.0", "2026.33.0", "2026.34.0", "2026.35.0", "2026.36.0", "2026.37.0", "2026.38.0", "2026.38.1", "2026.38.2", "2026.38.3", "2026.38.4", "2026.39.0", "2026.40.0", "2026.41.0", "2026.41.1", "2026.42.0", "2026.43.0", "2026.44.0", "2026.45.0", "2026.46.0", "2026.47.0", "2026.48.0", "2026.49.0", "2026.50.0", "2026.51.0", "2026.52.0", "2026.53.0", "2026.54.0", "2026.55.0", "2026.56.0", "2026.57.0", "2026.58.0", "2026.59.0", "2026.60.0", "2026.61.0", "2026.62.0", "2026.63.0", "2026.64.0", "2026.65.0", "2026.66.0", "2026.67.0", "2026.68.0", "2026.69.0", "2026.70.0", "2026.71.0", "2026.72.0", "2026.73.0", "2026.74.0", "2026.75.0", "2026.76.0", "2026.77.0", "2026.77.1", "2026.78.0", "2026.78.1", "2026.78.2", "2026.78.3", "2026.78.4", "2026.79.0", "2026.79.1", "2026.79.2", "2026.79.3", "2026.79.4", "2026.80.0", "2026.81.0", "2026.82.0", "2026.83.0"])
+        self.assertEqual(versions, ["2026.1.0", "2026.1.1", "2026.2.0", "2026.3.0", "2026.4.0", "2026.5.0", "2026.5.1", "2026.6.0", "2026.6.1", "2026.7.0", "2026.7.1", "2026.7.2", "2026.7.3", "2026.8.0", "2026.9.0", "2026.10.0", "2026.11.0", "2026.11.1", "2026.12.0", "2026.12.1", "2026.13.0", "2026.14.0", "2026.14.1", "2026.14.2", "2026.14.3", "2026.14.4", "2026.14.5", "2026.14.6", "2026.15.0", "2026.15.1", "2026.16.0", "2026.17.0", "2026.17.1", "2026.17.2", "2026.17.3", "2026.17.4", "2026.18.0", "2026.18.1", "2026.19.0", "2026.20.0", "2026.21.0", "2026.22.0", "2026.23.0", "2026.24.0", "2026.25.0", "2026.25.1", "2026.26.0", "2026.27.0", "2026.28.0", "2026.28.1", "2026.28.2", "2026.28.3", "2026.28.4", "2026.29.0", "2026.30.0", "2026.31.0", "2026.32.0", "2026.33.0", "2026.34.0", "2026.35.0", "2026.36.0", "2026.37.0", "2026.38.0", "2026.38.1", "2026.38.2", "2026.38.3", "2026.38.4", "2026.39.0", "2026.40.0", "2026.41.0", "2026.41.1", "2026.42.0", "2026.43.0", "2026.44.0", "2026.45.0", "2026.46.0", "2026.47.0", "2026.48.0", "2026.49.0", "2026.50.0", "2026.51.0", "2026.52.0", "2026.53.0", "2026.54.0", "2026.55.0", "2026.56.0", "2026.57.0", "2026.58.0", "2026.59.0", "2026.60.0", "2026.61.0", "2026.62.0", "2026.63.0", "2026.64.0", "2026.65.0", "2026.66.0", "2026.67.0", "2026.68.0", "2026.69.0", "2026.70.0", "2026.71.0", "2026.72.0", "2026.73.0", "2026.74.0", "2026.75.0", "2026.76.0", "2026.77.0", "2026.77.1", "2026.78.0", "2026.78.1", "2026.78.2", "2026.78.3", "2026.78.4", "2026.79.0", "2026.79.1", "2026.79.2", "2026.79.3", "2026.79.4", "2026.80.0", "2026.81.0", "2026.82.0", "2026.83.0", "2026.84.0"])
         codenames = [r["codename"] for r in rel_data["releases"]]
-        self.assertEqual(codenames, ["Lupo", "Lupo", "Aglo", "Vulpo", "Pantero", "Urso", "Urso", "Delfeno", "Delfeno", "Strigo", "Strigo", "Strigo", "Strigo", "Linko", "Falko", "Leono", "Tigro", "Tigro", "Cervo", "Cervo", "Jaguaro", "Orko", "Orko", "Orko", "Orko", "Orko", "Orko", "Orko", "Kondoro", "Kondoro", "Pumo", "Kastoro", "Kastoro", "Kastoro", "Kastoro", "Kastoro", "Lutro", "Lutro", "Kolibro", "Fenikso", "Papilio", "Drako", "Pegazo", "Cigno", "Korvo", "Korvo", "Gepardo", "Kameleono", "Albatroso", "Albatroso", "Albatroso", "Albatroso", "Albatroso", "Oktopo", "Flamingo", "Pingveno", "Narvalo", "Hirundo", "Testudo", "Pavo", "Gazelo", "Bizono", "Salamandro", "Salamandro", "Salamandro", "Salamandro", "Salamandro", "Tukano", "Pando", "Koalo", "Koalo", "Baleno", "Elefanto", "Kanguruo", "Zebro", "Pelikano", "Leopardo", "Alko", "Krokodilo", "Rinoceronto", "Hipopotamo", "Foko", "Meduzo", "Skorpio", "Manto", "Oceloto", "Kamelo", "Lamo", "Hieno", "Kormorano", "Iguano", "Vombato", "Kapibaro", "Tapiro", "Lemuro", "Surikato", "Antilopo", "Ardeo", "Reno", "Melo", "Marteso", "Ibekso", "Belugo", "Kivio", "Marmoto", "Pufino", "Cikonio", "Cikonio", "Kojoto", "Kojoto", "Kojoto", "Kojoto", "Kojoto", "Erinaco", "Erinaco", "Erinaco", "Erinaco", "Erinaco", "Sciuro", "Fureto", "Mustelo", "Struto"])
-        self.assertEqual(rel_data["current_version"], "2026.83.0")
-        self.assertEqual(rel_data["current_codename"], "Struto")
+        self.assertEqual(codenames, ["Lupo", "Lupo", "Aglo", "Vulpo", "Pantero", "Urso", "Urso", "Delfeno", "Delfeno", "Strigo", "Strigo", "Strigo", "Strigo", "Linko", "Falko", "Leono", "Tigro", "Tigro", "Cervo", "Cervo", "Jaguaro", "Orko", "Orko", "Orko", "Orko", "Orko", "Orko", "Orko", "Kondoro", "Kondoro", "Pumo", "Kastoro", "Kastoro", "Kastoro", "Kastoro", "Kastoro", "Lutro", "Lutro", "Kolibro", "Fenikso", "Papilio", "Drako", "Pegazo", "Cigno", "Korvo", "Korvo", "Gepardo", "Kameleono", "Albatroso", "Albatroso", "Albatroso", "Albatroso", "Albatroso", "Oktopo", "Flamingo", "Pingveno", "Narvalo", "Hirundo", "Testudo", "Pavo", "Gazelo", "Bizono", "Salamandro", "Salamandro", "Salamandro", "Salamandro", "Salamandro", "Tukano", "Pando", "Koalo", "Koalo", "Baleno", "Elefanto", "Kanguruo", "Zebro", "Pelikano", "Leopardo", "Alko", "Krokodilo", "Rinoceronto", "Hipopotamo", "Foko", "Meduzo", "Skorpio", "Manto", "Oceloto", "Kamelo", "Lamo", "Hieno", "Kormorano", "Iguano", "Vombato", "Kapibaro", "Tapiro", "Lemuro", "Surikato", "Antilopo", "Ardeo", "Reno", "Melo", "Marteso", "Ibekso", "Belugo", "Kivio", "Marmoto", "Pufino", "Cikonio", "Cikonio", "Kojoto", "Kojoto", "Kojoto", "Kojoto", "Kojoto", "Erinaco", "Erinaco", "Erinaco", "Erinaco", "Erinaco", "Sciuro", "Fureto", "Mustelo", "Struto", "Kukolo"])
+        self.assertEqual(rel_data["current_version"], "2026.84.0")
+        self.assertEqual(rel_data["current_codename"], "Kukolo")
 
         for cl_path in (
             REPO_ROOT / "CHANGELOG.md",
@@ -463,7 +463,7 @@ class TestKosmioOS(unittest.TestCase):
         ):
             self.assertTrue(cl_path.exists(), f"Changelog fehlt: {cl_path}")
             txt = cl_path.read_text(encoding="utf-8")
-            for ver in ("2026.1.0", "2026.45.0", "2026.82.0", "2026.83.0", "Struto"):
+            for ver in ("2026.1.0", "2026.45.0", "2026.83.0", "2026.84.0", "Kukolo"):
                 self.assertIn(ver, txt)
 
         about_html = (REPO_ROOT / "docs" / "about-preview.html").read_text(encoding="utf-8")
@@ -706,7 +706,7 @@ class TestKosmioOS(unittest.TestCase):
             htxt = prev.read_text(encoding="utf-8")
             self.assertIn("Kosmio Control Center", htxt)
             self.assertIn("Copyright &copy; 2026 Thomas Müller (itm)", htxt)
-            self.assertIn("struto.png", htxt)
+            self.assertIn("kukolo.png", htxt)
 
         # Prüfen, dass alle Build- & kosmetischen Warning-Quellen bereinigt sind
         self.assertEqual((REPO_ROOT / "archiso" / "airootfs" / "etc" / "vconsole.conf").read_text(encoding="utf-8").strip().splitlines()[-1], "FONT=eurlatgr")
@@ -5855,6 +5855,126 @@ class TestKosmioOS(unittest.TestCase):
         for bname in ("kosmio", "kosmio-cheatsheet", "kosmio-profile-sync"):
             self.assertIn(f"/usr/local/bin/{bname}", build_sh)
             self.assertIn(f"/usr/local/bin/{bname}", prof_sh)
+
+    def test_116_milestone_m5_kukolo_github_updates_preflight_whats_new_community_pages(self) -> None:
+        # 1. Kukolo Emblem & 8 echte Kuckuck-Wallpapers
+        ku_png = REPO_ROOT / "bootscreen" / "assets" / "animals" / "kukolo.png"
+        self.assertTrue(ku_png.exists() and ku_png.read_bytes().startswith(b"\x89PNG\r\n\x1a\n"))
+        for tone in ("color", "greyscale"):
+            for res_tag in ("1920x1080", "3840x2160", "3440x1440", "5120x2160"):
+                wp = REPO_ROOT / "wallpapers" / "codenames" / "kukolo" / tone / f"kosmio-codename-kukolo-{tone}-{res_tag}.jpg"
+                self.assertTrue(wp.exists(), f"Fehlendes Kukolo-Wallpaper: {wp}")
+                self.assertGreater(wp.stat().st_size, 10_000)
+
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+
+            # 2. #4 GirAncora & LuxoraView GitHub-Release-Updater
+            sample_partner = root / "partner_releases.json"
+            sample_partner.write_text(
+                json.dumps({
+                    "girancora": {
+                        "tag_name": "v1.24.0",
+                        "html_url": "https://github.com/itmkoeln/GirAncora-Releases/releases/tag/v1.24.0",
+                        "assets": [{"name": "girancora-1.24.0-linux-x64.tar.gz", "browser_download_url": "https://example.invalid/girancora.tar.gz"}],
+                    },
+                    "luxoraview": {
+                        "tag_name": "v1.34.0",
+                        "html_url": "https://github.com/itmkoeln/LuxoraView-Linux/releases/tag/v1.34.0",
+                        "assets": [{"name": "luxoraview-1.34.0-linux-x64.tar.gz", "browser_download_url": "https://example.invalid/luxoraview.tar.gz"}],
+                    },
+                }),
+                encoding="utf-8",
+            )
+            st_py = REPO_ROOT / "tools" / "kosmio-store" / "kosmio_store.py"
+            r_pa = subprocess.run(
+                [sys.executable, "-W", "error", str(st_py), "update-partner-apps", "--check-only", "--sample-file", str(sample_partner), "--json"],
+                check=True, capture_output=True, text=True,
+            )
+            pa_d = json.loads(r_pa.stdout)
+            self.assertEqual(len(pa_d["apps"]), 2)
+            self.assertEqual({a["latest_version"] for a in pa_d["apps"]}, {"1.24.0", "1.34.0"})
+
+            # 3. #9 Kosmio GitHub-Release-Sync in kosmio-upgrade
+            up_py = REPO_ROOT / "tools" / "kosmio-upgrade" / "kosmio_upgrade.py"
+            gh_rel = root / "kosmio_latest.json"
+            gh_rel.write_text(
+                json.dumps({
+                    "tag_name": "v2026.99.0",
+                    "name": "Kosmio OS 2026.99.0",
+                    "html_url": "https://github.com/itmkoeln/kosmio-os/releases/tag/v2026.99.0",
+                    "assets": [
+                        {"name": "kosmio-os-2026.99.0-sbom.spdx.json", "browser_download_url": "https://example.invalid/sbom.json"},
+                        {"name": "SHA256SUMS.txt", "browser_download_url": "https://example.invalid/SHA256SUMS.txt"},
+                    ],
+                }),
+                encoding="utf-8",
+            )
+            r_gh = subprocess.run(
+                [sys.executable, "-W", "error", str(up_py), "--repo-root", str(REPO_ROOT), "check-github", "--sample-json", str(gh_rel), "--json"],
+                check=True, capture_output=True, text=True,
+            )
+            gh_d = json.loads(r_gh.stdout)
+            self.assertTrue(gh_d["update_available"])
+            self.assertEqual(gh_d["upgrade_kind"], "milestone")
+            self.assertIn("sbom.json", gh_d["sbom_url"])
+
+            # 4. #30 Arch-News- & archlinux-keyring-Schutzbremse (preflight)
+            rss_f = root / "arch_news.xml"
+            rss_f.write_text(
+                '<?xml version="1.0" encoding="UTF-8"?>'
+                '<rss version="2.0"><channel><title>Arch Linux News</title>'
+                '<item><title>linux-firmware >= 2026 requires manual intervention</title>'
+                '<link>https://archlinux.org/news/test/</link><pubDate>Sat, 26 Dec 2026 10:00:00 +0000</pubDate>'
+                '<description>Manual intervention required before pacman -Syu.</description></item>'
+                '</channel></rss>',
+                encoding="utf-8",
+            )
+            r_pf = subprocess.run(
+                [sys.executable, "-W", "error", str(up_py), "--repo-root", str(REPO_ROOT), "preflight", "--news-file", str(rss_f), "--keyring-age-days", "45", "--json"],
+                check=True, capture_output=True, text=True,
+            )
+            pf_d = json.loads(r_pf.stdout)
+            self.assertFalse(pf_d["safe_to_proceed"])
+            self.assertTrue(pf_d["keyring_refresh_recommended"])
+            self.assertTrue(pf_d["arch_news"]["manual_intervention_detected"])
+
+            # 5. #52 Kompakter 'Was ist neu?'-Dialog (kosmio-about --whats-new --if-upgraded)
+            ab_py = REPO_ROOT / "tools" / "kosmio-about" / "kosmio_about.py"
+            st_f = root / "last-seen-version.txt"
+            st_f.write_text("2026.1.0\n", encoding="utf-8")
+            r_wn1 = subprocess.run(
+                [sys.executable, "-W", "error", str(ab_py), "--repo-root", str(REPO_ROOT), "--whats-new", "--if-upgraded", "--state-file", str(st_f), "--json"],
+                check=True, capture_output=True, text=True,
+            )
+            wn1 = json.loads(r_wn1.stdout)
+            self.assertTrue(wn1["shown"])
+            self.assertTrue(wn1["upgraded_since_last_seen"])
+            r_wn2 = subprocess.run(
+                [sys.executable, "-W", "error", str(ab_py), "--repo-root", str(REPO_ROOT), "--whats-new", "--if-upgraded", "--state-file", str(st_f), "--json"],
+                check=True, capture_output=True, text=True,
+            )
+            self.assertFalse(json.loads(r_wn2.stdout)["shown"])
+
+        # 6. #12 Community Files, #48 ISO Step Summary & #20 GitHub Pages Landingpage
+        for rel_p in (
+            "CONTRIBUTING.md",
+            "SECURITY.md",
+            ".github/ISSUE_TEMPLATE/config.yml",
+            ".github/ISSUE_TEMPLATE/bug_report.yml",
+            ".github/ISSUE_TEMPLATE/hardware_report.yml",
+            ".github/ISSUE_TEMPLATE/feature_request.yml",
+            ".github/workflows/pages.yml",
+            "docs/index.html",
+        ):
+            self.assertTrue((REPO_ROOT / rel_p).exists(), f"Fehlende M5-Datei: {rel_p}")
+        wf_iso = (REPO_ROOT / ".github" / "workflows" / "build-iso-mainline.yml").read_text(encoding="utf-8")
+        self.assertIn("Top-15 größte Dateien", wf_iso)
+        self.assertIn("GITHUB_STEP_SUMMARY", wf_iso)
+        idx_html = (REPO_ROOT / "docs" / "index.html").read_text(encoding="utf-8")
+        self.assertIn("Kosmio OS", idx_html)
+        self.assertIn("Copyright &copy; 2026 Thomas Müller (itm)", idx_html)
+        self.assertIn("--whats-new --if-upgraded", (REPO_ROOT / "tools" / "kosmio-containers" / "kosmio-firstlogin-init.sh").read_text(encoding="utf-8"))
 
 
 if __name__ == "__main__":

@@ -1,0 +1,18 @@
+name: Feature Request (Idee vorschlagen)
+description: Schlage eine neue Funktion oder Verbesserung für Kosmio OS vor
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Welches Problem soll gelöst werden?
+      description: Bitte vorher kurz prüfen, ob das Thema nicht in `docs/WONT_DO.md` ausgeschlossen wurde.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Konkreter Lösungsvorschlag (echte Backend-Verdrahtung, keine Stubs)
+    validations:
+      required: true

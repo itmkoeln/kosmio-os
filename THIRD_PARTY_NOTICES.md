@@ -1,10 +1,10 @@
-# Kosmio OS 2026.83.0 (Struto) — Third-Party Notices
+# Kosmio OS 2026.84.0 (Kukolo) — Third-Party Notices
 
 - **Copyright:** `Copyright © 2026 Thomas Müller (itm)`
-- **Aktualisiert am:** `2026-12-26T23:15:34+01:00`
+- **Aktualisiert am:** `2026-12-26T23:26:42+01:00`
 - **Quelle:** `iso-manifest+snapshot`
 - **Einträge gesamt:** `570` (davon `108` Kernkomponenten, `0` Flatpak-Apps)
-- **Integritäts-SHA256:** `b45ab139515c37c0…`
+- **Integritäts-SHA256:** `07f2957c75fbb2be…`
 
 ## Kernkomponenten, Treiber, Virtualisierung, Container & Subsysteme
 

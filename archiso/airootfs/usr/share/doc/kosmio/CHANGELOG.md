@@ -1,10 +1,18 @@
 # Kosmio OS — Changelog
 
-- **Aktuelles Release:** `2026.83.0` — Esperanto-Codename **„Struto“**
+- **Aktuelles Release:** `2026.84.0` — Esperanto-Codename **„Kukolo“**
 - **Versionsschema:** `Jahr.NewFeature.Fix` (neues Feature = neuer Esperanto-Tiername & Bootscreen; Fix = gleicher Tiername, Fix + 1)
 - **Copyright:** `Copyright © 2026 Thomas Müller (itm)`
 
 ---
+
+## 2026.84.0 — „Kukolo“ (Kuckuck) · `NEW FEATURE / MILESTONE` · 2026-12-26
+
+> Explizit als neues Milestone-Release angefordert.
+
+*Bootscreen-Tier:* `kukolo.png` (`#7C4DFF` / `#00E5FF`)
+
+- Generation 3 Milestone 5 (Kukolo / Kuckuck — Generation-3-Abschluss): Updates, GitHub-Ökosystem, CI & Community-Release (#4 Automatischer GitHub-Release-Updater für GirAncora & LuxoraView inkl. SHA-256 & Theme-Sync, #9 Kosmio GitHub-Release-Sync im kosmio-upgrade, #12 Öffentliche Repo-Politur mit Issue-Templates, CONTRIBUTING.md & SECURITY.md, #48 ISO-Größen- & Top-15-Tabelle in GITHUB_STEP_SUMMARY, #52 Kompakter Was-ist-neu-Dialog kosmio-about --whats-new, #30 Arch-News- & archlinux-keyring-Schutzbremse kosmio-upgrade preflight, #20 Interaktive GitHub-Pages-Landingpage docs/index.html + pages.yml + Kukolo Bootscreen & 8 echte Kuckuck-Wallpapers)
 
 ## 2026.83.0 — „Struto“ (Strauß) · `NEW FEATURE / MILESTONE` · 2026-12-26
 

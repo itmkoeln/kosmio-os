@@ -1,0 +1,25 @@
+name: Hardware & Treiber-Report
+description: Melde Laptop-, GPU-, WLAN-, Bluetooth- oder Audio-Besonderheiten für kosmio-hwdoc
+title: "[Hardware]: "
+labels: ["hardware"]
+body:
+  - type: input
+    id: model
+    attributes:
+      label: Gerät / Mainboard / Laptop-Modell
+      placeholder: z. B. ThinkPad T14 Gen 5 AMD / Desktop RTX 4080
+    validations:
+      required: true
+  - type: textarea
+    id: hw_check
+    attributes:
+      label: Ausgabe von `kosmio hw` & `kosmio vaapi`
+      render: shell
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Beobachtetes Verhalten (Standby, WLAN/BT, Audio, Display, HiDPI)
+    validations:
+      required: true

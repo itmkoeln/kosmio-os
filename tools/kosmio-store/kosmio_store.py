@@ -16,13 +16,172 @@ from __future__ import annotations
 
 import argparse
 import datetime
+import hashlib
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
+import tempfile
+import urllib.error
+import urllib.request
 from pathlib import Path
 from typing import Any
+
+PARTNER_APPS: dict[str, dict[str, Any]] = {
+    "girancora": {
+        "name": "GirAncora",
+        "repo": "itmkoeln/GirAncora-Releases",
+        "pacman_pkg": "girancora",
+        "license": "MIT",
+        "asset_patterns": (".pkg.tar.zst", "linux", ".tar.gz"),
+        "post_sync": ["kosmio-theme", "sync-girancora", "--theme", "kosmio-default", "--mode", "dark"],
+    },
+    "luxoraview": {
+        "name": "LuxoraView",
+        "repo": "itmkoeln/LuxoraView-Linux",
+        "pacman_pkg": "luxoraview",
+        "license": "MIT",
+        "asset_patterns": (".pkg.tar.zst", "linux", ".tar.gz", ".appimage"),
+        "post_sync": [],
+    },
+}
+
+
+def _norm_semver(raw: str) -> tuple[int, ...]:
+    nums = [int(x) for x in re.findall(r"\d+", raw or "")]
+    return tuple(nums[:4]) if nums else (0,)
+
+
+def _installed_pacman_version(pkg: str) -> str:
+    if not shutil.which("pacman"):
+        return ""
+    p = subprocess.run(["pacman", "-Q", pkg], capture_output=True, text=True, check=False)
+    if p.returncode == 0 and p.stdout.strip():
+        parts = p.stdout.strip().split()
+        if len(parts) >= 2:
+            return parts[1].split("-", 1)[0]
+    return ""
+
+
+def parse_github_release_payload(app_id: str, release_json: dict[str, Any], installed_version: str = "") -> dict[str, Any]:
+    """Wertet eine GitHub-Releases-API-Antwort für GirAncora/LuxoraView deterministisch aus."""
+    meta = PARTNER_APPS[app_id]
+    tag = str(release_json.get("tag_name") or "").strip()
+    latest_ver = tag.lstrip("vV")
+    assets = release_json.get("assets") or []
+    chosen_asset: dict[str, Any] | None = None
+    sha_asset: dict[str, Any] | None = None
+    for a in assets:
+        nm = str(a.get("name", "")).lower()
+        if "sha256" in nm or nm.endswith(".sha256") or nm.endswith(".sha256sum"):
+            sha_asset = a
+            continue
+        if chosen_asset is None:
+            for pat in meta["asset_patterns"]:
+                if pat in nm:
+                    chosen_asset = a
+                    break
+    if chosen_asset is None and assets:
+        chosen_asset = next((a for a in assets if "sha256" not in str(a.get("name", "")).lower()), None)
+
+    update_available = bool(latest_ver) and (not installed_version or _norm_semver(latest_ver) > _norm_semver(installed_version))
+    return {
+        "app_id": app_id,
+        "name": meta["name"],
+        "repo": meta["repo"],
+        "license": meta["license"],
+        "installed_version": installed_version or "nicht erkannt",
+        "latest_tag": tag,
+        "latest_version": latest_ver,
+        "update_available": update_available,
+        "release_url": str(release_json.get("html_url") or f"https://github.com/{meta['repo']}/releases/latest"),
+        "asset_name": str(chosen_asset.get("name", "")) if chosen_asset else "",
+        "asset_url": str(chosen_asset.get("browser_download_url", "")) if chosen_asset else "",
+        "sha256_url": str(sha_asset.get("browser_download_url", "")) if sha_asset else "",
+    }
+
+
+def _fetch_latest_github_release(repo: str) -> dict[str, Any]:
+    url = f"https://api.github.com/repos/{repo}/releases/latest"
+    req = urllib.request.Request(url, headers={"User-Agent": "Kosmio-OS-Store/2026", "Accept": "application/vnd.github+json"})
+    with urllib.request.urlopen(req, timeout=12) as resp:
+        return json.loads(resp.read().decode("utf-8"))
+
+
+def cmd_update_partner_apps(
+    app_filter: str,
+    check_only: bool,
+    dry_run: bool,
+    as_json: bool,
+    sample_file: Path | None = None,
+) -> int:
+    """Prüft & aktualisiert die vorinstallierten MIT-Partner-Apps GirAncora & LuxoraView direkt von GitHub Releases."""
+    selected = list(PARTNER_APPS.keys()) if app_filter == "all" else [app_filter]
+    sample_data: dict[str, Any] = {}
+    if sample_file and sample_file.exists():
+        sample_data = json.loads(sample_file.read_text(encoding="utf-8"))
+
+    results: list[dict[str, Any]] = []
+    for aid in selected:
+        meta = PARTNER_APPS[aid]
+        inst_ver = _installed_pacman_version(meta["pacman_pkg"])
+        if aid in sample_data:
+            rel_json = sample_data[aid]
+        elif dry_run and not sample_data:
+            rel_json = {"tag_name": "v0.0.0-dry-run", "html_url": f"https://github.com/{meta['repo']}/releases/latest", "assets": []}
+        else:
+            try:
+                rel_json = _fetch_latest_github_release(meta["repo"])
+            except (urllib.error.URLError, OSError, json.JSONDecodeError) as exc:
+                results.append({"app_id": aid, "name": meta["name"], "repo": meta["repo"], "status": "offline", "error": str(exc), "update_available": False})
+                continue
+        info = parse_github_release_payload(aid, rel_json, installed_version=inst_ver)
+        info["status"] = "update-available" if info["update_available"] else "up-to-date"
+
+        if not check_only and not dry_run and info["update_available"] and info["asset_url"]:
+            with tempfile.TemporaryDirectory() as td:
+                dl_path = Path(td) / (info["asset_name"] or f"{aid}.pkg")
+                req = urllib.request.Request(info["asset_url"], headers={"User-Agent": "Kosmio-OS-Store/2026"})
+                with urllib.request.urlopen(req, timeout=45) as resp:
+                    blob = resp.read()
+                dl_path.write_bytes(blob)
+                dl_sha = hashlib.sha256(blob).hexdigest()
+                info["downloaded_sha256"] = dl_sha
+                if info["sha256_url"]:
+                    sreq = urllib.request.Request(info["sha256_url"], headers={"User-Agent": "Kosmio-OS-Store/2026"})
+                    with urllib.request.urlopen(sreq, timeout=15) as sresp:
+                        stxt = sresp.read().decode("utf-8", errors="replace").lower()
+                    if dl_sha not in stxt:
+                        info["status"] = "sha256-mismatch"
+                        results.append(info)
+                        continue
+                if dl_path.name.endswith(".pkg.tar.zst") and shutil.which("pacman"):
+                    rc = subprocess.run(elevate_cmd(["pacman", "-U", "--noconfirm", str(dl_path)]), check=False).returncode
+                    info["status"] = "updated" if rc == 0 else f"install-failed({rc})"
+                else:
+                    info["status"] = "downloaded"
+                if info["status"] == "updated" and meta["post_sync"] and shutil.which(meta["post_sync"][0]):
+                    subprocess.run(meta["post_sync"], check=False)
+        results.append(info)
+
+    payload = {
+        "tool": "Kosmio Partner-App GitHub-Updater (GirAncora & LuxoraView)",
+        "check_only": check_only,
+        "dry_run": dry_run,
+        "apps": results,
+    }
+    if as_json:
+        print(json.dumps(payload, indent=2, ensure_ascii=False))
+        return 0
+    print("=== Kosmio OS Partner-App GitHub-Updater (GirAncora & LuxoraView) ===")
+    for r in results:
+        print(
+            f"  - {r['name']:12s} ({r['repo']}): installiert={r.get('installed_version', '?')} "
+            f"| aktuell={r.get('latest_version', '?')} | Status={r['status']}"
+        )
+    return 0
 
 CURATED_CATALOG: list[dict[str, str]] = [
     {"id": "steam", "name": "Steam", "source": "arch", "category": "Gaming", "license": "Proprietary", "summary": "PC-Gaming-Plattform mit Valve Proton Experimental"},
@@ -343,7 +502,10 @@ def run_gtk4_gui(history_path: Path) -> int:
             b_u = Gtk.Button(label="Alle Updates mit Btrfs-Snapshot installieren")
             b_u.add_css_class("suggested-action")
             b_u.connect("clicked", lambda *_: (cmd_upgrade_all(True, False), self.lbl.set_text("System- & App-Updates ausgeführt.")))
+            b_partner = Gtk.Button(label="GirAncora & LuxoraView prüfen / aktualisieren (GitHub)")
+            b_partner.connect("clicked", lambda *_: (cmd_update_partner_apps("all", False, False, False), self.lbl.set_text("GirAncora & LuxoraView gegen GitHub Releases geprüft.")))
             p_upd.append(b_u)
+            p_upd.append(b_partner)
             stack.add_titled_with_icon(p_upd, "updates", "Updates", "software-update-available-symbolic")
 
             # Tab 3: Lokale Dateien (.deb / .rpm / .AppImage)
@@ -449,6 +611,12 @@ def main(argv: list[str] | None = None) -> int:
 
     sub.add_parser("undo-last", help="Letzte Store-Installation rückgängig machen")
 
+    p_pa = sub.add_parser("update-partner-apps", help="GirAncora & LuxoraView direkt über GitHub Releases prüfen/aktualisieren")
+    p_pa.add_argument("--app", choices=["all", "girancora", "luxoraview"], default="all")
+    p_pa.add_argument("--check-only", action="store_true", help="Nur auf neuere GitHub-Releases prüfen")
+    p_pa.add_argument("--sample-file", type=Path, default=None, help="Lokale JSON-Beispieldatei für Offline-/CI-Tests")
+    p_pa.add_argument("--json", action="store_true")
+
     args = parser.parse_args(argv)
     hist_path = Path(args.history_file)
 
@@ -479,6 +647,8 @@ def main(argv: list[str] | None = None) -> int:
         return cmd_upgrade_all(args.with_snapshot, args.dry_run)
     if args.command == "undo-last":
         return cmd_undo_last(hist_path, args.dry_run)
+    if args.command == "update-partner-apps":
+        return cmd_update_partner_apps(args.app, args.check_only, args.dry_run, args.json, sample_file=args.sample_file)
     return 1
 
 

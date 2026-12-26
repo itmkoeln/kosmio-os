@@ -270,18 +270,20 @@ Dieses Dokument hält alle großen Architektur-Ideen fest, die bewusst für kün
   - ✅ **#49:** Flatpak-Theme-, Cursor- & Wayland-Sync in `kosmio-theme` (`sync-flatpak` → `overrides/global` & `flatpak override --user`).
   - ✅ **#54:** Laptop-Touchpad-Defaults ab Werk (`/etc/skel/.config/cosmic/com.system76.CosmicComp/v1/input_touchpad`: Tap-to-Click, Clickfinger, Two-Finger Natural Scroll & `disable_while_typing`).
 
+- **2026.84.0 („Kukolo“ / Kuckuck — Generation 3 Milestone 5: Updates, GitHub-Ökosystem, CI & Community-Release):**
+  - ✅ **#4:** Automatischer GitHub-Release-Updater für **GirAncora & LuxoraView** (`kosmio-store update-partner-apps`, SHA-256-Prüfung, Theme-Sync & KCC).
+  - ✅ **#9:** Kosmio GitHub-Release-Sync im `kosmio-upgrade` (`kosmio-upgrade check-github` gegen `itmkoeln/kosmio-os` inkl. SBOM/SHA-256 & A/B-Upgrade-Empfehlung).
+  - ✅ **#12:** Öffentliche GitHub-Repo-Politur (`.github/ISSUE_TEMPLATE/{bug_report,hardware_report,feature_request,config}.yml`, `CONTRIBUTING.md`, `SECURITY.md`).
+  - ✅ **#48:** ISO-Größen- & Top-15-Speicherfresser-Tabelle automatisch in `$GITHUB_STEP_SUMMARY` im Mainline-ISO-Workflow.
+  - ✅ **#52:** Kompakter „Was ist neu?“-Dialog nach System-Upgrade (`kosmio-about --whats-new --if-upgraded` + KCC & First-Login-Check).
+  - ✅ **#30 *(Vielleicht)*:** Arch-News- & `archlinux-keyring`-Schutzbremse vor Updates (`kosmio-upgrade preflight` gegen `archlinux.org/feeds/news/`).
+  - ✅ **#20 *(Vielleicht)*:** Interaktive GitHub-Pages-Landingpage (`https://itmkoeln.github.io/kosmio-os/`, `docs/index.html` + `.github/workflows/pages.yml`).
+
 ---
 
-## Geplante thematische Milestones (Generation 3 — letzter verbleibender Milestone: M5)
+## Geplante thematische Milestones (Generation 3 — 100 % abgeschlossen!)
 
-### Milestone 5 — `2026.84.0` („Kukolo“ / Kuckuck): *Updates, GitHub-Ökosystem, CI & Community-Release* (5 Ja + 2 Vielleicht)
-- **#4:** Automatischer GitHub-Release-Updater für **GirAncora & LuxoraView** (`kosmio-store update-partner-apps` + KCC + `kosmio-upgrade`).
-- **#9:** Kosmio GitHub-Release-Sync im `kosmio-upgrade` (`check-github` & A/B-Asset-Update gegen `itmkoeln/kosmio-os`).
-- **#12:** Öffentliche GitHub-Repo-Politur (`.github/ISSUE_TEMPLATE/` Bug/Hardware/Feature, `CONTRIBUTING.md`, `SECURITY.md`).
-- **#48:** ISO-Größen- & Top-15-Speicherfresser-Tabelle automatisch in `$GITHUB_STEP_SUMMARY`.
-- **#52:** Kompakter „Was ist neu?“-Dialog nach System-Upgrade (`kosmio-about --whats-new`).
-- **#30 *(Vielleicht)*:** Arch-News- & `archlinux-keyring`-Schutzbremse vor Updates (`kosmio-upgrade preflight` gegen `archlinux.org/feeds/news/`).
-- **#20 *(Vielleicht)*:** Interaktive GitHub-Pages-Landingpage (`https://itmkoeln.github.io/kosmio-os/`, `docs/index.html` + Pages-Workflow).
+*(Alle 5 Generation-3-Milestones M1–M5 von `2026.80.0` „Sciuro“ bis `2026.84.0` „Kukolo“ inkl. aller 4 „Vielleicht“-Punkte vollständig umgesetzt und mit 0 Stubs auditiert!)*
 
 ---
 

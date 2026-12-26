@@ -965,6 +965,8 @@ def build_modules_catalog(paths: dict[str, Path], rel: dict[str, str]) -> list[d
             "actions": [
                 {"label": "Kosmio Unified Software-Center öffnen (Alle 6 Welten)", "desc": "Arch/Pacman, Flathub, Snap, .AppImage, .deb & .rpm in einer GUI inkl. Auto-Btrfs-Snapshot & 1-Klick-Undo", "tool": "kosmio-store", "args": ["--gui"], "accent": True},
                 {"label": "Alle Paketquellen mit Btrfs-Snapshot aktualisieren", "desc": "Aktualisiert Arch, Flatpak & Snap gemeinsam mit automatischem Wiederherstellungspunkt", "tool": "kosmio-store", "args": ["upgrade-all", "--with-snapshot"]},
+                {"label": "GirAncora & LuxoraView aktualisieren (GitHub)", "desc": "Prüft & aktualisiert GirAncora & LuxoraView direkt von GitHub Releases inkl. SHA-256 & Theme-Sync", "tool": "kosmio-store", "args": ["update-partner-apps"], "accent": True},
+                {"label": "Partner-App-Versionen prüfen (GirAncora/LuxoraView)", "desc": "Vergleicht installierte Versionen mit den neuesten GitHub-Releases (Check-Only)", "tool": "kosmio-store", "args": ["update-partner-apps", "--check-only"]},
                 {"label": "Container- & App-Status", "desc": "Docker, Flatpak/Flathub, Snap, RustDesk & MailCraft prüfen", "tool": "kosmio-containers", "args": ["status"], "accent": True},
                 {"label": "Docker Desktop einrichten", "desc": "Installiert/aktiviert Docker Desktop inkl. Engine (pkexec)", "tool": "kosmio-containers", "args": ["setup-docker-desktop"]},
                 {"label": "Snap (snapd + AppArmor)", "desc": "Aktiviert snapd.socket & klassisches /snap-Verzeichnis (pkexec)", "tool": "kosmio-containers", "args": ["setup-snap"]},
@@ -1167,6 +1169,9 @@ def build_modules_catalog(paths: dict[str, Path], rel: dict[str, str]) -> list[d
             "subtitle": "Atomare Btrfs A/B In-Place Upgrades, Plymouth-Bootscreen, Third-Party Notices & Changelog",
             "actions": [
                 {"label": "In-Place Upgrade Status", "desc": "Zeigt aktiven Btrfs-Slot (A/B) & Boot-Counting-Status", "tool": "kosmio-upgrade", "args": ["status"], "accent": True},
+                {"label": "Kosmio GitHub-Release prüfen (itmkoeln/kosmio-os)", "desc": "Prüft gegen GitHub Releases auf neue FixShipping- & Milestone-Versionen inkl. SBOM/SHA-256", "tool": "kosmio-upgrade", "args": ["check-github"], "accent": True},
+                {"label": "Arch-News- & Keyring-Schutzbremse (Preflight)", "desc": "Prüft archlinux.org/feeds/news auf manuelle Eingriffe & veralteten archlinux-keyring vor Updates", "tool": "kosmio-upgrade", "args": ["preflight"]},
+                {"label": "Was ist neu? (Release-Highlights Dialog)", "desc": "Öffnet den kompakten 'Was ist neu?'-Dialog mit allen Highlights des aktuellen Releases", "tool": "kosmio-about", "args": ["--whats-new"]},
                 {"label": "Btrfs-Zeitreise Status", "desc": "Prüft Snapper & alle @snapshots Wiederherstellungspunkte", "tool": "kosmio-timemachine", "args": ["status"]},
                 {"label": "Neuen Snapshot erstellen", "desc": "Legt sofort einen Read-Only-Wiederherstellungspunkt an (pkexec)", "tool": "kosmio-timemachine", "args": ["create", "--desc", "KCC-Snapshot"]},
                 {"label": "Upgrade-Plan & Trockenlauf", "desc": "Validiert nächstes atomares A/B-In-Place-Upgrade im Dry-Run", "tool": "kosmio-upgrade", "args": ["plan", "--dry-run"]},

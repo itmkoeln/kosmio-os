@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Kosmio OS Releases & Slim ISOs
+    url: https://github.com/itmkoeln/kosmio-os/releases
+    about: Aktuelle Arch-Mainline Slim-ISOs, SHA-256-Prüfsummen & SPDX-2.3-SBOM herunterladen
+  - name: Kosmio OS Dokumentation & Roadmap
+    url: https://itmkoeln.github.io/kosmio-os/
+    about: Überblick über Architektur, 1-Wort-Terminal (`kosmio`) & 11 OS-Themes

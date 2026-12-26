@@ -1,8 +1,8 @@
 {
   "collection": "Kosmio OS Codename Real-Animal Wallpaper Pack (Full Color & Greyscale)",
   "copyright": "Copyright © 2026 Thomas Müller (itm)",
-  "total_animals": 83,
-  "total_files": 664,
+  "total_animals": 84,
+  "total_files": 672,
   "resolutions": [
     "1920x1080",
     "3840x2160",
@@ -1838,6 +1838,28 @@
         "3840x2160": "codenames/struto/greyscale/kosmio-codename-struto-greyscale-3840x2160.jpg",
         "1920x1080": "codenames/struto/greyscale/kosmio-codename-struto-greyscale-1920x1080.jpg",
         "5120x2160": "codenames/struto/greyscale/kosmio-codename-struto-greyscale-5120x2160.jpg"
+      }
+    },
+    {
+      "id": "kukolo",
+      "codename": "Kukolo",
+      "german": "Kuckuck",
+      "english": "Cuckoo",
+      "source": "Kosmio OS",
+      "license": "CC0",
+      "artist": "Kosmio OS",
+      "url": "",
+      "color": {
+        "3440x1440": "codenames/kukolo/color/kosmio-codename-kukolo-color-3440x1440.jpg",
+        "3840x2160": "codenames/kukolo/color/kosmio-codename-kukolo-color-3840x2160.jpg",
+        "1920x1080": "codenames/kukolo/color/kosmio-codename-kukolo-color-1920x1080.jpg",
+        "5120x2160": "codenames/kukolo/color/kosmio-codename-kukolo-color-5120x2160.jpg"
+      },
+      "greyscale": {
+        "3440x1440": "codenames/kukolo/greyscale/kosmio-codename-kukolo-greyscale-3440x1440.jpg",
+        "3840x2160": "codenames/kukolo/greyscale/kosmio-codename-kukolo-greyscale-3840x2160.jpg",
+        "1920x1080": "codenames/kukolo/greyscale/kosmio-codename-kukolo-greyscale-1920x1080.jpg",
+        "5120x2160": "codenames/kukolo/greyscale/kosmio-codename-kukolo-greyscale-5120x2160.jpg"
       }
     }
   ]

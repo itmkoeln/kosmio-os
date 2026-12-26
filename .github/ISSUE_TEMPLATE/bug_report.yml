@@ -1,0 +1,35 @@
+name: Bug Report (Fehler melden)
+description: Melde einen Fehler im Installer, Desktop, einem Kosmio-Tool oder ISO-Build
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: input
+    id: version
+    attributes:
+      label: Kosmio OS Version & Codename
+      placeholder: z. B. 2026.84.0 (Kukolo)
+    validations:
+      required: true
+  - type: dropdown
+    id: edition
+    attributes:
+      label: Edition / Installationsart
+      options:
+        - Mainline Slim ISO (GitHub Release)
+        - Mainline Full ISO (Lokal gebaut)
+        - Installiertes System (Btrfs A/B)
+        - Virtuelle Maschine (QEMU / VMware / VirtualBox / Hyper-V)
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: Was ist passiert?
+      description: Kurze, klare Beschreibung des Fehlers und der Schritte zum Nachstellen.
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Diagnose-Ausgabe (`kosmio logs check-last-boot` / `kosmio hw`)
+      render: shell

@@ -208,6 +208,37 @@ jobs:
           cp *.iso.sha256 release-assets/ 2>/dev/null || true
           ls -lh release-assets/
 
+      - name: ISO-Größen- & Top-15-Speicherfresser-Tabelle in Step Summary schreiben
+        if: inputs.check_only != true
+        run: |
+          {
+            echo "## Kosmio OS ${{ steps.meta.outputs.version }} („${{ steps.meta.outputs.codename }}“) — Slim ISO Build-Report"
+            echo ""
+            echo "| Datei / Asset | Größe |"
+            echo "| --- | ---: |"
+            for f in out/*.iso out/release-assets/*; do
+              [[ -f "$f" ]] || continue
+              sz="$(numfmt --to=iec-i --suffix=B "$(stat -c%s "$f")" 2>/dev/null || stat -c%s "$f")"
+              echo "| \`$(basename "$f")\` | ${sz} |"
+            done
+            echo ""
+            echo "### Top-15 größte Dateien & Verzeichnisse im Build-Output / ISO-Inhalt"
+            echo ""
+            echo "| Rang | Größe | Komponente / Pfad |"
+            echo "| ---: | ---: | --- |"
+            ISO_FILE="$(ls -1 out/*.iso 2>/dev/null | head -n1 || true)"
+            if [[ -n "$ISO_FILE" ]] && command -v bsdtar >/dev/null 2>&1; then
+              bsdtar -tvf "$ISO_FILE" 2>/dev/null | awk '{print $5 "\t" $9}' | sort -rn | head -n 15 | nl -w1 -s $'\t' | while IFS=$'\t' read -r rk bytes p; do
+                hr="$(numfmt --to=iec-i --suffix=B "${bytes:-0}" 2>/dev/null || echo "${bytes:-0} B")"
+                echo "| ${rk} | ${hr} | \`${p}\` |"
+              done
+            else
+              du -ah out/ 2>/dev/null | sort -rh | head -n 15 | nl -w1 -s $'\t' | while IFS=$'\t' read -r rk sz p; do
+                echo "| ${rk} | ${sz} | \`${p}\` |"
+              done
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
+
       - name: Slim-ISO-Artifacts hochladen (SHA256, SBOM & ISO/Teile)
         if: inputs.check_only != true
         uses: actions/upload-artifact@v5

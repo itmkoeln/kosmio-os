@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<title>Kosmio OS Welcome Assistent — 2026.83.0 „Struto“</title>
+<title>Kosmio OS Welcome Assistent — 2026.84.0 „Kukolo“</title>
 <style>
   * { box-sizing:border-box; }
   body { margin:0; font-family:'Segoe UI',system-ui,sans-serif; background:#070c16; color:#eaf3ff; min-height:100vh; display:flex; align-items:center; justify-content:center; padding:1.5rem; }
@@ -10,36 +10,36 @@
   .top { display:flex; align-items:center; justify-content:space-between; padding:1rem 1.5rem; background:#0b1220; border-bottom:1px solid rgba(130,175,255,.15); }
   .dots { display:flex; gap:.45rem; }
   .dot { width:10px; height:10px; border-radius:50%; background:#233352; transition:.2s; }
-  .dot.active { width:28px; border-radius:99px; background:linear-gradient(90deg,#FF4081,#00E5FF); }
+  .dot.active { width:28px; border-radius:99px; background:linear-gradient(90deg,#7C4DFF,#00E5FF); }
   .body { padding:2rem 2.2rem; min-height:460px; }
   .pane { display:none; }
   .pane.active { display:block; }
   .hero { display:flex; align-items:center; gap:1.4rem; margin-bottom:1.3rem; }
-  .hero img { width:96px; height:96px; border-radius:18px; background:#000; border:2px solid #FF4081; }
-  h1 { margin:0; font-size:1.55rem; background:linear-gradient(90deg,#FF4081,#00E5FF); -webkit-background-clip:text; color:transparent; }
+  .hero img { width:96px; height:96px; border-radius:18px; background:#000; border:2px solid #7C4DFF; }
+  h1 { margin:0; font-size:1.55rem; background:linear-gradient(90deg,#7C4DFF,#00E5FF); -webkit-background-clip:text; color:transparent; }
   .cards { display:grid; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:.9rem; margin-top:1rem; }
   .card { background:#142038; border:1px solid rgba(130,175,255,.18); border-radius:14px; padding:.95rem 1.05rem; }
   .t-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(160px,1fr)); gap:.7rem; margin-top:.9rem; max-height:260px; overflow:auto; }
   .t-item { border-radius:12px; overflow:hidden; border:2px solid transparent; background:#142038; cursor:pointer; }
-  .t-item.sel { border-color:#FF4081; }
+  .t-item.sel { border-color:#7C4DFF; }
   .t-item img { width:100%; aspect-ratio:16/9; object-fit:cover; display:block; }
   .t-item div { padding:.45rem .6rem; font-size:.78rem; font-weight:600; }
   .foot { display:flex; align-items:center; justify-content:space-between; padding:1rem 1.6rem; background:#0b1220; border-top:1px solid rgba(130,175,255,.15); }
   button { padding:.6rem 1.2rem; border-radius:10px; border:1px solid rgba(130,175,255,.25); background:#162440; color:#eaf3ff; font-weight:600; cursor:pointer; }
-  button.pri { background:linear-gradient(90deg,#FF4081,#00E5FF); color:#04101a; border-color:transparent; }
-  .status { font-family:ui-monospace,monospace; font-size:.82rem; color:#FF4081; margin-top:.8rem; }
+  button.pri { background:linear-gradient(90deg,#7C4DFF,#00E5FF); color:#04101a; border-color:transparent; }
+  .status { font-family:ui-monospace,monospace; font-size:.82rem; color:#7C4DFF; margin-top:.8rem; }
 </style>
 </head>
 <body>
 <div class="win">
   <div class="top">
-    <strong>Kosmio OS Welcome Assistent • 2026.83.0 „Struto“</strong>
+    <strong>Kosmio OS Welcome Assistent • 2026.84.0 „Kukolo“</strong>
     <div class="dots" id="dots"></div>
   </div>
   <div class="body">
     <section class="pane active" id="p0">
       <div class="hero">
-        <img src="../bootscreen/assets/animals/struto.png" alt="Struto">
+        <img src="../bootscreen/assets/animals/kukolo.png" alt="Kukolo">
         <div>
           <h1>Willkommen bei Kosmio OS!</h1>
           <p style="color:#9cb3d1;margin:.35rem 0 0">Arch Mainline • COSMIC Wayland • Btrfs A/B + LUKS2/TPM2 • Copyright &copy; 2026 Thomas Müller (itm)</p>
@@ -81,7 +81,7 @@
     </section>
 
     <section class="pane" id="p4" style="text-align:center;padding-top:1.8rem">
-      <img src="../bootscreen/assets/animals/struto.png" style="width:110px;height:110px;border-radius:18px;background:#000;border:2px solid #FF4081" alt="Struto">
+      <img src="../bootscreen/assets/animals/kukolo.png" style="width:110px;height:110px;border-radius:18px;background:#000;border:2px solid #7C4DFF" alt="Kukolo">
       <h1 style="margin-top:.8rem">Alles startklar!</h1>
       <p style="color:#9cb3d1">Öffne jetzt das <strong>Kosmio Control Center (KCC)</strong> oder starte direkt auf deinem COSMIC-Desktop.</p>
       <label style="display:inline-flex;align-items:center;gap:.5rem;color:#9cb3d1;margin:.8rem 0"><input type="checkbox" checked> Beim nächsten Start automatisch anzeigen</label><br>

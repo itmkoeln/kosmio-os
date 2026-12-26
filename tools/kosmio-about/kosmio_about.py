@@ -138,6 +138,99 @@ def load_releases_history(path: Path) -> list[dict[str, Any]]:
     return []
 
 
+def default_last_seen_path() -> Path:
+    return Path.home() / ".local" / "state" / "kosmio" / "last-seen-version.txt"
+
+
+def build_whats_new_payload(
+    rel: dict[str, str],
+    history: list[dict[str, Any]],
+    state_file: Path,
+) -> dict[str, Any]:
+    """Ermittelt die Neuerungen seit der zuletzt gesehenen Kosmio-Version für den 'Was ist neu?'-Dialog."""
+    cur_ver = rel.get("KOSMIO_VERSION", "2026.1.0")
+    last_seen = state_file.read_text(encoding="utf-8", errors="replace").strip() if state_file.exists() else ""
+    upgraded = bool(last_seen) and last_seen != cur_ver
+    new_releases: list[dict[str, Any]] = []
+    for entry in history:
+        if last_seen and str(entry.get("version", "")) == last_seen:
+            break
+        new_releases.append(entry)
+        if not last_seen and len(new_releases) >= 1:
+            break
+    if not new_releases and history:
+        new_releases = [history[0]]
+    latest = new_releases[0] if new_releases else {"version": cur_ver, "codename": rel.get("KOSMIO_CODENAME", ""), "codename_german": rel.get("KOSMIO_CODENAME_DE", ""), "highlights": []}
+    return {
+        "tool": "Kosmio OS — Was ist neu?",
+        "current_version": cur_ver,
+        "codename": rel.get("KOSMIO_CODENAME", ""),
+        "codename_german": rel.get("KOSMIO_CODENAME_DE", ""),
+        "asset": rel.get("KOSMIO_ASSET", ""),
+        "last_seen_version": last_seen,
+        "upgraded_since_last_seen": upgraded,
+        "new_releases_count": len(new_releases),
+        "latest_highlights": latest.get("highlights", []),
+        "releases": new_releases[:5],
+        "state_file": str(state_file),
+    }
+
+
+def _mark_version_seen(state_file: Path, version: str) -> None:
+    state_file.parent.mkdir(parents=True, exist_ok=True)
+    state_file.write_text(version + "\n", encoding="utf-8", newline="\n")
+
+
+def run_whats_new_gtk4(paths: dict[str, Path], payload: dict[str, Any]) -> int:
+    import gi  # type: ignore
+
+    gi.require_version("Gtk", "4.0")
+    gi.require_version("Adw", "1")
+    from gi.repository import Adw, Gtk  # type: ignore
+
+    class KosmioWhatsNewApp(Adw.Application):
+        def __init__(self) -> None:
+            super().__init__(application_id="org.kosmio.WhatsNew")
+
+        def do_activate(self) -> None:
+            win = Adw.ApplicationWindow(application=self)
+            win.set_title(f"Was ist neu in Kosmio OS {payload['current_version']}?")
+            win.set_default_size(680, 500)
+            toolbar = Adw.ToolbarView()
+            header = Adw.HeaderBar()
+            header.set_title_widget(
+                Adw.WindowTitle(
+                    title=f"Neu in Kosmio OS {payload['current_version']}",
+                    subtitle=f"Codename „{payload['codename']}“ ({payload['codename_german']})",
+                )
+            )
+            toolbar.add_top_bar(header)
+
+            box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=12, margin_top=16, margin_bottom=16, margin_start=20, margin_end=20)
+            animal_file = paths["animals"] / payload["asset"]
+            if animal_file.exists():
+                pic = Gtk.Picture.new_for_filename(str(animal_file))
+                pic.set_size_request(112, 112)
+                pic.set_halign(Gtk.Align.CENTER)
+                box.append(pic)
+            for entry in payload["releases"]:
+                grp = Adw.PreferencesGroup(title=html.escape(f"{entry['version']} — „{entry['codename']}“ ({entry['codename_german']})", quote=False))
+                for hl in entry.get("highlights", []):
+                    grp.add(Adw.ActionRow(title=html.escape(str(hl), quote=False)))
+                box.append(grp)
+            b_ok = Gtk.Button(label="Verstanden & schließen")
+            b_ok.add_css_class("suggested-action")
+            b_ok.connect("clicked", lambda *_: win.close())
+            box.append(b_ok)
+            sc = Gtk.ScrolledWindow()
+            sc.set_child(box)
+            toolbar.set_content(sc)
+            win.set_content(toolbar)
+            win.present()
+
+    return int(KosmioWhatsNewApp().run([]))
+
+
 def export_html_preview(
     rel: dict[str, str],
     notices: dict[str, Any],
@@ -422,6 +515,10 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--repo-root", type=Path, default=None, help="Repository-Wurzelverzeichnis")
     parser.add_argument("--cli", action="store_true", help="Im Terminal anzeigen")
     parser.add_argument("--export-html", type=Path, default=None, help="HTML-Vorschau exportieren")
+    parser.add_argument("--whats-new", action="store_true", help="Kompakten 'Was ist neu?'-Dialog für das aktuelle Release anzeigen")
+    parser.add_argument("--if-upgraded", action="store_true", help="In Kombination mit --whats-new nur anzeigen, wenn sich die Version seit letztem Login geändert hat")
+    parser.add_argument("--state-file", type=Path, default=None, help="Optionaler Pfad für last-seen-version.txt")
+    parser.add_argument("--json", action="store_true", help="Als JSON ausgeben (für --whats-new)")
     args = parser.parse_args(argv)
 
     repo_root = args.repo_root.resolve() if args.repo_root else None
@@ -436,6 +533,33 @@ def main(argv: list[str] | None = None) -> int:
     rel = load_release(paths["release"])
     notices = load_notices(paths["notices"], paths["notices_bin"], repo_root)
     history = load_releases_history(paths["releases_json"])
+
+    if args.whats_new:
+        st_file = args.state_file or default_last_seen_path()
+        wn = build_whats_new_payload(rel, history, st_file)
+        if args.if_upgraded and not wn["upgraded_since_last_seen"]:
+            if not wn["last_seen_version"]:
+                _mark_version_seen(st_file, wn["current_version"])
+            if args.json:
+                print(json.dumps({**wn, "shown": False}, indent=2, ensure_ascii=False))
+            return 0
+        _mark_version_seen(st_file, wn["current_version"])
+        if args.json:
+            print(json.dumps({**wn, "shown": True}, indent=2, ensure_ascii=False))
+            return 0
+        if args.cli or (not os.environ.get("DISPLAY") and not os.environ.get("WAYLAND_DISPLAY")):
+            print(f"=== Was ist neu in Kosmio OS {wn['current_version']} („{wn['codename']}“ / {wn['codename_german']}) ===")
+            for entry in wn["releases"]:
+                print(f"\n[{entry['version']} — {entry['codename']}]")
+                for hl in entry.get("highlights", []):
+                    print(f"  * {hl}")
+            return 0
+        try:
+            return run_whats_new_gtk4(paths, wn)
+        except Exception:
+            for hl in wn["latest_highlights"]:
+                print(f"  * {hl}")
+            return 0
 
     if args.export_html:
         return export_html_preview(rel, notices, history, args.export_html, paths["animals"])
