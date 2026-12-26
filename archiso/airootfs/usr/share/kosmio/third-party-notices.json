@@ -2,9 +2,9 @@
   "schema_version": 1,
   "os_name": "Kosmio OS",
   "copyright": "Copyright © 2026 Thomas Müller (itm)",
-  "os_version": "2026.79.2",
+  "os_version": "2026.79.3",
   "os_codename": "Erinaco",
-  "generated_at": "2026-12-26T18:39:39+01:00",
+  "generated_at": "2026-12-26T21:30:16+01:00",
   "source_mode": "iso-manifest+snapshot",
   "total_entries": 570,
   "featured_count": 108,
@@ -12,7 +12,7 @@
   "entries": [
     {
       "name": "Linux Kernel (Arch Mainline)",
-      "version": "2026.79.2",
+      "version": "2026.79.3",
       "license": "GPL-2.0-only",
       "url": "https://www.kernel.org/",
       "description": "Linux kernel contributors; distributed under GNU General Public License v2.0.",
@@ -22,7 +22,7 @@
     },
     {
       "name": "Arch Linux Base, Pacman & Archiso",
-      "version": "2026.79.2",
+      "version": "2026.79.3",
       "license": "GPL-2.0-or-later",
       "url": "https://archlinux.org/",
       "description": "Arch Linux Developers, Pacman & Archiso teams.",
@@ -32,7 +32,7 @@
     },
     {
       "name": "COSMIC Desktop Environment & COSMIC Store (System76)",
-      "version": "2026.79.2",
+      "version": "2026.79.3",
       "license": "GPL-3.0-only / MPL-2.0",
       "url": "https://github.com/pop-os/cosmic-epoch",
       "description": "Copyright System76, Inc. and COSMIC contributors (Wayland compositor, panel, files, settings, store).",
@@ -42,7 +42,7 @@
     },
     {
       "name": "PipeWire, WirePlumber, BlueZ (OBEX), Blueman & Hi-Res/LE Audio (LDAC, aptX, LC3)",
-      "version": "2026.79.2",
+      "version": "2026.79.3",
       "license": "MIT / GPL-2.0-or-later / GPL-3.0-or-later / Apache-2.0 / LGPL-2.1-or-later",
       "url": "https://pipewire.org/",
       "description": "PipeWire, WirePlumber, BlueZ/OBEX, Blueman, libldac, libfreeaptx, and liblc3 Bluetooth LE Audio contributors.",
@@ -52,7 +52,7 @@
     },
     {
       "name": "Vivaldi Browser & FFmpeg Codecs (nur lokale Full-ISO / optional via kosmio-store)",
-      "version": "2026.79.2",
+      "version": "2026.79.3",
       "license": "Proprietary (Vivaldi EULA) + Chromium BSD-3-Clause",
       "url": "https://vivaldi.com/",
       "description": "Copyright Vivaldi Technologies AS. Excluded from redistributable Slim ISOs; installable on demand via kosmio-store.",
@@ -62,7 +62,7 @@
     },
     {
       "name": "Mozilla Firefox (Open-Source Standardbrowser der redistribuierbaren Slim-ISO)",
-      "version": "2026.79.2",
+      "version": "2026.79.3",
       "license": "MPL-2.0",
       "url": "https://www.mozilla.org/firefox/",
       "description": "Mozilla Foundation & Contributors — open-source web browser pre-installed in redistributable Kosmio OS Slim ISOs.",
@@ -72,7 +72,7 @@
     },
     {
       "name": "GirAncora v1.23.0 (Kreisförmiger Programmstarter mit Kosmio-Oberflächen-Sync)",
-      "version": "2026.79.2",
+      "version": "2026.79.3",
       "license": "MIT",
       "url": "https://github.com/itmkoeln/GirAncora-Releases",
       "description": "Copyright © 2026 Thomas Müller (itm). Pre-installed circular launcher (Avalonia/.NET) visually synced to the active Kosmio OS desktop theme.",
@@ -82,7 +82,7 @@
     },
     {
       "name": "LuxoraView v1.33.0 (Moderner Foto-, RAW-, PSD- & Affinity-Viewer)",
-      "version": "2026.79.2",
+      "version": "2026.79.3",
       "license": "MIT",
       "url": "https://github.com/itmkoeln/LuxoraView-Linux",
       "description": "Copyright © 2026 Thomas Müller (itm). Pre-installed fast photo viewer (Avalonia/.NET) supporting JPEG, PNG, WebP, AVIF, HEIC, JXL, RAW, PSD & Affinity.",
@@ -92,7 +92,7 @@
     },
     {
       "name": "RustDesk Remote Desktop",
-      "version": "2026.79.2",
+      "version": "2026.79.3",
       "license": "AGPL-3.0-only",
       "url": "https://rustdesk.com/",
       "description": "RustDesk open-source remote desktop client and server with Wayland/PipeWire screen sharing.",
@@ -102,7 +102,7 @@
     },
     {
       "name": "LibreOffice Fresh & Hunspell Dictionaries",
-      "version": "2026.79.2",
+      "version": "2026.79.3",
       "license": "MPL-2.0 / LGPL-3.0-or-later",
       "url": "https://www.libreoffice.org/",
       "description": "The Document Foundation — complete office suite (Writer, Calc, Impress, Draw, Base, Math) with German & English spellchecking.",
@@ -112,7 +112,7 @@
     },
     {
       "name": "Bitwarden Desktop Password Manager",
-      "version": "2026.79.2",
+      "version": "2026.79.3",
       "license": "GPL-3.0-only",
       "url": "https://bitwarden.com/",
       "description": "Bitwarden, Inc. — open-source cross-platform password manager and encrypted vault.",
@@ -122,7 +122,7 @@
     },
     {
       "name": "VeraCrypt Volume Encryption & Storage Filesystems (NTFS3, NTFS-3G, FAT32/mtools, exFAT, OpenReFS)",
-      "version": "2026.79.2",
+      "version": "2026.79.3",
       "license": "Apache-2.0 / TrueCrypt-3.0 / GPL-2.0-or-later",
       "url": "https://veracrypt.fr/",
       "description": "IDRIX (VeraCrypt), Paragon/Linux ntfs3, Tuxera ntfs-3g, dosfstools/mtools, Samsung exfatprogs, and OpenReFS (refs-fuse) contributors.",
@@ -132,7 +132,7 @@
     },
     {
       "name": "qpwgraph & PipeWire Virtual Audio Cable Routing",
-      "version": "2026.79.2",
+      "version": "2026.79.3",
       "license": "GPL-2.0-or-later / MIT",
       "url": "https://gitlab.freedesktop.org/rncbc/qpwgraph",
       "description": "Rui Nuno Capela (qpwgraph) and PipeWire contributors for zero-latency virtual audio cable & graph routing.",
@@ -142,7 +142,7 @@
     },
     {
       "name": "MailCraft (Rust Email, Calendar & Contacts Client)",
-      "version": "2026.79.2",
+      "version": "2026.79.3",
       "license": "MIT OR Apache-2.0",
       "url": "https://github.com/UCS-Care-Group/mailcraft",
       "description": "UCS Care Group / MailCraft contributors — local-first Rust email, calendar, and contacts client supporting IMAP, SMTP, JMAP, and Microsoft 365.",
@@ -152,7 +152,7 @@
     },
     {
       "name": "Developer Workstation Stack (Zed, Code - OSS, Neovim, Rust, Node.js/pnpm, Go, uv, GitHub CLI, Lazygit)",
-      "version": "2026.79.2",
+      "version": "2026.79.3",
       "license": "GPL-3.0 / Apache-2.0 / MIT / BSD-3-Clause",
       "url": "https://zed.dev/",
       "description": "Zed Industries, Code - OSS, Neovim, Rust Foundation, OpenJS Foundation, Go Authors, Astral (uv), GitHub CLI, and Lazygit contributors.",
@@ -162,7 +162,7 @@
     },
     {
       "name": "Creative & Media Studio (OBS Studio, GIMP, Inkscape, Kdenlive, FFmpeg, Audacity, Blender, Krita)",
-      "version": "2026.79.2",
+      "version": "2026.79.3",
       "license": "GPL-2.0-or-later / GPL-3.0-or-later / LGPL-2.1-or-later",
       "url": "https://obsproject.com/",
       "description": "OBS Project, GIMP, Inkscape, KDE Kdenlive & Krita, FFmpeg, Audacity, and Blender Foundation contributors.",
@@ -172,7 +172,7 @@
     },
     {
       "name": "Remmina, FreeRDP, libvncserver & TigerVNC (RDP & VNC Clients)",
-      "version": "2026.79.2",
+      "version": "2026.79.3",
       "license": "GPL-2.0-or-later / Apache-2.0",
       "url": "https://remmina.org/",
       "description": "Remmina multi-protocol remote desktop client, FreeRDP (RDP), libvncserver, and TigerVNC (VNC).",
@@ -182,7 +182,7 @@
     },
     {
       "name": "Steam Client, Valve Proton, Gamescope, GameMode & MangoHud",
-      "version": "2026.79.2",
+      "version": "2026.79.3",
       "license": "Proprietary (Steam Subscriber Agreement) / BSD-3-Clause / MIT / LGPL-2.1",
       "url": "https://store.steampowered.com/",
       "description": "Copyright Valve Corporation, Feral Interactive (GameMode), and MangoHud contributors.",
@@ -192,7 +192,7 @@
     },
     {
       "name": "DOSBox, ScummVM (SCUMM & GrimE), Lutris & FluidSynth (LucasArts & Retro-Gaming)",
-      "version": "2026.79.2",
+      "version": "2026.79.3",
       "license": "GPL-2.0-or-later / GPL-3.0-only / LGPL-2.1-or-later / MIT",
       "url": "https://www.scummvm.org/",
       "description": "DOSBox Team, ScummVM Team (SCUMM & GrimE engines for LucasArts classics), Lutris Open Gaming Platform, and FluidSynth/FluidR3 SoundFont contributors.",
@@ -202,7 +202,7 @@
     },
     {
       "name": "NVIDIA Linux Graphics Driver (nvdriver / nvidia-open)",
-      "version": "2026.79.2",
+      "version": "2026.79.3",
       "license": "Dual MIT/GPLv2 (Kernel Open Modules) & NVIDIA Proprietary (Userspace)",
       "url": "https://www.nvidia.com/",
       "description": "Copyright NVIDIA Corporation.",
@@ -212,7 +212,7 @@
     },
     {
       "name": "Mesa 3D Graphics Library (Intel ANV/Iris & AMD RADV/RadeonSI)",
-      "version": "2026.79.2",
+      "version": "2026.79.3",
       "license": "MIT",
       "url": "https://www.mesa3d.org/",
       "description": "Copyright Mesa 3D Graphics Library contributors, Intel Corporation, and AMD.",
@@ -222,7 +222,7 @@
     },
     {
       "name": "Linux Firmware (Intel iwlwifi, AMD/MediaTek mt792x, Qualcomm ath10k/11k/12k)",
-      "version": "2026.79.2",
+      "version": "2026.79.3",
       "license": "Redistributable Binary Firmware Licenses (WHENCE)",
       "url": "https://git.kernel.org/pub/scm/linux/kernel/git/firmware/linux-firmware.git",
       "description": "Includes redistributable 802.11n-be WLAN firmware from Intel, AMD/MediaTek, and Qualcomm Atheros.",
@@ -232,7 +232,7 @@
     },
     {
       "name": "NetworkManager, iwd & wireless-regdb",
-      "version": "2026.79.2",
+      "version": "2026.79.3",
       "license": "GPL-2.0-or-later / LGPL-2.1-or-later / ISC",
       "url": "https://networkmanager.dev/",
       "description": "NetworkManager, Intel iwd, and Linux wireless regulatory database contributors.",
@@ -242,7 +242,7 @@
     },
     {
       "name": "ModemManager, libqmi, libmbim, libqrtr-glib, usb_modeswitch & Mobile Broadband APN DB (4G/5G WWAN)",
-      "version": "2026.79.2",
+      "version": "2026.79.3",
       "license": "GPL-2.0-or-later / LGPL-2.1-or-later / CC0-1.0",
       "url": "https://www.freedesktop.org/wiki/Software/ModemManager/",
       "description": "FreeDesktop ModemManager, QMI/MBIM/QRTR 4G/5G modem stacks, usb_modeswitch, and GNOME mobile-broadband-provider-info contributors.",
@@ -252,7 +252,7 @@
     },
     {
       "name": "WireGuard, wireguard-tools & libqrencode (VPN Client)",
-      "version": "2026.79.2",
+      "version": "2026.79.3",
       "license": "GPL-2.0-only / LGPL-2.1-or-later",
       "url": "https://www.wireguard.com/",
       "description": "Jason A. Donenfeld and WireGuard contributors (in-kernel VPN & wireguard-tools), plus Kentaro Fukuchi (qrencode).",
@@ -262,7 +262,7 @@
     },
     {
       "name": "Plymouth Graphical Boot Splash",
-      "version": "2026.79.2",
+      "version": "2026.79.3",
       "license": "GPL-2.0-or-later",
       "url": "https://www.freedesktop.org/wiki/Software/Plymouth/",
       "description": "Copyright Red Hat, Inc. and freedesktop.org contributors.",
@@ -272,7 +272,7 @@
     },
     {
       "name": "GTK4, Libadwaita & PyGObject",
-      "version": "2026.79.2",
+      "version": "2026.79.3",
       "license": "LGPL-2.1-or-later",
       "url": "https://www.gtk.org/",
       "description": "The GTK Team and GNOME Project (powers Kosmio About Dialog & Guided Graphical Installer).",
@@ -282,7 +282,7 @@
     },
     {
       "name": "Kosmio Profi-Font-Sammlung (Noto, Inter, Carlito/Caladea, Croscore, JetBrains/Fira/Cascadia Nerd, Ubuntu, Roboto, IBM Plex, Font Awesome, Terminus)",
-      "version": "2026.79.2",
+      "version": "2026.79.3",
       "license": "OFL-1.1 / Apache-2.0 / UFL-1.0 / MIT",
       "url": "https://fonts.google.com/",
       "description": "Open-source Office metric-compatible, UI, Developer Nerd Fonts, and international Unicode typefaces.",
@@ -292,7 +292,7 @@
     },
     {
       "name": "Waydroid, LXC, libgbinder/python-gbinder & LineageOS Android Images (Android Subsystem)",
-      "version": "2026.79.2",
+      "version": "2026.79.3",
       "license": "GPL-3.0-only / LGPL-2.1-or-later / BSD-3-Clause / Apache-2.0",
       "url": "https://waydro.id/",
       "description": "Waydroid container-based Android subsystem, SailfishOS libgbinder/libglibutil, and LineageOS x86_64 pre-seeded system/vendor images.",
@@ -302,7 +302,7 @@
     },
     {
       "name": "Chaotic-AUR Binary Packaging Infrastructure",
-      "version": "2026.79.2",
+      "version": "2026.79.3",
       "license": "GPL-3.0-only",
       "url": "https://aur.chaotic.cx/",
       "description": "Chaotic-AUR automated prebuilt binary packages for Arch Linux (Waydroid & Darling integration).",
@@ -312,7 +312,7 @@
     },
     {
       "name": "Darling (macOS Compatibility Layer)",
-      "version": "2026.79.2",
+      "version": "2026.79.3",
       "license": "GPL-3.0-only / APSL-2.0 (Darwin components)",
       "url": "https://www.darlinghq.org/",
       "description": "Darling HQ contributors; includes Apple Public Source License 2.0 Darwin components.",
@@ -322,7 +322,7 @@
     },
     {
       "name": "QEMU / KVM / Libvirt / EDK2 OVMF & AArch64 / swtpm",
-      "version": "2026.79.2",
+      "version": "2026.79.3",
       "license": "GPL-2.0-only / LGPL-2.1-or-later / BSD-2-Clause-Patent",
       "url": "https://www.qemu.org/",
       "description": "QEMU (x86_64, ppc, m68k & aarch64), OpenBIOS, Libvirt, swtpm, and TianoCore EDK2 OVMF/AAVMF contributors. Users supply their own lawful macOS/Classic Mac OS/iOS media.",
@@ -332,7 +332,7 @@
     },
     {
       "name": "OpenBIOS & QEMU PowerPC/m68k (Classic Mac OS Subsystem)",
-      "version": "2026.79.2",
+      "version": "2026.79.3",
       "license": "GPL-2.0-only",
       "url": "https://www.openfirmware.info/OpenBIOS",
       "description": "OpenBIOS IEEE 1275 Open Firmware and QEMU Mac99 (PowerPC) / Quadra 800 (m68k) emulation for Classic Mac OS (System 7.1–Mac OS 9.2.2).",
@@ -342,7 +342,7 @@
     },
     {
       "name": "cryptsetup (LUKS2) & tpm2-tss (Hardware Disk Encryption)",
-      "version": "2026.79.2",
+      "version": "2026.79.3",
       "license": "GPL-2.0-or-later / BSD-2-Clause",
       "url": "https://gitlab.com/cryptsetup/cryptsetup",
       "description": "LUKS2 Argon2id full-disk encryption and TCG TPM2 Software Stack (systemd-cryptenroll auto-unlock).",
@@ -352,7 +352,7 @@
     },
     {
       "name": "Snapper & firewalld (Btrfs-Zeitreise & Privacy-Center)",
-      "version": "2026.79.2",
+      "version": "2026.79.3",
       "license": "GPL-2.0-only / GPL-2.0-or-later",
       "url": "http://snapper.io/",
       "description": "SUSE Snapper Btrfs snapshot manager and firewalld dynamic firewall daemon.",
@@ -362,7 +362,7 @@
     },
     {
       "name": "bolt (Thunderbolt 3/4 & USB4 Device Manager), udisks2, ntfs-3g & os-prober",
-      "version": "2026.79.2",
+      "version": "2026.79.3",
       "license": "LGPL-2.1-or-later / GPL-2.0-or-later",
       "url": "https://gitlab.freedesktop.org/bolt/bolt",
       "description": "freedesktop.org bolt Thunderbolt/USB4 daemon, UDisks2, Tuxera NTFS-3G, and Debian os-prober for multi-OS coexistence.",
@@ -372,7 +372,7 @@
     },
     {
       "name": "Discord Desktop Client",
-      "version": "2026.79.2",
+      "version": "2026.79.3",
       "license": "Proprietary (Discord Terms of Service)",
       "url": "https://discord.com/",
       "description": "Copyright Discord Inc. Redistributed via Arch Linux extra repository.",
@@ -382,7 +382,7 @@
     },
     {
       "name": "Intel oneVPL (vpl-gpu-rt/libvpl), SVT-AV1, dav1d, AOM & V4L2/PipeWire HDMI Capture",
-      "version": "2026.79.2",
+      "version": "2026.79.3",
       "license": "MIT / BSD-3-Clause-Clear / LGPL-2.1-or-later",
       "url": "https://obsproject.com/",
       "description": "Hardware AV1 & New NVENC encoding libraries for Intel Arc/Core Ultra, AMD RDNA 3/4, NVIDIA RTX 20–50, plus Video4Linux2/UVC HDMI capture support.",
@@ -392,7 +392,7 @@
     },
     {
       "name": "iDroid (tiann/iDroid — Experimental iOS ARM64 Compatibility Layer)",
-      "version": "2026.79.2",
+      "version": "2026.79.3",
       "license": "GPL-3.0-only / Apache-2.0",
       "url": "https://github.com/tiann/iDroid",
       "description": "Tian Weishu & iDroid contributors (ikernel XNU syscall translation & Metal-to-Vulkan integration via experimental qemu-system-aarch64 VM).",
@@ -402,7 +402,7 @@
     },
     {
       "name": "Wine-Staging, Wine-Mono, Wine-Gecko, DXVK, VKD3D & Winetricks (Windows Subsystem)",
-      "version": "2026.79.2",
+      "version": "2026.79.3",
       "license": "LGPL-2.1-or-later / MIT / MPL-2.0 / Zlib",
       "url": "https://www.winehq.org/",
       "description": "WineHQ (including offline Wine-Mono .NET & Wine-Gecko HTML engines), DXVK, VKD3D, and Winetricks contributors.",
@@ -412,7 +412,7 @@
     },
     {
       "name": "VMware open-vm-tools & gtkmm3",
-      "version": "2026.79.2",
+      "version": "2026.79.3",
       "license": "GPL-2.0-only / LGPL-2.1-only",
       "url": "https://github.com/vmware/open-vm-tools",
       "description": "VMware open-vm-tools guest agents for clipboard, resolution, shared folders, and time sync.",
@@ -422,7 +422,7 @@
     },
     {
       "name": "QEMU Guest Agent & SPICE vdagent",
-      "version": "2026.79.2",
+      "version": "2026.79.3",
       "license": "GPL-2.0-only / GPL-3.0-or-later",
       "url": "https://www.spice-space.org/",
       "description": "QEMU Guest Agent and SPICE vdagent contributors for KVM/QEMU virtual machines.",
@@ -432,7 +432,7 @@
     },
     {
       "name": "Oracle VirtualBox Guest Utilities (virtualbox-guest-utils)",
-      "version": "2026.79.2",
+      "version": "2026.79.3",
       "license": "GPL-3.0-only / CDDL",
       "url": "https://www.virtualbox.org/",
       "description": "Oracle Corporation and VirtualBox open-source guest utilities contributors.",
@@ -442,7 +442,7 @@
     },
     {
       "name": "Microsoft Hyper-V Linux Integration Services (hyperv)",
-      "version": "2026.79.2",
+      "version": "2026.79.3",
       "license": "GPL-2.0-only",
       "url": "https://www.kernel.org/",
       "description": "Linux Hyper-V hv_kvp_daemon, hv_vss_daemon, hv_fcopy_daemon, and hyperv_drm contributors.",
@@ -452,7 +452,7 @@
     },
     {
       "name": "Docker Engine, Docker Compose, Docker Buildx & Docker Desktop",
-      "version": "2026.79.2",
+      "version": "2026.79.3",
       "license": "Apache-2.0 (Engine/Compose/Buildx) / Docker Subscription Service Agreement (Desktop)",
       "url": "https://www.docker.com/products/docker-desktop/",
       "description": "Docker Inc. and Moby Project contributors. Includes pass & gnome-keyring credential integration.",
@@ -462,7 +462,7 @@
     },
     {
       "name": "Flatpak & Flathub",
-      "version": "2026.79.2",
+      "version": "2026.79.3",
       "license": "LGPL-2.1-or-later",
       "url": "https://flatpak.org/",
       "description": "Flatpak and freedesktop.org sandboxed desktop application ecosystem with Flathub repository.",
@@ -472,7 +472,7 @@
     },
     {
       "name": "Snap & snapd (Canonical) + AppArmor",
-      "version": "2026.79.2",
+      "version": "2026.79.3",
       "license": "GPL-3.0-only / GPL-2.0-only",
       "url": "https://snapcraft.io/",
       "description": "Canonical Ltd. snapd universal Linux package manager and AppArmor confinement.",
@@ -482,7 +482,7 @@
     },
     {
       "name": "Debian dpkg, RPM Tools, Podman & Distrobox (.deb & .rpm Support)",
-      "version": "2026.79.2",
+      "version": "2026.79.3",
       "license": "GPL-2.0-or-later / GPL-3.0-only / Apache-2.0",
       "url": "https://distrobox.it/",
       "description": "Enables native conversion and containerized installation of .deb (Debian/Ubuntu) and .rpm (Fedora/openSUSE/RHEL) packages on Kosmio OS.",
@@ -492,7 +492,7 @@
     },
     {
       "name": "sbctl, sbsigntools, mokutil, efitools & OpenSSL (UEFI Secure Boot)",
-      "version": "2026.79.2",
+      "version": "2026.79.3",
       "license": "MIT / GPL-3.0-only / Apache-2.0",
       "url": "https://github.com/Foxboron/sbctl",
       "description": "UEFI Secure Boot key management, kernel/bootloader signing, MOK enrollment, and OpenSSL.",
@@ -502,7 +502,7 @@
     },
     {
       "name": "Yubico pam-u2f, libfido2, yubikey-manager, pcsc-lite & CCID (Hardware-Sicherheit)",
-      "version": "2026.79.2",
+      "version": "2026.79.3",
       "license": "BSD-2-Clause / LGPL-2.1-or-later",
       "url": "https://developers.yubico.com/",
       "description": "FIDO2/U2F hardware authentication for PAM login/sudo, LUKS2 FIDO2 unlock (systemd-cryptenroll), and PC/SC smartcards.",
@@ -512,7 +512,7 @@
     },
     {
       "name": "Restic, BorgBackup & Rclone (Verschlüsseltes Backup-Center)",
-      "version": "2026.79.2",
+      "version": "2026.79.3",
       "license": "BSD-2-Clause / BSD-3-Clause / MIT",
       "url": "https://restic.net/",
       "description": "Encrypted, deduplicated backups to USB, NAS (SMB/NFS/SFTP), and cloud storage providers.",
@@ -522,7 +522,7 @@
     },
     {
       "name": "Ardour, Carla, Calf, LSP-Plugins, Yabridge & realtime-privileges (Pro-Audio / DAW)",
-      "version": "2026.79.2",
+      "version": "2026.79.3",
       "license": "GPL-2.0-or-later / LGPL-3.0-or-later",
       "url": "https://ardour.org/",
       "description": "Low-latency PipeWire/JACK digital audio workstation, LV2/VST plugin hosts, and Windows VST2/VST3/CLAP bridge.",
@@ -532,7 +532,7 @@
     },
     {
       "name": "Heroic Games Launcher, RetroArch/Libretro, Sunshine, Moonlight-Qt & OpenXR (WiVRn / ALVR)",
-      "version": "2026.79.2",
+      "version": "2026.79.3",
       "license": "GPL-3.0-only / Apache-2.0",
       "url": "https://heroicgameslauncher.com/",
       "description": "Epic/GOG/Amazon launcher, multi-system libretro emulation, ultra-low-latency AV1/NVENC game streaming, and wireless PCVR/OpenXR.",
@@ -542,7 +542,7 @@
     },
     {
       "name": "Ollama & Open WebUI (Lokale Offline KI-Suite)",
-      "version": "2026.79.2",
+      "version": "2026.79.3",
       "license": "MIT",
       "url": "https://ollama.com/",
       "description": "Local LLM inference runtime (CUDA/ROCm/Vulkan/CPU) and Open WebUI self-hosted chat interface.",
@@ -552,7 +552,7 @@
     },
     {
       "name": "OpenPrinting CUPS, cups-browsed, Avahi mDNS, SANE & sane-airscan (AirPrint / AirScan)",
-      "version": "2026.79.2",
+      "version": "2026.79.3",
       "license": "Apache-2.0 / LGPL-2.1-or-later / GPL-2.0-or-later",
       "url": "https://openprinting.github.io/cups/",
       "description": "Driverless IPP Everywhere / AirPrint printing, zero-conf mDNS discovery, and eSCL/WSD scanning.",
@@ -562,7 +562,7 @@
     },
     {
       "name": "power-profiles-daemon, UPower, colord, wlsunset, smartmontools, nvme-cli & lm_sensors",
-      "version": "2026.79.2",
+      "version": "2026.79.3",
       "license": "GPL-2.0-or-later / GPL-3.0-only / MIT",
       "url": "https://gitlab.freedesktop.org/upower/power-profiles-daemon",
       "description": "Laptop power profiles, battery charge limits, ICC color calibration, Wayland night light, and NVMe/SMART hardware diagnostics.",
@@ -572,7 +572,7 @@
     },
     {
       "name": "Tailscale, ZeroTier One, USBGuard & ClamAV (Mesh-VPN & Schutzschild)",
-      "version": "2026.79.2",
+      "version": "2026.79.3",
       "license": "BSD-3-Clause / BSL-1.1 / GPL-2.0-or-later",
       "url": "https://tailscale.com/",
       "description": "Zero-config WireGuard mesh VPN, virtual Ethernet overlay, BadUSB authorization daemon, and on-demand antivirus scanner.",
@@ -582,7 +582,7 @@
     },
     {
       "name": "LocalSend & KDE Connect (AirDrop- & Smartphone-Brücke)",
-      "version": "2026.79.2",
+      "version": "2026.79.3",
       "license": "Apache-2.0 / GPL-2.0-or-later",
       "url": "https://localsend.org/",
       "description": "Cross-platform local LAN file transfer (AirDrop alternative) and Android/iOS desktop integration.",
@@ -592,7 +592,7 @@
     },
     {
       "name": "Tesseract OCR (DE/EN), PDF Arranger, Evince, grim, slurp & wl-clipboard",
-      "version": "2026.79.2",
+      "version": "2026.79.3",
       "license": "Apache-2.0 / GPL-3.0-only / GPL-2.0-or-later / MIT",
       "url": "https://github.com/tesseract-ocr/tesseract",
       "description": "Offline optical character recognition for Wayland screenshot text extraction plus PDF editing and viewing tools.",
@@ -602,7 +602,7 @@
     },
     {
       "name": "LVFS fwupd (Hardware Firmware Updates) & Kosmio Update-Notifier",
-      "version": "2026.79.2",
+      "version": "2026.79.3",
       "license": "LGPL-2.1-or-later",
       "url": "https://fwupd.org/",
       "description": "Linux Vendor Firmware Service daemon for BIOS/UEFI, Thunderbolt docks, NVMe drives, and YubiKeys.",
@@ -612,7 +612,7 @@
     },
     {
       "name": "OpenRGB, Piper, libratbag & Solaar (Eingabe- & Gaming-Peripherie)",
-      "version": "2026.79.2",
+      "version": "2026.79.3",
       "license": "GPL-2.0-only / MIT",
       "url": "https://openrgb.org/",
       "description": "Open-source RGB lighting control, gaming mouse configuration daemon, and Logitech Unifying/Bolt device manager.",
@@ -622,7 +622,7 @@
     },
     {
       "name": "cliphist, mpv, VLC & yt-dlp (Wayland Clipboard & Hi-Res Media Suite)",
-      "version": "2026.79.2",
+      "version": "2026.79.3",
       "license": "BSD-3-Clause / GPL-2.0-or-later / Unlicense",
       "url": "https://mpv.io/",
       "description": "Wayland clipboard history manager and hardware-accelerated Vulkan/AV1/VAAPI/NVDEC media players.",
@@ -632,7 +632,7 @@
     },
     {
       "name": "Firejail, Cage & Flatseal (App-Sandboxing & Wayland Kiosk-Modus)",
-      "version": "2026.79.2",
+      "version": "2026.79.3",
       "license": "GPL-2.0-only / MIT / GPL-3.0-or-later",
       "url": "https://firejail.wordpress.com/",
       "description": "Linux namespace/seccomp application sandboxing, single-app Wayland kiosk compositor, and Flatpak permission manager.",
@@ -642,7 +642,7 @@
     },
     {
       "name": "zram-generator, EarlyOOM, 7-Zip, UnRAR, btop, Baobab & Meld",
-      "version": "2026.79.2",
+      "version": "2026.79.3",
       "license": "MIT / LGPL-2.1-or-later / GPL-2.0-or-later / Apache-2.0",
       "url": "https://github.com/systemd/zram-generator",
       "description": "zstd compressed ZRAM swap, anti-freeze EarlyOOM daemon, archive extractors, disk analyzer, and visual diff tools.",
@@ -652,7 +652,7 @@
     },
     {
       "name": "HandBrake, MKVToolNix, MediaInfo, Xournal++ & Calibre",
-      "version": "2026.79.2",
+      "version": "2026.79.3",
       "license": "GPL-2.0-only / GPL-3.0-only / BSD-2-Clause",
       "url": "https://handbrake.fr/",
       "description": "Hardware-accelerated AV1/NVENC/QSV video transcoding, Matroska mastering, PDF handwriting annotation, and e-book management.",
@@ -662,7 +662,7 @@
     },
     {
       "name": "keyd & GNOME Orca (Input-Ergonomie & Barrierefreiheit)",
-      "version": "2026.79.2",
+      "version": "2026.79.3",
       "license": "MIT / LGPL-2.1-or-later",
       "url": "https://github.com/rvaiya/keyd",
       "description": "System-wide hardware keyboard remapping daemon and AT-SPI Wayland screen reader.",
@@ -672,7 +672,7 @@
     },
     {
       "name": "noise-suppression-for-voice (RNNoise LADSPA KI-Mikrofon-Filter)",
-      "version": "2026.79.2",
+      "version": "2026.79.3",
       "license": "GPL-3.0-only / BSD-3-Clause",
       "url": "https://github.com/werman/noise-suppression-for-voice",
       "description": "Real-time neural network voice noise suppression (Xiph RNNoise) integrated via PipeWire filter-chain.",
@@ -682,7 +682,7 @@
     },
     {
       "name": "AntiMicroX, libwacom & evtest (Controller-, DualSense- & Grafiktablett-Hub)",
-      "version": "2026.79.2",
+      "version": "2026.79.3",
       "license": "GPL-3.0-only / MIT / GPL-2.0-or-later",
       "url": "https://github.com/AntiMicroX/antimicrox",
       "description": "Gamepad keyboard/mouse remapping, Wacom/pen tablet database (libwacom), and Linux evdev diagnostics.",
@@ -692,7 +692,7 @@
     },
     {
       "name": "GParted & GNOME Disks / gnome-disk-utility (Laufwerks- & Partitions-Werkstatt)",
-      "version": "2026.79.2",
+      "version": "2026.79.3",
       "license": "GPL-2.0-or-later",
       "url": "https://gparted.org/",
       "description": "Graphical partition editor, SMART/benchmark manager, and disk image utilities.",
@@ -702,7 +702,7 @@
     },
     {
       "name": "Darktable, mat2 & ExifTool (RAW-Foto-Studio & Privacy-Metadaten-Cleaner)",
-      "version": "2026.79.2",
+      "version": "2026.79.3",
       "license": "GPL-3.0-or-later / LGPL-3.0-or-later / Artistic-1.0-Perl",
       "url": "https://www.darktable.org/",
       "description": "Non-destructive RAW photography workflow and comprehensive EXIF/XMP/PDF metadata anonymisation toolkit.",
@@ -712,7 +712,7 @@
     },
     {
       "name": "fprintd & libfprint (Fingerabdruck- & Biometrie-Login)",
-      "version": "2026.79.2",
+      "version": "2026.79.3",
       "license": "GPL-2.0-or-later / LGPL-2.1-or-later",
       "url": "https://fprint.freedesktop.org/",
       "description": "freedesktop.org fingerprint reader library and D-Bus/PAM authentication daemon.",
@@ -722,7 +722,7 @@
     },
     {
       "name": "usbmuxd, libimobiledevice, iFuse & gvfs-afc (iPhone/iPad USB-Bridge)",
-      "version": "2026.79.2",
+      "version": "2026.79.3",
       "license": "GPL-2.0-or-later / LGPL-2.1-or-later",
       "url": "https://libimobiledevice.org/",
       "description": "Native Linux USB multiplexing, pairing, tethering, and filesystem mounting for Apple iOS devices.",
@@ -732,7 +732,7 @@
     },
     {
       "name": "gPhoto2, libgphoto2 & gvfs-gphoto2 (DSLR-/Systemkamera-Bridge)",
-      "version": "2026.79.2",
+      "version": "2026.79.3",
       "license": "GPL-2.0-or-later / LGPL-2.1-or-later",
       "url": "http://www.gphoto.org/",
       "description": "Digital camera access library and PTP/MTP desktop integration for DSLR and mirrorless cameras.",
@@ -742,7 +742,7 @@
     },
     {
       "name": "fio, sysbench & iPerf3 (Hardware-Benchmark- & Durchsatz-Suite)",
-      "version": "2026.79.2",
+      "version": "2026.79.3",
       "license": "GPL-2.0-only / BSD-3-Clause",
       "url": "https://github.com/axboe/fio",
       "description": "Flexible I/O storage tester (fio), multi-threaded CPU/RAM benchmark (sysbench), and active network throughput tester (iperf3).",
@@ -752,7 +752,7 @@
     },
     {
       "name": "kanshi & wlr-randr (Automatisches Wayland Multi-Monitor- & Dock-Profil-Management)",
-      "version": "2026.79.2",
+      "version": "2026.79.3",
       "license": "MIT",
       "url": "https://sr.ht/~emersion/kanshi/",
       "description": "Dynamic Wayland output configuration daemon and randr utility for automatic dock and projector profile switching.",
@@ -762,7 +762,7 @@
     },
     {
       "name": "libdvdcss, libbluray, libaacs, cdrtools, dvd+rw-tools, cdparanoia, FLAC & Xfburn (Optische Medien-Werkstatt)",
-      "version": "2026.79.2",
+      "version": "2026.79.3",
       "license": "GPL-2.0-or-later / LGPL-2.1-only / CDDL / BSD-3-Clause",
       "url": "https://www.videolan.org/developers/libdvdcss.html",
       "description": "Optical disc playback (DVD/Blu-ray), lossless FLAC audio-CD ripping, and CD/DVD/Blu-ray authoring and burning tools.",
@@ -772,7 +772,7 @@
     },
     {
       "name": "EasyEffects (Systemweiter PipeWire Audio-DSP & Equalizer)",
-      "version": "2026.79.2",
+      "version": "2026.79.3",
       "license": "GPL-3.0-or-later",
       "url": "https://github.com/wwmm/easyeffects",
       "description": "System-wide PipeWire audio effects, equalizer, bass enhancement, and limiter suite.",
@@ -782,7 +782,7 @@
     },
     {
       "name": "Deskflow & LAN Mouse (Nahtloses Software-KVM Maus-/Tastatur-Sharing)",
-      "version": "2026.79.2",
+      "version": "2026.79.3",
       "license": "GPL-2.0-only / GPL-3.0-or-later",
       "url": "https://deskflow.org/",
       "description": "Cross-platform and native Wayland software KVM suites for sharing keyboard, mouse, and clipboard over LAN.",
@@ -792,7 +792,7 @@
     },
     {
       "name": "TestDisk, PhotoRec & GNU ddrescue (Notfall-Datenrettungs-Labor)",
-      "version": "2026.79.2",
+      "version": "2026.79.3",
       "license": "GPL-2.0-or-later",
       "url": "https://www.cgsecurity.org/wiki/TestDisk",
       "description": "Partition recovery, deleted photo/file carving, and resilient sector-level disk image recovery tools.",
@@ -802,7 +802,7 @@
     },
     {
       "name": "Network UPS Tools / NUT (USV- & Notstrom-Schutz)",
-      "version": "2026.79.2",
+      "version": "2026.79.3",
       "license": "GPL-2.0-or-later",
       "url": "https://networkupstools.org/",
       "description": "Universal USB/SNMP UPS monitoring and safe automatic shutdown daemon for APC, Eaton, CyberPower, and HID UPS devices.",
@@ -812,7 +812,7 @@
     },
     {
       "name": "Resources (GTK4 Task-Manager), btop & bandwhich (Live-Prozess-Netzwerk-Wächter)",
-      "version": "2026.79.2",
+      "version": "2026.79.3",
       "license": "GPL-3.0-or-later / Apache-2.0 / MIT",
       "url": "https://apps.gnome.org/Resources/",
       "description": "Resources (nokyan), btop (aristocratos), and bandwhich contributors for modern system resource & per-process network monitoring.",
@@ -822,7 +822,7 @@
     },
     {
       "name": "ImageMagick, Ghostscript & fdupes (PowerFiles Datei-Werkstatt)",
-      "version": "2026.79.2",
+      "version": "2026.79.3",
       "license": "ImageMagick / AGPL-3.0-or-later / MIT",
       "url": "https://imagemagick.org/",
       "description": "ImageMagick Studio LLC, Artifex Ghostscript, and Adrian Lopez (fdupes) for batch image conversion, PDF compression, and duplicate detection.",
@@ -832,7 +832,7 @@
     },
     {
       "name": "Strawberry Music Player, MusicBrainz Picard, playerctl & MiniDLNA",
-      "version": "2026.79.2",
+      "version": "2026.79.3",
       "license": "GPL-3.0-or-later / GPL-2.0-or-later / LGPL-3.0-or-later",
       "url": "https://www.strawberrymusicplayer.org/",
       "description": "Strawberry Music Player, MetaBrainz (Picard), Tony Crisci (playerctl), and Justin Maggard (ReadyMedia/MiniDLNA) contributors.",
@@ -842,7 +842,7 @@
     },
     {
       "name": "Font Manager & Fontconfig (Schriftarten- & Glättungs-Studio)",
-      "version": "2026.79.2",
+      "version": "2026.79.3",
       "license": "GPL-3.0-or-later / MIT",
       "url": "https://fontmanager.github.io/",
       "description": "Font Manager and freedesktop.org Fontconfig contributors for graphical font management and subpixel rendering profiles.",
@@ -852,7 +852,7 @@
     },
     {
       "name": "aria2 & qBittorrent (Download- & Medien-Archivierungs-Zentrale)",
-      "version": "2026.79.2",
+      "version": "2026.79.3",
       "license": "GPL-2.0-or-later",
       "url": "https://aria2.github.io/",
       "description": "Tatsuhiro Tsujikawa (aria2 multi-connection downloader) and qBittorrent contributors.",
@@ -862,7 +862,7 @@
     },
     {
       "name": "v4l2loopback & DKMS (Virtuelle Webcam & Meeting-Studio)",
-      "version": "2026.79.2",
+      "version": "2026.79.3",
       "license": "GPL-2.0-or-later",
       "url": "https://github.com/umlaeute/v4l2loopback",
       "description": "v4l2loopback kernel module and DKMS contributors enabling virtual webcams for OBS, Teams, Zoom, Discord, and WebRTC browsers.",
@@ -872,7 +872,7 @@
     },
     {
       "name": "Loupe, File Roller, Qalculate!, GNOME Clocks, Calendar, Contacts & Evolution Data Server",
-      "version": "2026.79.2",
+      "version": "2026.79.3",
       "license": "GPL-3.0-or-later / GPL-2.0-or-later / LGPL-2.1-or-later",
       "url": "https://apps.gnome.org/",
       "description": "GNOME Core Apps (Loupe image viewer, File Roller archive manager, Clocks, Calendar, Contacts, Evolution Data Server for CalDAV/CardDAV) and Hanna Knutsson (Qalculate!).",
@@ -882,7 +882,7 @@
     },
     {
       "name": "Poppler & ripgrep-all (Papierloses Büro & Dokumenten-Volltextsuche)",
-      "version": "2026.79.2",
+      "version": "2026.79.3",
       "license": "GPL-2.0-or-later / AGPL-3.0-only",
       "url": "https://github.com/phiresky/ripgrep-all",
       "description": "Freedesktop Poppler PDF library and phiresky (ripgrep-all) for instant local full-text search across PDF, Office, EPUB, and text archives.",
@@ -892,7 +892,7 @@
     },
     {
       "name": "GE-Proton (GloriousEggroll) Kompatibilitäts-Integration (Kosmio GameVault)",
-      "version": "2026.79.2",
+      "version": "2026.79.3",
       "license": "BSD-3-Clause / LGPL-2.1-or-later / MIT",
       "url": "https://github.com/GloriousEggroll/proton-ge-custom",
       "description": "On-demand user downloader and SHA-512 verifier for GloriousEggroll GE-Proton releases and versioned local savegame vaults.",
@@ -902,7 +902,7 @@
     },
     {
       "name": "NewsFlash (RSS), Shortwave (Webradio) & gPodder (Podcasts)",
-      "version": "2026.79.2",
+      "version": "2026.79.3",
       "license": "GPL-3.0-or-later",
       "url": "https://apps.gnome.org/Shortwave/",
       "description": "NewsFlash RSS/Atom reader, Felix Häcker (Shortwave internet radio), and gPodder contributors.",
@@ -912,7 +912,7 @@
     },
     {
       "name": "GNOME Maps, GPXSee & GPSBabel (Karten- & GPS-Track-Werkstatt)",
-      "version": "2026.79.2",
+      "version": "2026.79.3",
       "license": "GPL-2.0-or-later / GPL-3.0-only",
       "url": "https://www.gpxsee.org/",
       "description": "GNOME Maps (OpenStreetMap), Martin Tuma (GPXSee GPS/FIT/TCX/KML viewer), and GPSBabel contributors.",
@@ -922,7 +922,7 @@
     },
     {
       "name": "HomeBank (Privates Haushaltsbuch & Finanz-Übersicht)",
-      "version": "2026.79.2",
+      "version": "2026.79.3",
       "license": "GPL-2.0-or-later",
       "url": "https://www.gethomebank.org/",
       "description": "Maxime Doyen (HomeBank) — free, local personal accounting and budgeting software.",
@@ -932,7 +932,7 @@
     },
     {
       "name": "GNOME Weather & Open-Meteo / DWD ICON Integration (Wetter & Luftqualität)",
-      "version": "2026.79.2",
+      "version": "2026.79.3",
       "license": "GPL-2.0-or-later / CC-BY-4.0",
       "url": "https://apps.gnome.org/Weather/",
       "description": "GNOME Weather contributors and Open-Meteo / Deutscher Wetterdienst (DWD ICON) open weather & air-quality APIs.",
@@ -942,7 +942,7 @@
     },
     {
       "name": "Collision & par2cmdline (Prüfsummen & PAR 2.0 Bitrot-Schutz)",
-      "version": "2026.79.2",
+      "version": "2026.79.3",
       "license": "GPL-3.0-only / GPL-2.0-or-later",
       "url": "https://collision.geopjr.dev/",
       "description": "Evangelos Paterakis (Collision hash verifier) and Parchive (par2cmdline) contributors.",
@@ -952,7 +952,7 @@
     },
     {
       "name": "Shotwell (Foto-Alben-Verwaltung & Diashow-Galerie)",
-      "version": "2026.79.2",
+      "version": "2026.79.3",
       "license": "LGPL-2.1-or-later",
       "url": "https://wiki.gnome.org/Apps/Shotwell",
       "description": "GNOME Shotwell contributors — local photo organizer, timeline, albums, and slideshow viewer.",
@@ -962,7 +962,7 @@
     },
     {
       "name": "Aegisub (Video-Untertitel- & Synchronisations-Editor)",
-      "version": "2026.79.2",
+      "version": "2026.79.3",
       "license": "BSD-3-Clause",
       "url": "https://aegisub.org/",
       "description": "Aegisub contributors — advanced subtitle authoring and waveform timing editor for SRT, ASS, and WebVTT.",
@@ -972,7 +972,7 @@
     },
     {
       "name": "GNOME Sound Recorder (Sprachmemo-Rekorder)",
-      "version": "2026.79.2",
+      "version": "2026.79.3",
       "license": "GPL-2.0-or-later",
       "url": "https://apps.gnome.org/SoundRecorder/",
       "description": "GNOME Sound Recorder contributors for lightweight local voice memo recording.",
@@ -982,7 +982,7 @@
     },
     {
       "name": "VYM (View Your Mind) & Graphviz (Mindmap- & Flussdiagramm-Studio)",
-      "version": "2026.79.2",
+      "version": "2026.79.3",
       "license": "GPL-2.0-only / EPL-1.0",
       "url": "https://graphviz.org/",
       "description": "Uwe Drechsel (VYM mindmapping) and AT&T / Graphviz contributors.",
@@ -992,7 +992,7 @@
     },
     {
       "name": "AisleRiot, GNOME Chess, GNU Chess, GNOME Sudoku, Mines & Mahjongg",
-      "version": "2026.79.2",
+      "version": "2026.79.3",
       "license": "GPL-3.0-or-later / GPL-2.0-or-later",
       "url": "https://wiki.gnome.org/Apps/Games",
       "description": "GNOME Games and GNU Chess contributors — ad-free offline classic desktop games.",
@@ -1002,7 +1002,7 @@
     },
     {
       "name": "Kosmio OS Real-Animal Codename Wallpaper Pack (Wikimedia Commons Wildlife Photography)",
-      "version": "2026.79.2",
+      "version": "2026.79.3",
       "license": "CC0-1.0 / CC-BY / CC-BY-SA (per wallpapers/codenames/codenames-wallpapers.json)",
       "url": "https://commons.wikimedia.org/",
       "description": "Full-color and greyscale real-animal wallpapers for all Kosmio OS release codenames; per-photo artist and Creative Commons attribution stored in /usr/share/backgrounds/kosmio/codenames/codenames-wallpapers.json.",
@@ -1012,7 +1012,7 @@
     },
     {
       "name": "GHex (GTK4 Hex-Editor & Binär-Inspektor)",
-      "version": "2026.79.2",
+      "version": "2026.79.3",
       "license": "GPL-2.0-or-later",
       "url": "https://wiki.gnome.org/Apps/Ghex",
       "description": "GNOME GHex contributors — modern GTK4 hex editor for binary files, firmware headers, and savegame inspection.",
@@ -1022,7 +1022,7 @@
     },
     {
       "name": "GNOME Logs (GTK4 systemd-Journal-Konsole)",
-      "version": "2026.79.2",
+      "version": "2026.79.3",
       "license": "GPL-3.0-only",
       "url": "https://apps.gnome.org/Logs/",
       "description": "GNOME Logs contributors — graphical systemd journal viewer for kernel, hardware, and application diagnostics.",
@@ -1032,7 +1032,7 @@
     },
     {
       "name": "GNOME Boxes (1-Klick-VM-Labor für KVM/Libvirt)",
-      "version": "2026.79.2",
+      "version": "2026.79.3",
       "license": "LGPL-2.0-or-later",
       "url": "https://apps.gnome.org/Boxes/",
       "description": "GNOME Boxes contributors — simplified 1-click KVM/QEMU virtual machine manager.",
@@ -1042,7 +1042,7 @@
     },
     {
       "name": "Kosmio Windows 9x / 2000 / XP Mode 3D Companion (SoftGPU & Mesa3D/WineD3D On-Demand)",
-      "version": "2026.79.2",
+      "version": "2026.79.3",
       "license": "MIT / LGPL-2.1-or-later",
       "url": "https://github.com/JHRobotics/softgpu",
       "description": "On-demand user integration for SoftGPU (JHRobotics, MIT) and Mesa3D/WineD3D for DirectX 9.0c / Shader Model 3.0 & 3dfx Glide inside bring-your-own-ISO Windows 9x/2000/XP VMs.",
@@ -1052,7 +1052,7 @@
     },
     {
       "name": "Btrfs-Progs, Snapper, Parted & Cryptsetup (Atomic A/B Upgrade)",
-      "version": "2026.79.2",
+      "version": "2026.79.3",
       "license": "GPL-2.0-only / GPL-3.0-or-later",
       "url": "https://btrfs.readthedocs.io/",
       "description": "Btrfs, SUSE Snapper, GNU Parted, and cryptsetup/LUKS contributors.",
@@ -1062,7 +1062,7 @@
     },
     {
       "name": "Kosmio OS Eigenentwicklungen (250 Tools, Control Center, Guided Installer, Themes & Build-System)",
-      "version": "2026.79.2",
+      "version": "2026.79.3",
       "license": "MIT",
       "url": "https://github.com/itmkoeln/kosmio-os",
       "description": "Copyright © 2026 Thomas Müller (itm). Original Kosmio OS source code, scripts, installer, PKGBUILDs, and docs licensed under the MIT License.",
@@ -1072,7 +1072,7 @@
     },
     {
       "name": "Native-Engine CLI-Suite (scx-scheds, ArgyllCMS, MAME chdman, CAVA, libcec, wl-mirror, swayidle, brightnessctl, SoX, xdelta3, alsa-utils, cdrdao, gptfdisk, psmisc)",
-      "version": "2026.79.2",
+      "version": "2026.79.3",
       "license": "GPL-2.0-only / GPL-2.0-or-later / GPL-3.0-or-later / AGPL-3.0-only (ArgyllCMS) / Apache-2.0 / MIT",
       "url": "https://archlinux.org/packages/",
       "description": "sched_ext (scx-scheds), ArgyllCMS (AGPL-3.0), MAME tools (chdman), CAVA, libcec, wl-mirror, swayidle, brightnessctl, SoX, xdelta3, ALSA utils, cdrdao, GPT fdisk, and psmisc contributors.",
@@ -1082,7 +1082,7 @@
     },
     {
       "name": "Wikimedia Commons Naturfotografie (Codename-Tier-Wallpapers)",
-      "version": "2026.79.2",
+      "version": "2026.79.3",
       "license": "CC0-1.0 / Public Domain / CC-BY / CC-BY-SA",
       "url": "https://commons.wikimedia.org/",
       "description": "Wildlife photographs used as codename wallpaper sources under wallpapers/codenames/ retain their respective Wikimedia Commons CC0, Public Domain, CC-BY, or CC-BY-SA licenses and attribution requirements.",
@@ -5692,7 +5692,7 @@
     },
     {
       "name": "libraw",
-      "version": "arch-mainline-latest",
+      "version": "latest-at-build",
       "license": "Siehe Arch-Paketmetadaten (live via pacman -Qi synchronisiert)",
       "url": "https://archlinux.org/packages/?q=libraw",
       "description": "Vorkonfiguriertes Kosmio OS Paket (libraw)",
@@ -5702,7 +5702,7 @@
     },
     {
       "name": "wmctrl",
-      "version": "arch-mainline-latest",
+      "version": "latest-at-build",
       "license": "Siehe Arch-Paketmetadaten (live via pacman -Qi synchronisiert)",
       "url": "https://archlinux.org/packages/?q=wmctrl",
       "description": "Vorkonfiguriertes Kosmio OS Paket (wmctrl)",
@@ -5711,5 +5711,5 @@
       "featured": false
     }
   ],
-  "sha256": "665c6e54018733fdb57fb41675a99e24dffdb1d5834467415132fd063f046b3d"
+  "sha256": "4e58985a062e563fdccba1fb37ba97268423bc7cc46456db2efdb1f44c035f3a"
 }

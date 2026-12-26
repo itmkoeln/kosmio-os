@@ -1,10 +1,18 @@
 # Kosmio OS — Changelog
 
-- **Aktuelles Release:** `2026.79.2` — Esperanto-Codename **„Erinaco“**
+- **Aktuelles Release:** `2026.79.3` — Esperanto-Codename **„Erinaco“**
 - **Versionsschema:** `Jahr.NewFeature.Fix` (neues Feature = neuer Esperanto-Tiername & Bootscreen; Fix = gleicher Tiername, Fix + 1)
 - **Copyright:** `Copyright © 2026 Thomas Müller (itm)`
 
 ---
+
+## 2026.79.3 — „Erinaco“ (Igel) · `FIX SHIPPING` · 2026-12-26
+
+> Explizit als FixShipping angefordert (gleicher Milestone & Tier-Codename).
+
+*Bootscreen-Tier:* `erinaco.png` (`#00E5FF` / `#76FF03`)
+
+- First-Install On-Demand Bundle Installer (kosmio-first-run --gui / install-bundle / list-bundles): 100 %-Abdeckung aller 48 nicht mitverteilten Slim-Pakete + Docker Desktop (Vivaldi, Discord, Steam/Proton/Lutris/Wine/RetroArch, Docker Desktop, Creative, Office, Dev, Pro-Audio, QEMU-Full, Ollama/ClamAV) inkl. automatischer Nachkonfiguration, /etc/kosmio/first-install-bundles.conf & Firefox/Vivaldi Auto-Erkennung beim First-Login
 
 ## 2026.79.2 — „Erinaco“ (Igel) · `FIX SHIPPING` · 2026-12-26
 

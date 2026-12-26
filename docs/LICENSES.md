@@ -1,6 +1,6 @@
 # Kosmio OS — Vollständige Lizenz-Übersicht & MIT-Veröffentlichungsprüfung
 
-*Copyright © 2026 Thomas Müller (itm) • Stand: Kosmio OS 2026.79.2 („Erinaco“)*
+*Copyright © 2026 Thomas Müller (itm) • Stand: Kosmio OS 2026.79.3 („Erinaco“)*
 
 ---
 

@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<title>Kosmio OS 2026.79.2 — Grafischer Installer</title>
+<title>Kosmio OS 2026.79.3 — Grafischer Installer</title>
 <style>
   * { box-sizing: border-box; }
   body { margin:0; font-family:'Segoe UI',system-ui,sans-serif; background:#070b14; color:#e9f0fb; min-height:100vh; display:flex; align-items:center; justify-content:center; padding:1.5rem; }
@@ -50,7 +50,7 @@
       <img src="file:///C:/Users/itm/.gemini/antigravity/scratch/kosmio-os/bootscreen/assets/animals/erinaco.png" alt="Erinaco">
       <div>
         <h2>Kosmio OS</h2>
-        <span>2026.79.2 • „Erinaco“</span>
+        <span>2026.79.3 • „Erinaco“</span>
       </div>
     </div>
     <div class='step-item' data-step='0' onclick='goStep(0)'><span class='dot'>1</span><div><strong>Willkommen</strong><small>Sprache, Tastatur &amp; Zeitzone</small></div></div><div class='step-item' data-step='1' onclick='goStep(1)'><span class='dot'>2</span><div><strong>Treiber &amp; Pakete</strong><small>GPU, WLAN, USB4/TB &amp; Pakete</small></div></div><div class='step-item' data-step='2' onclick='goStep(2)'><span class='dot'>3</span><div><strong>Subsysteme</strong><small>Android, macOS, Classic Mac, Win, DOSBox &amp; iOS</small></div></div><div class='step-item' data-step='3' onclick='goStep(3)'><span class='dot'>4</span><div><strong>Laufwerk &amp; Dual-Boot</strong><small>Koexistenz (Ubuntu-Stil) oder Btrfs A/B</small></div></div><div class='step-item' data-step='4' onclick='goStep(4)'><span class='dot'>5</span><div><strong>Benutzerkonto</strong><small>Name, Passwort &amp; Hostname</small></div></div><div class='step-item' data-step='5' onclick='goStep(5)'><span class='dot'>6</span><div><strong>Übersicht</strong><small>Einstellungen prüfen &amp; starten</small></div></div><div class='step-item' data-step='6' onclick='goStep(6)'><span class='dot'>7</span><div><strong>Installation</strong><small>System &amp; Pakete werden installiert</small></div></div><div class='step-item' data-step='7' onclick='goStep(7)'><span class='dot'>8</span><div><strong>Fertig</strong><small>Kosmio OS ist startklar</small></div></div>
@@ -91,7 +91,7 @@
         <img class="hero-img" src="file:///C:/Users/itm/.gemini/antigravity/scratch/kosmio-os/installer/assets/drivers-gaming.png" alt="Treiber & Gaming">
         <h1>Hardware, Treiber & Offline-Paket-Snapshot</h1>
         <p class="lead"><strong>Grafik:</strong> NVIDIA (nvdriver) / Intel HD &amp; Arc / AMD AMDGPU — Multi-GPU-Stack bereit<br><strong>WLAN:</strong> Intel (iwlwifi) / AMD MediaTek (mt792x) / Qualcomm (ath10k-12k) 802.11n–be bereit</p>
-        <div class="toggle"><input type="checkbox" id="offlineRepo" checked><div><strong>Build-Time-Paket-Snapshot mit ausliefern (460 Pakete • 0.0 MiB)</strong><br><small>Kopiert das zum Build-Zeitpunkt tagesaktuelle Offline-Repo (<code>/opt/kosmio-offline-repo</code>) direkt auf das Zielsystem.</small></div></div>
+        <div class="toggle"><input type="checkbox" id="offlineRepo" checked><div><strong>Build-Time-Paket-Snapshot mit ausliefern (462 Pakete • 0.0 MiB)</strong><br><small>Kopiert das zum Build-Zeitpunkt tagesaktuelle Offline-Repo (<code>/opt/kosmio-offline-repo</code>) direkt auf das Zielsystem.</small></div></div>
         <div class="toggle"><input type="checkbox" id="gamingStack" checked><div><strong>Vivaldi Browser, MailCraft, LibreOffice, Steam/Proton &amp; Lutris/DOSBox/ScummVM</strong><br><small>Inkl. Gamescope, GameMode, MangoHud und 8 kuratierten LucasArts-/DOSBox-Lutris-Skripten.</small></div></div>
         <div class="toggle"><input type="checkbox" id="profDev" checked><div><strong>Developer-Workstation-Profil (Zed, Code - OSS, Neovim, Rust, Python/uv, Node.js/pnpm, Go, GitHub CLI)</strong><br><small>Sofort einsatzbereite Entwicklungsumgebung inkl. Docker Desktop, Lazygit, ripgrep &amp; tmux.</small></div></div>
         <div class="toggle"><input type="checkbox" id="profCreative" checked><div><strong>Kreativ- &amp; Medien-Studio (OBS Studio, GIMP, Inkscape, Kdenlive, Audacity, Blender, Krita)</strong><br><small>Hardware-beschleunigte Medienproduktion mit PipeWire/Wayland Screen-Capture.</small></div></div>
@@ -183,14 +183,14 @@
           <small id="progStatus" style="color:#00E5FF">Bereit...</small>
           <small id="progEta" style="color:#a7bddf">Voraussichtlich noch ca. 2 Min. 10 Sek.</small>
         </div>
-        <small id="progPkgStats" style="display:block;color:#8fa6cb;margin-top:.3rem">Pakete: 0 von 460 • 0,0 von 0.0 MB</small>
+        <small id="progPkgStats" style="display:block;color:#8fa6cb;margin-top:.3rem">Pakete: 0 von 462 • 0,0 von 0.0 MB</small>
       </section>
 
       <!-- 7: Fertig -->
       <section class="pane" id="pane-7" style="text-align:center;padding-top:2.5rem">
         <img src="file:///C:/Users/itm/.gemini/antigravity/scratch/kosmio-os/bootscreen/assets/animals/erinaco.png" style="width:148px;height:148px;border-radius:20px;border:2px solid #00E5FF;background:#000" alt="Lupo">
         <h1>Installation abgeschlossen!</h1>
-        <p class="lead"><strong>Kosmio OS 2026.79.2 „Erinaco“</strong> ist in Btrfs <strong>Slot A</strong> installiert – inklusive aktuellem Paket-Snapshot, farbigem Bootscreen und Third-Party Notices.</p>
+        <p class="lead"><strong>Kosmio OS 2026.79.3 „Erinaco“</strong> ist in Btrfs <strong>Slot A</strong> installiert – inklusive aktuellem Paket-Snapshot, farbigem Bootscreen und Third-Party Notices.</p>
         <p><span class="badge">systemd-boot +3 Auto-Rollback aktiv</span> <span class="badge">UEFI Secure Boot signiert</span> <span class="badge">COSMIC Wayland bereit</span></p>
       </section>
     </div>
@@ -248,7 +248,7 @@ function renderSummary() {
     ? `Dual-Boot / Koexistenz (${document.getElementById('coexistGb').value} GB Kosmio neben bestehendem OS, EFI bleibt erhalten)`
     : 'Gesamtes Laufwerk löschen (GPT + EFI + Btrfs A/B)';
   document.getElementById('summaryBox').innerHTML =
-    `<strong>Release:</strong> Kosmio OS 2026.79.2 („Erinaco“)<br>` +
+    `<strong>Release:</strong> Kosmio OS 2026.79.3 („Erinaco“)<br>` +
     `<strong>Sprache / Tastatur:</strong> ${document.getElementById('locale').value} / ${document.getElementById('keymap').value}<br>` +
     `<strong>Anzeige-Skalierung (HiDPI):</strong> ${document.getElementById('displayScale').value}<br>` +
     `<strong>Installationsart:</strong> ${modeDesc}<br>` +
@@ -287,7 +287,7 @@ function goStep(n) {
 function nextStep() { if (cur < 7) goStep(cur + 1); }
 function prevStep() { if (cur > 0) goStep(cur - 1); }
 function runDemoInstall() {
-  const totalPkgs = 460;
+  const totalPkgs = 462;
   const totalMb = 6045.1;
   const stages = [
     [15, 'Partitioniere komplette SSD & erstelle Btrfs A/B-Subvolumes...', 0, 0, 'Voraussichtlich noch ca. 1 Min. 50 Sek.'],

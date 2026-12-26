@@ -321,6 +321,7 @@ def run_gtk4_gui(paths: dict[str, Path], rel: dict[str, str], themes: list[dict[
             p3 = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=12, margin_top=20, margin_bottom=20, margin_start=24, margin_end=24)
             g3 = Adw.PreferencesGroup(title=html.escape("Multi-OS Subsysteme & Studio-Tools direkt einrichten", quote=False))
             for title, sub, cmd in [
+                ("Nachlade-Assistent: Vivaldi, Discord, Steam, Docker Desktop & Suiten", "Lädt nicht in der Slim-ISO enthaltene EULA-Apps & Suiten per 1-Klick nach und konfiguriert sie fertig", ["kosmio-first-run", "--gui"]),
                 ("Android-Subsystem (Waydroid) prüfen", "Zeigt Status von Waydroid & LineageOS GAPPS", ["kosmio-subsystem", "android", "status"]),
                 ("Windows-Subsystem (Wine/VKD3D) initialisieren", "Erstellt das 64-Bit Wine-Staging + DirectX-12-Prefix", ["kosmio-subsystem", "windows", "init"]),
                 ("OBS Hardware-AV1 & New NVENC konfigurieren", "Erkennt GPU & HDMI Capture Karte und aktiviert OBS-Profil", ["kosmio-obs-setup", "configure-obs", "--encoder", "auto"]),

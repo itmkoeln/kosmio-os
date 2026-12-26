@@ -1,5 +1,5 @@
 {
-  "version": "2026.79.2",
+  "version": "2026.79.3",
   "codename": "Erinaco",
   "passes": [
     {
@@ -25,7 +25,7 @@
         "custom_systemd_symlinks": 7,
         "build_cp_sources": 456,
         "usr_local_bins": 250,
-        "kcc_actions": 435,
+        "kcc_actions": 437,
         "wave_generic_configs": 0,
         "desktop_files": 176,
         "installer_config_fields": 29,
@@ -41,7 +41,7 @@
       "stats": {
         "synced_release_artifacts": 8,
         "e2e_probes": 4,
-        "regression_tests_ran": 109
+        "regression_tests_ran": 110
       },
       "errors": [],
       "warnings": []

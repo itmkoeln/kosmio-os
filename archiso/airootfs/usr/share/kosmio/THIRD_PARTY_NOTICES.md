@@ -1,10 +1,10 @@
-# Kosmio OS 2026.79.2 (Erinaco) — Third-Party Notices
+# Kosmio OS 2026.79.3 (Erinaco) — Third-Party Notices
 
 - **Copyright:** `Copyright © 2026 Thomas Müller (itm)`
-- **Aktualisiert am:** `2026-12-26T18:39:39+01:00`
+- **Aktualisiert am:** `2026-12-26T21:30:16+01:00`
 - **Quelle:** `iso-manifest+snapshot`
 - **Einträge gesamt:** `570` (davon `108` Kernkomponenten, `0` Flatpak-Apps)
-- **Integritäts-SHA256:** `665c6e54018733fd…`
+- **Integritäts-SHA256:** `4e58985a062e563f…`
 
 ## Kernkomponenten, Treiber, Virtualisierung, Container & Subsysteme
 
@@ -581,5 +581,5 @@
 - **swayidle** (`latest-at-build`) — Siehe Arch-Paketmetadaten (live via pacman -Qi synchronisiert)
 - **wl-mirror** (`latest-at-build`) — Siehe Arch-Paketmetadaten (live via pacman -Qi synchronisiert)
 - **xdelta3** (`latest-at-build`) — Siehe Arch-Paketmetadaten (live via pacman -Qi synchronisiert)
-- **libraw** (`arch-mainline-latest`) — Siehe Arch-Paketmetadaten (live via pacman -Qi synchronisiert)
-- **wmctrl** (`arch-mainline-latest`) — Siehe Arch-Paketmetadaten (live via pacman -Qi synchronisiert)
+- **libraw** (`latest-at-build`) — Siehe Arch-Paketmetadaten (live via pacman -Qi synchronisiert)
+- **wmctrl** (`latest-at-build`) — Siehe Arch-Paketmetadaten (live via pacman -Qi synchronisiert)

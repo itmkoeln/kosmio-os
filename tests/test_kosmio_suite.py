@@ -450,10 +450,10 @@ class TestKosmioOS(unittest.TestCase):
     def test_17_retrospective_releases_and_changelog_delivery(self) -> None:
         rel_data = json.loads((REPO_ROOT / "releases" / "releases.json").read_text(encoding="utf-8"))
         versions = [r["version"] for r in rel_data["releases"]]
-        self.assertEqual(versions, ["2026.1.0", "2026.1.1", "2026.2.0", "2026.3.0", "2026.4.0", "2026.5.0", "2026.5.1", "2026.6.0", "2026.6.1", "2026.7.0", "2026.7.1", "2026.7.2", "2026.7.3", "2026.8.0", "2026.9.0", "2026.10.0", "2026.11.0", "2026.11.1", "2026.12.0", "2026.12.1", "2026.13.0", "2026.14.0", "2026.14.1", "2026.14.2", "2026.14.3", "2026.14.4", "2026.14.5", "2026.14.6", "2026.15.0", "2026.15.1", "2026.16.0", "2026.17.0", "2026.17.1", "2026.17.2", "2026.17.3", "2026.17.4", "2026.18.0", "2026.18.1", "2026.19.0", "2026.20.0", "2026.21.0", "2026.22.0", "2026.23.0", "2026.24.0", "2026.25.0", "2026.25.1", "2026.26.0", "2026.27.0", "2026.28.0", "2026.28.1", "2026.28.2", "2026.28.3", "2026.28.4", "2026.29.0", "2026.30.0", "2026.31.0", "2026.32.0", "2026.33.0", "2026.34.0", "2026.35.0", "2026.36.0", "2026.37.0", "2026.38.0", "2026.38.1", "2026.38.2", "2026.38.3", "2026.38.4", "2026.39.0", "2026.40.0", "2026.41.0", "2026.41.1", "2026.42.0", "2026.43.0", "2026.44.0", "2026.45.0", "2026.46.0", "2026.47.0", "2026.48.0", "2026.49.0", "2026.50.0", "2026.51.0", "2026.52.0", "2026.53.0", "2026.54.0", "2026.55.0", "2026.56.0", "2026.57.0", "2026.58.0", "2026.59.0", "2026.60.0", "2026.61.0", "2026.62.0", "2026.63.0", "2026.64.0", "2026.65.0", "2026.66.0", "2026.67.0", "2026.68.0", "2026.69.0", "2026.70.0", "2026.71.0", "2026.72.0", "2026.73.0", "2026.74.0", "2026.75.0", "2026.76.0", "2026.77.0", "2026.77.1", "2026.78.0", "2026.78.1", "2026.78.2", "2026.78.3", "2026.78.4", "2026.79.0", "2026.79.1", "2026.79.2"])
+        self.assertEqual(versions, ["2026.1.0", "2026.1.1", "2026.2.0", "2026.3.0", "2026.4.0", "2026.5.0", "2026.5.1", "2026.6.0", "2026.6.1", "2026.7.0", "2026.7.1", "2026.7.2", "2026.7.3", "2026.8.0", "2026.9.0", "2026.10.0", "2026.11.0", "2026.11.1", "2026.12.0", "2026.12.1", "2026.13.0", "2026.14.0", "2026.14.1", "2026.14.2", "2026.14.3", "2026.14.4", "2026.14.5", "2026.14.6", "2026.15.0", "2026.15.1", "2026.16.0", "2026.17.0", "2026.17.1", "2026.17.2", "2026.17.3", "2026.17.4", "2026.18.0", "2026.18.1", "2026.19.0", "2026.20.0", "2026.21.0", "2026.22.0", "2026.23.0", "2026.24.0", "2026.25.0", "2026.25.1", "2026.26.0", "2026.27.0", "2026.28.0", "2026.28.1", "2026.28.2", "2026.28.3", "2026.28.4", "2026.29.0", "2026.30.0", "2026.31.0", "2026.32.0", "2026.33.0", "2026.34.0", "2026.35.0", "2026.36.0", "2026.37.0", "2026.38.0", "2026.38.1", "2026.38.2", "2026.38.3", "2026.38.4", "2026.39.0", "2026.40.0", "2026.41.0", "2026.41.1", "2026.42.0", "2026.43.0", "2026.44.0", "2026.45.0", "2026.46.0", "2026.47.0", "2026.48.0", "2026.49.0", "2026.50.0", "2026.51.0", "2026.52.0", "2026.53.0", "2026.54.0", "2026.55.0", "2026.56.0", "2026.57.0", "2026.58.0", "2026.59.0", "2026.60.0", "2026.61.0", "2026.62.0", "2026.63.0", "2026.64.0", "2026.65.0", "2026.66.0", "2026.67.0", "2026.68.0", "2026.69.0", "2026.70.0", "2026.71.0", "2026.72.0", "2026.73.0", "2026.74.0", "2026.75.0", "2026.76.0", "2026.77.0", "2026.77.1", "2026.78.0", "2026.78.1", "2026.78.2", "2026.78.3", "2026.78.4", "2026.79.0", "2026.79.1", "2026.79.2", "2026.79.3"])
         codenames = [r["codename"] for r in rel_data["releases"]]
-        self.assertEqual(codenames, ["Lupo", "Lupo", "Aglo", "Vulpo", "Pantero", "Urso", "Urso", "Delfeno", "Delfeno", "Strigo", "Strigo", "Strigo", "Strigo", "Linko", "Falko", "Leono", "Tigro", "Tigro", "Cervo", "Cervo", "Jaguaro", "Orko", "Orko", "Orko", "Orko", "Orko", "Orko", "Orko", "Kondoro", "Kondoro", "Pumo", "Kastoro", "Kastoro", "Kastoro", "Kastoro", "Kastoro", "Lutro", "Lutro", "Kolibro", "Fenikso", "Papilio", "Drako", "Pegazo", "Cigno", "Korvo", "Korvo", "Gepardo", "Kameleono", "Albatroso", "Albatroso", "Albatroso", "Albatroso", "Albatroso", "Oktopo", "Flamingo", "Pingveno", "Narvalo", "Hirundo", "Testudo", "Pavo", "Gazelo", "Bizono", "Salamandro", "Salamandro", "Salamandro", "Salamandro", "Salamandro", "Tukano", "Pando", "Koalo", "Koalo", "Baleno", "Elefanto", "Kanguruo", "Zebro", "Pelikano", "Leopardo", "Alko", "Krokodilo", "Rinoceronto", "Hipopotamo", "Foko", "Meduzo", "Skorpio", "Manto", "Oceloto", "Kamelo", "Lamo", "Hieno", "Kormorano", "Iguano", "Vombato", "Kapibaro", "Tapiro", "Lemuro", "Surikato", "Antilopo", "Ardeo", "Reno", "Melo", "Marteso", "Ibekso", "Belugo", "Kivio", "Marmoto", "Pufino", "Cikonio", "Cikonio", "Kojoto", "Kojoto", "Kojoto", "Kojoto", "Kojoto", "Erinaco", "Erinaco", "Erinaco"])
-        self.assertEqual(rel_data["current_version"], "2026.79.2")
+        self.assertEqual(codenames, ["Lupo", "Lupo", "Aglo", "Vulpo", "Pantero", "Urso", "Urso", "Delfeno", "Delfeno", "Strigo", "Strigo", "Strigo", "Strigo", "Linko", "Falko", "Leono", "Tigro", "Tigro", "Cervo", "Cervo", "Jaguaro", "Orko", "Orko", "Orko", "Orko", "Orko", "Orko", "Orko", "Kondoro", "Kondoro", "Pumo", "Kastoro", "Kastoro", "Kastoro", "Kastoro", "Kastoro", "Lutro", "Lutro", "Kolibro", "Fenikso", "Papilio", "Drako", "Pegazo", "Cigno", "Korvo", "Korvo", "Gepardo", "Kameleono", "Albatroso", "Albatroso", "Albatroso", "Albatroso", "Albatroso", "Oktopo", "Flamingo", "Pingveno", "Narvalo", "Hirundo", "Testudo", "Pavo", "Gazelo", "Bizono", "Salamandro", "Salamandro", "Salamandro", "Salamandro", "Salamandro", "Tukano", "Pando", "Koalo", "Koalo", "Baleno", "Elefanto", "Kanguruo", "Zebro", "Pelikano", "Leopardo", "Alko", "Krokodilo", "Rinoceronto", "Hipopotamo", "Foko", "Meduzo", "Skorpio", "Manto", "Oceloto", "Kamelo", "Lamo", "Hieno", "Kormorano", "Iguano", "Vombato", "Kapibaro", "Tapiro", "Lemuro", "Surikato", "Antilopo", "Ardeo", "Reno", "Melo", "Marteso", "Ibekso", "Belugo", "Kivio", "Marmoto", "Pufino", "Cikonio", "Cikonio", "Kojoto", "Kojoto", "Kojoto", "Kojoto", "Kojoto", "Erinaco", "Erinaco", "Erinaco", "Erinaco"])
+        self.assertEqual(rel_data["current_version"], "2026.79.3")
         self.assertEqual(rel_data["current_codename"], "Erinaco")
 
         for cl_path in (
@@ -463,7 +463,7 @@ class TestKosmioOS(unittest.TestCase):
         ):
             self.assertTrue(cl_path.exists(), f"Changelog fehlt: {cl_path}")
             txt = cl_path.read_text(encoding="utf-8")
-            for ver in ("2026.1.0", "2026.45.0", "2026.79.0", "2026.79.1", "2026.79.2", "Erinaco"):
+            for ver in ("2026.1.0", "2026.45.0", "2026.79.0", "2026.79.1", "2026.79.2", "2026.79.3", "Erinaco"):
                 self.assertIn(ver, txt)
 
         about_html = (REPO_ROOT / "docs" / "about-preview.html").read_text(encoding="utf-8")
@@ -5333,6 +5333,66 @@ class TestKosmioOS(unittest.TestCase):
         self.assertIn("GirAncora v1.23.0", notices_txt)
         self.assertIn("LuxoraView v1.33.0", notices_txt)
         self.assertIn("Mozilla Firefox", notices_txt)
+
+    def test_110_first_install_ondemand_bundles_cover_all_slim_excluded_apps(self) -> None:
+        fr_py = REPO_ROOT / "tools" / "kosmio-containers" / "kosmio_first_run.py"
+
+        # 1. 100%-Abdeckung aller 48 Pakete aus archiso/slim-exclude.txt + docker-desktop
+        r_lb = subprocess.run(
+            [sys.executable, "-W", "error", str(fr_py), "list-bundles", "--json"],
+            check=True, capture_output=True, text=True,
+        )
+        lb_data = json.loads(r_lb.stdout)
+        self.assertEqual(lb_data["count"], 10)
+        covered_pkgs = {p for b in lb_data["bundles"] for p in b["packages"]}
+        slim_ex = {
+            l.strip()
+            for l in (REPO_ROOT / "archiso" / "slim-exclude.txt").read_text(encoding="utf-8").splitlines()
+            if l.strip() and not l.strip().startswith("#")
+        }
+        missing = sorted(slim_ex - covered_pkgs)
+        self.assertEqual(missing, [], f"Nicht abgedeckte slim-exclude Pakete: {missing}")
+        self.assertIn("docker-desktop", covered_pkgs)
+
+        # 2. Echte Post-Install-Konfiguration für Vivaldi, Discord, Steam, Office & Dev im Temp-Home prüfen
+        with tempfile.TemporaryDirectory() as td:
+            fake_home = Path(td)
+            r_ib = subprocess.run(
+                [
+                    sys.executable, "-W", "error", str(fr_py),
+                    "install-bundle", "vivaldi", "discord", "steam-gaming", "office-reading", "dev-toolchains",
+                    "--configure-only", "--home", str(fake_home), "--json",
+                ],
+                check=True, capture_output=True, text=True,
+            )
+            ib_data = json.loads(r_ib.stdout)
+            self.assertEqual(ib_data["configured"]["vivaldi"], "ok")
+            self.assertEqual(ib_data["configured"]["discord"], "ok")
+            self.assertEqual(ib_data["configured"]["steam-gaming"], "ok")
+            self.assertIn("VaapiVideoDecodeLinuxGL", (fake_home / ".config" / "vivaldi-stable.conf").read_text(encoding="utf-8"))
+            disc_cfg = json.loads((fake_home / ".config" / "discord" / "settings.json").read_text(encoding="utf-8"))
+            self.assertTrue(disc_cfg["SKIP_HOST_UPDATE"])
+            self.assertIn("WebRTCPipeWireCapturer", (fake_home / ".config" / "discord-flags.conf").read_text(encoding="utf-8"))
+            self.assertIn("proton_experimental", (fake_home / ".local" / "share" / "Steam" / "config" / "config.vdf").read_text(encoding="utf-8"))
+            self.assertIn("de-DE", (fake_home / ".config" / "libreoffice" / "4" / "user" / "registrymodifications.xcu").read_text(encoding="utf-8"))
+            self.assertTrue((fake_home / ".config" / "Code - OSS" / "User" / "settings.json").exists())
+            self.assertTrue((fake_home / ".config" / "kosmio" / "ondemand-bundles.json").exists())
+
+            # 3. First-Install-Konfigurationsdatei (/etc/kosmio/first-install-bundles.conf) Integration prüfen
+            bconf = fake_home / "first-install-bundles.conf"
+            bconf.write_text("BUNDLE_VIVALDI=true\nBUNDLE_DISCORD=true\nBUNDLE_DOCKER_DESKTOP=false\n", encoding="utf-8", newline="\n")
+            r_run = subprocess.run(
+                [sys.executable, "-W", "error", str(fr_py), "--dry-run", "--bundles-conf", str(bconf), "run", "--with-online-bundles"],
+                check=True, capture_output=True, text=True,
+            )
+            self.assertIn("vivaldi, discord", r_run.stdout)
+
+        # 4. Installer & First-Login Verdrahtung prüfen
+        inst_sh = (REPO_ROOT / "installer" / "kosmio-install.sh").read_text(encoding="utf-8")
+        self.assertIn("/mnt/etc/kosmio/first-install-bundles.conf", inst_sh)
+        fl_sh = (REPO_ROOT / "tools" / "kosmio-containers" / "kosmio-firstlogin-init.sh").read_text(encoding="utf-8")
+        self.assertIn("--with-online-bundles", fl_sh)
+        self.assertIn("firefox.desktop", fl_sh)
 
 
 if __name__ == "__main__":

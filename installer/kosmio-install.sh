@@ -516,6 +516,20 @@ ENABLE_PROAUDIO=${ENABLE_PROAUDIO}
 ENABLE_FIDO2=${ENABLE_FIDO2}
 ENABLE_LOCAL_AI=${ENABLE_LOCAL_AI}
 EOF
+cat > /mnt/etc/kosmio/first-install-bundles.conf <<EOF
+# Kosmio OS First-Install On-Demand Nachlade-Bundles (für nicht in der Slim-ISO enthaltene Pakete)
+# Proprietäre EULA-Apps (vivaldi, discord, docker-desktop) werden nur auf ausdrücklichen Benutzerwunsch nachgeladen.
+KOSMIO_FIRST_INSTALL_BUNDLES=${KOSMIO_FIRST_INSTALL_BUNDLES:-}
+BUNDLE_VIVALDI=${BUNDLE_VIVALDI:-false}
+BUNDLE_DISCORD=${BUNDLE_DISCORD:-false}
+BUNDLE_DOCKER_DESKTOP=${BUNDLE_DOCKER_DESKTOP:-false}
+BUNDLE_STEAM_GAMING=${ENABLE_GAMING}
+BUNDLE_CREATIVE_STUDIO=${ENABLE_CREATIVE}
+BUNDLE_DEV_TOOLCHAINS=${ENABLE_DEV}
+BUNDLE_PRO_AUDIO=${ENABLE_PROAUDIO}
+BUNDLE_VIRT_FULL=${ENABLE_MACOS}
+BUNDLE_AI_SECURITY_TOOLS=${ENABLE_LOCAL_AI}
+EOF
 cat > /mnt/etc/kosmio/hidpi.conf <<EOF
 # Kosmio OS High-DPI Skalierung (vom Installer übernommen)
 KOSMIO_HIDPI_SCALE=${DISPLAY_SCALE}

@@ -172,7 +172,7 @@ jobs:
             ### Hinweis zur Slim-ISO (Redistribution-Compliance)
             - Enthält **keine** nicht weiterverbreitbaren proprietären EULA-Pakete (`discord`, `vivaldi`, `steam`, `docker-desktop`).
             - Vorinstalliert: **Firefox** (MPL-2.0), **GirAncora v1.23.0** (MIT, optisch an Kosmio OS angeglichen) & **LuxoraView v1.33.0** (MIT).
-            - Discord, Vivaldi, Steam & Docker Desktop bleiben im installierten System jederzeit per 1-Klick über **Kosmio App Store** (`kosmio-store`) oder `kosmio-first-run` nachinstallierbar.
+            - Discord, Vivaldi, Steam, Docker Desktop & optionale Studio-/Dev-/Office-Suiten lassen sich beim ersten Start per 1-Klick über den **First-Install Nachlade-Assistenten** (`kosmio-first-run --gui` / `kosmio-first-run install-bundle ...`) oder `kosmio-store` laden und vollautomatisch fertig konfigurieren.
 
             Falls die ISO größer als 1,9 GiB ist, wurde sie automatisch in `.iso.part*`-Teile aufgeteilt:
             ```bash
