@@ -19,23 +19,3 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-
----
-
-THIRD-PARTY COMPONENTS & MEDIA ASSETS NOTICE:
-The MIT License above applies exclusively to the original Kosmio OS source code,
-tools, installer scripts, build recipes (PKGBUILDs), configuration templates,
-test suites, and documentation authored by Thomas Müller (itm) in this repository.
-
-1. Third-party software packages downloaded and aggregated during ISO builds
-   (including Arch Linux Mainline, Linux Kernel, COSMIC Desktop, PipeWire, Wine,
-   QEMU, Waydroid, Darling, RustDesk, Vivaldi, Steam, Discord, NVIDIA drivers,
-   and 460+ Arch packages) remain governed by their own respective licenses
-   (GPL-2.0, GPL-3.0, AGPL-3.0, LGPL, MPL-2.0, Apache-2.0, BSD, MIT, and
-   proprietary EULAs). See docs/LICENSES.md and
-   archiso/airootfs/usr/share/kosmio/third-party-notices.json for full details.
-
-2. Wildlife codename wallpaper imagery under wallpapers/codenames/ includes
-   photographs sourced from Wikimedia Commons under CC0 / Public Domain /
-   CC-BY / CC-BY-SA licenses, which retain their respective original licenses
-   and attribution terms.
