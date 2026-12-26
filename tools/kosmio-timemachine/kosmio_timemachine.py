@@ -25,6 +25,10 @@ from typing import Any
 SNAPSHOT_DIR = Path("/.snapshots")
 
 
+def is_live_iso() -> bool:
+    return Path("/run/archiso").exists() or os.environ.get("KOSMIO_FORCE_LIVE_ISO", "") == "1"
+
+
 def elevate_cmd(cmd: list[str]) -> list[str]:
     if os.name == "posix" and hasattr(os, "geteuid") and os.geteuid() == 0:
         return cmd
@@ -72,6 +76,7 @@ def cmd_status(as_json: bool) -> int:
     snaps = list_snapshots()
     info = {
         "tool": "Kosmio Btrfs-Zeitreise",
+        "live_iso": is_live_iso(),
         "snapper_installed": bool(shutil.which("snapper")),
         "btrfs_installed": bool(shutil.which("btrfs")),
         "snapshot_dir": str(SNAPSHOT_DIR),
@@ -82,6 +87,8 @@ def cmd_status(as_json: bool) -> int:
         print(json.dumps(info, indent=2, ensure_ascii=False))
         return 0
     print("=== Kosmio Btrfs-Zeitreise (Snapshot-Manager) ===")
+    if info["live_iso"]:
+        print("Modus:              [LIVE-ISO] Btrfs-Snapshots sind erst nach der Installation aktiv (kosmio-installer-gui)")
     print(f"Snapper:            {'OK' if info['snapper_installed'] else 'Vorbereitet (im ISO enthalten)'}")
     print(f"Btrfs-Progs:        {'OK' if info['btrfs_installed'] else 'Vorbereitet (im ISO enthalten)'}")
     print(f"Snapshot-Ablage:    {info['snapshot_dir']} ({'aktiv' if info['snapshot_dir_exists'] else 'wird bei Installation angelegt'})")
@@ -123,6 +130,10 @@ def main(argv: list[str] | None = None) -> int:
         for s in snaps:
             print(f"  #{s['id']:<5} {s['date']:<22} [{s['type']}] {s['description']}")
         return 0
+
+    if args.command in ("create", "rollback", "cleanup") and is_live_iso() and not args.dry_run:
+        print("[Live-Modus] Btrfs-Zeitreise-Aktionen sind im Live-ISO-RAM-Modus deaktiviert. Bitte zuerst über 'kosmio-installer-gui' installieren.", file=sys.stderr)
+        return 2
 
     if args.command == "create":
         ts = dt.datetime.now().strftime("%Y%m%d-%H%M%S")

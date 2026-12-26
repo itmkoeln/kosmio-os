@@ -1,10 +1,10 @@
-# Kosmio OS 2026.79.4 (Erinaco) — Third-Party Notices
+# Kosmio OS 2026.80.0 (Sciuro) — Third-Party Notices
 
 - **Copyright:** `Copyright © 2026 Thomas Müller (itm)`
-- **Aktualisiert am:** `2026-12-26T21:59:58+01:00`
+- **Aktualisiert am:** `2026-12-26T22:37:12+01:00`
 - **Quelle:** `iso-manifest+snapshot`
 - **Einträge gesamt:** `570` (davon `108` Kernkomponenten, `0` Flatpak-Apps)
-- **Integritäts-SHA256:** `53489dd72d57451b…`
+- **Integritäts-SHA256:** `428fcea68eb4f26b…`
 
 ## Kernkomponenten, Treiber, Virtualisierung, Container & Subsysteme
 

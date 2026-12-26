@@ -793,6 +793,16 @@
       "bg_glow": "#061C14",
       "asset": "erinaco.png",
       "motto": "Rundum stachelfest und komplett durchgehärtet — bringt GTK4-Domain-UI, 14 verifizierte Arch-Pakete, Symlink-Wallpaper-Deduplizierung sowie Montage & FontPair als Generation-2-Abschluss."
+    },
+    {
+      "codename": "Sciuro",
+      "english": "Squirrel",
+      "german": "Eichhörnchen",
+      "accent_primary": "#FF8F00",
+      "accent_secondary": "#FFD54F",
+      "bg_glow": "#221403",
+      "asset": "sciuro.png",
+      "motto": "Flink, wachsam und perfekt vorbereitet — startet Generation 3 (M1) mit optionalem LUKS2-Recovery-Key-Export, Vollbild-Installer-WLAN, Dual-Boot-RTC- & Fast-Startup-Schutz, Ventoy-/Live-Guard, Passwort-Stärke & CMOS/NTP-Check."
     }
   ]
 }

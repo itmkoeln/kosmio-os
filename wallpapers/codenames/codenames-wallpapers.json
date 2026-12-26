@@ -1,8 +1,8 @@
 {
   "collection": "Kosmio OS Codename Real-Animal Wallpaper Pack (Full Color & Greyscale)",
   "copyright": "Copyright © 2026 Thomas Müller (itm)",
-  "total_animals": 79,
-  "total_files": 632,
+  "total_animals": 80,
+  "total_files": 640,
   "resolutions": [
     "1920x1080",
     "3840x2160",
@@ -1750,6 +1750,28 @@
         "3840x2160": "codenames/erinaco/greyscale/kosmio-codename-erinaco-greyscale-3840x2160.jpg",
         "1920x1080": "codenames/erinaco/greyscale/kosmio-codename-erinaco-greyscale-1920x1080.jpg",
         "5120x2160": "codenames/erinaco/greyscale/kosmio-codename-erinaco-greyscale-5120x2160.jpg"
+      }
+    },
+    {
+      "id": "sciuro",
+      "codename": "Sciuro",
+      "german": "Eichhörnchen",
+      "english": "Squirrel",
+      "source": "Kosmio OS",
+      "license": "CC0",
+      "artist": "Kosmio OS",
+      "url": "",
+      "color": {
+        "3440x1440": "codenames/sciuro/color/kosmio-codename-sciuro-color-3440x1440.jpg",
+        "3840x2160": "codenames/sciuro/color/kosmio-codename-sciuro-color-3840x2160.jpg",
+        "1920x1080": "codenames/sciuro/color/kosmio-codename-sciuro-color-1920x1080.jpg",
+        "5120x2160": "codenames/sciuro/color/kosmio-codename-sciuro-color-5120x2160.jpg"
+      },
+      "greyscale": {
+        "3440x1440": "codenames/sciuro/greyscale/kosmio-codename-sciuro-greyscale-3440x1440.jpg",
+        "3840x2160": "codenames/sciuro/greyscale/kosmio-codename-sciuro-greyscale-3840x2160.jpg",
+        "1920x1080": "codenames/sciuro/greyscale/kosmio-codename-sciuro-greyscale-1920x1080.jpg",
+        "5120x2160": "codenames/sciuro/greyscale/kosmio-codename-sciuro-greyscale-5120x2160.jpg"
       }
     }
   ]

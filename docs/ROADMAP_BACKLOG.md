@@ -227,12 +227,61 @@ Dieses Dokument hält alle großen Architektur-Ideen fest, die bewusst für kün
 
 ---
 
-## Do-Liste (Ja — Nächste Umsetzung)
+- **2026.80.0 („Sciuro“ / Eichhörnchen — Generation 3 Milestone 1: Installer, Dual-Boot, Sicherheit & Live-Medium):**
+  - ✅ **#21 (optional):** Optionaler BitLocker-artiger LUKS2-Notfall-Wiederherstellungsschlüssel (`enable_luks_recovery_key`) + Anzeige & 1-Klick-USB-/Datei-Export (`chmod 600`) auf Schritt 8 des Guided Installers.
+  - ✅ **#23:** Direkter WLAN-Verbinden-Dialog (`nmcli` Scan + Passwort-Connect) direkt in der Sidebar des Vollbild-Guided-Installers.
+  - ✅ **#29:** Dual-Boot Windows-Uhrzeit-Schutz (`dualboot_local_rtc` → `/etc/adjtime` + `timedatectl set-local-rtc 1`) & Fast-Startup-/NTFS-Prüfung (`hiberfil.sys` im Installer & `kosmio-mounts check-windows-ntfs` + KCC).
+  - ✅ **#31:** Ventoy- (`/dev/mapper/ventoy*`) & Live-Medium-Schutz im Installer-Pre-Flight + Live-ISO-Guard in `kosmio-upgrade` & `kosmio-timemachine`.
+  - ✅ **#40:** Zielsystem-`/etc/pacman.conf` dauerhaft mit `ParallelDownloads = 8`, `VerbosePkgLists`, `Color` & `[multilib]`.
+  - ✅ **#43:** Live-Passwort-Stärke-Indikator (`evaluate_password_strength`) & Bestätigungsfeld im Guided Installer Schritt 5 + praxisnahes `/etc/security/faillock.conf` (`deny = 6, unlock_time = 120`).
+  - ✅ **#56:** CMOS-Uhrzeit- & `systemd-timesyncd`-NTP-Schutz in `kosmio-profiles hw-check` (9. Hardware-Ampel-Prüfung) & vor dem ersten Online-Download in `kosmio-firstlogin-init.sh`.
 
-4. **Automatischer GitHub-Release-Updater für GirAncora & LuxoraView:** `kosmio-store update-partner-apps` (+ KCC-Button & Einbindung in `kosmio-upgrade`) prüft gegen `itmkoeln/GirAncora-Releases` & `itmkoeln/LuxoraView-Linux`, verifiziert SHA-256 und aktualisiert per `pacman -U --noconfirm`.
-9. **Kosmio GitHub-Release-Sync im `kosmio-upgrade`:** `kosmio-upgrade check-github` & Update-Sync gegen `itmkoeln/kosmio-os` (mit Pre-Update-Btrfs-Snapshot + KCC-Integration), zeigt neue Release-Notes & Esperanto-Tier-Codenamen an und aktualisiert Kosmio-Tools/Assets sicher.
-12. **Öffentliche GitHub-Repo-Politur (`SECURITY.md`, `CONTRIBUTING.md` & Issue-Templates):** Strukturierte `.github/ISSUE_TEMPLATE/`-Formulare (Bug-Report inkl. `kosmio-logs export-anon`, Hardware-Report, Feature-Vorschlag), `CONTRIBUTING.md` (3-Runden-Audit-Gate) und `SECURITY.md`.
-14. **1-Tasten-Spickzettel für Windows-/macOS-Umsteiger (`Super + F1`):** Offline GTK4-Spickzettel mit allen wichtigen Tastenkürzeln, GirAncora-Bedienung, Slim-Nachlade-Assistent & Btrfs-Notfall-Rollback.
+---
+
+## Geplante thematische Milestones (Generation 3 — verbleibende 4 Milestones: M2–M5)
+
+### Milestone 2 — `2026.81.0` („Fureto“ / Frettchen): *Boot-Sicherheit, Btrfs-Langlebigkeit & Kernel-/System-Schutz* (9 Ja + 1 Vielleicht)
+- **#17:** Bootbare Btrfs-Snapshots direkt im `systemd-boot`-Menü (`95-kosmio-boot-snapshots.hook` + `kosmio-timemachine sync-boot-entries`).
+- **#18:** Automatische DKMS-Modul-Signierung für UEFI Secure Boot (`nvidia-dkms`, `v4l2loopback-dkms`) + MOK-Check im Welcome-Assistenten.
+- **#19:** Automatische „Letzter Absturz“-Diagnose beim Login (`kosmio-logs check-last-boot` + `kosmio-hwdoc` Fix-Vorschlag).
+- **#22:** Automatischer Arch-`paccache`- & Btrfs-Volllaufschutz (`kosmio-storage-guard.timer`, `paccache -rk2` + `< 10 %`-Warnung).
+- **#35:** Automatische SSD- & Btrfs-Langlebigkeits-Wartung (`fstrim.timer` + monatlicher `btrfs-scrub` bei Netzbetrieb).
+- **#39:** SteamOS-/Dev-Kernel-Limits ab Werk (`vm.max_map_count = 2147483642`, `fs.inotify.max_user_watches = 524288`).
+- **#47:** USB-Stick-Kopier- & Auswerf-Schutz (`vm.dirty_background_bytes = 64 MiB`, `vm.dirty_bytes = 256 MiB`).
+- **#50:** Btrfs `nodatacow` (`chattr +C`) automatisch für VM-Images (`/var/lib/libvirt/images` & `~/.local/share/kosmio/vms`).
+- **#53:** Journald- (`256 MiB / 30 Tage`) & Coredump-Speicherdeckel (`512 MiB`) ab Werk.
+- **#44 *(Vielleicht)*:** Vorgefertigter „Safe Graphics (`nomodeset`)“-Boot-Eintrag (`/boot/loader/entries/kosmio-safe-graphics.conf`) in `systemd-boot`.
+
+### Milestone 3 — `2026.82.0` („Mustelo“ / Wiesel): *Hardware, Wayland, Audio, Funk & Treiber-Heiler* (8 Ja + 1 Vielleicht)
+- **#24:** 15-Sekunden-Bestätigungs-Schutz (`kosmio-hidpi apply --confirm`) & Notfall-Reset (`kosmio-hidpi reset`).
+- **#26:** 1-Klick-Audio- & Bluetooth-Blechdosen-Heiler (`kosmio-mixer heal`: PipeWire/WirePlumber-Reset, HFP→A2DP, Unmute, Testton).
+- **#32:** Wayland-ScreenShare- & Portal-Heiler (`kosmio-obs-setup check-portal --fix`).
+- **#33:** NVIDIA-Wayland-Suspend/Resume-Härtung ab Werk (`PreserveVideoMemoryAllocations=1`, `modeset=1`, `fbdev=1`, `nvidia-suspend/hibernate/resume`).
+- **#34:** Bluetooth-Gamepad- & Kopfhörer-Turbo ab Werk (`/etc/bluetooth/main.conf` + `kosmio-bluetooth fix-gamepad`).
+- **#36:** Datenschutz-Netzwerk-Defaults ab Werk (`/etc/NetworkManager/conf.d/30-kosmio-privacy.conf`, `ipv6.ip6-privacy=2`).
+- **#51:** 1-Klick-WLAN- & Bluetooth-Heiler nach Standby (`kosmio-hwdoc reset-wifi-bt`).
+- **#55:** Hardware-Video-Beschleunigungs-Check (`kosmio-hwdoc check-vaapi` für Intel/AMD/NVIDIA).
+- **#27 *(Vielleicht)*:** Laptop- & Desktop-Schlaf-Schutz in `kosmio-power` (`suspend-then-hibernate` gegen nächtliche `s2idle`-Entladung + `/proc/acpi/wakeup` USB-/PCIe-Fehl-Aufwach-Filter).
+
+### Milestone 4 — `2026.83.0` („Struto“ / Strauß): *Desktop-Politur, Themes, Umsteiger-UX & Profil-Backup* (9 Punkte)
+- **#14:** 1-Tasten-Spickzettel für Windows-/macOS-Umsteiger (`Super + F1`, GTK4 & KCC).
+- **#25:** 1-Klick Kosmio-Profil-Export & -Import (`.kosmio-profile.tar.zst` für GirAncora, Theme, COSMIC, PipeWire, OBS & Bundles).
+- **#28:** Einheitlicher 1-Wort-Terminal-Router (`/usr/local/bin/kosmio` für alle 250 Tools).
+- **#41:** Saubere `/etc/skel/.zshrc` ab Werk (Kosmio-Prompt mit Git-Branch, History, `Strg+R`, `kosmio`-Completion).
+- **#42:** 1:1 Windows-Office-Layouttreue (`65-kosmio-ms-metrics.conf`: Calibri→Carlito, Cambria→Caladea, Arial/Times/Courier→Liberation).
+- **#45:** Konsistente deutsche Standardordner ab erstem Login (`xdg-user-dirs-update`).
+- **#46:** Qt5/Qt6 Dark/Light- & Akzent-Sync in `kosmio-theme` (`qt6ct`/`qt5ct`).
+- **#49:** Flatpak-Theme-, Cursor- & Wayland-Sync (`flatpak override --user`).
+- **#54:** Laptop-Touchpad-Defaults ab Werk (`Tap-to-Click` & Handballenschutz in `/etc/skel`).
+
+### Milestone 5 — `2026.84.0` („Kukolo“ / Kuckuck): *Updates, GitHub-Ökosystem, CI & Community-Release* (5 Ja + 2 Vielleicht)
+- **#4:** Automatischer GitHub-Release-Updater für **GirAncora & LuxoraView** (`kosmio-store update-partner-apps` + KCC + `kosmio-upgrade`).
+- **#9:** Kosmio GitHub-Release-Sync im `kosmio-upgrade` (`check-github` & A/B-Asset-Update gegen `itmkoeln/kosmio-os`).
+- **#12:** Öffentliche GitHub-Repo-Politur (`.github/ISSUE_TEMPLATE/` Bug/Hardware/Feature, `CONTRIBUTING.md`, `SECURITY.md`).
+- **#48:** ISO-Größen- & Top-15-Speicherfresser-Tabelle automatisch in `$GITHUB_STEP_SUMMARY`.
+- **#52:** Kompakter „Was ist neu?“-Dialog nach System-Upgrade (`kosmio-about --whats-new`).
+- **#30 *(Vielleicht)*:** Arch-News- & `archlinux-keyring`-Schutzbremse vor Updates (`kosmio-upgrade preflight` gegen `archlinux.org/feeds/news/`).
+- **#20 *(Vielleicht)*:** Interaktive GitHub-Pages-Landingpage (`https://itmkoeln.github.io/kosmio-os/`, `docs/index.html` + Pages-Workflow).
 
 ---
 
@@ -244,5 +293,5 @@ Dieses Dokument hält alle großen Architektur-Ideen fest, die bewusst für kün
 
 ## Vielleicht (Ideen-Parkplatz)
 
-*(Generation 1 `V1–V36` sowie Generation 2 `V1` vollständig bis `2026.79.0` „Erinaco“ umgesetzt!)*
+*(Alle 4 Generation-3-Vielleicht-Punkte `#20, #27, #30, #44` sind thematisch den Milestones `2026.81.0`–`2026.84.0` oben zugeordnet; Generation 1 `V1–V36` & Generation 2 `V1` vollständig umgesetzt!)*
 

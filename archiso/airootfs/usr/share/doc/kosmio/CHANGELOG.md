@@ -1,10 +1,18 @@
 # Kosmio OS — Changelog
 
-- **Aktuelles Release:** `2026.79.4` — Esperanto-Codename **„Erinaco“**
+- **Aktuelles Release:** `2026.80.0` — Esperanto-Codename **„Sciuro“**
 - **Versionsschema:** `Jahr.NewFeature.Fix` (neues Feature = neuer Esperanto-Tiername & Bootscreen; Fix = gleicher Tiername, Fix + 1)
 - **Copyright:** `Copyright © 2026 Thomas Müller (itm)`
 
 ---
+
+## 2026.80.0 — „Sciuro“ (Eichhörnchen) · `NEW FEATURE / MILESTONE` · 2026-12-26
+
+> Explizit als neues Milestone-Release angefordert.
+
+*Bootscreen-Tier:* `sciuro.png` (`#FF8F00` / `#FFD54F`)
+
+- Generation 3 Milestone 1 (Sciuro / Eichhörnchen): Installer, Dual-Boot, Sicherheit & Live-Medium (#21 opt. LUKS2-Recovery-Key-Export, #23 Vollbild-Installer-WLAN nmcli, #29 Dual-Boot RTC & NTFS Fast-Startup-Check, #31 Ventoy- & Live-ISO-Guard, #40 Zielsystem-pacman.conf, #43 Passwort-Stärke & faillock, #56 CMOS/NTP-Schutz + Sciuro Bootscreen & 8 echte Eichhörnchen-Wallpapers)
 
 ## 2026.79.4 — „Erinaco“ (Igel) · `FIX SHIPPING` · 2026-12-26
 

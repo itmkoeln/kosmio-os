@@ -470,6 +470,10 @@ def run_gtk4_gui(repo_root: Path | None = None) -> int:
     return int(KosmioUpgradeApp().run([]))
 
 
+def is_live_iso() -> bool:
+    return Path("/run/archiso").exists() or os.environ.get("KOSMIO_FORCE_LIVE_ISO", "") == "1"
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
         prog="kosmio-upgrade",
@@ -516,12 +520,17 @@ def main(argv: list[str] | None = None) -> int:
     if args.command in (None, "status"):
         print(f"Kosmio OS Version:  {current_ver} ({current_codename})")
         print(f"Aktiver A/B-Slot:   Slot {detect_active_slot()}")
+        if is_live_iso():
+            print("Laufzeitmodus:      [LIVE-ISO] Atomares A/B-Upgrade erst nach Installation aktiv (Start: kosmio-installer-gui)")
         print("Schutzfunktionen:   [AKTIV] Btrfs-Snapshots & Auto-Rollback (systemd-bless-boot)")
         print("                    [AKTIV] Atomares A/B-Root-Cloning (keine Paketkonflikte im Live-Root)")
         print("                    [AKTIV] Downgrade- & Milestone-Skip-Sperre")
         return 0
 
     if args.command == "rollback":
+        if is_live_iso() and not args.dry_run:
+            print("[Live-Modus] A/B-Rollback ist erst auf einem installierten Kosmio-System verfügbar ('kosmio-installer-gui').", file=sys.stderr)
+            return 2
         return cmd_rollback(args.dry_run)
 
     if args.command == "plan":
@@ -542,6 +551,9 @@ def main(argv: list[str] | None = None) -> int:
         return 0
 
     if args.command == "apply":
+        if is_live_iso() and not args.dry_run:
+            print("[Live-Modus] Atomares A/B-Upgrade ist im Live-ISO-RAM-Modus deaktiviert. Bitte zuerst über 'kosmio-installer-gui' installieren.", file=sys.stderr)
+            return 2
         return execute_atomic_upgrade(plan, dry_run=args.dry_run)
 
     return 1

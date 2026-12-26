@@ -2,8 +2,8 @@
   "schema_version": 1,
   "project": "Kosmio OS",
   "copyright": "Copyright © 2026 Thomas Müller (itm)",
-  "current_version": "2026.79.4",
-  "current_codename": "Erinaco",
+  "current_version": "2026.80.0",
+  "current_codename": "Sciuro",
   "releases": [
     {
       "version": "2026.1.0",
@@ -2209,6 +2209,24 @@
       "decision_rationale": "Explizit als FixShipping angefordert (gleicher Milestone & Tier-Codename).",
       "highlights": [
         "Installations- & First-Boot-Vereinfachungspaket (12 echte Backend-Features): Slim-Verschlankung (54 Pakete) + merge-iso.ps1/.sh, Guided Installer EULA-Nachlade-Switches + Live-Hardware-Ampel (Schritt 1), harter Pre-Flight-Schutz (--validate-config + 3 JSON-Profile), Arch-Mirror-Turbolader, GirAncora Autostart + Live-Reload, Firefox/LuxoraView Theme- & Wayland-Sync, First-Run Live-Log + Offline-Retry-Queue, VM-Blackscreen-Schutz, Autostart-Staffelung, SPDX-2.3-SBOM & CI Node 24 + Docker GHA Cache"
+      ]
+    },
+    {
+      "version": "2026.80.0",
+      "year": 2026,
+      "milestone": 80,
+      "fix_shipping": 0,
+      "codename": "Sciuro",
+      "codename_german": "Eichhörnchen",
+      "release_type": "milestone",
+      "released_at": "2026-12-26T22:36:59+01:00",
+      "requires_previous_milestone": "2026.79.0",
+      "bootscreen_asset": "sciuro.png",
+      "accent_primary": "#FF8F00",
+      "accent_secondary": "#FFD54F",
+      "decision_rationale": "Explizit als neues Milestone-Release angefordert.",
+      "highlights": [
+        "Generation 3 Milestone 1 (Sciuro / Eichhörnchen): Installer, Dual-Boot, Sicherheit & Live-Medium (#21 opt. LUKS2-Recovery-Key-Export, #23 Vollbild-Installer-WLAN nmcli, #29 Dual-Boot RTC & NTFS Fast-Startup-Check, #31 Ventoy- & Live-ISO-Guard, #40 Zielsystem-pacman.conf, #43 Passwort-Stärke & faillock, #56 CMOS/NTP-Schutz + Sciuro Bootscreen & 8 echte Eichhörnchen-Wallpapers)"
       ]
     }
   ]

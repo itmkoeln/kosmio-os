@@ -60,9 +60,16 @@ if [[ -f /usr/lib/systemd/user/docker-desktop.service ]] && command -v systemctl
     systemctl --user enable docker-desktop.service >/dev/null 2>&1 || true
 fi
 
-# 5. Vollständiges First-Run Preprovisioning inkl. sichtbarem Log (~/.local/state/kosmio/first-run.log) & Retry-Queue
+# 5. CMOS-Uhrzeit- & NTP-Schutz vor dem ersten HTTPS-/Mirror-Download + First-Run Preprovisioning
 LOG_DIR="${HOME}/.local/state/kosmio"
 mkdir -p "${LOG_DIR}"
+CUR_YEAR="$(date -u +%Y 2>/dev/null || echo 2026)"
+if [[ "${CUR_YEAR}" -lt 2026 ]] || (command -v timedatectl >/dev/null 2>&1 && [[ "$(timedatectl show -p NTPSynchronized --value 2>/dev/null || echo yes)" != "yes" ]]); then
+    echo "[First-Login] Prüfe/Synchronisiere Systemuhr & NTP (Jahr=${CUR_YEAR}) vor Online-Downloads..." >> "${LOG_DIR}/first-run.log"
+    if command -v timedatectl >/dev/null 2>&1; then
+        timedatectl set-ntp true >> "${LOG_DIR}/first-run.log" 2>&1 || true
+    fi
+fi
 if [[ -x /usr/local/bin/kosmio-first-run ]]; then
     /usr/local/bin/kosmio-first-run run --with-online-flatpaks --with-online-bundles >> "${LOG_DIR}/first-run.log" 2>&1 || true
 else

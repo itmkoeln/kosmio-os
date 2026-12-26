@@ -34,6 +34,8 @@ COPY_OFFLINE_REPO="true"
 ENABLE_SECURE_BOOT="true"
 ENABLE_LUKS="false"
 ENABLE_TPM2="true"
+ENABLE_LUKS_RECOVERY_KEY="true"
+DUALBOOT_LOCAL_RTC="true"
 LUKS_PASSPHRASE=""
 INSTALL_MODE="erase"
 COEXIST_KOSMIO_GB="120"
@@ -126,6 +128,8 @@ mapping = {
     "ENABLE_SECURE_BOOT": "true" if cfg.get("enable_secure_boot", True) else "false",
     "ENABLE_LUKS": "true" if cfg.get("enable_luks", False) else "false",
     "ENABLE_TPM2": "true" if cfg.get("enable_tpm2", True) else "false",
+    "ENABLE_LUKS_RECOVERY_KEY": "true" if cfg.get("enable_luks_recovery_key", True) else "false",
+    "DUALBOOT_LOCAL_RTC": "true" if cfg.get("dualboot_local_rtc", True) else "false",
     "LUKS_PASSPHRASE": cfg.get("luks_passphrase", ""),
     "INSTALL_MODE": imode,
     "COEXIST_KOSMIO_GB": str(coex_gb),
@@ -169,7 +173,20 @@ if [[ -z "${DISK}" || ! -b "${DISK}" ]]; then
     exit 1
 fi
 
-# Harter Pre-Flight-Schutz: Live-USB-Stick selbst darf NIEMALS formatiert werden!
+# Harter Pre-Flight-Schutz: Live-USB-Stick & Ventoy-Medium dürfen NIEMALS formatiert werden!
+if [[ "${DISK}" == /dev/mapper/ventoy* ]]; then
+    echo "[Pre-Flight FEHLER] Abbruch: Ziellaufwerk ${DISK} ist ein aktives Ventoy-Live-Medium!" >&2
+    exit 1
+fi
+for vdev in /dev/mapper/ventoy*; do
+    if [[ -e "${vdev}" ]]; then
+        VENTOY_SLAVES="$(lsblk -srno NAME "${vdev}" 2>/dev/null | awk '{print "/dev/"$1}' || true)"
+        if echo "${VENTOY_SLAVES}" | grep -qx "${DISK}"; then
+            echo "[Pre-Flight FEHLER] Abbruch: Ziellaufwerk ${DISK} trägt das aktive Ventoy-Live-Medium (${vdev})!" >&2
+            exit 1
+        fi
+    fi
+done
 LIVE_BOOT_SRC="$(findmnt -no SOURCE /run/archiso/bootmnt 2>/dev/null || true)"
 if [[ -n "${LIVE_BOOT_SRC}" ]]; then
     LIVE_PARENT="/dev/$(lsblk -no PKNAME "${LIVE_BOOT_SRC}" 2>/dev/null | head -n1 || true)"
@@ -298,14 +315,17 @@ if [[ "${ENABLE_LUKS}" == "true" ]]; then
     emit_progress 18 "Richte LUKS2-Vollverschlüsselung (Argon2id + Recovery-Key + TPM2) ein..."
     LUKS_PASS_EFF="${LUKS_PASSPHRASE:-${PASSWORD}}"
     printf '%s' "${LUKS_PASS_EFF}" | cryptsetup luksFormat --type luks2 --pbkdf argon2id --batch-mode "${ROOT_PART}" -
-    RECOVERY_KEY="$(python3 -c 'import secrets; chars="ABCDEFGHJKLMNPQRSTUVWXYZ23456789"; print("-".join("".join(secrets.choice(chars) for _ in range(4)) for _ in range(8)))')"
-    LUKS_KEY_TMP1="$(mktemp)"
-    LUKS_KEY_TMP2="$(mktemp)"
-    chmod 600 "${LUKS_KEY_TMP1}" "${LUKS_KEY_TMP2}"
-    printf '%s' "${LUKS_PASS_EFF}" > "${LUKS_KEY_TMP1}"
-    printf '%s' "${RECOVERY_KEY}" > "${LUKS_KEY_TMP2}"
-    cryptsetup luksAddKey --batch-mode --key-file "${LUKS_KEY_TMP1}" "${ROOT_PART}" "${LUKS_KEY_TMP2}" || true
-    rm -f "${LUKS_KEY_TMP1}" "${LUKS_KEY_TMP2}"
+    if [[ "${ENABLE_LUKS_RECOVERY_KEY}" == "true" ]]; then
+        RECOVERY_KEY="$(python3 -c 'import secrets; chars="ABCDEFGHJKLMNPQRSTUVWXYZ23456789"; print("-".join("".join(secrets.choice(chars) for _ in range(4)) for _ in range(8)))')"
+        LUKS_KEY_TMP1="$(mktemp)"
+        LUKS_KEY_TMP2="$(mktemp)"
+        chmod 600 "${LUKS_KEY_TMP1}" "${LUKS_KEY_TMP2}"
+        printf '%s' "${LUKS_PASS_EFF}" > "${LUKS_KEY_TMP1}"
+        printf '%s' "${RECOVERY_KEY}" > "${LUKS_KEY_TMP2}"
+        cryptsetup luksAddKey --batch-mode --key-file "${LUKS_KEY_TMP1}" "${ROOT_PART}" "${LUKS_KEY_TMP2}" || true
+        rm -f "${LUKS_KEY_TMP1}" "${LUKS_KEY_TMP2}"
+        echo "RECOVERY_KEY:${RECOVERY_KEY}"
+    fi
     if [[ "${ENABLE_TPM2}" == "true" && -e /dev/tpmrm0 ]] && command -v systemd-cryptenroll >/dev/null 2>&1; then
         if PASSWORD="${LUKS_PASS_EFF}" systemd-cryptenroll --tpm2-device=auto --tpm2-pcrs=7 "${ROOT_PART}"; then
             TPM2_ENROLLED="true"
@@ -803,6 +823,53 @@ EOF
     if [[ -f /mnt/usr/lib/syslinux/bios/gptmbr.bin ]]; then
         dd bs=440 count=1 conv=notrunc if=/mnt/usr/lib/syslinux/bios/gptmbr.bin of="${DISK}" || true
     fi
+fi
+
+# Schnelles, übersichtliches Zielsystem-pacman.conf (ParallelDownloads = 8, Color, VerbosePkgLists, [multilib])
+if [[ -f /mnt/etc/pacman.conf ]]; then
+    sed -i 's/^#Color/Color/' /mnt/etc/pacman.conf
+    sed -i 's/^#VerbosePkgLists/VerbosePkgLists/' /mnt/etc/pacman.conf
+    if grep -qE '^#?ParallelDownloads' /mnt/etc/pacman.conf; then
+        sed -i 's/^#\?ParallelDownloads.*/ParallelDownloads = 8/' /mnt/etc/pacman.conf
+    else
+        sed -i '/^\[options\]/a ParallelDownloads = 8' /mnt/etc/pacman.conf
+    fi
+    sed -i '/^#\[multilib\]/,+1 s/^#//' /mnt/etc/pacman.conf
+fi
+
+# Praxisnahe PAM-Faillock-Defaults (6 Fehlversuche, 120 s Sperrzeit)
+mkdir -p /mnt/etc/security
+cat > /mnt/etc/security/faillock.conf <<'EOF'
+# Kosmio OS PAM Faillock Defaults
+deny = 6
+fail_interval = 900
+unlock_time = 120
+audit
+EOF
+
+# Dual-Boot Windows-Uhrzeit-Schutz (verhindert 1-2h Zeitsprung zwischen Windows & Linux) + Fast-Startup-Prüfung
+WINDOWS_FOUND="false"
+if [[ "${INSTALL_MODE}" == "coexist" ]]; then
+    WINDOWS_FOUND="true"
+elif command -v os-prober >/dev/null 2>&1 && os-prober 2>/dev/null | grep -qi windows; then
+    WINDOWS_FOUND="true"
+fi
+if [[ "${WINDOWS_FOUND}" == "true" && "${DUALBOOT_LOCAL_RTC}" == "true" ]]; then
+    printf '0.0 0 0.0\n0\nLOCAL\n' > /mnt/etc/adjtime
+    arch-chroot /mnt timedatectl set-local-rtc 1 2>/dev/null || true
+    echo "[Dual-Boot] Windows erkannt -> Hardware-Uhr (RTC) synchron auf Lokalzeit konfiguriert."
+fi
+if [[ "${WINDOWS_FOUND}" == "true" ]] && command -v lsblk >/dev/null 2>&1; then
+    for ntfs_dev in $(lsblk -rpno NAME,FSTYPE 2>/dev/null | awk '$2=="ntfs" {print $1}'); do
+        TMP_NTFS_MNT="$(mktemp -d)"
+        if mount -o ro,noload "${ntfs_dev}" "${TMP_NTFS_MNT}" 2>/dev/null; then
+            if [[ -f "${TMP_NTFS_MNT}/hiberfil.sys" ]]; then
+                echo "[Dual-Boot WARNUNG] Windows Schnellstart (hiberfil.sys) auf ${ntfs_dev} aktiv — bitte in Windows 'powercfg /h off' ausführen, um Schreibzugriff freizugeben."
+            fi
+            umount "${TMP_NTFS_MNT}" 2>/dev/null || true
+        fi
+        rmdir "${TMP_NTFS_MNT}" 2>/dev/null || true
+    done
 fi
 
 # Multithread-zstd (-T0 -3) im Zielsystem erzwingen (10x schnelleres mkinitcpio auf Mehrkern-CPUs!)

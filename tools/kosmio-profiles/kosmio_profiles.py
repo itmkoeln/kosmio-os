@@ -173,6 +173,20 @@ def collect_hw_checks() -> dict[str, Any]:
     else:
         checks.append({"id": "kvm_virt", "label": "KVM Virtualisierung (Multi-OS)", "status": "yellow", "detail": "Kein /dev/kvm aktiv (Nested Virt / Software-Emulation)"})
 
+    # 9. CMOS-Systemuhr & NTP-Zeitsynchronisation (Schutz vor HTTPS-/Pacman-Signaturfehlern)
+    now_year = dt.datetime.now(dt.timezone.utc).year
+    ntp_synced: bool | None = None
+    if shutil.which("timedatectl"):
+        r_td = subprocess.run(["timedatectl", "show", "-p", "NTPSynchronized", "--value"], capture_output=True, text=True, check=False)
+        if r_td.returncode == 0:
+            ntp_synced = r_td.stdout.strip().lower() == "yes"
+    if now_year < 2026:
+        checks.append({"id": "clock_ntp", "label": "Systemuhr & NTP-Sync", "status": "red", "detail": f"Verstellte CMOS-Uhr erkannt (Jahr {now_year}) — HTTPS/Pacman-Signaturen gefährdet"})
+    elif ntp_synced is False:
+        checks.append({"id": "clock_ntp", "label": "Systemuhr & NTP-Sync", "status": "yellow", "detail": f"Jahr {now_year} plausibel, NTP noch nicht synchronisiert (systemd-timesyncd startet automatisch)"})
+    else:
+        checks.append({"id": "clock_ntp", "label": "Systemuhr & NTP-Sync", "status": "green", "detail": f"Systemzeit plausibel ({now_year}) & NTP bereit"})
+
     counts = {
         "green": sum(1 for c in checks if c["status"] == "green"),
         "yellow": sum(1 for c in checks if c["status"] == "yellow"),

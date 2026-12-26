@@ -70,5 +70,7 @@ Diese Liste hält explizit fest, welche Features auf Wunsch des Projektleiters (
 66. **Kosmio Desktop-Widgets — Moderne Wayland-Desktop-Kacheln (`kosmio-widgets`)** (keine schwebenden Layer-Shell-Desktop-Widgets im Rainmeter-/macOS-Stil im Standard-ISO).
 67. **Kosmio SlowDown — Verlustfreies Tempo-, Tonart- & A-B-Loop-Studio (`kosmio-slowdown`)** (kein Musik-Übungs-/Tempo-Verlangsamungs-Studio im Standard-ISO).
 68. **Kosmio MIDI-Control — USB-MIDI-Controller als Desktop-/OBS-/Mixer-Mischpult (`kosmio-midictrl`)** (kein dedizierter MIDI-zu-PipeWire/OBS-Steuerungs-Mapper im Standard-ISO).
+69. **ZRAM-Swap (`zram-generator.conf`) & `vm.swappiness=180` Anti-Freeze-Defaults ab Werk** (keine erzwungene ZRAM-/Swappiness-Vorkonfiguration im Standard-ISO).
+70. **Automatisierte `nsswitch.conf` `mdns_minimal`- & `avahi-daemon`/`cups.socket`-AirPrint/AirScan-Erzwingung ab Werk** (keine automatische Änderung an `nsswitch.conf` / dauerhaft aktiviertem Avahi/CUPS im Standard-ISO).
 
-*(Stand: Kosmio OS 2026.77.1 — „Cikonio“ • Copyright © 2026 Thomas Müller (itm))*
+*(Stand: Kosmio OS 2026.79.4 — „Erinaco“ • Copyright © 2026 Thomas Müller (itm))*

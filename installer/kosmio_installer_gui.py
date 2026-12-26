@@ -62,6 +62,35 @@ def format_elapsed(seconds: float) -> str:
     return f"{mins}:{rem:02d}"
 
 
+def evaluate_password_strength(password: str) -> dict[str, Any]:
+    """Bewertet die Passwortstärke (0-100) mit klarer deutscher Rückmeldung."""
+    pw = password or ""
+    if not pw:
+        return {"score": 0, "level": "weak", "label": "Kein Passwort eingegeben (Standard 'kosmio' unsicher)"}
+    score = 0
+    if len(pw) >= 8:
+        score += 30
+    elif len(pw) >= 6:
+        score += 15
+    if len(pw) >= 12:
+        score += 20
+    if any(c.islower() for c in pw):
+        score += 12
+    if any(c.isupper() for c in pw):
+        score += 13
+    if any(c.isdigit() for c in pw):
+        score += 12
+    if any(not c.isalnum() for c in pw):
+        score += 13
+    if pw.lower() in ("kosmio", "password", "passwort", "123456", "12345678", "admin", "root"):
+        score = min(score, 15)
+    if score >= 75:
+        return {"score": score, "level": "strong", "label": f"Stark ({score}/100) — sicher für System & LUKS2"}
+    if score >= 45:
+        return {"score": score, "level": "medium", "label": f"Mittel ({score}/100) — länger oder Sonderzeichen empfohlen"}
+    return {"score": score, "level": "weak", "label": f"Schwach ({score}/100) — mindestens 8 Zeichen mit Zahlen/Großbuchstaben empfohlen"}
+
+
 def parse_stats_line(line: str) -> dict[str, Any]:
     """Parst maschinenlesbare Telemetriezeilen (STATS:key=val:...) aus kosmio-install."""
     result: dict[str, Any] = {}
@@ -138,6 +167,8 @@ class InstallConfig:
     enable_secure_boot: bool = True
     enable_luks: bool = True
     enable_tpm2: bool = True
+    enable_luks_recovery_key: bool = True
+    dualboot_local_rtc: bool = True
     luks_passphrase: str = ""
     enable_nvidia_kms: bool = True
     enable_gaming_stack: bool = True
@@ -1050,6 +1081,14 @@ def run_gtk4_installer(
             self.btn_fs.connect("clicked", lambda _: self._toggle_fullscreen())
             sidebar.append(self.btn_fs)
 
+            # Direkter WLAN-Verbinden-Button im Vollbild-Installer (nmcli)
+            self.btn_wifi = Gtk.Button(label="WLAN verbinden")
+            self.btn_wifi.add_css_class("kosmio-zoom-btn")
+            self.btn_wifi.set_tooltip_text("Direkt aus dem Vollbild-Installer per nmcli mit einem WLAN verbinden")
+            self.btn_wifi.connect("clicked", lambda _: self._open_wifi_dialog())
+            sidebar.append(self.btn_wifi)
+            self.captured_recovery_key: str = ""
+
             root_box.append(sidebar)
             root_box.append(Gtk.Separator(orientation=Gtk.Orientation.VERTICAL))
 
@@ -1422,6 +1461,20 @@ def run_gtk4_installer(
             self.sw_tpm2.set_active(True)
             g3.add(self.sw_tpm2)
 
+            self.sw_luks_recovery = Adw.SwitchRow(
+                title=pango_esc("Optional: LUKS2-Notfall-Wiederherstellungsschlüssel (32 Zeichen)"),
+                subtitle=pango_esc("BitLocker-artiger Notfallschlüssel in LUKS-Slot 1 — schützt vor Datenverlust nach BIOS-/UEFI-Updates"),
+            )
+            self.sw_luks_recovery.set_active(True)
+            g3.add(self.sw_luks_recovery)
+
+            self.sw_dualboot_rtc = Adw.SwitchRow(
+                title=pango_esc("Dual-Boot Windows-Uhrzeit synchronisieren (Lokalzeit / RTC)"),
+                subtitle=pango_esc("Verhindert 1–2 Stunden Zeitsprung zwischen Windows & Kosmio OS bei Dual-Boot"),
+            )
+            self.sw_dualboot_rtc.set_active(True)
+            g3.add(self.sw_dualboot_rtc)
+
             self.en_luks_pass = Adw.PasswordEntryRow(title=pango_esc("LUKS2-Passphrase (leer = Benutzerpasswort)"))
             g3.add(self.en_luks_pass)
             p3.append(g3)
@@ -1442,9 +1495,25 @@ def run_gtk4_installer(
             self.en_hostname.set_text("kosmio")
             self.en_password = Adw.PasswordEntryRow(title=pango_esc("Passwort"))
             self.en_password.set_text("kosmio")
-            for w in (self.en_fullname, self.en_username, self.en_hostname, self.en_password):
+            self.en_password_confirm = Adw.PasswordEntryRow(title=pango_esc("Passwort bestätigen"))
+            self.en_password_confirm.set_text("kosmio")
+            self.lbl_pw_strength = Gtk.Label(xalign=0, wrap=True)
+            self.lbl_pw_strength.add_css_class("dim-label")
+
+            def _refresh_pw_ui(*_a: Any) -> None:
+                pw1 = self.en_password.get_text()
+                pw2 = self.en_password_confirm.get_text()
+                st = evaluate_password_strength(pw1)
+                match_txt = " • ✓ Passwörter stimmen überein" if pw1 == pw2 else " • ✗ Passwörter stimmen NICHT überein!"
+                self.lbl_pw_strength.set_label(f"Passwortstärke: {st['label']}{match_txt}")
+
+            self.en_password.connect("changed", _refresh_pw_ui)
+            self.en_password_confirm.connect("changed", _refresh_pw_ui)
+            _refresh_pw_ui()
+            for w in (self.en_fullname, self.en_username, self.en_hostname, self.en_password, self.en_password_confirm):
                 g4.add(w)
             p4.append(g4)
+            p4.append(self.lbl_pw_strength)
             self.stack.add_named(p4, "account")
 
             # 5: Übersicht
@@ -1512,7 +1581,85 @@ def run_gtk4_installer(
             t7.add_css_class("title-1")
             p7.append(t7)
             p7.append(Gtk.Label(label="Aktiver Slot: Btrfs @root-a • Auto-Rollback (+3) & Offline-Paket-Snapshot eingerichtet.", wrap=True))
+            self.grp_recovery_done = Adw.PreferencesGroup(
+                title=pango_esc("LUKS2-Notfall-Wiederherstellungsschlüssel (sicher aufbewahren!)"),
+                description=pango_esc("Falls ein BIOS-/UEFI-Update TPM2 zurücksetzt, entsperrt dieser 32-Zeichen-Schlüssel deine SSD."),
+            )
+            self.row_recovery_key = Adw.ActionRow(title=pango_esc("Wiederherstellungsschlüssel"), subtitle=pango_esc("—"))
+            btn_save_rk = Gtk.Button(label="Als Datei / auf USB speichern")
+            btn_save_rk.set_valign(Gtk.Align.CENTER)
+            btn_save_rk.connect("clicked", lambda _: self._export_recovery_key())
+            self.row_recovery_key.add_suffix(btn_save_rk)
+            self.grp_recovery_done.add(self.row_recovery_key)
+            self.grp_recovery_done.set_visible(False)
+            p7.append(self.grp_recovery_done)
             self.stack.add_named(p7, "done")
+
+        def _export_recovery_key(self) -> None:
+            if not self.captured_recovery_key:
+                return
+            usb_mounts = [p for p in Path("/run/media").glob("*/*") if p.is_dir()] if Path("/run/media").exists() else []
+            out_dir = usb_mounts[0] if usb_mounts else Path.home()
+            out_file = out_dir / f"kosmio-luks-recovery-{self.en_hostname.get_text().strip() or 'kosmio'}.txt"
+            try:
+                out_file.write_text(
+                    f"Kosmio OS LUKS2 Notfall-Wiederherstellungsschlüssel\n"
+                    f"Hostname: {self.en_hostname.get_text().strip() or 'kosmio'}\n"
+                    f"Key:      {self.captured_recovery_key}\n",
+                    encoding="utf-8",
+                    newline="\n",
+                )
+                os.chmod(out_file, 0o600)
+                self.row_recovery_key.set_subtitle(pango_esc(f"{self.captured_recovery_key}  •  Gespeichert: {out_file}"))
+            except OSError as exc:
+                self.row_recovery_key.set_subtitle(pango_esc(f"Speichern fehlgeschlagen ({exc})"))
+
+        def _open_wifi_dialog(self) -> None:
+            dlg = Adw.Window(transient_for=self.win, modal=True, title="WLAN verbinden (NetworkManager)")
+            dlg.set_default_size(520, 420)
+            box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=10, margin_top=16, margin_bottom=16, margin_start=18, margin_end=18)
+            hdr = Gtk.Label(label="Verfügbare WLAN-Netzwerke (nmcli)", xalign=0)
+            hdr.add_css_class("title-3")
+            box.append(hdr)
+            ssids: list[str] = []
+            if shutil.which("nmcli"):
+                r = subprocess.run(["nmcli", "-t", "-f", "SSID,SIGNAL,SECURITY", "device", "wifi", "list"], capture_output=True, text=True, check=False)
+                for ln in r.stdout.splitlines():
+                    parts = ln.split(":")
+                    if parts and parts[0].strip() and parts[0].strip() not in ssids:
+                        ssids.append(parts[0].strip())
+            dd_ssid = Gtk.DropDown.new_from_strings(ssids or ["(Kein WLAN gefunden)"])
+            en_wpass = Adw.PasswordEntryRow(title=pango_esc("WLAN-Passwort"))
+            lbl_wst = Gtk.Label(label="Wähle dein WLAN und gib das Passwort ein.", xalign=0, wrap=True)
+            btn_conn = Gtk.Button(label="Verbinden")
+            btn_conn.add_css_class("suggested-action")
+
+            def _do_connect(_b: Any) -> None:
+                if not ssids:
+                    lbl_wst.set_label("Kein WLAN-Netzwerk zum Verbinden erkannt.")
+                    return
+                ssid = ssids[int(dd_ssid.get_selected())]
+                wpass = en_wpass.get_text()
+                lbl_wst.set_label(f"Verbinde mit '{ssid}' …")
+                btn_conn.set_sensitive(False)
+
+                def _w() -> None:
+                    cmd = ["nmcli", "device", "wifi", "connect", ssid]
+                    if wpass:
+                        cmd.extend(["password", wpass])
+                    res = subprocess.run(cmd, capture_output=True, text=True, check=False)
+                    msg = f"Verbunden mit '{ssid}'!" if res.returncode == 0 else f"Fehlgeschlagen: {(res.stderr or res.stdout).strip()[:120]}"
+                    GLib.idle_add(lambda: (lbl_wst.set_label(msg), btn_conn.set_sensitive(True), False)[2])
+
+                threading.Thread(target=_w, daemon=True).start()
+
+            btn_conn.connect("clicked", _do_connect)
+            box.append(dd_ssid)
+            box.append(en_wpass)
+            box.append(lbl_wst)
+            box.append(btn_conn)
+            dlg.set_content(box)
+            dlg.present()
 
         def _collect_config(self) -> InstallConfig:
             locales = ["de_DE.UTF-8", "de_AT.UTF-8", "de_CH.UTF-8", "en_US.UTF-8"]
@@ -1526,6 +1673,8 @@ def run_gtk4_installer(
             cfg.enable_secure_boot = self.sw_secureboot.get_active()
             cfg.enable_luks = self.sw_luks.get_active()
             cfg.enable_tpm2 = self.sw_tpm2.get_active()
+            cfg.enable_luks_recovery_key = self.sw_luks_recovery.get_active()
+            cfg.dualboot_local_rtc = self.sw_dualboot_rtc.get_active()
             cfg.luks_passphrase = self.en_luks_pass.get_text()
             cfg.enable_gaming_stack = self.sw_gaming.get_active()
             cfg.profile_developer = self.sw_dev.get_active()
@@ -1602,6 +1751,9 @@ def run_gtk4_installer(
                 self.btn_next.set_sensitive(True)
 
         def _on_next_clicked(self, _btn: Any) -> None:
+            if self.step_idx == 4 and self.en_password.get_text() != self.en_password_confirm.get_text():
+                self.lbl_pw_strength.set_label("✗ Bitte beide Passwortfelder identisch ausfüllen!")
+                return
             if self.step_idx == 5 and not self.chk_confirm.get_active():
                 self.lbl_summary.set_label(self.lbl_summary.get_label() + "\n\n[!] Bitte zuerst die Formatierung unten bestätigen.")
                 return
@@ -1698,6 +1850,11 @@ def run_gtk4_installer(
                         self.install_pct = max(self.install_pct, pct)
                         GLib.idle_add(self.prog_bar.set_fraction, pct)
                         GLib.idle_add(self.lbl_prog_status.set_label, msg)
+                    elif line.startswith("RECOVERY_KEY:"):
+                        self.captured_recovery_key = line.split(":", 1)[1].strip()
+                        GLib.idle_add(self.row_recovery_key.set_subtitle, pango_esc(self.captured_recovery_key))
+                        GLib.idle_add(self.grp_recovery_done.set_visible, True)
+                        continue
                     elif line.startswith("STATS:"):
                         parsed = parse_stats_line(line)
                         if parsed:

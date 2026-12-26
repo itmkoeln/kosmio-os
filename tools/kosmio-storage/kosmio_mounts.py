@@ -329,6 +329,42 @@ def run_gtk4_gui(fstab_path: Path) -> int:
     return int(KosmioMountsApp().run([]))
 
 
+def check_windows_ntfs(mount_roots: list[Path] | None = None) -> dict[str, Any]:
+    """Prüft gemountete NTFS-Laufwerke auf Windows Schnellstart (hiberfil.sys) & Read-Only-Sperre."""
+    targets: list[tuple[str, Path, bool]] = []
+    if mount_roots:
+        for p in mount_roots:
+            targets.append((str(p), p, False))
+    else:
+        proc_mounts = Path("/proc/mounts")
+        if proc_mounts.exists():
+            for ln in proc_mounts.read_text(encoding="utf-8", errors="ignore").splitlines():
+                parts = ln.split()
+                if len(parts) >= 4 and parts[2] in ("ntfs", "ntfs3", "fuseblk"):
+                    opts = parts[3].split(",")
+                    targets.append((parts[0], Path(parts[1]), "ro" in opts))
+    findings: list[dict[str, Any]] = []
+    for dev, mp, is_ro in targets:
+        hiber = False
+        if mp.exists():
+            hiber = (mp / "hiberfil.sys").exists() or (mp / "HIBERFIL.SYS").exists()
+        status = "warning" if (hiber or is_ro) else "ok"
+        findings.append({
+            "device": dev,
+            "mountpoint": str(mp),
+            "hiberfil_detected": hiber,
+            "read_only": is_ro,
+            "status": status,
+            "fix_hint": "In Windows als Admin 'powercfg /h off' ausführen (oder unter Linux 'sudo ntfsfix -d <dev>') — verhindert NTFS-Sperren bei Dual-Boot." if (hiber or is_ro) else "Sauber beschreibbar (kein Windows Fast Startup aktiv).",
+        })
+    return {
+        "tool": "Kosmio Dual-Boot NTFS Fast-Startup Check",
+        "checked_count": len(findings),
+        "warnings": sum(1 for f in findings if f["status"] != "ok"),
+        "findings": findings,
+    }
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="kosmio-mounts", description="Kosmio OS Lokaler Laufwerks- & Auto-Mount-Manager")
     parser.add_argument("--fstab", default="/etc/fstab", help="Pfad zu fstab (Standard: /etc/fstab)")
@@ -355,7 +391,20 @@ def main(argv: list[str] | None = None) -> int:
     p_um = sub.add_parser("unmount", help="Mountpoint sicher aushängen")
     p_um.add_argument("--mountpoint", required=True)
 
+    p_win = sub.add_parser("check-windows-ntfs", help="Prüft NTFS-Partitionen auf Windows Fast Startup (hiberfil.sys)")
+    p_win.add_argument("--mount-root", type=Path, action="append", default=None, help="Expliziter Mount-Ordner zum Prüfen")
+    p_win.add_argument("--json", action="store_true", help="Als JSON ausgeben")
+
     args = parser.parse_args(argv)
+    if args.command == "check-windows-ntfs":
+        res = check_windows_ntfs(args.mount_root)
+        if args.json:
+            print(json.dumps(res, indent=2, ensure_ascii=False))
+        else:
+            print(f"=== Kosmio Windows NTFS Fast-Startup Prüfung ({res['checked_count']} geprüft, {res['warnings']} Warnungen) ===")
+            for f in res["findings"]:
+                print(f"  • {f['mountpoint']} [{f['status'].upper()}] hiberfil={f['hiberfil_detected']} — {f['fix_hint']}")
+        return 0
     fstab_path = Path(args.fstab)
 
     if args.gui or (args.command is None and (os.environ.get("WAYLAND_DISPLAY") or os.environ.get("DISPLAY"))):
