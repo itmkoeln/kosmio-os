@@ -1,0 +1,22 @@
+# Maintainer: Kosmio OS Project <https://kosmio-os.local>
+# Waydroid — Container-based Android Subsystem for Kosmio OS (Arch Mainline + COSMIC Wayland)
+
+pkgname=kosmio-waydroid
+pkgver=1.4.3
+pkgrel=1
+pkgdesc="Container-based Android subsystem (Waydroid) packaged for Kosmio OS"
+arch=('any')
+url="https://waydro.id/"
+license=('GPL-3.0-only')
+depends=('lxc' 'python' 'python-gobject' 'dbus-python' 'dnsmasq' 'nftables' 'gtk3')
+makedepends=('git')
+optdepends=('python-pyclip: Clipboard sharing between COSMIC Wayland and Android')
+provides=('waydroid')
+conflicts=('waydroid' 'waydroid-git')
+source=("git+https://github.com/waydroid/waydroid.git#tag=${pkgver}")
+sha256sums=('SKIP')
+
+package() {
+    cd "$srcdir/waydroid"
+    make install DESTDIR="$pkgdir" USE_NFTABLES=1
+}

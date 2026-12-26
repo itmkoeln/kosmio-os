@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Kosmio NetQoS (Anti-Bufferbloat CAKE)
+Comment=Linux-Kernel CAKE / FQ-CoDel Smart Queue Management & Gaming-/Streaming-Priorisierung
+Exec=/usr/local/bin/kosmio-netqos --gui
+Icon=network-wired-symbolic
+Terminal=false
+Categories=Network;System;Settings;
+Keywords=Kosmio;NetQoS;CAKE;Bufferbloat;Ping;Latency;Gaming;tc;qdisc;

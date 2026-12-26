@@ -1,0 +1,14 @@
+[Unit]
+Description=Android BinderFS for Kosmio Android Subsystem (Waydroid)
+DefaultDependencies=no
+After=systemd-modules-load.service systemd-tmpfiles-setup-dev.service
+Before=waydroid-container.service
+
+[Mount]
+What=binder
+Where=/dev/binderfs
+Type=binder
+Options=stats=global
+
+[Install]
+WantedBy=multi-user.target

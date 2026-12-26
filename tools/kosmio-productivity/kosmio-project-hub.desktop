@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Kosmio Projekt-Hub & Vorlagen-Studio
+Comment=1-Klick-Ordnervorlagen (Videoschnitt, Fotoshooting, Code-Repo) & Zstd-Projekt-Archivierung
+Exec=/usr/local/bin/kosmio-project-hub --gui
+Icon=folder-documents-symbolic
+Terminal=false
+Categories=Office;Development;Utility;
+Keywords=Kosmio;ProjectHub;Vorlagen;Templates;Videoschnitt;Zstd;Archiv;

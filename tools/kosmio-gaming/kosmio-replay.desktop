@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Kosmio Instant-Replay
+Comment=Hardware-beschleunigter Gameplay-Ringpuffer im RAM (NVENC/VAAPI/AV1) & < 10-MB Discord-Export
+Exec=/usr/local/bin/kosmio-replay --gui
+Icon=media-record-symbolic
+Terminal=false
+Categories=Game;AudioVideo;Recorder;
+Keywords=Kosmio;Replay;ShadowPlay;ReLive;NVENC;VAAPI;AV1;Clip;Discord;

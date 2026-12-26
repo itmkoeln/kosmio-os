@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Kosmio MouseLock (Maus-Falle für Strategie & VMs)
+Comment=Hält Mauszeiger per Hotkey im Spielefenster/Monitor gefangen für Edge-Scrolling & Retro-VMs
+Exec=/usr/local/bin/kosmio-mouselock --gui
+Icon=input-mouse-symbolic
+Terminal=false
+Categories=Game;Utility;
+Keywords=Kosmio;MouseLock;EdgeScroll;Strategie;RTS;DualMonitor;Gamescope;

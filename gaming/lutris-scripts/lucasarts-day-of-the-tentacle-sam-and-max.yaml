@@ -1,0 +1,22 @@
+name: "LucasArts: Day of the Tentacle & Sam & Max Hit the Road"
+game_slug: lucasarts-dott-sam-and-max
+version: "Kosmio ScummVM Preset (Talkie + FluidSynth)"
+slug: kosmio-lucasarts-dott-samnmax
+runner: scummvm
+
+script:
+  game:
+    game_id: tentacle
+    path: $GAMEDIR/game-data
+  files:
+    - gamedata: "N/A:Wähle dein eigenes Day-of-the-Tentacle- oder Sam-&-Max-Verzeichnis (GOG/Steam/CD)"
+  installer:
+    - merge:
+        dst: $GAMEDIR/game-data
+        src: gamedata
+  scummvm:
+    aspect: true
+    gfx_mode: opengl
+    music_driver: fluidsynth
+    soundfont: /usr/share/soundfonts/FluidR3_GM.sf2
+    subtitles: true

@@ -1,0 +1,10 @@
+[Unit]
+Description=Überwacht Flatpak- & Docker-Desktop-Änderungen für aktuelle Kosmio Third-Party Notices
+
+[Path]
+PathChanged=/var/lib/flatpak/app
+PathChanged=/var/lib/snapd/snaps
+PathChanged=/opt/docker-desktop
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Kosmio Mini-Display-Dashboard (3,5"–7")
+Comment=Skins für USB-/HDMI-Zusatz-Displays oder altes Smartphone (Uhr, Wetter, Cover-Art, Szene)
+Exec=/usr/local/bin/kosmio-minidisplay --gui
+Icon=video-display-symbolic
+Terminal=false
+Categories=Utility;DesktopSettings;
+Keywords=Kosmio;MiniDisplay;Dashboard;SensorPanel;CoverArt;Wetter;Skin;

@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Kosmio Dynamic Desktop (Tageszeit & Tier-Kino)
+Comment=Automatischer Light/Dark-Theme-Wechsel nach Sonnenstand & Rotation aller echten Tier-Wallpapers
+Exec=/usr/local/bin/kosmio-dynamic-desktop --gui
+Icon=preferences-desktop-wallpaper
+Terminal=false
+Categories=Settings;DesktopSettings;
+Keywords=Dynamic Desktop;Wallpaper;Theme;Light Mode;Dark Mode;Sonnenstand;Tier;Rotation;

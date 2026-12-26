@@ -1,0 +1,10 @@
+# Wird beim ISO-Build in docker/build-iso.sh durch das offiziell signierte
+# https://dl.flathub.org/repo/flathub.flatpakrepo (inkl. echtem Flathub GPG-Key)
+# ersetzt und zusätzlich bei der Installation via `flatpak remote-add` registriert.
+[Flatpak Repo]
+Title=Flathub
+Url=https://dl.flathub.org/repo/
+Homepage=https://flathub.org/
+Comment=Central repository of Flatpak applications
+Description=Central repository of Flatpak applications
+Icon=https://dl.flathub.org/repo/logo.svg

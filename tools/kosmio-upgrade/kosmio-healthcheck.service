@@ -1,0 +1,14 @@
+[Unit]
+Description=Kosmio OS Post-Upgrade Healthcheck & Boot Blessing
+After=network.target NetworkManager.service
+ConditionPathExists=/etc/kosmio-release
+ConditionPathExists=!/run/archiso
+
+[Service]
+Type=oneshot
+TimeoutStartSec=15s
+ExecStart=/bin/bash -c 'set -e; test -d /home; test -f /usr/share/kosmio/third-party-notices.json; if command -v systemd-bless-boot >/dev/null; then systemd-bless-boot good || true; fi'
+RemainAfterExit=yes
+
+[Install]
+WantedBy=graphical.target

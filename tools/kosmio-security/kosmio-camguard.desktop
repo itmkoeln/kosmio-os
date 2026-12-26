@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Kosmio CamGuard (Kamera-/Mikro-Wächter)
+Comment=Live-Zugriffsanzeige für Kamera, Mikro & ScreenCast inkl. globalem Hardware-Kill-Switch & Log
+Exec=/usr/local/bin/kosmio-camguard --gui
+Icon=security-high-symbolic
+Terminal=false
+Categories=System;Security;
+Keywords=Kosmio;CamGuard;Privacy;Kamera;Mikrofon;KillSwitch;ScreenCast;

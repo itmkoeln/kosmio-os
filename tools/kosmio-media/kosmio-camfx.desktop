@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Kosmio CamFX (KI-Webcam-Studio)
+Comment=Echtzeit-Bokeh, virtuelle Hintergründe, Center-Stage & Farb-LUTs auf /dev/video10
+Exec=/usr/local/bin/kosmio-camfx --gui
+Icon=camera-web-symbolic
+Terminal=false
+Categories=AudioVideo;Video;
+Keywords=Kosmio;CamFX;Webcam;Bokeh;Greenscreen;LUT;OBS;Meeting;

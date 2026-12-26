@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Kosmio Zeitraffer-, Stop-Motion- & Fokus-Studio
+Comment=4K/8K-Zeitraffer mit Deflicker, Stop-Motion (Zwiebelschicht) & Makro-Fokus-Stacking via gphoto2
+Exec=/usr/local/bin/kosmio-timelapse --gui
+Icon=camera-photo-symbolic
+Terminal=false
+Categories=Photography;AudioVideo;
+Keywords=Kosmio;Timelapse;Zeitraffer;Deflicker;StopMotion;FocusStacking;gphoto2;

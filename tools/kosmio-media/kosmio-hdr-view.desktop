@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Kosmio HDR-View (10-Bit JXL / AVIF / EXR)
+Comment=Betrachter für .jxl, .avif, .exr, iPhone Gain-Map-HDR & 10-Bit-Videos inkl. Waveform & Tonemapping
+Exec=/usr/local/bin/kosmio-hdr-view --gui
+Icon=image-x-generic-symbolic
+Terminal=false
+Categories=Graphics;Photography;Viewer;
+Keywords=Kosmio;HDR;JXL;AVIF;EXR;GainMap;10Bit;Tonemapping;mpv;

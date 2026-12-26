@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Kosmio Ambilight (Bildschirm-Lichtsync)
+Comment=Echtzeit-Wayland-ScreenCast-Farbanalyse für WLED-/Hyperion-LEDs & OpenRGB-Geräte
+Exec=/usr/local/bin/kosmio-ambilight --gui
+Icon=display-brightness-symbolic
+Terminal=false
+Categories=Settings;Utility;
+Keywords=Kosmio;Ambilight;WLED;Hyperion;OpenRGB;LED;RGB;ScreenCast;

@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Kosmio QMK-/VIA-/VIAL-Tastatur-Studio
+Comment=udev-Regeln & Konfigurator für mechanische QMK/VIA/VIAL-Keyboards, Makro-Pads & Drehregler
+Exec=/usr/local/bin/kosmio-keyboards --gui
+Icon=input-keyboard-symbolic
+Terminal=false
+Categories=HardwareSettings;Settings;
+Keywords=Kosmio;QMK;VIA;VIAL;Tastatur;MakroPad;Drehregler;Encoder;udev;

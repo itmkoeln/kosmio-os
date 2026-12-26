@@ -1,0 +1,8 @@
+[Plymouth Theme]
+Name=Kosmio OS Animal Splash
+Description=Farbiger grafischer Kosmio OS Bootscreen mit dynamischem Esperanto-Tier-Codename
+ModuleName=script
+
+[script]
+ImageDir=/usr/share/plymouth/themes/kosmio-animal
+ScriptFile=/usr/share/plymouth/themes/kosmio-animal/kosmio-animal.script

@@ -1,0 +1,15 @@
+services:
+  kosmio-iso-builder:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.builder
+    image: kosmio-os-builder:latest
+    privileged: true
+    volumes:
+      - ..:/workspace
+      - kosmio-pacman-cache:/var/cache/pacman/pkg
+    environment:
+      - TZ=Europe/Berlin
+
+volumes:
+  kosmio-pacman-cache:

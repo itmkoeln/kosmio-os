@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Kosmio Snapshot-Timeline (Zeitmaschine)
+Comment=Btrfs & Snapper Zeitmaschine mit Datei-Diff, 1-Klick-Wiederherstellungspunkt und Rollback
+Exec=/usr/local/bin/kosmio-snapshots --gui
+Icon=document-open-recent
+Terminal=false
+Categories=System;Utility;
+Keywords=Btrfs;Snapper;Snapshot;Zeitmaschine;Rollback;Diff;Wiederherstellung;

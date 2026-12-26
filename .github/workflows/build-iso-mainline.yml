@@ -1,0 +1,170 @@
+name: Kosmio OS — Mainline ISO Build & Audit
+
+on:
+  push:
+    branches: [main]
+    tags: ["v2026.*"]
+  pull_request:
+    branches: [main]
+  schedule:
+    # Wöchentlicher Arch-Mainline Frische-Build (Sonntag 03:00 UTC)
+    - cron: "0 3 * * 0"
+  workflow_dispatch:
+    inputs:
+      edition:
+        description: "ISO-Edition (slim = ~4 GB ohne Offline-Repo, full = Komplett-ISO)"
+        type: choice
+        default: slim
+        options:
+          - slim
+          - full
+      check_only:
+        description: "Nur Profil-, Audit- & Staging-Validierung ohne mkarchiso"
+        type: boolean
+        default: false
+      with_aur:
+        description: "Zusätzlich AUR-Pakete (Waydroid, Darling) bauen"
+        type: boolean
+        default: false
+      publish_release:
+        description: "Fertige ISO als GitHub Release veröffentlichen (splittet >1,9 GiB automatisch)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+jobs:
+  audit-gate:
+    name: 3-Runden Release-Audit & 108 Regressionstests
+    runs-on: ubuntu-latest
+    steps:
+      - name: Repository auschecken
+        uses: actions/checkout@v4
+
+      - name: Python 3.12+ einrichten
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Permanenten 3-Runden-Audit-Gate ausführen (0 Errors, 0 Warnings, 0 Stubs)
+        run: |
+          python3 tools/kosmio-audit/kosmio_audit.py \
+            --repo-root "$PWD" \
+            --passes 1,2,3 \
+            --strict-warnings \
+            --report-md docs/AUDIT_REPORT.md \
+            --report-json docs/audit-report.json
+
+      - name: Audit-Bericht als Artifact sichern
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: kosmio-audit-report
+          path: |
+            docs/AUDIT_REPORT.md
+            docs/audit-report.json
+          retention-days: 14
+
+  build-mainline-iso:
+    name: Arch Mainline ISO Build (${{ inputs.edition || 'slim' }})
+    needs: audit-gate
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      github.event_name == 'schedule' ||
+      startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - name: Repository auschecken
+        uses: actions/checkout@v4
+
+      - name: Runner-Speicherplatz für Archiso maximieren
+        run: |
+          df -h
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL || true
+          docker system prune -af || true
+          df -h
+
+      - name: Release-Metadaten lesen
+        id: meta
+        run: |
+          source releases/current.env
+          echo "version=${KOSMIO_VERSION}" >> "$GITHUB_OUTPUT"
+          echo "codename=${KOSMIO_CODENAME}" >> "$GITHUB_OUTPUT"
+          echo "edition=${{ inputs.edition || 'slim' }}" >> "$GITHUB_OUTPUT"
+
+      - name: Kosmio Arch-Mainline Docker-Builder bauen
+        run: |
+          docker build -f docker/Dockerfile.builder -t kosmio-os-builder:latest docker
+
+      - name: Bootfähige Kosmio OS Mainline ISO bauen
+        run: |
+          mkdir -p out
+          FLAGS="--edition ${{ steps.meta.outputs.edition }}"
+          if [[ "${{ inputs.check_only }}" == "true" ]]; then
+            FLAGS="$FLAGS --check-only"
+          fi
+          if [[ "${{ inputs.with_aur }}" == "true" ]]; then
+            FLAGS="$FLAGS --with-aur"
+          fi
+          if [[ "${{ steps.meta.outputs.edition }}" == "slim" ]]; then
+            FLAGS="$FLAGS --no-offline-repo --no-waydroid-images"
+          fi
+          docker run --rm --privileged \
+            -v "$PWD:/workspace" \
+            kosmio-os-builder:latest \
+            $FLAGS
+          ls -lh out/
+
+      - name: SHA-256 & optionalen 1,9-GiB-Split für GitHub Releases erzeugen
+        if: inputs.check_only != true
+        run: |
+          cd out
+          sha256sum *.iso > SHA256SUMS.txt || true
+          for iso in *.iso; do
+            [[ -f "$iso" ]] || continue
+            size_bytes=$(stat -c%s "$iso")
+            if (( size_bytes > 1990000000 )); then
+              echo "[Split] $iso ($size_bytes Bytes) > 1,9 GiB -> splitte für GitHub Release..."
+              split -b 1900M "$iso" "${iso}.part"
+              sha256sum "${iso}.part"* >> SHA256SUMS.txt
+            fi
+          done
+          ls -lh
+
+      - name: ISO-Artifacts hochladen (SHA256 + ISO/Teile)
+        if: inputs.check_only != true
+        uses: actions/upload-artifact@v4
+        with:
+          name: kosmio-os-${{ steps.meta.outputs.version }}-${{ steps.meta.outputs.codename }}-${{ steps.meta.outputs.edition }}
+          path: |
+            out/*.sha256
+            out/SHA256SUMS.txt
+            out/*.iso
+            out/*.iso.part*
+          retention-days: 14
+
+      - name: GitHub Release veröffentlichen (bei Tag v* oder publish_release=true)
+        if: >-
+          inputs.check_only != true &&
+          (startsWith(github.ref, 'refs/tags/v') || inputs.publish_release == true)
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v${{ steps.meta.outputs.version }}
+          name: Kosmio OS ${{ steps.meta.outputs.version }} („${{ steps.meta.outputs.codename }}“) — Arch Mainline
+          body: |
+            **Kosmio OS ${{ steps.meta.outputs.version }} („${{ steps.meta.outputs.codename }}“)** — Arch Mainline + COSMIC Wayland
+
+            *Copyright © 2026 Thomas Müller (itm) • Build-System lizenziert unter MIT (Drittpakete gemäß `docs/LICENSES.md` & `third-party-notices.json`).*
+
+            Falls die ISO größer als 1,9 GiB ist, wurde sie automatisch in `.iso.part*`-Teile aufgeteilt:
+            ```bash
+            cat kosmio-os-*.iso.part* > kosmio-os-${{ steps.meta.outputs.version }}.iso
+            sha256sum -c SHA256SUMS.txt
+            ```
+          files: |
+            out/SHA256SUMS.txt
+            out/*.iso.sha256
+            out/*.iso.part*
+          fail_on_unmatched_files: false

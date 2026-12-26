@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Kosmio Panorama-Span & OLED-Bildschirmschoner
+Comment=Rahmen-kompensiertes Multi-Monitor-Spanning + OLED-schonende Starfield/Pipes/Tier-Schoner
+Exec=/usr/local/bin/kosmio-screensaver --gui
+Icon=preferences-desktop-screensaver-symbolic
+Terminal=false
+Categories=Settings;DesktopSettings;
+Keywords=Kosmio;Screensaver;Panorama;OLED;Starfield;MultiMonitor;Bezel;

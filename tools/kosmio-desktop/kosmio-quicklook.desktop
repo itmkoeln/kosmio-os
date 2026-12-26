@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Kosmio QuickLook (Leertasten-Vorschau)
+Comment=Blitzschnelle Leertasten-Vorschau im Dateimanager für Bilder, RAWs, Videos, PDFs, Archive & Code
+Exec=/usr/local/bin/kosmio-quicklook --gui
+Icon=system-search-symbolic
+Terminal=false
+Categories=Utility;DesktopSettings;
+Keywords=Kosmio;QuickLook;Leertaste;Vorschau;Preview;Sushi;RAW;PDF;Code;

@@ -1,0 +1,22 @@
+name: "Kosmio DOSBox Classic — Universelle Vorlage"
+game_slug: dosbox-generic-classic
+version: "Kosmio DOSBox Vorlage (SoundBlaster 16 + FluidSynth MIDI + OpenGL)"
+slug: kosmio-dosbox-generic
+runner: dosbox
+
+script:
+  game:
+    main_file: $GAMEDIR/dosbox-game.conf
+    working_dir: $GAMEDIR
+  files:
+    - gamedata: "N/A:Wähle deinen DOS-Spieleordner"
+  installer:
+    - merge:
+        dst: $GAMEDIR/game
+        src: gamedata
+    - copy:
+        dst: $GAMEDIR/dosbox-game.conf
+        src: /usr/share/kosmio/dosbox/dosbox-kosmio.conf
+  dosbox:
+    config_file: $GAMEDIR/dosbox-game.conf
+    scaler: normal3x

@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Kosmio Gamescope-, VRR- & HDR-Konsole
+Comment=Per-Spiel VRR/FreeSync/G-Sync, FSR/NIS-Upscaling, HDR10-Tonemapping & Maus-Gefangenhaltung
+Exec=/usr/local/bin/kosmio-display-gaming --gui
+Icon=video-display-symbolic
+Terminal=false
+Categories=Game;Settings;
+Keywords=Kosmio;Gamescope;VRR;FreeSync;GSync;HDR10;FSR;NIS;

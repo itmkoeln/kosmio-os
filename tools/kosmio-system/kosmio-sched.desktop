@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Kosmio Live-Scheduler (sched_ext / scx)
+Comment=Wechselt im laufenden Betrieb ohne 2. Kernel zwischen scx_lavd, scx_bpfland & Mainline EEVDF
+Exec=/usr/local/bin/kosmio-sched --gui
+Icon=utilities-system-monitor-symbolic
+Terminal=false
+Categories=System;Settings;
+Keywords=Kosmio;Scheduler;sched_ext;scx_lavd;scx_bpfland;EEVDF;Frametimes;

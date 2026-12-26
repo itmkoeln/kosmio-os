@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Kosmio Studio-Deck (Digitales StreamDeck)
+Comment=Lokaler Touch-Webclient im Heimnetz (ohne App) für OBS, VAC, RNNoise, Soundboard & Szenen
+Exec=/usr/local/bin/kosmio-studio-deck --gui
+Icon=input-tablet-symbolic
+Terminal=false
+Categories=AudioVideo;Network;Utility;
+Keywords=Kosmio;StudioDeck;StreamDeck;Tablet;Smartphone;OBS;Touch;LAN;

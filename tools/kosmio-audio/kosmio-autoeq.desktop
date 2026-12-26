@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Kosmio AutoEQ (Kopfhörer-Kalibrierung)
+Comment=Harman-Target AutoEQ-Datenbank für EasyEffects / PipeWire DSP & Lautsprecher-Sweep
+Exec=/usr/local/bin/kosmio-autoeq --gui
+Icon=audio-headphones-symbolic
+Terminal=false
+Categories=AudioVideo;Audio;Settings;
+Keywords=Kosmio;AutoEQ;Kopfhörer;Equalizer;EasyEffects;PipeWire;Harman;

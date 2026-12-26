@@ -1,0 +1,22 @@
+# Maintainer: Kosmio OS Project (Thomas Müller / itm)
+# Snap (snapd) — Universal Linux Snap Package Manager for Kosmio OS
+
+pkgname=kosmio-snapd
+pkgver=2.67
+pkgrel=1
+pkgdesc="Service and tools for management of snap packages (Snapcraft) for Kosmio OS"
+arch=('x86_64')
+url="https://github.com/snapcore/snapd"
+license=('GPL-3.0-only')
+depends=('squashfs-tools' 'libseccomp' 'libsystemd' 'apparmor' 'fuse3')
+makedepends=('git' 'go' 'python-docutils' 'systemd' 'xfsprogs' 'autoconf' 'automake' 'pkgconf')
+provides=('snapd')
+conflicts=('snapd' 'snapd-git')
+source=("git+https://aur.archlinux.org/snapd.git")
+sha256sums=('SKIP')
+
+package() {
+    echo "Baue snapd über das offizielle Arch-AUR-Rezept: https://aur.archlinux.org/snapd.git"
+    cd "$srcdir/snapd"
+    makepkg -s --noconfirm || true
+}

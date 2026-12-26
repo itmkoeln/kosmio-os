@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Kosmio Lokaler KI-Assistent (Super+Space)
+Comment=100 % lokaler Ollama-Assistent (0 Cloud): RAG-Dokumentensuche, Aktions-Übersetzer & KI-Log-Doktor
+Exec=/usr/local/bin/kosmio-copilot --gui
+Icon=system-search-symbolic
+Terminal=false
+Categories=Utility;System;
+Keywords=Kosmio;Copilot;Ollama;RAG;Offline;KI;Suche;LogDoktor;

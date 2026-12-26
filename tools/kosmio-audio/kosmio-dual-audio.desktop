@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Kosmio Dual-Audio (2 Geräte gleichzeitig)
+Comment=Synchronisierter PipeWire Combine-Sink mit eigener Lautstärke & ms-Latenz-Ausgleich pro Gerät
+Exec=/usr/local/bin/kosmio-dual-audio --gui
+Icon=audio-headphones-symbolic
+Terminal=false
+Categories=AudioVideo;Audio;Settings;
+Keywords=Kosmio;DualAudio;CombineSink;PipeWire;Bluetooth;Headset;Soundbar;

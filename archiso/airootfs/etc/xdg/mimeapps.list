@@ -1,0 +1,15 @@
+[Default Applications]
+text/html=vivaldi-stable.desktop
+application/xhtml+xml=vivaldi-stable.desktop
+x-scheme-handler/http=vivaldi-stable.desktop
+x-scheme-handler/https=vivaldi-stable.desktop
+x-scheme-handler/about=vivaldi-stable.desktop
+x-scheme-handler/unknown=vivaldi-stable.desktop
+x-scheme-handler/mailto=mailcraft.desktop
+message/rfc822=mailcraft.desktop
+text/calendar=mailcraft.desktop
+application/x-ms-dos-executable=kosmio-windows-runner.desktop
+application/x-msi=kosmio-windows-runner.desktop
+application/vnd.debian.binary-package=kosmio-pkg-installer.desktop
+application/x-deb=kosmio-pkg-installer.desktop
+application/x-rpm=kosmio-pkg-installer.desktop

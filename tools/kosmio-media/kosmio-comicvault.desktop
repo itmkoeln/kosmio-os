@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Kosmio ComicVault (Comics & Mangas)
+Comment=100 % lokaler Reader & Bibliothek für .cbz/.cbr/.cb7/.pdf inkl. Manga-RTL & Lesezeichen
+Exec=/usr/local/bin/kosmio-comicvault --gui
+Icon=accessories-dictionary-symbolic
+Terminal=false
+Categories=Graphics;Office;Viewer;
+Keywords=Kosmio;ComicVault;CBZ;CBR;Manga;Comic;Magazin;Reader;

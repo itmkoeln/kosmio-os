@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Kosmio Stage (Vortrags-Regie)
+Comment=Zwei-Bildschirm-Präsentations-Regie mit Referenten-Notizen, Countdown & störungsfreiem Beamer
+Exec=/usr/local/bin/kosmio-stage --gui
+Icon=video-display-symbolic
+Terminal=false
+Categories=Office;Presentation;Utility;
+Keywords=Kosmio;Stage;Beamer;Vortrag;Präsentation;Countdown;Referent;

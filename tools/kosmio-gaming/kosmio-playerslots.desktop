@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Kosmio Player-Slots (Multi-Spielstände)
+Comment=Platzsparende Btrfs-Reflink-Spielstand-Slots (Spieler A / Spieler B / Mod-Test) für jedes Spiel
+Exec=/usr/local/bin/kosmio-playerslots --gui
+Icon=system-users-symbolic
+Terminal=false
+Categories=Game;Utility;
+Keywords=Kosmio;PlayerSlots;Savegame;Btrfs;Reflink;Spielstand;Familie;

@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Kosmio Rescue-Cockpit
+GenericName=Rescue Boot & System Diagnostics
+Comment=Notfall- & Diagnose-Umgebung: Btrfs A/B-Rollback, Snapshots, LUKS2-Recovery, Boot-Reparatur & Chroot
+Exec=kosmio-rescue-mode --gui
+Icon=utilities-system-monitor
+Terminal=false
+Categories=System;Settings;
+Keywords=rescue;notfall;rollback;luks;btrfs;boot;diagnose;memtest;kosmio;
+StartupNotify=true

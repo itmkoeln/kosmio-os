@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Kosmio AEC (Echo-Auslöschung für Lautsprecher)
+Comment=PipeWire natives WebRTC Acoustic Echo Cancellation für echofreie Calls ohne Kopfhörer
+Exec=/usr/local/bin/kosmio-aec --gui
+Icon=audio-speakers-symbolic
+Terminal=false
+Categories=AudioVideo;Audio;Network;
+Keywords=Kosmio;AEC;EchoCancel;WebRTC;PipeWire;Discord;Calls;Lautsprecher;

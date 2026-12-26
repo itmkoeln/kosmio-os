@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Kosmio Worlds 2.0
+GenericName=Multi-OS Bridge & Orchestrator
+Comment=Gemeinsamer Kosmio-Exchange Ordner, Multi-OS App-Sync & Ressourcen-Cockpit über alle 6 OS-Welten
+Exec=kosmio-worlds --gui
+Icon=computer
+Terminal=false
+Categories=System;Utility;
+Keywords=worlds;android;waydroid;windows;wine;macos;dosbox;exchange;subsystems;kosmio;
+StartupNotify=true

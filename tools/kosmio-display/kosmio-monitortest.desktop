@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Kosmio Monitor- & TV-Test-Labor
+Comment=Offline-Testsuite für Pixelfehler, Backlight-Bleed, 10-Bit-Verläufe, Ghosting (240 Hz) & VRR
+Exec=/usr/local/bin/kosmio-monitortest --gui
+Icon=video-display-symbolic
+Terminal=false
+Categories=Graphics;HardwareSettings;Utility;
+Keywords=Kosmio;MonitorTest;Pixelfehler;OLED;Ghosting;VRR;HDR;10Bit;UFO;

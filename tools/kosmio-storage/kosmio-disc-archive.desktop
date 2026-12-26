@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Kosmio Retro-Disc-Archiv & .chd-Werkstatt
+Comment=1:1-Images originaler CD-ROM-/DVD-Spiele (.iso, .bin/.cue, .chd) inkl. Redump-SHA-256
+Exec=/usr/local/bin/kosmio-disc-archive --gui
+Icon=media-optical-cd-audio-symbolic
+Terminal=false
+Categories=System;Archiving;Game;
+Keywords=Kosmio;CHD;ISO;CUE;BIN;Redump;CDROM;DVD;RetroArch;DOSBox;

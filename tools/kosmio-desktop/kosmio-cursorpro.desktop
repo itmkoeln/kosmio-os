@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Kosmio CursorPro (Mauslotse & Tutorial-Pointer)
+Comment=Maus schütteln zum Vergrößern, Spotlight-Ring, Kanten-Haftung & Klick-Highlight für OBS-Tutorials
+Exec=/usr/local/bin/kosmio-cursorpro --gui
+Icon=input-mouse-symbolic
+Terminal=false
+Categories=DesktopSettings;Accessibility;Utility;
+Keywords=Kosmio;CursorPro;Maus;Spotlight;Tutorial;MultiMonitor;Shake;

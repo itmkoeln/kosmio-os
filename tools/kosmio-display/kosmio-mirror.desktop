@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Kosmio Smart-Mirror (21:9 <-> 16:9 Spiegel)
+Comment=Verzerrungsfreier Hardware-Spiegel für gemischte Auflösungen, Einzel-Apps & TV/Beamer/Capture
+Exec=/usr/local/bin/kosmio-mirror --gui
+Icon=video-display-symbolic
+Terminal=false
+Categories=Settings;DesktopSettings;AudioVideo;
+Keywords=Kosmio;Mirror;Spiegel;21:9;16:9;Wayland;wl-mirror;Beamer;TV;

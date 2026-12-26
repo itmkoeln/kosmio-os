@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Kosmio Oberflächen-Themes (Light & Dark)
+Name[en]=Kosmio Surface Themes (Light & Dark)
+Comment=Wechsle zwischen macOS, Windows 98/2000/XP/Vista/7/8/10/11 & Ubuntu Themes inkl. Light/Dark-Hintergründen
+Exec=/usr/local/bin/kosmio-theme
+Icon=preferences-desktop-theme
+Terminal=false
+Categories=Settings;DesktopSettings;
+Keywords=theme;dark;light;wallpaper;macos;windows;ubuntu;cosmic;

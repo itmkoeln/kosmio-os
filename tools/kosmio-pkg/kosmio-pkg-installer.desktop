@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Kosmio Paket-Installer (.deb / .rpm)
+Name[en]=Kosmio Package Installer (.deb / .rpm)
+Comment=Installiert Debian (.deb) und RPM (.rpm) Linux-Pakete sauber auf Kosmio OS
+Exec=cosmic-term -e /usr/local/bin/kosmio-pkg install %f
+Icon=package-x-generic
+Terminal=false
+NoDisplay=true
+MimeType=application/vnd.debian.binary-package;application/x-deb;application/x-rpm;
+Categories=System;PackageManager;

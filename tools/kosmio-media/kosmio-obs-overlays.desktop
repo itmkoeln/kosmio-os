@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Kosmio OBS-Overlay- & Bauchbinden-Studio
+Comment=100 % lokaler HTML5-Overlay-Baukasten für OBS: Bauchbinden, Countdowns, Musik-Ticker & Spiel-Banner
+Exec=/usr/local/bin/kosmio-obs-overlays --gui
+Icon=applications-multimedia-symbolic
+Terminal=false
+Categories=AudioVideo;Graphics;
+Keywords=Kosmio;OBS;Overlay;Bauchbinde;LowerThird;Countdown;Ticker;HTML5;

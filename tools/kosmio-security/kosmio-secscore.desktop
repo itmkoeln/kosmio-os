@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Kosmio Security Center 2.0 (Härtungs-Score)
+Comment=0–100-Punkte-Ampel für Secure Boot, LUKS2/TPM2, firewalld, AppArmor, DoT, USBGuard & SSH
+Exec=/usr/local/bin/kosmio-secscore --gui
+Icon=security-high-symbolic
+Terminal=false
+Categories=System;Security;
+Keywords=Kosmio;SecScore;Security;Hardening;SecureBoot;LUKS2;AppArmor;Firewall;

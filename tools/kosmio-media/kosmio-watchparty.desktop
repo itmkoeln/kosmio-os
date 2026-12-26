@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Kosmio WatchParty (LAN/VPN-Kino)
+Comment=Synchrones Play/Pause/Seek über Heimnetz, WireGuard oder Tailscale (0 Cloud) mit mpv
+Exec=/usr/local/bin/kosmio-watchparty --gui
+Icon=video-x-generic-symbolic
+Terminal=false
+Categories=AudioVideo;Network;
+Keywords=Kosmio;WatchParty;Kino;Sync;LAN;WireGuard;Tailscale;mpv;

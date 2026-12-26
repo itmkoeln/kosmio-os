@@ -1,0 +1,33 @@
+# Maintainer: Kosmio OS Project <https://kosmio-os.local>
+# Darling — Open-Source macOS Compatibility Layer for Kosmio OS (Arch Mainline)
+
+pkgname=kosmio-darling
+pkgver=0.1.2026
+pkgrel=1
+pkgdesc="Open-source macOS compatibility layer (Darling) packaged for Kosmio OS"
+arch=('x86_64')
+url="https://www.darlinghq.org/"
+license=('GPL-3.0-only' 'APSL-2.0')
+depends=('fuse3' 'libbsd' 'libxml2' 'openssl' 'python' 'xz' 'zlib' 'cairo' 'fontconfig' 'freetype2' 'libjpeg-turbo' 'libpng' 'libtiff' 'glu' 'dbus')
+makedepends=('git' 'cmake' 'clang' 'lld' 'bison' 'flex' 'ninja' 'python' 'lib32-glibc' 'lib32-gcc-libs' 'pkgconf')
+provides=('darling')
+conflicts=('darling' 'darling-git')
+source=("git+https://github.com/darlinghq/darling.git")
+sha256sums=('SKIP')
+
+prepare() {
+    cd "$srcdir/darling"
+    git submodule update --init --recursive --depth 1
+}
+
+build() {
+    cmake -B "$srcdir/build" -S "$srcdir/darling" -G Ninja \
+        -DCMAKE_BUILD_TYPE=Release \
+        -DCMAKE_INSTALL_PREFIX=/usr \
+        -DENABLE_TESTS=OFF
+    cmake --build "$srcdir/build"
+}
+
+package() {
+    DESTDIR="$pkgdir" cmake --install "$srcdir/build"
+}

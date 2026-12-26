@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Kosmio Control Center
+Name[de]=Kosmio Kontrollzentrum
+Comment=Moderne Desktop-GUI für alle Kosmio OS Custom-Funktionen (Subsysteme, Themes, VPN, 4G/5G, Container, Gaming & A/B-Upgrades)
+Exec=/usr/local/bin/kosmio-control-root
+Icon=preferences-system
+Terminal=false
+Categories=Settings;System;DesktopSettings;
+Keywords=kosmio;control;settings;waydroid;darling;wireguard;themes;dark;light;5g;secureboot;docker;flatpak;snap;deb;rpm;

@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Kosmio Retro-Controller-, Lightgun- & Adapter-Hub
+Comment=Plug-and-Play-Regeln & Kalibrierung für Sinden Lightgun, Gun4IR, DB9/SNES/N64-Adapter & Spinner
+Exec=/usr/local/bin/kosmio-retro-io --gui
+Icon=input-gaming-symbolic
+Terminal=false
+Categories=Game;HardwareSettings;
+Keywords=Kosmio;Lightgun;Sinden;Gun4IR;Mayflash;Raphnet;DB9;Spinner;Retro;

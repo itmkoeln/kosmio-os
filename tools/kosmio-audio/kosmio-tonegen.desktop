@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Kosmio ToneGen (Akustik- & Raummoden-Labor)
+Comment=Sinus-Sweeps (20 Hz–20 kHz), Rosa Rauschen, Polaritäts-/Phasen-Check & Subwoofer-Übergangstest
+Exec=/usr/local/bin/kosmio-tonegen --gui
+Icon=audio-speakers-symbolic
+Terminal=false
+Categories=AudioVideo;Audio;Utility;
+Keywords=Kosmio;ToneGen;Sinus;Sweep;PinkNoise;Subwoofer;Phase;Raummoden;

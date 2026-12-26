@@ -1,0 +1,16 @@
+[Unit]
+Description=Kosmio OS Live-System Initialisierung (Benutzer, Locales, Installer-Autostart)
+After=local-fs.target systemd-sysusers.service systemd-tmpfiles-setup.service
+Before=cosmic-greeter.service cosmic-greeter-daemon.service display-manager.service
+ConditionPathExists=!/var/lib/kosmio/.live-initialized
+
+[Service]
+Type=oneshot
+TimeoutStartSec=15s
+ExecStart=/root/customize_airootfs.sh
+ExecStartPost=/usr/bin/mkdir -p /var/lib/kosmio
+ExecStartPost=/usr/bin/touch /var/lib/kosmio/.live-initialized
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Kosmio Audio-Mixer
+GenericName=Per-App Volume & Audio Profiles
+Comment=Lautstärke & Audio-Ausgang pro App steuern sowie 1-Klick Audio-Szenen umschalten
+Exec=kosmio-mixer --gui
+Icon=audio-volume-high
+Terminal=false
+Categories=AudioVideo;Audio;Mixer;Settings;
+Keywords=audio;mixer;volume;lautstaerke;pipewire;eartrumpet;headset;hdmi;kosmio;
+StartupNotify=true

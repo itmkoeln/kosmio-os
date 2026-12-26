@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Kosmio Windows Runner
+Comment=Startet Windows-Anwendungen (.exe/.msi) im Kosmio Windows-Subsystem
+Exec=/usr/local/bin/kosmio-subsystem windows run %f
+Icon=wine
+Terminal=false
+NoDisplay=true
+MimeType=application/x-ms-dos-executable;application/x-msi;
+Categories=System;Emulator;

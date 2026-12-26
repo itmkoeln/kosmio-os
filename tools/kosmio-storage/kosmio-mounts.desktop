@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Kosmio Laufwerks-Auto-Mounts
+GenericName=Local Disk Auto-Mount Manager
+Comment=Lokale SSDs, Steam-Platten & Windows-NTFS-Partitionen boot-sicher per UUID einhängen
+Exec=kosmio-mounts --gui
+Icon=drive-harddisk
+Terminal=false
+Categories=System;Settings;
+Keywords=mount;fstab;ssd;nvme;ntfs;btrfs;automount;disk;laufwerk;kosmio;
+StartupNotify=true

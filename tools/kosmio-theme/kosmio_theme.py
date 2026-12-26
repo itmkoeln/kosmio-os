@@ -1,0 +1,540 @@
+#!/usr/bin/env python3
+"""
+Kosmio OS Surface Theme & Light/Dark Mode Switcher (kosmio-theme)
+
+Bietet alle 11 OS-Stile (macOS/OS X, Classic Mac OS 9, Windows 98, 2000, XP, Vista, 7, 8, 10, 11
+und Ubuntu) sowohl im **Light Mode** als auch im **Dark Mode** als echte
+COSMIC-Desktop- & GTK4-Oberflächen-Themes inklusive passendem 4K/21:9-Wallpaper!
+"""
+
+from __future__ import annotations
+
+import argparse
+import html
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+from pathlib import Path
+from typing import Any
+
+
+def resolve_dirs(repo_root: Path | None) -> tuple[Path, Path]:
+    if repo_root:
+        return (repo_root / "tools" / "kosmio-theme" / "themes_catalog.json", repo_root / "wallpapers" / "themes")
+    sys_cat = Path("/usr/share/kosmio/themes/themes_catalog.json")
+    sys_wp = Path("/usr/share/backgrounds/kosmio/themes")
+    if sys_cat.exists():
+        return (sys_cat, sys_wp)
+    here = Path(__file__).resolve()
+    for parent in [here.parent, *here.parents]:
+        if (parent / "tools" / "kosmio-theme" / "themes_catalog.json").exists():
+            return (parent / "tools" / "kosmio-theme" / "themes_catalog.json", parent / "wallpapers" / "themes")
+    return (sys_cat, sys_wp)
+
+
+def hex_to_unit_rgb(hex_color: str) -> tuple[float, float, float]:
+    c = hex_color.strip().lstrip("#")
+    if len(c) != 6:
+        return (0.0, 0.9, 1.0)
+    return (int(c[0:2], 16) / 255.0, int(c[2:4], 16) / 255.0, int(c[4:6], 16) / 255.0)
+
+
+def hex_to_rgba_str(hex_color: str) -> str:
+    c = hex_color.strip().lstrip("#").upper()
+    if len(c) == 6:
+        return f"#{c}FF"
+    if len(c) == 8:
+        return f"#{c}"
+    return "#00E5FFFF"
+
+
+def panel_layout_for_theme(theme_id: str, corner_radius: int) -> dict[str, Any]:
+    """Ordnet jedem OS-Stil das authentische COSMIC Panel-/Taskleisten-Layout zu."""
+    if theme_id == "macos-x":
+        return {"entries": ["Panel", "Dock"], "panel_anchor": "Top", "panel_expand": True, "panel_radius": 0, "dock_anchor": "Bottom", "dock_expand": False, "frosted": True}
+    if theme_id == "classic-macos":
+        return {"entries": ["Panel"], "panel_anchor": "Top", "panel_expand": True, "panel_radius": 0, "dock_anchor": None, "dock_expand": False, "frosted": False}
+    if theme_id == "ubuntu":
+        return {"entries": ["Panel", "Dock"], "panel_anchor": "Top", "panel_expand": True, "panel_radius": 0, "dock_anchor": "Left", "dock_expand": True, "frosted": False}
+    # Alle Windows-Stile (98, 2000, XP, Vista, 7, 8, 10, 11): Klassische Taskleiste unten, kein separates Dock
+    frosted = theme_id in ("windows-vista", "windows-7", "windows-11")
+    panel_rad = 12 if theme_id == "windows-11" else (6 if theme_id in ("windows-vista", "windows-7") else 0)
+    return {"entries": ["Panel"], "panel_anchor": "Bottom", "panel_expand": True, "panel_radius": panel_rad, "dock_anchor": None, "dock_expand": False, "frosted": frosted}
+
+
+def _update_gtk_settings_ini(ini_path: Path, is_dark: bool) -> None:
+    lines = ini_path.read_text(encoding="utf-8").splitlines() if ini_path.exists() else ["[Settings]"]
+    if not any(ln.strip().lower() == "[settings]" for ln in lines):
+        lines.insert(0, "[Settings]")
+    key = "gtk-application-prefer-dark-theme"
+    val = "1" if is_dark else "0"
+    replaced = False
+    new_lines: list[str] = []
+    for ln in lines:
+        if ln.strip().startswith(f"{key}=") or ln.strip().startswith(f"{key} ="):
+            new_lines.append(f"{key}={val}")
+            replaced = True
+        else:
+            new_lines.append(ln)
+    if not replaced:
+        new_lines.append(f"{key}={val}")
+    ini_path.parent.mkdir(parents=True, exist_ok=True)
+    ini_path.write_text("\n".join(new_lines) + "\n", encoding="utf-8")
+
+
+def _ensure_gtk_css_import(gtk_dir: Path, css_content: str) -> None:
+    gtk_dir.mkdir(parents=True, exist_ok=True)
+    (gtk_dir / "kosmio-theme.css").write_text(css_content, encoding="utf-8")
+    gtk_css = gtk_dir / "gtk.css"
+    import_line = '@import url("kosmio-theme.css");'
+    existing_css = gtk_css.read_text(encoding="utf-8") if gtk_css.exists() else ""
+    if import_line not in existing_css:
+        prefix = (existing_css.rstrip() + "\n") if existing_css.strip() else ""
+        gtk_css.write_text(prefix + import_line + "\n", encoding="utf-8")
+
+
+def _format_cosmic_bg_ron(output_name: str, wp_file: Path) -> str:
+    return (
+        "(\n"
+        f'    output: "{output_name}",\n'
+        f'    source: Path("{wp_file.as_posix()}"),\n'
+        "    filter_by_theme: false,\n"
+        "    rotation_frequency: 300,\n"
+        "    filter_method: Lanczos,\n"
+        "    scaling_mode: Zoom,\n"
+        "    sampling_method: Alphanumeric,\n"
+        ")\n"
+    )
+
+
+def pick_resolution_tag(res_override: str | None) -> str:
+    w, h = 3840, 2160
+    if res_override:
+        m = re.match(r"^(\d{3,4})x(\d{3,4})$", res_override.strip())
+        if m:
+            w, h = int(m.group(1)), int(m.group(2))
+    elif shutil.which("cosmic-randr"):
+        proc = subprocess.run(["cosmic-randr", "list"], capture_output=True, text=True, check=False)
+        m = re.search(r"(\d{3,4})x(\d{3,4})", proc.stdout)
+        if m:
+            w, h = int(m.group(1)), int(m.group(2))
+    return "3440x1440" if (w / max(1, h)) >= 2.1 else "3840x2160"
+
+
+def apply_surface_theme(
+    theme: dict[str, Any],
+    mode: str,
+    wp_themes_dir: Path,
+    res_override: str | None = None,
+    dry_run: bool = False,
+) -> dict[str, str]:
+    is_dark = mode == "dark"
+    pal = theme[mode]
+    res_tag = pick_resolution_tag(res_override)
+    wp_file = wp_themes_dir / theme["id"] / mode / f"kosmio-{theme['id']}-{mode}-{res_tag}.jpg"
+    if not wp_file.exists():
+        alt_res = "3840x2160" if res_tag != "3840x2160" else "3440x1440"
+        candidates = [
+            wp_themes_dir / theme["id"] / mode / f"kosmio-{theme['id']}-{mode}-{alt_res}.jpg",
+            Path("/usr/share/backgrounds/cosmic") / f"kosmio-{theme['id']}-{mode}-{res_tag}.jpg",
+            Path("/usr/share/backgrounds/cosmic") / f"kosmio-{theme['id']}-{mode}-{alt_res}.jpg",
+        ]
+        for cand in candidates:
+            if cand.exists():
+                wp_file = cand
+                break
+
+    acc_r, acc_g, acc_b = hex_to_unit_rgb(pal["accent"])
+    bg_r, bg_g, bg_b = hex_to_unit_rgb(pal["bg"])
+    sf_r, sf_g, sf_b = hex_to_unit_rgb(pal["surface"])
+    rad = int(theme.get("corner_radius", 8))
+    layout = panel_layout_for_theme(theme["id"], rad)
+
+    home = Path.home()
+    cosmic_base = home / ".config" / "cosmic"
+    theme_bucket = "com.system76.CosmicTheme.Dark" if is_dark else "com.system76.CosmicTheme.Light"
+    builder_bucket = f"{theme_bucket}.Builder"
+
+    corner_radii_ron = (
+        "(\n"
+        "    radius_0: (0.0, 0.0, 0.0, 0.0),\n"
+        f"    radius_xs: ({max(0, rad // 3)}.0, {max(0, rad // 3)}.0, {max(0, rad // 3)}.0, {max(0, rad // 3)}.0),\n"
+        f"    radius_s: ({max(0, rad // 2)}.0, {max(0, rad // 2)}.0, {max(0, rad // 2)}.0, {max(0, rad // 2)}.0),\n"
+        f"    radius_m: ({rad}.0, {rad}.0, {rad}.0, {rad}.0),\n"
+        f"    radius_l: ({rad + 4}.0, {rad + 4}.0, {rad + 4}.0, {rad + 4}.0),\n"
+        f"    radius_xl: ({rad + 8}.0, {rad + 8}.0, {rad + 8}.0, {rad + 8}.0),\n"
+        ")\n"
+    )
+    frosted_ron = "true\n" if layout["frosted"] else "false\n"
+    entries_ron = "[\n" + "".join(f'    "{e}",\n' for e in layout["entries"]) + "]\n"
+
+    files_to_write: dict[Path, str] = {
+        # 1. COSMIC Theme Builder v1 & v2 ZUERST schreiben, bevor Mode/is_dark den Reload triggert!
+        cosmic_base / builder_bucket / "v1" / "accent": (
+            f"Some((\n    red: {acc_r:.6f},\n    green: {acc_g:.6f},\n    blue: {acc_b:.6f},\n))\n"
+        ),
+        cosmic_base / builder_bucket / "v1" / "bg_color": (
+            f"Some((\n    red: {bg_r:.6f},\n    green: {bg_g:.6f},\n    blue: {bg_b:.6f},\n    alpha: 1.0,\n))\n"
+        ),
+        cosmic_base / builder_bucket / "v1" / "primary_container_bg": (
+            f"Some((\n    red: {sf_r:.6f},\n    green: {sf_g:.6f},\n    blue: {sf_b:.6f},\n    alpha: 1.0,\n))\n"
+        ),
+        cosmic_base / builder_bucket / "v1" / "corner_radii": corner_radii_ron,
+        cosmic_base / builder_bucket / "v1" / "is_frosted": frosted_ron,
+        cosmic_base / builder_bucket / "v2" / "accent": f'Some("{hex_to_rgba_str(pal["accent"])}")\n',
+        cosmic_base / builder_bucket / "v2" / "bg_color": f'Some("{hex_to_rgba_str(pal["bg"])}")\n',
+        cosmic_base / builder_bucket / "v2" / "primary_container_bg": f'Some("{hex_to_rgba_str(pal["surface"])}")\n',
+        # 2. Kompilierte COSMIC Theme-Tokens (nur typsichere Felder)
+        cosmic_base / theme_bucket / "v1" / "is_dark": "true\n" if is_dark else "false\n",
+        cosmic_base / theme_bucket / "v1" / "corner_radii": corner_radii_ron,
+        cosmic_base / theme_bucket / "v1" / "is_frosted": frosted_ron,
+        cosmic_base / theme_bucket / "v1" / "window_hint": (
+            f"Some((\n    red: {acc_r:.6f},\n    green: {acc_g:.6f},\n    blue: {acc_b:.6f},\n))\n"
+        ),
+        # 3. COSMIC Light/Dark-Modus als Trigger DANACH schreiben
+        cosmic_base / "com.system76.CosmicTheme.Mode" / "v1" / "auto_switch": "false\n",
+        cosmic_base / "com.system76.CosmicTheme.Mode" / "v1" / "is_dark": "true\n" if is_dark else "false\n",
+        # 4. COSMIC Background: all + backgrounds ZUERST, same-on-all=true ZULETZT als Reload-Trigger
+        cosmic_base / "com.system76.CosmicBackground" / "v1" / "all": _format_cosmic_bg_ron("all", wp_file),
+        cosmic_base / "com.system76.CosmicBackground" / "v1" / "backgrounds": "[]\n",
+        cosmic_base / "com.system76.CosmicBackground" / "v1" / "same-on-all": "true\n",
+        # 5. COSMIC Panel & Dock: Anchor/Radius ZUERST, entries ZULETZT als Reload-Trigger!
+        cosmic_base / "com.system76.CosmicPanel.Panel" / "v1" / "anchor": f"{layout['panel_anchor']}\n",
+        cosmic_base / "com.system76.CosmicPanel.Panel" / "v1" / "expand_to_edges": "true\n" if layout["panel_expand"] else "false\n",
+        cosmic_base / "com.system76.CosmicPanel.Panel" / "v1" / "border_radius": f"{layout['panel_radius']}\n",
+    }
+    if layout["dock_anchor"]:
+        files_to_write[cosmic_base / "com.system76.CosmicPanel.Dock" / "v1" / "anchor"] = f"{layout['dock_anchor']}\n"
+        files_to_write[cosmic_base / "com.system76.CosmicPanel.Dock" / "v1" / "expand_to_edges"] = (
+            "true\n" if layout["dock_expand"] else "false\n"
+        )
+    files_to_write[cosmic_base / "com.system76.CosmicPanel" / "v1" / "entries"] = entries_ron
+    # 6. Persistenter Kosmio-Theme-Status
+    files_to_write[home / ".config" / "kosmio" / "active-theme.json"] = (
+        json.dumps(
+            {
+                "theme_id": theme["id"],
+                "theme_name": theme["name"],
+                "mode": mode,
+                "layout": theme["layout"],
+                "panel_anchor": layout["panel_anchor"],
+                "panel_entries": layout["entries"],
+                "corner_radius": rad,
+                "palette": pal,
+                "wallpaper": str(wp_file),
+            },
+            indent=2,
+            ensure_ascii=False,
+        )
+        + "\n"
+    )
+
+    gtk_css_body = (
+        f"/* Kosmio OS Surface Theme: {theme['name']} ({mode}) */\n"
+        f"@define-color accent_bg_color {pal['accent']};\n"
+        f"@define-color accent_color {pal['accent']};\n"
+        f"@define-color window_bg_color {pal['bg']};\n"
+        f"@define-color window_fg_color {pal['fg']};\n"
+        f"@define-color view_bg_color {pal['surface']};\n"
+        f"@define-color view_fg_color {pal['fg']};\n"
+        f"@define-color headerbar_bg_color {pal['panel']};\n"
+        f"@define-color headerbar_fg_color {pal['fg']};\n"
+        f"@define-color card_bg_color {pal['surface']};\n"
+        f"window {{ border-radius: {rad}px; }}\n"
+    )
+
+    if dry_run:
+        print(f"[DRY-RUN] Theme '{theme['name']}' ({mode.upper()}, Ecken: {rad}px, Akzent: {pal['accent']})")
+        print(f"          Layout:    {theme['layout']} (Panel: {layout['panel_anchor']}, Entries: {', '.join(layout['entries'])})")
+        print(f"          Wallpaper: {wp_file}")
+        return {"theme": theme["id"], "mode": mode, "wallpaper": str(wp_file)}
+
+    # Eventuelle kaputte Alt-Datei v1/accent aus früheren Versionen entfernen, damit libcosmic sauber neu parst
+    stale_accent = cosmic_base / theme_bucket / "v1" / "accent"
+    if stale_accent.exists():
+        try:
+            old_txt = stale_accent.read_text(encoding="utf-8")
+            if "base:" not in old_txt:
+                stale_accent.unlink()
+        except OSError:
+            pass
+
+    for path, content in files_to_write.items():
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(content, encoding="utf-8")
+
+    # Vorhandene Per-Output-Wallpaper-Dateien (z. B. output.Virtual-1) ebenfalls aktualisieren
+    bg_dir = cosmic_base / "com.system76.CosmicBackground" / "v1"
+    if bg_dir.exists():
+        for out_file in bg_dir.glob("output.*"):
+            out_name = out_file.name.removeprefix("output.")
+            try:
+                out_file.write_text(_format_cosmic_bg_ron(out_name, wp_file), encoding="utf-8")
+            except OSError:
+                pass
+
+    # GTK4 & GTK3 Theme-CSS + Light/Dark settings.ini synchronisieren
+    _ensure_gtk_css_import(home / ".config" / "gtk-4.0", gtk_css_body)
+    _ensure_gtk_css_import(home / ".config" / "gtk-3.0", gtk_css_body)
+    _update_gtk_settings_ini(home / ".config" / "gtk-4.0" / "settings.ini", is_dark)
+    _update_gtk_settings_ini(home / ".config" / "gtk-3.0" / "settings.ini", is_dark)
+
+    # XDG Desktop Portal / GNOME / Electron / Vivaldi Light/Dark-Signal setzen
+    if shutil.which("gsettings"):
+        scheme = "prefer-dark" if is_dark else "default"
+        subprocess.run(
+            ["gsettings", "set", "org.gnome.desktop.interface", "color-scheme", scheme],
+            capture_output=True,
+            check=False,
+        )
+
+    print(
+        f"[Theme] Angewendet: {theme['name']} ({mode.upper()}) • Panel: {layout['panel_anchor']} • "
+        f"Akzent {pal['accent']} • Wallpaper {wp_file.name}"
+    )
+    return {"theme": theme["id"], "mode": mode, "wallpaper": str(wp_file)}
+
+
+def export_html_preview(catalog: dict[str, Any], out_path: Path) -> int:
+    themes_json = json.dumps(catalog["themes"], ensure_ascii=False)
+    doc = f"""<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Kosmio OS — Oberflächen-Themes &amp; Light/Dark-Hintergründe</title>
+<style>
+  * {{ box-sizing:border-box; }}
+  body {{ margin:0; font-family:'Segoe UI',system-ui,sans-serif; background:#090e1a; color:#eaf1fc; padding:2rem; transition:.25s; }}
+  body.light-ui {{ background:#eef3fa; color:#131b29; }}
+  .wrap {{ max-width:1320px; margin:0 auto; }}
+  .bar {{ display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem; margin-bottom:1.6rem; }}
+  h1 {{ margin:0; background:linear-gradient(90deg,#00E5FF,#7C4DFF); -webkit-background-clip:text; color:transparent; }}
+  .controls {{ display:flex; gap:.6rem; flex-wrap:wrap; }}
+  button {{ padding:.6rem 1.15rem; border-radius:10px; border:1px solid #2b3f63; background:#121c30; color:#d7e5fb; cursor:pointer; font-weight:600; }}
+  button.active {{ background:linear-gradient(90deg,#00E5FF,#7C4DFF); color:#04101a; border-color:transparent; }}
+  .grid {{ display:grid; grid-template-columns:repeat(auto-fill,minmax(390px,1fr)); gap:1.35rem; }}
+  .card {{ border-radius:16px; overflow:hidden; border:1px solid rgba(120,150,200,.25); transition:.2s; }}
+  .card:hover {{ transform:translateY(-3px); }}
+  .card img {{ width:100%; aspect-ratio:16/9; object-fit:cover; display:block; }}
+  .card.ultra img {{ aspect-ratio:21/9; }}
+  .mock-bar {{ height:26px; display:flex; align-items:center; justify-content:space-between; padding:0 .8rem; font-size:.73rem; font-weight:600; }}
+  .meta {{ padding:1rem 1.15rem; }}
+  .swatches {{ display:flex; gap:6px; margin:.5rem 0; }}
+  .sw {{ width:22px; height:22px; border-radius:6px; border:1px solid rgba(128,128,128,.4); }}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="bar">
+    <div>
+      <h1>Kosmio OS — {len(catalog['themes'])} Oberflächen-Themes (Light &amp; Dark Mode)</h1>
+      <p style="margin:.3rem 0 0;opacity:.78">macOS/OS X • Classic Mac OS 9 (Platinum) • Windows 98, 2000, XP, Vista, 7, 8, 10, 11 • Ubuntu — inkl. 4K &amp; 21:9 Hintergründen • Copyright &copy; 2026 Thomas Müller (itm)</p>
+    </div>
+    <div class="controls">
+      <button id="btnDark" class="active" onclick="setMode('dark')">Dark Mode</button>
+      <button id="btnLight" onclick="setMode('light')">Light Mode</button>
+      <button id="btn169" class="active" onclick="setAspect('3840x2160')">16:9 4K (3840×2160)</button>
+      <button id="btn219" onclick="setAspect('3440x1440')">21:9 Ultrawide (3440×1440)</button>
+    </div>
+  </div>
+  <div class="grid" id="grid"></div>
+</div>
+<script>
+const themes = {themes_json};
+let mode = 'dark';
+let res = '3840x2160';
+function setMode(m) {{
+  mode = m;
+  document.body.classList.toggle('light-ui', m === 'light');
+  document.getElementById('btnDark').classList.toggle('active', m === 'dark');
+  document.getElementById('btnLight').classList.toggle('active', m === 'light');
+  render();
+}}
+function setAspect(r) {{
+  res = r;
+  document.getElementById('btn169').classList.toggle('active', r === '3840x2160');
+  document.getElementById('btn219').classList.toggle('active', r === '3440x1440');
+  render();
+}}
+function render() {{
+  const ultra = res === '3440x1440';
+  document.getElementById('grid').innerHTML = themes.map(t => {{
+    const p = t[mode];
+    const img = `../wallpapers/themes/${{t.id}}/${{mode}}/kosmio-${{t.id}}-${{mode}}-${{res}}.jpg`;
+    return `
+      <div class="card ${{ultra ? 'ultra' : ''}}" style="background:${{p.surface}};color:${{p.fg}};border-radius:${{Math.max(4, t.corner_radius)}}px">
+        <img src="${{img}}" alt="${{t.name}} ${{mode}}">
+        <div class="mock-bar" style="background:${{p.panel}};color:${{p.fg}}">
+          <span>${{t.name}} (${{mode.toUpperCase()}})</span>
+          <span style="color:${{p.accent}}">● Ecken: ${{t.corner_radius}}px</span>
+        </div>
+        <div class="meta">
+          <strong style="font-size:1.05rem">${{t.name}}</strong>
+          <div style="font-size:.82rem;opacity:.8;margin-top:2px">${{t.layout}}</div>
+          <div class="swatches">
+            <span class="sw" title="Hintergrund" style="background:${{p.bg}}"></span>
+            <span class="sw" title="Fläche" style="background:${{p.surface}}"></span>
+            <span class="sw" title="Akzent" style="background:${{p.accent}}"></span>
+          </div>
+          <code style="font-size:.76rem;opacity:.85">kosmio-theme apply ${{t.id}} --mode ${{mode}}</code>
+        </div>
+      </div>
+    `;
+  }}).join('');
+}}
+render();
+</script>
+</body>
+</html>
+"""
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    out_path.write_text(doc, encoding="utf-8")
+    print(f"[Theme-UI] Interaktive Theme- & Wallpaper-Vorschau erstellt: {out_path}")
+    return 0
+
+
+def run_gtk4_gui(catalog: dict[str, Any], wp_themes_dir: Path) -> int:
+    import gi  # type: ignore
+
+    gi.require_version("Gtk", "4.0")
+    gi.require_version("Adw", "1")
+    from gi.repository import Adw, Gtk  # type: ignore
+
+    class KosmioThemeApp(Adw.Application):
+        def __init__(self) -> None:
+            super().__init__(application_id="org.kosmio.Themes")
+            self.mode = "dark"
+
+        def do_activate(self) -> None:
+            win = Adw.ApplicationWindow(application=self)
+            win.set_title("Kosmio OS — Oberflächen-Themes (Light & Dark)")
+            win.set_default_size(860, 620)
+
+            toolbar = Adw.ToolbarView()
+            header = Adw.HeaderBar()
+            header.set_title_widget(Adw.WindowTitle(title="Kosmio Oberflächen-Themes", subtitle="Light & Dark Mode • COSMIC & GTK4"))
+            toolbar.add_top_bar(header)
+
+            box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=12)
+            box.set_margin_top(16)
+            box.set_margin_bottom(16)
+            box.set_margin_start(20)
+            box.set_margin_end(20)
+
+            top = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=10)
+            lbl = Gtk.Label(label="Oberflächen-Theme & Modus wählen", xalign=0)
+            lbl.add_css_class("title-2")
+            lbl.set_hexpand(True)
+            sw_dark = Gtk.Switch(active=True)
+            sw_lbl = Gtk.Label(label="Dark Mode")
+
+            def on_mode_toggled(sw: Any, _pspec: Any) -> None:
+                self.mode = "dark" if sw.get_active() else "light"
+                sw_lbl.set_label("Dark Mode" if self.mode == "dark" else "Light Mode")
+
+            sw_dark.connect("notify::active", on_mode_toggled)
+            top.append(lbl)
+            top.append(sw_lbl)
+            top.append(sw_dark)
+            box.append(top)
+
+            self.status_lbl = Gtk.Label(label="Wähle ein Theme aus, um COSMIC-Palette, Eckenradius & 4K/21:9-Hintergrund umzuschalten.", xalign=0)
+            self.status_lbl.add_css_class("dim-label")
+            box.append(self.status_lbl)
+
+            grp = Adw.PreferencesGroup(title=html.escape("Verfügbare OS-Oberflächen-Themes (Light & Dark)", quote=False))
+            for t in catalog["themes"]:
+                row = Adw.ActionRow(
+                    title=html.escape(str(t["name"]), quote=False),
+                    subtitle=html.escape(f"{t['layout']} • Eckenradius: {t['corner_radius']}px", quote=False),
+                )
+                btn = Gtk.Button(label="Anwenden")
+                btn.set_valign(Gtk.Align.CENTER)
+                btn.connect("clicked", lambda _b, th=t: self._apply(th))
+                row.add_suffix(btn)
+                grp.add(row)
+
+            sc = Gtk.ScrolledWindow()
+            sc.set_vexpand(True)
+            sc.set_child(grp)
+            box.append(sc)
+
+            toolbar.set_content(box)
+            win.set_content(toolbar)
+            win.present()
+
+        def _apply(self, theme: dict[str, Any]) -> None:
+            res = apply_surface_theme(theme, self.mode, wp_themes_dir)
+            try:
+                from gi.repository import Gdk  # type: ignore
+
+                sm = Adw.StyleManager.get_default()
+                sm.set_color_scheme(
+                    Adw.ColorScheme.FORCE_DARK if self.mode == "dark" else Adw.ColorScheme.FORCE_LIGHT
+                )
+                css_file = Path.home() / ".config" / "gtk-4.0" / "kosmio-theme.css"
+                if css_file.exists():
+                    prov = Gtk.CssProvider()
+                    prov.load_from_path(str(css_file))
+                    disp = Gdk.Display.get_default()
+                    if disp is not None:
+                        Gtk.StyleContext.add_provider_for_display(disp, prov, Gtk.STYLE_PROVIDER_PRIORITY_USER)
+            except Exception:
+                pass
+            self.status_lbl.set_label(
+                f"Aktiviert: {theme['name']} ({self.mode.upper()}) — Panel, Farben & Wallpaper ({Path(res['wallpaper']).name})"
+            )
+
+    return int(KosmioThemeApp().run([]))
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description="Kosmio OS Surface Theme & Light/Dark Switcher")
+    parser.add_argument("--repo-root", type=Path, default=None, help="Repository-Pfad")
+    parser.add_argument("--export-preview", type=Path, default=None, help="Interaktive HTML-Vorschau erzeugen")
+    parser.add_argument("--dry-run", action="store_true", help="Nur simulieren")
+    sub = parser.add_subparsers(dest="command")
+
+    sub.add_parser("list", help="Alle 11 Light/Dark-Oberflächen-Themes anzeigen")
+    ap = sub.add_parser("apply", help="Oberflächen-Theme inkl. Light/Dark-Wallpaper anwenden")
+    ap.add_argument("theme_id", help="Theme-ID (z. B. macos-x, windows-98, windows-2000, windows-xp, windows-11)")
+    ap.add_argument("--mode", choices=["light", "dark"], default="dark", help="Light oder Dark Mode")
+    ap.add_argument("--resolution", default=None, help="Auflösung überschreiben (z. B. 3440x1440 oder 3840x2160)")
+
+    args = parser.parse_args(argv)
+    cat_path, wp_dir = resolve_dirs(args.repo_root.resolve() if args.repo_root else None)
+    catalog = json.loads(cat_path.read_text(encoding="utf-8"))
+
+    if args.export_preview:
+        return export_html_preview(catalog, args.export_preview)
+
+    if args.command == "list":
+        print(f"{'ID':<15} {'Name':<28} {'Ecken':<7} {'Light/Dark Akzent'}")
+        print("-" * 74)
+        for t in catalog["themes"]:
+            print(f"{t['id']:<15} {t['name']:<28} {str(t['corner_radius']) + 'px':<7} {t['light']['accent']} / {t['dark']['accent']}")
+        return 0
+
+    if args.command == "apply":
+        match = next((t for t in catalog["themes"] if t["id"] == args.theme_id), None)
+        if not match:
+            print(f"[FEHLER] Unbekanntes Theme '{args.theme_id}'. Siehe 'kosmio-theme list'.", file=sys.stderr)
+            return 2
+        apply_surface_theme(match, args.mode, wp_dir, res_override=args.resolution, dry_run=args.dry_run)
+        return 0
+
+    if not os.environ.get("DISPLAY") and not os.environ.get("WAYLAND_DISPLAY"):
+        return main(["list"] + (["--repo-root", str(args.repo_root)] if args.repo_root else []))
+
+    try:
+        return run_gtk4_gui(catalog, wp_dir)
+    except Exception as exc:
+        print(f"[Theme-UI] GTK4 nicht verfügbar ({exc}):", file=sys.stderr)
+        return 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

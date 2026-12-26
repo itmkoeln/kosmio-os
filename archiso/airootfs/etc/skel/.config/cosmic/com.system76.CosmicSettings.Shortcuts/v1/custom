@@ -1,0 +1,22 @@
+{
+    (
+        modifiers: [Super, Shift],
+        key: "O",
+    ): Spawn("/usr/local/bin/kosmio-ocr-pdf screenshot-ocr --lang deu+eng"),
+    (
+        modifiers: [Super],
+        key: "v",
+    ): Spawn("/usr/local/bin/kosmio-clipboard list"),
+    (
+        modifiers: [Super, Shift],
+        key: "K",
+    ): Spawn("/usr/local/bin/kosmio-control"),
+    (
+        modifiers: [Super, Shift],
+        key: "S",
+    ): Spawn("/usr/local/bin/kosmio-sandbox run --app vivaldi-stable --private"),
+    (
+        modifiers: [Super, Shift],
+        key: "A",
+    ): Spawn("/usr/local/bin/kosmio-audio-cable --gui"),
+}

@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Kosmio GamePatch (IPS/BPS Patcher)
+Comment=Nicht-destruktiver 1-Klick-Patcher für Retro-Dumps & Fan-Übersetzungen (.ips/.bps/.xdelta) inkl. CRC32/SHA-256
+Exec=/usr/local/bin/kosmio-gamepatch --gui
+Icon=applications-games-symbolic
+Terminal=false
+Categories=Game;Utility;
+Keywords=Kosmio;GamePatch;IPS;BPS;xdelta;ROM;CRC32;Retro;

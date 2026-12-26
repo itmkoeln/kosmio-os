@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Kosmio Theme-Baukasten & Design-Studio
+Comment=Visueller Editor zum Erstellen, Remixen & Exportieren eigener .kosmiotheme-Pakete
+Exec=/usr/local/bin/kosmio-theme-studio --gui
+Icon=preferences-desktop-theme-symbolic
+Terminal=false
+Categories=DesktopSettings;Graphics;Settings;
+Keywords=Kosmio;ThemeStudio;Baukasten;Palette;RON;GTK4;Plymouth;Design;

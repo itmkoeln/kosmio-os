@@ -1,0 +1,12 @@
+NAME="Kosmio OS"
+PRETTY_NAME="Kosmio OS 2026.79.1 (Erinaco)"
+ID=kosmio
+ID_LIKE=arch
+VERSION="2026.79.1 (Erinaco)"
+VERSION_ID="2026.79.1"
+VERSION_CODENAME="erinaco"
+BUILD_ID="2026.79.1"
+ANSI_COLOR="38;2;0;229;255"
+HOME_URL="https://kosmio-os.local"
+DOCUMENTATION_URL="https://kosmio-os.local/docs"
+LOGO=kosmio-logo

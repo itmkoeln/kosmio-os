@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Kosmio EarGuard (Ohrschutz & Pegel-Ausgleich)
+Comment=Harter -3-dBFS-Brickwall-Limiter gegen Jump-Scares/Clips + Voice-Chat-Lautstärken-Ausgleich
+Exec=/usr/local/bin/kosmio-earguard --gui
+Icon=audio-volume-high-symbolic
+Terminal=false
+Categories=AudioVideo;Audio;Accessibility;
+Keywords=Kosmio;EarGuard;Limiter;Brickwall;Ohrschutz;Discord;VoiceChat;

@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Kosmio Barrierefreiheit & EasyMode
+Comment=EasyMode (große Kacheln für Einsteiger/Senioren), Farbsehschwäche-Filter, Lupe & Hochkontrast
+Exec=/usr/local/bin/kosmio-access --gui
+Icon=preferences-desktop-accessibility-symbolic
+Terminal=false
+Categories=Accessibility;Settings;DesktopSettings;
+Keywords=Kosmio;Access;EasyMode;Barrierefreiheit;Farbenblind;Lupe;Hochkontrast;

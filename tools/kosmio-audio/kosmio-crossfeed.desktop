@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Kosmio Kopfhörer-Studio-Crossfeed
+Comment=Natürliches Bauer-/Meier-Studio-Crossfeed in PipeWire für ermüdungsfreies Hören wie über Monitore
+Exec=/usr/local/bin/kosmio-crossfeed --gui
+Icon=audio-headphones-symbolic
+Terminal=false
+Categories=AudioVideo;Audio;
+Keywords=Kosmio;Crossfeed;Bauer;Meier;Kopfhörer;PipeWire;EasyEffects;HiFi;

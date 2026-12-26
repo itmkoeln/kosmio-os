@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Kosmio EcoPower (Watt- & Smart-Load-Planer)
+Comment=Live-Watt-Verbrauch (Intel RAPL / AMD Energy / USV) & Planer für schwere Renders/Backups
+Exec=/usr/local/bin/kosmio-ecopower --gui
+Icon=battery-good-symbolic
+Terminal=false
+Categories=System;HardwareSettings;
+Keywords=Kosmio;EcoPower;Watt;kWh;RAPL;USV;Strom;Planer;Green;

@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Kosmio Bluetooth Pro
+GenericName=Bluetooth Audio & Codec Manager
+Comment=Bluetooth-Audio-Codecs (LDAC, aptX HD, AAC, SBC-XQ, HFP/mSBC), HiFi-Schutz & Stack-Reset
+Exec=kosmio-bluetooth --gui
+Icon=bluetooth
+Terminal=false
+Categories=AudioVideo;HardwareSettings;Settings;
+Keywords=bluetooth;ldac;aptx;aac;codec;headset;audio;pipewire;kosmio;
+StartupNotify=true

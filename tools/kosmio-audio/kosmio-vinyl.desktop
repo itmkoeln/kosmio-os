@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Kosmio Vinyl- & Kassetten-Restauration
+Comment=24-Bit/96-kHz FLAC-Aufnahme, Stille-Track-Split, Klick-/Band-Entrauschung & Picard-Tagging
+Exec=/usr/local/bin/kosmio-vinyl --gui
+Icon=media-optical-symbolic
+Terminal=false
+Categories=AudioVideo;Audio;Recorder;
+Keywords=Kosmio;Vinyl;Schallplatte;Kassette;FLAC;Restauration;Picard;

@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Kosmio Heimnetz-Spiele-Cache & Steam-LAN-Turbo
+Comment=Lokaler Docker-Lancache für 2+ Gaming-PCs / Steam Deck + Steam Local Network Transfer Firewall
+Exec=/usr/local/bin/kosmio-steam-lan --gui
+Icon=network-server-symbolic
+Terminal=false
+Categories=Network;Game;
+Keywords=Kosmio;Lancache;Steam;LAN;Docker;Cache;Firewall;SteamDeck;

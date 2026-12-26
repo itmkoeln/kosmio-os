@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Kosmio Familien- & Bildschirmzeit-Center
+Comment=Lokaler Jugendschutz ohne Cloud: Tageslimits, Schlafenszeit (PAM), SafeSearch-DNS & App-Sperren
+Exec=/usr/local/bin/kosmio-family --gui
+Icon=system-users
+Terminal=false
+Categories=Settings;Security;
+Keywords=Familie;Kinder;Bildschirmzeit;Jugendschutz;Parental Controls;SafeSearch;DNS;Limit;

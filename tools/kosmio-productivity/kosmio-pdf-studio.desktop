@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Kosmio PDF-Studio (Unterschrift & Vertrags-Diff)
+Comment=Formulare, visuelle Unterschrift/Stempel, Wasserzeichen, < 5-MB Mail-Komprimierung & PDF-Diff
+Exec=/usr/local/bin/kosmio-pdf-studio --gui
+Icon=x-office-document-symbolic
+Terminal=false
+Categories=Office;Utility;
+Keywords=Kosmio;PDF;Unterschrift;Formular;Vertrag;Diff;Komprimieren;Stempel;

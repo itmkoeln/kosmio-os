@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Kosmio Welcome Assistent (First-Launch)
+Comment=Startet den Kosmio Welcome Assistenten beim ersten Desktop-Login automatisch
+Exec=/usr/local/bin/kosmio-welcome --autostart
+Icon=start-here
+Terminal=false
+OnlyShowIn=COSMIC;GNOME;KDE;XFCE;
+X-GNOME-Autostart-enabled=true

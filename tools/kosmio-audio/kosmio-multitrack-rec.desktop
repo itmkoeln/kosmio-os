@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Kosmio MultiTrack-Rec (8-Spur-Rekorder)
+Comment=Zeichnet bis zu 8 getrennte PipeWire-Quellen (Mikro, Spiel, Discord, Browser, Musik) als FLAC/WAV auf
+Exec=/usr/local/bin/kosmio-multitrack-rec --gui
+Icon=media-record-symbolic
+Terminal=false
+Categories=AudioVideo;Audio;Recorder;
+Keywords=Kosmio;MultiTrack;PipeWire;FLAC;WAV;OBS;Podcast;8Spur;

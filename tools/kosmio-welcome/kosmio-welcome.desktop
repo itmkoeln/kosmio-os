@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Kosmio Welcome Assistent
+Name[en]=Kosmio Welcome Assistant
+Comment=First-Launch & Einrichtungs-Assistent für Kosmio OS (Themes, Privacy, Zeitreise & Multi-OS Subsysteme)
+Exec=/usr/local/bin/kosmio-welcome
+Icon=start-here
+Terminal=false
+Categories=Settings;System;DesktopSettings;
+Keywords=welcome;wizard;first-launch;kosmio;themes;privacy;timemachine;

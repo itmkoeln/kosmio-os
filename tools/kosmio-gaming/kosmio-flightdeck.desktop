@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Kosmio FlightDeck (Flugsim-Begleiter)
+Comment=Offline METAR-Decoder, Top-of-Descent-Rechner, Checklisten & Karten für Flugsimulatoren
+Exec=/usr/local/bin/kosmio-flightdeck --gui
+Icon=airplane-mode-symbolic
+Terminal=false
+Categories=Game;Simulation;Utility;
+Keywords=Kosmio;FlightDeck;METAR;TOD;Checklist;Flugsimulator;XPlane;MSFS;

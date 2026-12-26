@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Kosmio Screenshot-OCR (Text kopieren)
+Name[en]=Kosmio Screenshot OCR (Copy Text)
+Comment=Markiert einen Bildschirmbereich und kopiert erkannten Text (DE/EN) per Tesseract direkt in die Zwischenablage
+Exec=/usr/local/bin/kosmio-ocr-pdf screenshot-ocr --lang deu+eng
+Icon=accessories-text-editor
+Terminal=false
+Categories=Utility;Office;Graphics;
+Keywords=ocr;screenshot;text;tesseract;copy;pdf;
+StartupNotify=false

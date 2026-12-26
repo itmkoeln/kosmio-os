@@ -1,0 +1,112 @@
+{
+  "collection": "Kosmio OS Classic Worlds Wallpaper Pack (Full HD, 4K UHD & 21:9 Ultrawide)",
+  "copyright": "Copyright © 2026 Thomas Müller (itm)",
+  "resolutions": [
+    { "id": "fhd-16x9", "aspect": "16:9", "resolution": "1920x1080", "dir": "." },
+    { "id": "4k-16x9", "aspect": "16:9", "resolution": "3840x2160", "dir": "4k-16x9" },
+    { "id": "ultrawide-21x9", "aspect": "21:9", "resolution": "3440x1440", "dir": "ultrawide-21x9" },
+    { "id": "ultrawide-5k2k", "aspect": "21:9", "resolution": "5120x2160", "dir": "ultrawide-5k2k" }
+  ],
+  "install_paths": [
+    "/usr/share/backgrounds/kosmio",
+    "/usr/share/backgrounds/cosmic"
+  ],
+  "wallpapers": [
+    {
+      "id": "macos-x",
+      "title": "macOS X Stil — Alpine Aurora",
+      "style": "macOS X",
+      "filename": "kosmio-macos-x.png",
+      "variants": {
+        "1920x1080": "kosmio-macos-x.png",
+        "3840x2160": "4k-16x9/kosmio-macos-x-3840x2160.jpg",
+        "3440x1440": "ultrawide-21x9/kosmio-macos-x-3440x1440.jpg",
+        "5120x2160": "ultrawide-5k2k/kosmio-macos-x-5120x2160.jpg"
+      }
+    },
+    {
+      "id": "ubuntu",
+      "title": "Ubuntu Stil — Aubergine Origami",
+      "style": "Ubuntu",
+      "filename": "kosmio-ubuntu.png",
+      "variants": {
+        "1920x1080": "kosmio-ubuntu.png",
+        "3840x2160": "4k-16x9/kosmio-ubuntu-3840x2160.jpg",
+        "3440x1440": "ultrawide-21x9/kosmio-ubuntu-3440x1440.jpg",
+        "5120x2160": "ultrawide-5k2k/kosmio-ubuntu-5120x2160.jpg"
+      }
+    },
+    {
+      "id": "windows-xp",
+      "title": "Windows XP Stil — Sonnige Hügel",
+      "style": "Windows XP",
+      "filename": "kosmio-windows-xp.png",
+      "variants": {
+        "1920x1080": "kosmio-windows-xp.png",
+        "3840x2160": "4k-16x9/kosmio-windows-xp-3840x2160.jpg",
+        "3440x1440": "ultrawide-21x9/kosmio-windows-xp-3440x1440.jpg",
+        "5120x2160": "ultrawide-5k2k/kosmio-windows-xp-5120x2160.jpg"
+      }
+    },
+    {
+      "id": "windows-vista",
+      "title": "Windows Vista Stil — Smaragd-Aurora",
+      "style": "Windows Vista",
+      "filename": "kosmio-windows-vista.png",
+      "variants": {
+        "1920x1080": "kosmio-windows-vista.png",
+        "3840x2160": "4k-16x9/kosmio-windows-vista-3840x2160.jpg",
+        "3440x1440": "ultrawide-21x9/kosmio-windows-vista-3440x1440.jpg",
+        "5120x2160": "ultrawide-5k2k/kosmio-windows-vista-5120x2160.jpg"
+      }
+    },
+    {
+      "id": "windows-7",
+      "title": "Windows 7 Stil — Aero Himmel",
+      "style": "Windows 7",
+      "filename": "kosmio-windows-7.png",
+      "variants": {
+        "1920x1080": "kosmio-windows-7.png",
+        "3840x2160": "4k-16x9/kosmio-windows-7-3840x2160.jpg",
+        "3440x1440": "ultrawide-21x9/kosmio-windows-7-3440x1440.jpg",
+        "5120x2160": "ultrawide-5k2k/kosmio-windows-7-5120x2160.jpg"
+      }
+    },
+    {
+      "id": "windows-8",
+      "title": "Windows 8 Stil — Klare Blüte",
+      "style": "Windows 8",
+      "filename": "kosmio-windows-8.png",
+      "variants": {
+        "1920x1080": "kosmio-windows-8.png",
+        "3840x2160": "4k-16x9/kosmio-windows-8-3840x2160.jpg",
+        "3440x1440": "ultrawide-21x9/kosmio-windows-8-3440x1440.jpg",
+        "5120x2160": "ultrawide-5k2k/kosmio-windows-8-5120x2160.jpg"
+      }
+    },
+    {
+      "id": "windows-10",
+      "title": "Windows 10 Stil — Laser-Licht",
+      "style": "Windows 10",
+      "filename": "kosmio-windows-10.png",
+      "variants": {
+        "1920x1080": "kosmio-windows-10.png",
+        "3840x2160": "4k-16x9/kosmio-windows-10-3840x2160.jpg",
+        "3440x1440": "ultrawide-21x9/kosmio-windows-10-3440x1440.jpg",
+        "5120x2160": "ultrawide-5k2k/kosmio-windows-10-5120x2160.jpg"
+      }
+    },
+    {
+      "id": "windows-11",
+      "title": "Windows 11 Stil — Seidenblüte 3D",
+      "style": "Windows 11",
+      "filename": "kosmio-windows-11.png",
+      "variants": {
+        "1920x1080": "kosmio-windows-11.png",
+        "3840x2160": "4k-16x9/kosmio-windows-11-3840x2160.jpg",
+        "3440x1440": "ultrawide-21x9/kosmio-windows-11-3440x1440.jpg",
+        "5120x2160": "ultrawide-5k2k/kosmio-windows-11-5120x2160.jpg"
+      }
+    }
+  ]
+}

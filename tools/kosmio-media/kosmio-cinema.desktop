@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Kosmio Heimkino & Mediathek
+GenericName=Local Media Library & Cinema
+Comment=100 % lokale Filme-, Serien- & Urlaubsvideo-Mediathek mit Hardware-AV1/NVDEC & Smart-TV-DLNA
+Exec=kosmio-cinema --gui
+Icon=applications-multimedia
+Terminal=false
+Categories=AudioVideo;Video;Player;
+Keywords=cinema;heimkino;mediathek;filme;serien;mpv;dlna;plex;jellyfin;kosmio;
+StartupNotify=true

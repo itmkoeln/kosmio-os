@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=WireGuard VPN (Kosmio)
+Name[en]=WireGuard VPN (Kosmio)
+Comment=Grafischer WireGuard VPN Client (Tunnel importieren, verbinden & verwalten)
+Exec=/usr/local/bin/kosmio-wireguard
+Icon=network-vpn
+Terminal=false
+Categories=Network;Security;Settings;
+Keywords=wireguard;vpn;tunnel;network;security;

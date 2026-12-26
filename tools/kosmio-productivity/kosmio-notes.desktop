@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Kosmio Sticky-Notes (Haftnotizen)
+Comment=Schnelle farbige Desktop-Haftnotizen & Checklisten mit Pinning und Sofort-Suche (100 % lokal)
+Exec=/usr/local/bin/kosmio-notes --gui
+Icon=accessories-text-editor
+Terminal=false
+Categories=Utility;Office;
+Keywords=Notizen;Sticky Notes;Haftnotizen;Checkliste;Todo;Merkzettel;

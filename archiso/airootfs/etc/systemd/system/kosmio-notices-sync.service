@@ -1,0 +1,6 @@
+[Unit]
+Description=Aktualisiert Kosmio OS Third-Party Notices automatisch
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/kosmio-notices --quiet

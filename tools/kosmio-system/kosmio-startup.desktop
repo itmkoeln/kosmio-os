@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Kosmio Autostart & Dienste
+GenericName=Startup & Systemd Manager
+Comment=Autostart-Programme, Systemd-Timer, Zeitpläne und Dienste verwalten
+Exec=kosmio-startup --gui
+Icon=preferences-system-time
+Terminal=false
+Categories=System;Settings;
+Keywords=autostart;startup;systemd;timer;services;dienste;kosmio;
+StartupNotify=true

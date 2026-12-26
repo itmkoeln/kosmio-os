@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Kosmio HDR-Tonemapping & Lossless-Cut
+Comment=10-Bit HDR/HLG -> sauberes SDR-Tonemapping, verlustfreies Schneiden ohne Re-Encode & Stabilisierung
+Exec=/usr/local/bin/kosmio-hdr-studio --gui
+Icon=video-x-generic-symbolic
+Terminal=false
+Categories=AudioVideo;Video;
+Keywords=Kosmio;HDR;Tonemapping;LosslessCut;FFmpeg;Stabilisierung;HLG;PQ;

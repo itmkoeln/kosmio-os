@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Kosmio GameGamma (Vibrance & Black-Equalizer)
+Comment=Digital Vibrance, Schatten-Aufhellung (Black Equalizer) & Gamma pro Spiel für AMD, Intel & NVIDIA
+Exec=/usr/local/bin/kosmio-gamegamma --gui
+Icon=preferences-color-symbolic
+Terminal=false
+Categories=Game;Graphics;
+Keywords=Kosmio;GameGamma;DigitalVibrance;BlackEqualizer;Gamma;FPS;Shader;

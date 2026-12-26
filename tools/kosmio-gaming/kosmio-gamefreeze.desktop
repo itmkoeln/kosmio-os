@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Kosmio GameFreeze (Btrfs-Update-Schutz)
+Comment=Friert Spielordner als 0-Byte-Btrfs-Reflink ein & rollt mod-zerstörende Zwangs-Updates in < 2s zurück
+Exec=/usr/local/bin/kosmio-gamefreeze --gui
+Icon=emblem-readonly-symbolic
+Terminal=false
+Categories=Game;System;Archiving;
+Keywords=Kosmio;GameFreeze;Btrfs;Reflink;Steam;Mods;Rollback;Manifest;

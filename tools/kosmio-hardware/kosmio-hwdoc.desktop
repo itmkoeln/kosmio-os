@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Kosmio Hardware-Doktor 2.0
+GenericName=Hardware Quirks & Laptop Doctor
+Comment=Reversible 1-Klick-Fixes für NVIDIA Suspend, S0ix-Standby, WLAN-PowerSave & Audio-Knacksen
+Exec=kosmio-hwdoc --gui
+Icon=computer
+Terminal=false
+Categories=HardwareSettings;System;Settings;
+Keywords=hardware;quirks;laptop;nvidia;suspend;s0ix;wifi;audio;thinkpad;framework;kosmio;
+StartupNotify=true

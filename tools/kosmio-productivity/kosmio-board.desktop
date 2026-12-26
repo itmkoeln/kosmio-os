@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Kosmio Whiteboard (Tafel & Skizzen)
+Comment=Digitales GTK4-Whiteboard für Meetings, Beamer & Grafiktabletts mit Multi-Folien und PDF/SVG-Export
+Exec=/usr/local/bin/kosmio-board --gui
+Icon=applications-graphics
+Terminal=false
+Categories=Graphics;Office;Education;
+Keywords=Whiteboard;Tafel;Skizze;Zeichnen;Meeting;Beamer;Grafiktablett;PDF;SVG;

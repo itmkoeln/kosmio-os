@@ -1,0 +1,2312 @@
+{
+  "schema_version": 1,
+  "mode": "check-only",
+  "built_at": "2026-12-26T17:51:59+01:00",
+  "repo_path": "/opt/kosmio-offline-repo",
+  "repo_db": "/opt/kosmio-offline-repo/kosmio-offline.db.tar.gz",
+  "package_count": 460,
+  "total_size_bytes": 0,
+  "total_size_mb": 0.0,
+  "packages": [
+    {
+      "name": "base",
+      "version": "latest-at-build",
+      "filename": "base.pkg.tar.zst"
+    },
+    {
+      "name": "base-devel",
+      "version": "latest-at-build",
+      "filename": "base-devel.pkg.tar.zst"
+    },
+    {
+      "name": "linux",
+      "version": "latest-at-build",
+      "filename": "linux.pkg.tar.zst"
+    },
+    {
+      "name": "linux-headers",
+      "version": "latest-at-build",
+      "filename": "linux-headers.pkg.tar.zst"
+    },
+    {
+      "name": "linux-firmware",
+      "version": "latest-at-build",
+      "filename": "linux-firmware.pkg.tar.zst"
+    },
+    {
+      "name": "amd-ucode",
+      "version": "latest-at-build",
+      "filename": "amd-ucode.pkg.tar.zst"
+    },
+    {
+      "name": "intel-ucode",
+      "version": "latest-at-build",
+      "filename": "intel-ucode.pkg.tar.zst"
+    },
+    {
+      "name": "mkinitcpio",
+      "version": "latest-at-build",
+      "filename": "mkinitcpio.pkg.tar.zst"
+    },
+    {
+      "name": "mkinitcpio-archiso",
+      "version": "latest-at-build",
+      "filename": "mkinitcpio-archiso.pkg.tar.zst"
+    },
+    {
+      "name": "mkinitcpio-nfs-utils",
+      "version": "latest-at-build",
+      "filename": "mkinitcpio-nfs-utils.pkg.tar.zst"
+    },
+    {
+      "name": "syslinux",
+      "version": "latest-at-build",
+      "filename": "syslinux.pkg.tar.zst"
+    },
+    {
+      "name": "systemd-sysvcompat",
+      "version": "latest-at-build",
+      "filename": "systemd-sysvcompat.pkg.tar.zst"
+    },
+    {
+      "name": "efibootmgr",
+      "version": "latest-at-build",
+      "filename": "efibootmgr.pkg.tar.zst"
+    },
+    {
+      "name": "sbctl",
+      "version": "latest-at-build",
+      "filename": "sbctl.pkg.tar.zst"
+    },
+    {
+      "name": "sbsigntools",
+      "version": "latest-at-build",
+      "filename": "sbsigntools.pkg.tar.zst"
+    },
+    {
+      "name": "mokutil",
+      "version": "latest-at-build",
+      "filename": "mokutil.pkg.tar.zst"
+    },
+    {
+      "name": "efitools",
+      "version": "latest-at-build",
+      "filename": "efitools.pkg.tar.zst"
+    },
+    {
+      "name": "openssl",
+      "version": "latest-at-build",
+      "filename": "openssl.pkg.tar.zst"
+    },
+    {
+      "name": "btrfs-progs",
+      "version": "latest-at-build",
+      "filename": "btrfs-progs.pkg.tar.zst"
+    },
+    {
+      "name": "cryptsetup",
+      "version": "latest-at-build",
+      "filename": "cryptsetup.pkg.tar.zst"
+    },
+    {
+      "name": "tpm2-tss",
+      "version": "latest-at-build",
+      "filename": "tpm2-tss.pkg.tar.zst"
+    },
+    {
+      "name": "parted",
+      "version": "latest-at-build",
+      "filename": "parted.pkg.tar.zst"
+    },
+    {
+      "name": "snapper",
+      "version": "latest-at-build",
+      "filename": "snapper.pkg.tar.zst"
+    },
+    {
+      "name": "dosfstools",
+      "version": "latest-at-build",
+      "filename": "dosfstools.pkg.tar.zst"
+    },
+    {
+      "name": "mtools",
+      "version": "latest-at-build",
+      "filename": "mtools.pkg.tar.zst"
+    },
+    {
+      "name": "e2fsprogs",
+      "version": "latest-at-build",
+      "filename": "e2fsprogs.pkg.tar.zst"
+    },
+    {
+      "name": "ntfs-3g",
+      "version": "latest-at-build",
+      "filename": "ntfs-3g.pkg.tar.zst"
+    },
+    {
+      "name": "exfatprogs",
+      "version": "latest-at-build",
+      "filename": "exfatprogs.pkg.tar.zst"
+    },
+    {
+      "name": "veracrypt",
+      "version": "latest-at-build",
+      "filename": "veracrypt.pkg.tar.zst"
+    },
+    {
+      "name": "os-prober",
+      "version": "latest-at-build",
+      "filename": "os-prober.pkg.tar.zst"
+    },
+    {
+      "name": "udisks2",
+      "version": "latest-at-build",
+      "filename": "udisks2.pkg.tar.zst"
+    },
+    {
+      "name": "gvfs-mtp",
+      "version": "latest-at-build",
+      "filename": "gvfs-mtp.pkg.tar.zst"
+    },
+    {
+      "name": "bolt",
+      "version": "latest-at-build",
+      "filename": "bolt.pkg.tar.zst"
+    },
+    {
+      "name": "memtest86+",
+      "version": "latest-at-build",
+      "filename": "memtest86+.pkg.tar.zst"
+    },
+    {
+      "name": "memtest86+-efi",
+      "version": "latest-at-build",
+      "filename": "memtest86+-efi.pkg.tar.zst"
+    },
+    {
+      "name": "edk2-shell",
+      "version": "latest-at-build",
+      "filename": "edk2-shell.pkg.tar.zst"
+    },
+    {
+      "name": "squashfs-tools",
+      "version": "latest-at-build",
+      "filename": "squashfs-tools.pkg.tar.zst"
+    },
+    {
+      "name": "rsync",
+      "version": "latest-at-build",
+      "filename": "rsync.pkg.tar.zst"
+    },
+    {
+      "name": "pv",
+      "version": "latest-at-build",
+      "filename": "pv.pkg.tar.zst"
+    },
+    {
+      "name": "gnupg",
+      "version": "latest-at-build",
+      "filename": "gnupg.pkg.tar.zst"
+    },
+    {
+      "name": "sudo",
+      "version": "latest-at-build",
+      "filename": "sudo.pkg.tar.zst"
+    },
+    {
+      "name": "git",
+      "version": "latest-at-build",
+      "filename": "git.pkg.tar.zst"
+    },
+    {
+      "name": "curl",
+      "version": "latest-at-build",
+      "filename": "curl.pkg.tar.zst"
+    },
+    {
+      "name": "wget",
+      "version": "latest-at-build",
+      "filename": "wget.pkg.tar.zst"
+    },
+    {
+      "name": "nano",
+      "version": "latest-at-build",
+      "filename": "nano.pkg.tar.zst"
+    },
+    {
+      "name": "vim",
+      "version": "latest-at-build",
+      "filename": "vim.pkg.tar.zst"
+    },
+    {
+      "name": "htop",
+      "version": "latest-at-build",
+      "filename": "htop.pkg.tar.zst"
+    },
+    {
+      "name": "fastfetch",
+      "version": "latest-at-build",
+      "filename": "fastfetch.pkg.tar.zst"
+    },
+    {
+      "name": "bash-completion",
+      "version": "latest-at-build",
+      "filename": "bash-completion.pkg.tar.zst"
+    },
+    {
+      "name": "zsh",
+      "version": "latest-at-build",
+      "filename": "zsh.pkg.tar.zst"
+    },
+    {
+      "name": "man-db",
+      "version": "latest-at-build",
+      "filename": "man-db.pkg.tar.zst"
+    },
+    {
+      "name": "man-pages",
+      "version": "latest-at-build",
+      "filename": "man-pages.pkg.tar.zst"
+    },
+    {
+      "name": "usbutils",
+      "version": "latest-at-build",
+      "filename": "usbutils.pkg.tar.zst"
+    },
+    {
+      "name": "pciutils",
+      "version": "latest-at-build",
+      "filename": "pciutils.pkg.tar.zst"
+    },
+    {
+      "name": "dmidecode",
+      "version": "latest-at-build",
+      "filename": "dmidecode.pkg.tar.zst"
+    },
+    {
+      "name": "arch-install-scripts",
+      "version": "latest-at-build",
+      "filename": "arch-install-scripts.pkg.tar.zst"
+    },
+    {
+      "name": "pacman-contrib",
+      "version": "latest-at-build",
+      "filename": "pacman-contrib.pkg.tar.zst"
+    },
+    {
+      "name": "cosmic-session",
+      "version": "latest-at-build",
+      "filename": "cosmic-session.pkg.tar.zst"
+    },
+    {
+      "name": "cosmic-greeter",
+      "version": "latest-at-build",
+      "filename": "cosmic-greeter.pkg.tar.zst"
+    },
+    {
+      "name": "cosmic-icon-theme",
+      "version": "latest-at-build",
+      "filename": "cosmic-icon-theme.pkg.tar.zst"
+    },
+    {
+      "name": "cosmic-comp",
+      "version": "latest-at-build",
+      "filename": "cosmic-comp.pkg.tar.zst"
+    },
+    {
+      "name": "cosmic-panel",
+      "version": "latest-at-build",
+      "filename": "cosmic-panel.pkg.tar.zst"
+    },
+    {
+      "name": "cosmic-files",
+      "version": "latest-at-build",
+      "filename": "cosmic-files.pkg.tar.zst"
+    },
+    {
+      "name": "cosmic-terminal",
+      "version": "latest-at-build",
+      "filename": "cosmic-terminal.pkg.tar.zst"
+    },
+    {
+      "name": "cosmic-settings",
+      "version": "latest-at-build",
+      "filename": "cosmic-settings.pkg.tar.zst"
+    },
+    {
+      "name": "cosmic-settings-daemon",
+      "version": "latest-at-build",
+      "filename": "cosmic-settings-daemon.pkg.tar.zst"
+    },
+    {
+      "name": "cosmic-applets",
+      "version": "latest-at-build",
+      "filename": "cosmic-applets.pkg.tar.zst"
+    },
+    {
+      "name": "cosmic-app-library",
+      "version": "latest-at-build",
+      "filename": "cosmic-app-library.pkg.tar.zst"
+    },
+    {
+      "name": "cosmic-bg",
+      "version": "latest-at-build",
+      "filename": "cosmic-bg.pkg.tar.zst"
+    },
+    {
+      "name": "cosmic-text-editor",
+      "version": "latest-at-build",
+      "filename": "cosmic-text-editor.pkg.tar.zst"
+    },
+    {
+      "name": "cosmic-idle",
+      "version": "latest-at-build",
+      "filename": "cosmic-idle.pkg.tar.zst"
+    },
+    {
+      "name": "cosmic-launcher",
+      "version": "latest-at-build",
+      "filename": "cosmic-launcher.pkg.tar.zst"
+    },
+    {
+      "name": "cosmic-notifications",
+      "version": "latest-at-build",
+      "filename": "cosmic-notifications.pkg.tar.zst"
+    },
+    {
+      "name": "cosmic-osd",
+      "version": "latest-at-build",
+      "filename": "cosmic-osd.pkg.tar.zst"
+    },
+    {
+      "name": "cosmic-randr",
+      "version": "latest-at-build",
+      "filename": "cosmic-randr.pkg.tar.zst"
+    },
+    {
+      "name": "cosmic-screenshot",
+      "version": "latest-at-build",
+      "filename": "cosmic-screenshot.pkg.tar.zst"
+    },
+    {
+      "name": "cosmic-store",
+      "version": "latest-at-build",
+      "filename": "cosmic-store.pkg.tar.zst"
+    },
+    {
+      "name": "cosmic-workspaces",
+      "version": "latest-at-build",
+      "filename": "cosmic-workspaces.pkg.tar.zst"
+    },
+    {
+      "name": "xdg-desktop-portal",
+      "version": "latest-at-build",
+      "filename": "xdg-desktop-portal.pkg.tar.zst"
+    },
+    {
+      "name": "xdg-desktop-portal-cosmic",
+      "version": "latest-at-build",
+      "filename": "xdg-desktop-portal-cosmic.pkg.tar.zst"
+    },
+    {
+      "name": "xdg-desktop-portal-gtk",
+      "version": "latest-at-build",
+      "filename": "xdg-desktop-portal-gtk.pkg.tar.zst"
+    },
+    {
+      "name": "xdg-user-dirs",
+      "version": "latest-at-build",
+      "filename": "xdg-user-dirs.pkg.tar.zst"
+    },
+    {
+      "name": "xdg-utils",
+      "version": "latest-at-build",
+      "filename": "xdg-utils.pkg.tar.zst"
+    },
+    {
+      "name": "polkit",
+      "version": "latest-at-build",
+      "filename": "polkit.pkg.tar.zst"
+    },
+    {
+      "name": "polkit-gnome",
+      "version": "latest-at-build",
+      "filename": "polkit-gnome.pkg.tar.zst"
+    },
+    {
+      "name": "wayland",
+      "version": "latest-at-build",
+      "filename": "wayland.pkg.tar.zst"
+    },
+    {
+      "name": "wayland-protocols",
+      "version": "latest-at-build",
+      "filename": "wayland-protocols.pkg.tar.zst"
+    },
+    {
+      "name": "xorg-xwayland",
+      "version": "latest-at-build",
+      "filename": "xorg-xwayland.pkg.tar.zst"
+    },
+    {
+      "name": "qt6-wayland",
+      "version": "latest-at-build",
+      "filename": "qt6-wayland.pkg.tar.zst"
+    },
+    {
+      "name": "qt5-wayland",
+      "version": "latest-at-build",
+      "filename": "qt5-wayland.pkg.tar.zst"
+    },
+    {
+      "name": "pipewire",
+      "version": "latest-at-build",
+      "filename": "pipewire.pkg.tar.zst"
+    },
+    {
+      "name": "pipewire-alsa",
+      "version": "latest-at-build",
+      "filename": "pipewire-alsa.pkg.tar.zst"
+    },
+    {
+      "name": "pipewire-pulse",
+      "version": "latest-at-build",
+      "filename": "pipewire-pulse.pkg.tar.zst"
+    },
+    {
+      "name": "pipewire-jack",
+      "version": "latest-at-build",
+      "filename": "pipewire-jack.pkg.tar.zst"
+    },
+    {
+      "name": "pipewire-v4l2",
+      "version": "latest-at-build",
+      "filename": "pipewire-v4l2.pkg.tar.zst"
+    },
+    {
+      "name": "wireplumber",
+      "version": "latest-at-build",
+      "filename": "wireplumber.pkg.tar.zst"
+    },
+    {
+      "name": "pavucontrol",
+      "version": "latest-at-build",
+      "filename": "pavucontrol.pkg.tar.zst"
+    },
+    {
+      "name": "qpwgraph",
+      "version": "latest-at-build",
+      "filename": "qpwgraph.pkg.tar.zst"
+    },
+    {
+      "name": "bluez",
+      "version": "latest-at-build",
+      "filename": "bluez.pkg.tar.zst"
+    },
+    {
+      "name": "bluez-utils",
+      "version": "latest-at-build",
+      "filename": "bluez-utils.pkg.tar.zst"
+    },
+    {
+      "name": "bluez-obex",
+      "version": "latest-at-build",
+      "filename": "bluez-obex.pkg.tar.zst"
+    },
+    {
+      "name": "blueman",
+      "version": "latest-at-build",
+      "filename": "blueman.pkg.tar.zst"
+    },
+    {
+      "name": "libldac",
+      "version": "latest-at-build",
+      "filename": "libldac.pkg.tar.zst"
+    },
+    {
+      "name": "libfreeaptx",
+      "version": "latest-at-build",
+      "filename": "libfreeaptx.pkg.tar.zst"
+    },
+    {
+      "name": "liblc3",
+      "version": "latest-at-build",
+      "filename": "liblc3.pkg.tar.zst"
+    },
+    {
+      "name": "plymouth",
+      "version": "latest-at-build",
+      "filename": "plymouth.pkg.tar.zst"
+    },
+    {
+      "name": "gtk4",
+      "version": "latest-at-build",
+      "filename": "gtk4.pkg.tar.zst"
+    },
+    {
+      "name": "libadwaita",
+      "version": "latest-at-build",
+      "filename": "libadwaita.pkg.tar.zst"
+    },
+    {
+      "name": "python",
+      "version": "latest-at-build",
+      "filename": "python.pkg.tar.zst"
+    },
+    {
+      "name": "python-gobject",
+      "version": "latest-at-build",
+      "filename": "python-gobject.pkg.tar.zst"
+    },
+    {
+      "name": "python-pillow",
+      "version": "latest-at-build",
+      "filename": "python-pillow.pkg.tar.zst"
+    },
+    {
+      "name": "librsvg",
+      "version": "latest-at-build",
+      "filename": "librsvg.pkg.tar.zst"
+    },
+    {
+      "name": "ttf-liberation",
+      "version": "latest-at-build",
+      "filename": "ttf-liberation.pkg.tar.zst"
+    },
+    {
+      "name": "ttf-dejavu",
+      "version": "latest-at-build",
+      "filename": "ttf-dejavu.pkg.tar.zst"
+    },
+    {
+      "name": "ttf-carlito",
+      "version": "latest-at-build",
+      "filename": "ttf-carlito.pkg.tar.zst"
+    },
+    {
+      "name": "ttf-caladea",
+      "version": "latest-at-build",
+      "filename": "ttf-caladea.pkg.tar.zst"
+    },
+    {
+      "name": "ttf-croscore",
+      "version": "latest-at-build",
+      "filename": "ttf-croscore.pkg.tar.zst"
+    },
+    {
+      "name": "noto-fonts",
+      "version": "latest-at-build",
+      "filename": "noto-fonts.pkg.tar.zst"
+    },
+    {
+      "name": "noto-fonts-extra",
+      "version": "latest-at-build",
+      "filename": "noto-fonts-extra.pkg.tar.zst"
+    },
+    {
+      "name": "noto-fonts-emoji",
+      "version": "latest-at-build",
+      "filename": "noto-fonts-emoji.pkg.tar.zst"
+    },
+    {
+      "name": "noto-fonts-cjk",
+      "version": "latest-at-build",
+      "filename": "noto-fonts-cjk.pkg.tar.zst"
+    },
+    {
+      "name": "inter-font",
+      "version": "latest-at-build",
+      "filename": "inter-font.pkg.tar.zst"
+    },
+    {
+      "name": "ttf-ubuntu-font-family",
+      "version": "latest-at-build",
+      "filename": "ttf-ubuntu-font-family.pkg.tar.zst"
+    },
+    {
+      "name": "ttf-roboto",
+      "version": "latest-at-build",
+      "filename": "ttf-roboto.pkg.tar.zst"
+    },
+    {
+      "name": "ttf-opensans",
+      "version": "latest-at-build",
+      "filename": "ttf-opensans.pkg.tar.zst"
+    },
+    {
+      "name": "ttf-ibm-plex",
+      "version": "latest-at-build",
+      "filename": "ttf-ibm-plex.pkg.tar.zst"
+    },
+    {
+      "name": "ttf-jetbrains-mono-nerd",
+      "version": "latest-at-build",
+      "filename": "ttf-jetbrains-mono-nerd.pkg.tar.zst"
+    },
+    {
+      "name": "ttf-firacode-nerd",
+      "version": "latest-at-build",
+      "filename": "ttf-firacode-nerd.pkg.tar.zst"
+    },
+    {
+      "name": "ttf-cascadia-code-nerd",
+      "version": "latest-at-build",
+      "filename": "ttf-cascadia-code-nerd.pkg.tar.zst"
+    },
+    {
+      "name": "otf-font-awesome",
+      "version": "latest-at-build",
+      "filename": "otf-font-awesome.pkg.tar.zst"
+    },
+    {
+      "name": "terminus-font",
+      "version": "latest-at-build",
+      "filename": "terminus-font.pkg.tar.zst"
+    },
+    {
+      "name": "vivaldi",
+      "version": "latest-at-build",
+      "filename": "vivaldi.pkg.tar.zst"
+    },
+    {
+      "name": "vivaldi-ffmpeg-codecs",
+      "version": "latest-at-build",
+      "filename": "vivaldi-ffmpeg-codecs.pkg.tar.zst"
+    },
+    {
+      "name": "discord",
+      "version": "latest-at-build",
+      "filename": "discord.pkg.tar.zst"
+    },
+    {
+      "name": "bitwarden",
+      "version": "latest-at-build",
+      "filename": "bitwarden.pkg.tar.zst"
+    },
+    {
+      "name": "libreoffice-fresh",
+      "version": "latest-at-build",
+      "filename": "libreoffice-fresh.pkg.tar.zst"
+    },
+    {
+      "name": "libreoffice-fresh-de",
+      "version": "latest-at-build",
+      "filename": "libreoffice-fresh-de.pkg.tar.zst"
+    },
+    {
+      "name": "hunspell",
+      "version": "latest-at-build",
+      "filename": "hunspell.pkg.tar.zst"
+    },
+    {
+      "name": "hunspell-de",
+      "version": "latest-at-build",
+      "filename": "hunspell-de.pkg.tar.zst"
+    },
+    {
+      "name": "hunspell-en_us",
+      "version": "latest-at-build",
+      "filename": "hunspell-en_us.pkg.tar.zst"
+    },
+    {
+      "name": "remmina",
+      "version": "latest-at-build",
+      "filename": "remmina.pkg.tar.zst"
+    },
+    {
+      "name": "freerdp",
+      "version": "latest-at-build",
+      "filename": "freerdp.pkg.tar.zst"
+    },
+    {
+      "name": "libvncserver",
+      "version": "latest-at-build",
+      "filename": "libvncserver.pkg.tar.zst"
+    },
+    {
+      "name": "tigervnc",
+      "version": "latest-at-build",
+      "filename": "tigervnc.pkg.tar.zst"
+    },
+    {
+      "name": "libsecret",
+      "version": "latest-at-build",
+      "filename": "libsecret.pkg.tar.zst"
+    },
+    {
+      "name": "gtk3",
+      "version": "latest-at-build",
+      "filename": "gtk3.pkg.tar.zst"
+    },
+    {
+      "name": "xdotool",
+      "version": "latest-at-build",
+      "filename": "xdotool.pkg.tar.zst"
+    },
+    {
+      "name": "libappindicator-gtk3",
+      "version": "latest-at-build",
+      "filename": "libappindicator-gtk3.pkg.tar.zst"
+    },
+    {
+      "name": "zed",
+      "version": "latest-at-build",
+      "filename": "zed.pkg.tar.zst"
+    },
+    {
+      "name": "code",
+      "version": "latest-at-build",
+      "filename": "code.pkg.tar.zst"
+    },
+    {
+      "name": "neovim",
+      "version": "latest-at-build",
+      "filename": "neovim.pkg.tar.zst"
+    },
+    {
+      "name": "rust",
+      "version": "latest-at-build",
+      "filename": "rust.pkg.tar.zst"
+    },
+    {
+      "name": "rust-analyzer",
+      "version": "latest-at-build",
+      "filename": "rust-analyzer.pkg.tar.zst"
+    },
+    {
+      "name": "nodejs",
+      "version": "latest-at-build",
+      "filename": "nodejs.pkg.tar.zst"
+    },
+    {
+      "name": "npm",
+      "version": "latest-at-build",
+      "filename": "npm.pkg.tar.zst"
+    },
+    {
+      "name": "pnpm",
+      "version": "latest-at-build",
+      "filename": "pnpm.pkg.tar.zst"
+    },
+    {
+      "name": "go",
+      "version": "latest-at-build",
+      "filename": "go.pkg.tar.zst"
+    },
+    {
+      "name": "uv",
+      "version": "latest-at-build",
+      "filename": "uv.pkg.tar.zst"
+    },
+    {
+      "name": "github-cli",
+      "version": "latest-at-build",
+      "filename": "github-cli.pkg.tar.zst"
+    },
+    {
+      "name": "lazygit",
+      "version": "latest-at-build",
+      "filename": "lazygit.pkg.tar.zst"
+    },
+    {
+      "name": "ripgrep",
+      "version": "latest-at-build",
+      "filename": "ripgrep.pkg.tar.zst"
+    },
+    {
+      "name": "fd",
+      "version": "latest-at-build",
+      "filename": "fd.pkg.tar.zst"
+    },
+    {
+      "name": "bat",
+      "version": "latest-at-build",
+      "filename": "bat.pkg.tar.zst"
+    },
+    {
+      "name": "fzf",
+      "version": "latest-at-build",
+      "filename": "fzf.pkg.tar.zst"
+    },
+    {
+      "name": "jq",
+      "version": "latest-at-build",
+      "filename": "jq.pkg.tar.zst"
+    },
+    {
+      "name": "tmux",
+      "version": "latest-at-build",
+      "filename": "tmux.pkg.tar.zst"
+    },
+    {
+      "name": "direnv",
+      "version": "latest-at-build",
+      "filename": "direnv.pkg.tar.zst"
+    },
+    {
+      "name": "obs-studio",
+      "version": "latest-at-build",
+      "filename": "obs-studio.pkg.tar.zst"
+    },
+    {
+      "name": "v4l-utils",
+      "version": "latest-at-build",
+      "filename": "v4l-utils.pkg.tar.zst"
+    },
+    {
+      "name": "svt-av1",
+      "version": "latest-at-build",
+      "filename": "svt-av1.pkg.tar.zst"
+    },
+    {
+      "name": "dav1d",
+      "version": "latest-at-build",
+      "filename": "dav1d.pkg.tar.zst"
+    },
+    {
+      "name": "aom",
+      "version": "latest-at-build",
+      "filename": "aom.pkg.tar.zst"
+    },
+    {
+      "name": "gimp",
+      "version": "latest-at-build",
+      "filename": "gimp.pkg.tar.zst"
+    },
+    {
+      "name": "inkscape",
+      "version": "latest-at-build",
+      "filename": "inkscape.pkg.tar.zst"
+    },
+    {
+      "name": "kdenlive",
+      "version": "latest-at-build",
+      "filename": "kdenlive.pkg.tar.zst"
+    },
+    {
+      "name": "ffmpeg",
+      "version": "latest-at-build",
+      "filename": "ffmpeg.pkg.tar.zst"
+    },
+    {
+      "name": "audacity",
+      "version": "latest-at-build",
+      "filename": "audacity.pkg.tar.zst"
+    },
+    {
+      "name": "blender",
+      "version": "latest-at-build",
+      "filename": "blender.pkg.tar.zst"
+    },
+    {
+      "name": "krita",
+      "version": "latest-at-build",
+      "filename": "krita.pkg.tar.zst"
+    },
+    {
+      "name": "steam",
+      "version": "latest-at-build",
+      "filename": "steam.pkg.tar.zst"
+    },
+    {
+      "name": "lutris",
+      "version": "latest-at-build",
+      "filename": "lutris.pkg.tar.zst"
+    },
+    {
+      "name": "scummvm",
+      "version": "latest-at-build",
+      "filename": "scummvm.pkg.tar.zst"
+    },
+    {
+      "name": "fluidsynth",
+      "version": "latest-at-build",
+      "filename": "fluidsynth.pkg.tar.zst"
+    },
+    {
+      "name": "soundfont-fluid",
+      "version": "latest-at-build",
+      "filename": "soundfont-fluid.pkg.tar.zst"
+    },
+    {
+      "name": "python-yaml",
+      "version": "latest-at-build",
+      "filename": "python-yaml.pkg.tar.zst"
+    },
+    {
+      "name": "gamemode",
+      "version": "latest-at-build",
+      "filename": "gamemode.pkg.tar.zst"
+    },
+    {
+      "name": "lib32-gamemode",
+      "version": "latest-at-build",
+      "filename": "lib32-gamemode.pkg.tar.zst"
+    },
+    {
+      "name": "lib32-alsa-plugins",
+      "version": "latest-at-build",
+      "filename": "lib32-alsa-plugins.pkg.tar.zst"
+    },
+    {
+      "name": "gamescope",
+      "version": "latest-at-build",
+      "filename": "gamescope.pkg.tar.zst"
+    },
+    {
+      "name": "mangohud",
+      "version": "latest-at-build",
+      "filename": "mangohud.pkg.tar.zst"
+    },
+    {
+      "name": "lib32-mangohud",
+      "version": "latest-at-build",
+      "filename": "lib32-mangohud.pkg.tar.zst"
+    },
+    {
+      "name": "vulkan-icd-loader",
+      "version": "latest-at-build",
+      "filename": "vulkan-icd-loader.pkg.tar.zst"
+    },
+    {
+      "name": "lib32-vulkan-icd-loader",
+      "version": "latest-at-build",
+      "filename": "lib32-vulkan-icd-loader.pkg.tar.zst"
+    },
+    {
+      "name": "vulkan-tools",
+      "version": "latest-at-build",
+      "filename": "vulkan-tools.pkg.tar.zst"
+    },
+    {
+      "name": "mesa-utils",
+      "version": "latest-at-build",
+      "filename": "mesa-utils.pkg.tar.zst"
+    },
+    {
+      "name": "nvidia-open",
+      "version": "latest-at-build",
+      "filename": "nvidia-open.pkg.tar.zst"
+    },
+    {
+      "name": "nvidia-utils",
+      "version": "latest-at-build",
+      "filename": "nvidia-utils.pkg.tar.zst"
+    },
+    {
+      "name": "lib32-nvidia-utils",
+      "version": "latest-at-build",
+      "filename": "lib32-nvidia-utils.pkg.tar.zst"
+    },
+    {
+      "name": "nvidia-settings",
+      "version": "latest-at-build",
+      "filename": "nvidia-settings.pkg.tar.zst"
+    },
+    {
+      "name": "egl-wayland",
+      "version": "latest-at-build",
+      "filename": "egl-wayland.pkg.tar.zst"
+    },
+    {
+      "name": "opencl-nvidia",
+      "version": "latest-at-build",
+      "filename": "opencl-nvidia.pkg.tar.zst"
+    },
+    {
+      "name": "mesa",
+      "version": "latest-at-build",
+      "filename": "mesa.pkg.tar.zst"
+    },
+    {
+      "name": "lib32-mesa",
+      "version": "latest-at-build",
+      "filename": "lib32-mesa.pkg.tar.zst"
+    },
+    {
+      "name": "vulkan-intel",
+      "version": "latest-at-build",
+      "filename": "vulkan-intel.pkg.tar.zst"
+    },
+    {
+      "name": "lib32-vulkan-intel",
+      "version": "latest-at-build",
+      "filename": "lib32-vulkan-intel.pkg.tar.zst"
+    },
+    {
+      "name": "intel-media-driver",
+      "version": "latest-at-build",
+      "filename": "intel-media-driver.pkg.tar.zst"
+    },
+    {
+      "name": "libva-intel-driver",
+      "version": "latest-at-build",
+      "filename": "libva-intel-driver.pkg.tar.zst"
+    },
+    {
+      "name": "vpl-gpu-rt",
+      "version": "latest-at-build",
+      "filename": "vpl-gpu-rt.pkg.tar.zst"
+    },
+    {
+      "name": "libvpl",
+      "version": "latest-at-build",
+      "filename": "libvpl.pkg.tar.zst"
+    },
+    {
+      "name": "intel-gpu-tools",
+      "version": "latest-at-build",
+      "filename": "intel-gpu-tools.pkg.tar.zst"
+    },
+    {
+      "name": "vulkan-radeon",
+      "version": "latest-at-build",
+      "filename": "vulkan-radeon.pkg.tar.zst"
+    },
+    {
+      "name": "lib32-vulkan-radeon",
+      "version": "latest-at-build",
+      "filename": "lib32-vulkan-radeon.pkg.tar.zst"
+    },
+    {
+      "name": "xf86-video-amdgpu",
+      "version": "latest-at-build",
+      "filename": "xf86-video-amdgpu.pkg.tar.zst"
+    },
+    {
+      "name": "libva-utils",
+      "version": "latest-at-build",
+      "filename": "libva-utils.pkg.tar.zst"
+    },
+    {
+      "name": "wireless-regdb",
+      "version": "latest-at-build",
+      "filename": "wireless-regdb.pkg.tar.zst"
+    },
+    {
+      "name": "networkmanager",
+      "version": "latest-at-build",
+      "filename": "networkmanager.pkg.tar.zst"
+    },
+    {
+      "name": "modemmanager",
+      "version": "latest-at-build",
+      "filename": "modemmanager.pkg.tar.zst"
+    },
+    {
+      "name": "libqmi",
+      "version": "latest-at-build",
+      "filename": "libqmi.pkg.tar.zst"
+    },
+    {
+      "name": "libmbim",
+      "version": "latest-at-build",
+      "filename": "libmbim.pkg.tar.zst"
+    },
+    {
+      "name": "libqrtr-glib",
+      "version": "latest-at-build",
+      "filename": "libqrtr-glib.pkg.tar.zst"
+    },
+    {
+      "name": "mobile-broadband-provider-info",
+      "version": "latest-at-build",
+      "filename": "mobile-broadband-provider-info.pkg.tar.zst"
+    },
+    {
+      "name": "usb_modeswitch",
+      "version": "latest-at-build",
+      "filename": "usb_modeswitch.pkg.tar.zst"
+    },
+    {
+      "name": "iwd",
+      "version": "latest-at-build",
+      "filename": "iwd.pkg.tar.zst"
+    },
+    {
+      "name": "wpa_supplicant",
+      "version": "latest-at-build",
+      "filename": "wpa_supplicant.pkg.tar.zst"
+    },
+    {
+      "name": "iw",
+      "version": "latest-at-build",
+      "filename": "iw.pkg.tar.zst"
+    },
+    {
+      "name": "rfkill",
+      "version": "latest-at-build",
+      "filename": "rfkill.pkg.tar.zst"
+    },
+    {
+      "name": "dnsmasq",
+      "version": "latest-at-build",
+      "filename": "dnsmasq.pkg.tar.zst"
+    },
+    {
+      "name": "nftables",
+      "version": "latest-at-build",
+      "filename": "nftables.pkg.tar.zst"
+    },
+    {
+      "name": "openssh",
+      "version": "latest-at-build",
+      "filename": "openssh.pkg.tar.zst"
+    },
+    {
+      "name": "firewalld",
+      "version": "latest-at-build",
+      "filename": "firewalld.pkg.tar.zst"
+    },
+    {
+      "name": "wireguard-tools",
+      "version": "latest-at-build",
+      "filename": "wireguard-tools.pkg.tar.zst"
+    },
+    {
+      "name": "systemd-resolvconf",
+      "version": "latest-at-build",
+      "filename": "systemd-resolvconf.pkg.tar.zst"
+    },
+    {
+      "name": "qrencode",
+      "version": "latest-at-build",
+      "filename": "qrencode.pkg.tar.zst"
+    },
+    {
+      "name": "lxc",
+      "version": "latest-at-build",
+      "filename": "lxc.pkg.tar.zst"
+    },
+    {
+      "name": "dbus-python",
+      "version": "latest-at-build",
+      "filename": "dbus-python.pkg.tar.zst"
+    },
+    {
+      "name": "python-pip",
+      "version": "latest-at-build",
+      "filename": "python-pip.pkg.tar.zst"
+    },
+    {
+      "name": "qemu-full",
+      "version": "latest-at-build",
+      "filename": "qemu-full.pkg.tar.zst"
+    },
+    {
+      "name": "libvirt",
+      "version": "latest-at-build",
+      "filename": "libvirt.pkg.tar.zst"
+    },
+    {
+      "name": "virt-manager",
+      "version": "latest-at-build",
+      "filename": "virt-manager.pkg.tar.zst"
+    },
+    {
+      "name": "edk2-ovmf",
+      "version": "latest-at-build",
+      "filename": "edk2-ovmf.pkg.tar.zst"
+    },
+    {
+      "name": "edk2-aarch64",
+      "version": "latest-at-build",
+      "filename": "edk2-aarch64.pkg.tar.zst"
+    },
+    {
+      "name": "swtpm",
+      "version": "latest-at-build",
+      "filename": "swtpm.pkg.tar.zst"
+    },
+    {
+      "name": "openbsd-netcat",
+      "version": "latest-at-build",
+      "filename": "openbsd-netcat.pkg.tar.zst"
+    },
+    {
+      "name": "qemu-guest-agent",
+      "version": "latest-at-build",
+      "filename": "qemu-guest-agent.pkg.tar.zst"
+    },
+    {
+      "name": "spice-vdagent",
+      "version": "latest-at-build",
+      "filename": "spice-vdagent.pkg.tar.zst"
+    },
+    {
+      "name": "open-vm-tools",
+      "version": "latest-at-build",
+      "filename": "open-vm-tools.pkg.tar.zst"
+    },
+    {
+      "name": "gtkmm3",
+      "version": "latest-at-build",
+      "filename": "gtkmm3.pkg.tar.zst"
+    },
+    {
+      "name": "virtualbox-guest-utils",
+      "version": "latest-at-build",
+      "filename": "virtualbox-guest-utils.pkg.tar.zst"
+    },
+    {
+      "name": "hyperv",
+      "version": "latest-at-build",
+      "filename": "hyperv.pkg.tar.zst"
+    },
+    {
+      "name": "fuse3",
+      "version": "latest-at-build",
+      "filename": "fuse3.pkg.tar.zst"
+    },
+    {
+      "name": "cmake",
+      "version": "latest-at-build",
+      "filename": "cmake.pkg.tar.zst"
+    },
+    {
+      "name": "clang",
+      "version": "latest-at-build",
+      "filename": "clang.pkg.tar.zst"
+    },
+    {
+      "name": "lld",
+      "version": "latest-at-build",
+      "filename": "lld.pkg.tar.zst"
+    },
+    {
+      "name": "wine-staging",
+      "version": "latest-at-build",
+      "filename": "wine-staging.pkg.tar.zst"
+    },
+    {
+      "name": "wine-mono",
+      "version": "latest-at-build",
+      "filename": "wine-mono.pkg.tar.zst"
+    },
+    {
+      "name": "wine-gecko",
+      "version": "latest-at-build",
+      "filename": "wine-gecko.pkg.tar.zst"
+    },
+    {
+      "name": "winetricks",
+      "version": "latest-at-build",
+      "filename": "winetricks.pkg.tar.zst"
+    },
+    {
+      "name": "vkd3d",
+      "version": "latest-at-build",
+      "filename": "vkd3d.pkg.tar.zst"
+    },
+    {
+      "name": "lib32-vkd3d",
+      "version": "latest-at-build",
+      "filename": "lib32-vkd3d.pkg.tar.zst"
+    },
+    {
+      "name": "samba",
+      "version": "latest-at-build",
+      "filename": "samba.pkg.tar.zst"
+    },
+    {
+      "name": "cabextract",
+      "version": "latest-at-build",
+      "filename": "cabextract.pkg.tar.zst"
+    },
+    {
+      "name": "dosbox",
+      "version": "latest-at-build",
+      "filename": "dosbox.pkg.tar.zst"
+    },
+    {
+      "name": "freetype2",
+      "version": "latest-at-build",
+      "filename": "freetype2.pkg.tar.zst"
+    },
+    {
+      "name": "lib32-freetype2",
+      "version": "latest-at-build",
+      "filename": "lib32-freetype2.pkg.tar.zst"
+    },
+    {
+      "name": "lib32-gnutls",
+      "version": "latest-at-build",
+      "filename": "lib32-gnutls.pkg.tar.zst"
+    },
+    {
+      "name": "gst-plugins-base",
+      "version": "latest-at-build",
+      "filename": "gst-plugins-base.pkg.tar.zst"
+    },
+    {
+      "name": "gst-plugins-good",
+      "version": "latest-at-build",
+      "filename": "gst-plugins-good.pkg.tar.zst"
+    },
+    {
+      "name": "gst-plugins-bad",
+      "version": "latest-at-build",
+      "filename": "gst-plugins-bad.pkg.tar.zst"
+    },
+    {
+      "name": "gst-plugins-ugly",
+      "version": "latest-at-build",
+      "filename": "gst-plugins-ugly.pkg.tar.zst"
+    },
+    {
+      "name": "docker",
+      "version": "latest-at-build",
+      "filename": "docker.pkg.tar.zst"
+    },
+    {
+      "name": "docker-compose",
+      "version": "latest-at-build",
+      "filename": "docker-compose.pkg.tar.zst"
+    },
+    {
+      "name": "docker-buildx",
+      "version": "latest-at-build",
+      "filename": "docker-buildx.pkg.tar.zst"
+    },
+    {
+      "name": "podman",
+      "version": "latest-at-build",
+      "filename": "podman.pkg.tar.zst"
+    },
+    {
+      "name": "distrobox",
+      "version": "latest-at-build",
+      "filename": "distrobox.pkg.tar.zst"
+    },
+    {
+      "name": "dpkg",
+      "version": "latest-at-build",
+      "filename": "dpkg.pkg.tar.zst"
+    },
+    {
+      "name": "rpm-tools",
+      "version": "latest-at-build",
+      "filename": "rpm-tools.pkg.tar.zst"
+    },
+    {
+      "name": "cpio",
+      "version": "latest-at-build",
+      "filename": "cpio.pkg.tar.zst"
+    },
+    {
+      "name": "apparmor",
+      "version": "latest-at-build",
+      "filename": "apparmor.pkg.tar.zst"
+    },
+    {
+      "name": "pass",
+      "version": "latest-at-build",
+      "filename": "pass.pkg.tar.zst"
+    },
+    {
+      "name": "gnome-keyring",
+      "version": "latest-at-build",
+      "filename": "gnome-keyring.pkg.tar.zst"
+    },
+    {
+      "name": "flatpak",
+      "version": "latest-at-build",
+      "filename": "flatpak.pkg.tar.zst"
+    },
+    {
+      "name": "pam-u2f",
+      "version": "latest-at-build",
+      "filename": "pam-u2f.pkg.tar.zst"
+    },
+    {
+      "name": "libfido2",
+      "version": "latest-at-build",
+      "filename": "libfido2.pkg.tar.zst"
+    },
+    {
+      "name": "yubikey-manager",
+      "version": "latest-at-build",
+      "filename": "yubikey-manager.pkg.tar.zst"
+    },
+    {
+      "name": "pcsclite",
+      "version": "latest-at-build",
+      "filename": "pcsclite.pkg.tar.zst"
+    },
+    {
+      "name": "ccid",
+      "version": "latest-at-build",
+      "filename": "ccid.pkg.tar.zst"
+    },
+    {
+      "name": "restic",
+      "version": "latest-at-build",
+      "filename": "restic.pkg.tar.zst"
+    },
+    {
+      "name": "borg",
+      "version": "latest-at-build",
+      "filename": "borg.pkg.tar.zst"
+    },
+    {
+      "name": "rclone",
+      "version": "latest-at-build",
+      "filename": "rclone.pkg.tar.zst"
+    },
+    {
+      "name": "realtime-privileges",
+      "version": "latest-at-build",
+      "filename": "realtime-privileges.pkg.tar.zst"
+    },
+    {
+      "name": "ardour",
+      "version": "latest-at-build",
+      "filename": "ardour.pkg.tar.zst"
+    },
+    {
+      "name": "carla",
+      "version": "latest-at-build",
+      "filename": "carla.pkg.tar.zst"
+    },
+    {
+      "name": "calf",
+      "version": "latest-at-build",
+      "filename": "calf.pkg.tar.zst"
+    },
+    {
+      "name": "lsp-plugins",
+      "version": "latest-at-build",
+      "filename": "lsp-plugins.pkg.tar.zst"
+    },
+    {
+      "name": "yabridge",
+      "version": "latest-at-build",
+      "filename": "yabridge.pkg.tar.zst"
+    },
+    {
+      "name": "yabridgectl",
+      "version": "latest-at-build",
+      "filename": "yabridgectl.pkg.tar.zst"
+    },
+    {
+      "name": "retroarch",
+      "version": "latest-at-build",
+      "filename": "retroarch.pkg.tar.zst"
+    },
+    {
+      "name": "retroarch-assets-xmb",
+      "version": "latest-at-build",
+      "filename": "retroarch-assets-xmb.pkg.tar.zst"
+    },
+    {
+      "name": "libretro-core-info",
+      "version": "latest-at-build",
+      "filename": "libretro-core-info.pkg.tar.zst"
+    },
+    {
+      "name": "libretro-snes9x",
+      "version": "latest-at-build",
+      "filename": "libretro-snes9x.pkg.tar.zst"
+    },
+    {
+      "name": "libretro-mgba",
+      "version": "latest-at-build",
+      "filename": "libretro-mgba.pkg.tar.zst"
+    },
+    {
+      "name": "libretro-genesis-plus-gx",
+      "version": "latest-at-build",
+      "filename": "libretro-genesis-plus-gx.pkg.tar.zst"
+    },
+    {
+      "name": "moonlight-qt",
+      "version": "latest-at-build",
+      "filename": "moonlight-qt.pkg.tar.zst"
+    },
+    {
+      "name": "openxr",
+      "version": "latest-at-build",
+      "filename": "openxr.pkg.tar.zst"
+    },
+    {
+      "name": "android-tools",
+      "version": "latest-at-build",
+      "filename": "android-tools.pkg.tar.zst"
+    },
+    {
+      "name": "ollama",
+      "version": "latest-at-build",
+      "filename": "ollama.pkg.tar.zst"
+    },
+    {
+      "name": "cups",
+      "version": "latest-at-build",
+      "filename": "cups.pkg.tar.zst"
+    },
+    {
+      "name": "cups-pdf",
+      "version": "latest-at-build",
+      "filename": "cups-pdf.pkg.tar.zst"
+    },
+    {
+      "name": "cups-browsed",
+      "version": "latest-at-build",
+      "filename": "cups-browsed.pkg.tar.zst"
+    },
+    {
+      "name": "avahi",
+      "version": "latest-at-build",
+      "filename": "avahi.pkg.tar.zst"
+    },
+    {
+      "name": "nss-mdns",
+      "version": "latest-at-build",
+      "filename": "nss-mdns.pkg.tar.zst"
+    },
+    {
+      "name": "sane",
+      "version": "latest-at-build",
+      "filename": "sane.pkg.tar.zst"
+    },
+    {
+      "name": "sane-airscan",
+      "version": "latest-at-build",
+      "filename": "sane-airscan.pkg.tar.zst"
+    },
+    {
+      "name": "simple-scan",
+      "version": "latest-at-build",
+      "filename": "simple-scan.pkg.tar.zst"
+    },
+    {
+      "name": "system-config-printer",
+      "version": "latest-at-build",
+      "filename": "system-config-printer.pkg.tar.zst"
+    },
+    {
+      "name": "power-profiles-daemon",
+      "version": "latest-at-build",
+      "filename": "power-profiles-daemon.pkg.tar.zst"
+    },
+    {
+      "name": "upower",
+      "version": "latest-at-build",
+      "filename": "upower.pkg.tar.zst"
+    },
+    {
+      "name": "acpi",
+      "version": "latest-at-build",
+      "filename": "acpi.pkg.tar.zst"
+    },
+    {
+      "name": "colord",
+      "version": "latest-at-build",
+      "filename": "colord.pkg.tar.zst"
+    },
+    {
+      "name": "wlsunset",
+      "version": "latest-at-build",
+      "filename": "wlsunset.pkg.tar.zst"
+    },
+    {
+      "name": "smartmontools",
+      "version": "latest-at-build",
+      "filename": "smartmontools.pkg.tar.zst"
+    },
+    {
+      "name": "nvme-cli",
+      "version": "latest-at-build",
+      "filename": "nvme-cli.pkg.tar.zst"
+    },
+    {
+      "name": "lm_sensors",
+      "version": "latest-at-build",
+      "filename": "lm_sensors.pkg.tar.zst"
+    },
+    {
+      "name": "stress-ng",
+      "version": "latest-at-build",
+      "filename": "stress-ng.pkg.tar.zst"
+    },
+    {
+      "name": "tailscale",
+      "version": "latest-at-build",
+      "filename": "tailscale.pkg.tar.zst"
+    },
+    {
+      "name": "zerotier-one",
+      "version": "latest-at-build",
+      "filename": "zerotier-one.pkg.tar.zst"
+    },
+    {
+      "name": "usbguard",
+      "version": "latest-at-build",
+      "filename": "usbguard.pkg.tar.zst"
+    },
+    {
+      "name": "clamav",
+      "version": "latest-at-build",
+      "filename": "clamav.pkg.tar.zst"
+    },
+    {
+      "name": "kdeconnect",
+      "version": "latest-at-build",
+      "filename": "kdeconnect.pkg.tar.zst"
+    },
+    {
+      "name": "tesseract",
+      "version": "latest-at-build",
+      "filename": "tesseract.pkg.tar.zst"
+    },
+    {
+      "name": "tesseract-data-deu",
+      "version": "latest-at-build",
+      "filename": "tesseract-data-deu.pkg.tar.zst"
+    },
+    {
+      "name": "tesseract-data-eng",
+      "version": "latest-at-build",
+      "filename": "tesseract-data-eng.pkg.tar.zst"
+    },
+    {
+      "name": "pdfarranger",
+      "version": "latest-at-build",
+      "filename": "pdfarranger.pkg.tar.zst"
+    },
+    {
+      "name": "evince",
+      "version": "latest-at-build",
+      "filename": "evince.pkg.tar.zst"
+    },
+    {
+      "name": "grim",
+      "version": "latest-at-build",
+      "filename": "grim.pkg.tar.zst"
+    },
+    {
+      "name": "slurp",
+      "version": "latest-at-build",
+      "filename": "slurp.pkg.tar.zst"
+    },
+    {
+      "name": "wl-clipboard",
+      "version": "latest-at-build",
+      "filename": "wl-clipboard.pkg.tar.zst"
+    },
+    {
+      "name": "fwupd",
+      "version": "latest-at-build",
+      "filename": "fwupd.pkg.tar.zst"
+    },
+    {
+      "name": "openrgb",
+      "version": "latest-at-build",
+      "filename": "openrgb.pkg.tar.zst"
+    },
+    {
+      "name": "piper",
+      "version": "latest-at-build",
+      "filename": "piper.pkg.tar.zst"
+    },
+    {
+      "name": "libratbag",
+      "version": "latest-at-build",
+      "filename": "libratbag.pkg.tar.zst"
+    },
+    {
+      "name": "solaar",
+      "version": "latest-at-build",
+      "filename": "solaar.pkg.tar.zst"
+    },
+    {
+      "name": "cliphist",
+      "version": "latest-at-build",
+      "filename": "cliphist.pkg.tar.zst"
+    },
+    {
+      "name": "mpv",
+      "version": "latest-at-build",
+      "filename": "mpv.pkg.tar.zst"
+    },
+    {
+      "name": "vlc",
+      "version": "latest-at-build",
+      "filename": "vlc.pkg.tar.zst"
+    },
+    {
+      "name": "yt-dlp",
+      "version": "latest-at-build",
+      "filename": "yt-dlp.pkg.tar.zst"
+    },
+    {
+      "name": "firejail",
+      "version": "latest-at-build",
+      "filename": "firejail.pkg.tar.zst"
+    },
+    {
+      "name": "cage",
+      "version": "latest-at-build",
+      "filename": "cage.pkg.tar.zst"
+    },
+    {
+      "name": "zram-generator",
+      "version": "latest-at-build",
+      "filename": "zram-generator.pkg.tar.zst"
+    },
+    {
+      "name": "earlyoom",
+      "version": "latest-at-build",
+      "filename": "earlyoom.pkg.tar.zst"
+    },
+    {
+      "name": "7zip",
+      "version": "latest-at-build",
+      "filename": "7zip.pkg.tar.zst"
+    },
+    {
+      "name": "unrar",
+      "version": "latest-at-build",
+      "filename": "unrar.pkg.tar.zst"
+    },
+    {
+      "name": "btop",
+      "version": "latest-at-build",
+      "filename": "btop.pkg.tar.zst"
+    },
+    {
+      "name": "baobab",
+      "version": "latest-at-build",
+      "filename": "baobab.pkg.tar.zst"
+    },
+    {
+      "name": "meld",
+      "version": "latest-at-build",
+      "filename": "meld.pkg.tar.zst"
+    },
+    {
+      "name": "handbrake",
+      "version": "latest-at-build",
+      "filename": "handbrake.pkg.tar.zst"
+    },
+    {
+      "name": "mkvtoolnix-gui",
+      "version": "latest-at-build",
+      "filename": "mkvtoolnix-gui.pkg.tar.zst"
+    },
+    {
+      "name": "mediainfo",
+      "version": "latest-at-build",
+      "filename": "mediainfo.pkg.tar.zst"
+    },
+    {
+      "name": "xournalpp",
+      "version": "latest-at-build",
+      "filename": "xournalpp.pkg.tar.zst"
+    },
+    {
+      "name": "calibre",
+      "version": "latest-at-build",
+      "filename": "calibre.pkg.tar.zst"
+    },
+    {
+      "name": "keyd",
+      "version": "latest-at-build",
+      "filename": "keyd.pkg.tar.zst"
+    },
+    {
+      "name": "orca",
+      "version": "latest-at-build",
+      "filename": "orca.pkg.tar.zst"
+    },
+    {
+      "name": "noise-suppression-for-voice",
+      "version": "latest-at-build",
+      "filename": "noise-suppression-for-voice.pkg.tar.zst"
+    },
+    {
+      "name": "antimicrox",
+      "version": "latest-at-build",
+      "filename": "antimicrox.pkg.tar.zst"
+    },
+    {
+      "name": "libwacom",
+      "version": "latest-at-build",
+      "filename": "libwacom.pkg.tar.zst"
+    },
+    {
+      "name": "evtest",
+      "version": "latest-at-build",
+      "filename": "evtest.pkg.tar.zst"
+    },
+    {
+      "name": "gparted",
+      "version": "latest-at-build",
+      "filename": "gparted.pkg.tar.zst"
+    },
+    {
+      "name": "gnome-disk-utility",
+      "version": "latest-at-build",
+      "filename": "gnome-disk-utility.pkg.tar.zst"
+    },
+    {
+      "name": "darktable",
+      "version": "latest-at-build",
+      "filename": "darktable.pkg.tar.zst"
+    },
+    {
+      "name": "perl-image-exiftool",
+      "version": "latest-at-build",
+      "filename": "perl-image-exiftool.pkg.tar.zst"
+    },
+    {
+      "name": "mat2",
+      "version": "latest-at-build",
+      "filename": "mat2.pkg.tar.zst"
+    },
+    {
+      "name": "fprintd",
+      "version": "latest-at-build",
+      "filename": "fprintd.pkg.tar.zst"
+    },
+    {
+      "name": "libfprint",
+      "version": "latest-at-build",
+      "filename": "libfprint.pkg.tar.zst"
+    },
+    {
+      "name": "usbmuxd",
+      "version": "latest-at-build",
+      "filename": "usbmuxd.pkg.tar.zst"
+    },
+    {
+      "name": "libimobiledevice",
+      "version": "latest-at-build",
+      "filename": "libimobiledevice.pkg.tar.zst"
+    },
+    {
+      "name": "ifuse",
+      "version": "latest-at-build",
+      "filename": "ifuse.pkg.tar.zst"
+    },
+    {
+      "name": "gvfs-afc",
+      "version": "latest-at-build",
+      "filename": "gvfs-afc.pkg.tar.zst"
+    },
+    {
+      "name": "gphoto2",
+      "version": "latest-at-build",
+      "filename": "gphoto2.pkg.tar.zst"
+    },
+    {
+      "name": "libgphoto2",
+      "version": "latest-at-build",
+      "filename": "libgphoto2.pkg.tar.zst"
+    },
+    {
+      "name": "gvfs-gphoto2",
+      "version": "latest-at-build",
+      "filename": "gvfs-gphoto2.pkg.tar.zst"
+    },
+    {
+      "name": "fio",
+      "version": "latest-at-build",
+      "filename": "fio.pkg.tar.zst"
+    },
+    {
+      "name": "sysbench",
+      "version": "latest-at-build",
+      "filename": "sysbench.pkg.tar.zst"
+    },
+    {
+      "name": "iperf3",
+      "version": "latest-at-build",
+      "filename": "iperf3.pkg.tar.zst"
+    },
+    {
+      "name": "kanshi",
+      "version": "latest-at-build",
+      "filename": "kanshi.pkg.tar.zst"
+    },
+    {
+      "name": "wlr-randr",
+      "version": "latest-at-build",
+      "filename": "wlr-randr.pkg.tar.zst"
+    },
+    {
+      "name": "libdvdcss",
+      "version": "latest-at-build",
+      "filename": "libdvdcss.pkg.tar.zst"
+    },
+    {
+      "name": "libbluray",
+      "version": "latest-at-build",
+      "filename": "libbluray.pkg.tar.zst"
+    },
+    {
+      "name": "libaacs",
+      "version": "latest-at-build",
+      "filename": "libaacs.pkg.tar.zst"
+    },
+    {
+      "name": "cdrtools",
+      "version": "latest-at-build",
+      "filename": "cdrtools.pkg.tar.zst"
+    },
+    {
+      "name": "dvd+rw-tools",
+      "version": "latest-at-build",
+      "filename": "dvd+rw-tools.pkg.tar.zst"
+    },
+    {
+      "name": "cdparanoia",
+      "version": "latest-at-build",
+      "filename": "cdparanoia.pkg.tar.zst"
+    },
+    {
+      "name": "flac",
+      "version": "latest-at-build",
+      "filename": "flac.pkg.tar.zst"
+    },
+    {
+      "name": "xfburn",
+      "version": "latest-at-build",
+      "filename": "xfburn.pkg.tar.zst"
+    },
+    {
+      "name": "easyeffects",
+      "version": "latest-at-build",
+      "filename": "easyeffects.pkg.tar.zst"
+    },
+    {
+      "name": "deskflow",
+      "version": "latest-at-build",
+      "filename": "deskflow.pkg.tar.zst"
+    },
+    {
+      "name": "lan-mouse",
+      "version": "latest-at-build",
+      "filename": "lan-mouse.pkg.tar.zst"
+    },
+    {
+      "name": "testdisk",
+      "version": "latest-at-build",
+      "filename": "testdisk.pkg.tar.zst"
+    },
+    {
+      "name": "ddrescue",
+      "version": "latest-at-build",
+      "filename": "ddrescue.pkg.tar.zst"
+    },
+    {
+      "name": "nut",
+      "version": "latest-at-build",
+      "filename": "nut.pkg.tar.zst"
+    },
+    {
+      "name": "resources",
+      "version": "latest-at-build",
+      "filename": "resources.pkg.tar.zst"
+    },
+    {
+      "name": "bandwhich",
+      "version": "latest-at-build",
+      "filename": "bandwhich.pkg.tar.zst"
+    },
+    {
+      "name": "fdupes",
+      "version": "latest-at-build",
+      "filename": "fdupes.pkg.tar.zst"
+    },
+    {
+      "name": "imagemagick",
+      "version": "latest-at-build",
+      "filename": "imagemagick.pkg.tar.zst"
+    },
+    {
+      "name": "ghostscript",
+      "version": "latest-at-build",
+      "filename": "ghostscript.pkg.tar.zst"
+    },
+    {
+      "name": "strawberry",
+      "version": "latest-at-build",
+      "filename": "strawberry.pkg.tar.zst"
+    },
+    {
+      "name": "picard",
+      "version": "latest-at-build",
+      "filename": "picard.pkg.tar.zst"
+    },
+    {
+      "name": "playerctl",
+      "version": "latest-at-build",
+      "filename": "playerctl.pkg.tar.zst"
+    },
+    {
+      "name": "minidlna",
+      "version": "latest-at-build",
+      "filename": "minidlna.pkg.tar.zst"
+    },
+    {
+      "name": "font-manager",
+      "version": "latest-at-build",
+      "filename": "font-manager.pkg.tar.zst"
+    },
+    {
+      "name": "aria2",
+      "version": "latest-at-build",
+      "filename": "aria2.pkg.tar.zst"
+    },
+    {
+      "name": "qbittorrent",
+      "version": "latest-at-build",
+      "filename": "qbittorrent.pkg.tar.zst"
+    },
+    {
+      "name": "dkms",
+      "version": "latest-at-build",
+      "filename": "dkms.pkg.tar.zst"
+    },
+    {
+      "name": "v4l2loopback-dkms",
+      "version": "latest-at-build",
+      "filename": "v4l2loopback-dkms.pkg.tar.zst"
+    },
+    {
+      "name": "loupe",
+      "version": "latest-at-build",
+      "filename": "loupe.pkg.tar.zst"
+    },
+    {
+      "name": "file-roller",
+      "version": "latest-at-build",
+      "filename": "file-roller.pkg.tar.zst"
+    },
+    {
+      "name": "qalculate-gtk",
+      "version": "latest-at-build",
+      "filename": "qalculate-gtk.pkg.tar.zst"
+    },
+    {
+      "name": "gnome-clocks",
+      "version": "latest-at-build",
+      "filename": "gnome-clocks.pkg.tar.zst"
+    },
+    {
+      "name": "gnome-calendar",
+      "version": "latest-at-build",
+      "filename": "gnome-calendar.pkg.tar.zst"
+    },
+    {
+      "name": "gnome-contacts",
+      "version": "latest-at-build",
+      "filename": "gnome-contacts.pkg.tar.zst"
+    },
+    {
+      "name": "evolution-data-server",
+      "version": "latest-at-build",
+      "filename": "evolution-data-server.pkg.tar.zst"
+    },
+    {
+      "name": "poppler",
+      "version": "latest-at-build",
+      "filename": "poppler.pkg.tar.zst"
+    },
+    {
+      "name": "ripgrep-all",
+      "version": "latest-at-build",
+      "filename": "ripgrep-all.pkg.tar.zst"
+    },
+    {
+      "name": "newsflash",
+      "version": "latest-at-build",
+      "filename": "newsflash.pkg.tar.zst"
+    },
+    {
+      "name": "shortwave",
+      "version": "latest-at-build",
+      "filename": "shortwave.pkg.tar.zst"
+    },
+    {
+      "name": "gpodder",
+      "version": "latest-at-build",
+      "filename": "gpodder.pkg.tar.zst"
+    },
+    {
+      "name": "gnome-maps",
+      "version": "latest-at-build",
+      "filename": "gnome-maps.pkg.tar.zst"
+    },
+    {
+      "name": "gpxsee",
+      "version": "latest-at-build",
+      "filename": "gpxsee.pkg.tar.zst"
+    },
+    {
+      "name": "gpsbabel",
+      "version": "latest-at-build",
+      "filename": "gpsbabel.pkg.tar.zst"
+    },
+    {
+      "name": "homebank",
+      "version": "latest-at-build",
+      "filename": "homebank.pkg.tar.zst"
+    },
+    {
+      "name": "gnome-weather",
+      "version": "latest-at-build",
+      "filename": "gnome-weather.pkg.tar.zst"
+    },
+    {
+      "name": "collision",
+      "version": "latest-at-build",
+      "filename": "collision.pkg.tar.zst"
+    },
+    {
+      "name": "par2cmdline",
+      "version": "latest-at-build",
+      "filename": "par2cmdline.pkg.tar.zst"
+    },
+    {
+      "name": "shotwell",
+      "version": "latest-at-build",
+      "filename": "shotwell.pkg.tar.zst"
+    },
+    {
+      "name": "aegisub",
+      "version": "latest-at-build",
+      "filename": "aegisub.pkg.tar.zst"
+    },
+    {
+      "name": "gnome-sound-recorder",
+      "version": "latest-at-build",
+      "filename": "gnome-sound-recorder.pkg.tar.zst"
+    },
+    {
+      "name": "vym",
+      "version": "latest-at-build",
+      "filename": "vym.pkg.tar.zst"
+    },
+    {
+      "name": "graphviz",
+      "version": "latest-at-build",
+      "filename": "graphviz.pkg.tar.zst"
+    },
+    {
+      "name": "aisleriot",
+      "version": "latest-at-build",
+      "filename": "aisleriot.pkg.tar.zst"
+    },
+    {
+      "name": "gnome-chess",
+      "version": "latest-at-build",
+      "filename": "gnome-chess.pkg.tar.zst"
+    },
+    {
+      "name": "gnuchess",
+      "version": "latest-at-build",
+      "filename": "gnuchess.pkg.tar.zst"
+    },
+    {
+      "name": "gnome-sudoku",
+      "version": "latest-at-build",
+      "filename": "gnome-sudoku.pkg.tar.zst"
+    },
+    {
+      "name": "gnome-mines",
+      "version": "latest-at-build",
+      "filename": "gnome-mines.pkg.tar.zst"
+    },
+    {
+      "name": "gnome-mahjongg",
+      "version": "latest-at-build",
+      "filename": "gnome-mahjongg.pkg.tar.zst"
+    },
+    {
+      "name": "ghex",
+      "version": "latest-at-build",
+      "filename": "ghex.pkg.tar.zst"
+    },
+    {
+      "name": "gnome-logs",
+      "version": "latest-at-build",
+      "filename": "gnome-logs.pkg.tar.zst"
+    },
+    {
+      "name": "gnome-boxes",
+      "version": "latest-at-build",
+      "filename": "gnome-boxes.pkg.tar.zst"
+    },
+    {
+      "name": "alsa-utils",
+      "version": "latest-at-build",
+      "filename": "alsa-utils.pkg.tar.zst"
+    },
+    {
+      "name": "argyllcms",
+      "version": "latest-at-build",
+      "filename": "argyllcms.pkg.tar.zst"
+    },
+    {
+      "name": "brightnessctl",
+      "version": "latest-at-build",
+      "filename": "brightnessctl.pkg.tar.zst"
+    },
+    {
+      "name": "cava",
+      "version": "latest-at-build",
+      "filename": "cava.pkg.tar.zst"
+    },
+    {
+      "name": "cdrdao",
+      "version": "latest-at-build",
+      "filename": "cdrdao.pkg.tar.zst"
+    },
+    {
+      "name": "gptfdisk",
+      "version": "latest-at-build",
+      "filename": "gptfdisk.pkg.tar.zst"
+    },
+    {
+      "name": "libcec",
+      "version": "latest-at-build",
+      "filename": "libcec.pkg.tar.zst"
+    },
+    {
+      "name": "mame-tools",
+      "version": "latest-at-build",
+      "filename": "mame-tools.pkg.tar.zst"
+    },
+    {
+      "name": "psmisc",
+      "version": "latest-at-build",
+      "filename": "psmisc.pkg.tar.zst"
+    },
+    {
+      "name": "scx-scheds",
+      "version": "latest-at-build",
+      "filename": "scx-scheds.pkg.tar.zst"
+    },
+    {
+      "name": "sox",
+      "version": "latest-at-build",
+      "filename": "sox.pkg.tar.zst"
+    },
+    {
+      "name": "swayidle",
+      "version": "latest-at-build",
+      "filename": "swayidle.pkg.tar.zst"
+    },
+    {
+      "name": "wl-mirror",
+      "version": "latest-at-build",
+      "filename": "wl-mirror.pkg.tar.zst"
+    },
+    {
+      "name": "xdelta3",
+      "version": "latest-at-build",
+      "filename": "xdelta3.pkg.tar.zst"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Kosmio Software-Center
+GenericName=Unified Software Store
+Comment=Alle 6 Paketwelten in einer Oberfläche: Arch, Flathub, Snap, AppImage, .deb & .rpm inkl. Btrfs-Snapshot
+Exec=kosmio-store --gui
+Icon=system-software-install
+Terminal=false
+Categories=System;PackageManager;
+Keywords=store;software;apps;pacman;flatpak;flathub;snap;appimage;deb;rpm;kosmio;
+StartupNotify=true

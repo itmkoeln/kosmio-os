@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Kosmio Arcade (Alle Spielewelten)
+Comment=Zentraler Spiele-Launcher für BYO Windows 3.11–Vista Legacy, Steam, Lutris, Heroic, DOSBox, ScummVM & RetroArch
+Exec=/usr/local/bin/kosmio-arcade --gui
+Icon=applications-games
+Terminal=false
+Categories=Game;
+Keywords=Arcade;Spiele;Games;Steam;Lutris;Heroic;DOSBox;ScummVM;RetroArch;Windows Legacy;Launcher;

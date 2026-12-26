@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Kosmio Maus & Touchpad
+GenericName=Mouse & Touchpad Studio
+Comment=Gaming-Flat Mausprofil, Zeigertempo, Natürliches Scrollen, Tap-to-Click & Handballenschutz
+Exec=kosmio-input --gui
+Icon=input-mouse
+Terminal=false
+Categories=HardwareSettings;Settings;
+Keywords=mouse;maus;touchpad;gaming;flat;scroll;libinput;pointer;kosmio;
+StartupNotify=true

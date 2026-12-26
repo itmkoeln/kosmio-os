@@ -1,0 +1,39 @@
+# Maintainer: Kosmio OS Team <copyright Thomas Mueller (itm)>
+pkgname=kosmio-refs
+pkgver=0.3.0
+pkgrel=1
+pkgdesc="OpenReFS (refs-fuse, refs-info, mkfs.refs) — ReFS Read/Write FUSE & Tools für Kosmio OS"
+arch=('x86_64')
+url="https://github.com/unsound/openrefs"
+license=('GPL-2.0-or-later')
+depends=('fuse3' 'openssl' 'glibc')
+makedepends=('git' 'cmake' 'gcc' 'make')
+source=("openrefs::git+https://github.com/unsound/openrefs.git")
+sha256sums=('SKIP')
+
+build() {
+    cd "${srcdir}/openrefs"
+    if [[ -f CMakeLists.txt ]]; then
+        cmake -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr
+        cmake --build build -j"$(nproc)"
+    elif [[ -f meson.build ]]; then
+        meson setup build --prefix=/usr --buildtype=release
+        meson compile -C build
+    elif [[ -f Makefile ]]; then
+        make -j"$(nproc)"
+    fi
+}
+
+package() {
+    cd "${srcdir}/openrefs"
+    if [[ -d build && -f CMakeLists.txt ]]; then
+        DESTDIR="${pkgdir}" cmake --install build
+    elif [[ -d build && -f meson.build ]]; then
+        DESTDIR="${pkgdir}" meson install -C build
+    elif [[ -f Makefile ]]; then
+        make DESTDIR="${pkgdir}" PREFIX=/usr install || {
+            install -dm755 "${pkgdir}/usr/bin"
+            find . -maxdepth 3 -type f -executable -name 'refs*' -exec install -m755 {} "${pkgdir}/usr/bin/" \;
+        }
+    fi
+}

@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Kosmio 3D-Asset-, PBR- & HDRI-Browser
+Comment=Lokale Vorschau-Bibliothek für .glb, .gltf, .obj, .fbx, .blend & .hdr/.exr + 1-Klick Blender
+Exec=/usr/local/bin/kosmio-3dview --gui
+Icon=applications-graphics-symbolic
+Terminal=false
+Categories=Graphics;3DGraphics;
+Keywords=Kosmio;3D;GLB;GLTF;OBJ;FBX;Blender;PBR;HDRI;EXR;

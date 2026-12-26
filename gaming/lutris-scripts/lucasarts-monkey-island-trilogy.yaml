@@ -1,0 +1,24 @@
+name: "LucasArts: Monkey Island Trilogie (SCUMM)"
+game_slug: lucasarts-monkey-island-trilogy
+version: "Kosmio ScummVM Preset (Secret / LeChuck's Revenge / Curse)"
+slug: kosmio-lucasarts-monkey-island
+runner: scummvm
+
+script:
+  game:
+    game_id: monkey
+    path: $GAMEDIR/game-data
+  files:
+    - gamedata: "N/A:Wähle dein eigenes Monkey-Island-Spieleverzeichnis (GOG/Steam/CD)"
+  installer:
+    - merge:
+        dst: $GAMEDIR/game-data
+        src: gamedata
+  scummvm:
+    aspect: true
+    fullscreen: false
+    gfx_mode: opengl
+    music_driver: fluidsynth
+    soundfont: /usr/share/soundfonts/FluidR3_GM.sf2
+    subtitles: true
+    talkspeed: 60

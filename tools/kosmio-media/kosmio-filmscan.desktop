@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Kosmio Dia-, Negativ- & Fotoalbum-Studio
+Comment=Farbnegativ-Invertierung (Orange-Maske), Staub-Retusche & Multi-Foto-Auto-Split vom Scannerglas
+Exec=/usr/local/bin/kosmio-filmscan --gui
+Icon=scanner-symbolic
+Terminal=false
+Categories=Graphics;Photography;
+Keywords=Kosmio;FilmScan;Dia;Negativ;OrangeMaske;Scanner;Fotoalbum;Split;

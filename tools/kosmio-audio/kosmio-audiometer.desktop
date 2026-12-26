@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Kosmio AudioMeter (Broadcast LUFS & True-Peak)
+Comment=Studio-Messgerät auf PipeWire: True-Peak (dBTP), LUFS (-14/-16), Phasen-Korrelation & RTA
+Exec=/usr/local/bin/kosmio-audiometer --gui
+Icon=audio-x-generic-symbolic
+Terminal=false
+Categories=AudioVideo;Audio;
+Keywords=Kosmio;AudioMeter;LUFS;TruePeak;dBTP;Phase;RTA;Broadcast;

@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Kosmio First-Login Initializer
+Comment=Setzt Standard-Apps (Vivaldi, MailCraft) und initialisiert Docker Desktop Keyring
+Exec=/usr/local/bin/kosmio-firstlogin-init
+Hidden=false
+NoDisplay=true
+X-GNOME-Autostart-enabled=true

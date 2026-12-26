@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Kosmio Podcast- & Hörspiel-Studio
+Comment=Mehrspur-Aufnahme (Mikro + Gast über VAC), EBU-R128-Mastering (-16 LUFS) & Kapitelmarken
+Exec=/usr/local/bin/kosmio-podcast --gui
+Icon=audio-input-microphone-symbolic
+Terminal=false
+Categories=AudioVideo;Audio;Recorder;
+Keywords=Kosmio;Podcast;Hörspiel;LUFS;EBU128;Kapitel;Mastering;VAC;

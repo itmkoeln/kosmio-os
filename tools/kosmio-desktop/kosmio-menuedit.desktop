@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Kosmio AppImages & Startmenü
+GenericName=AppImage Integrator & Menu Editor
+Comment=AppImages mit 1 Klick integrieren sowie eigene COSMIC-Startmenü-Einträge verwalten
+Exec=kosmio-menuedit --gui
+Icon=view-app-grid
+Terminal=false
+Categories=System;Settings;Utility;
+Keywords=appimage;menu;startmenu;desktop;launcher;starter;editor;kosmio;
+StartupNotify=true

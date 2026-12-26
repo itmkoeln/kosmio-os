@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Kosmio Sidecar (Tablet-Zweitmonitor)
+Comment=Nutzt iPad, Android-Tablet oder Zweit-Laptop per USB oder WLAN als virtuellen Zweitmonitor
+Exec=/usr/local/bin/kosmio-sidecar --gui
+Icon=tablet-symbolic
+Terminal=false
+Categories=System;Settings;HardwareSettings;
+Keywords=Kosmio;Sidecar;iPad;Tablet;Zweitmonitor;Display;WLAN;USB;

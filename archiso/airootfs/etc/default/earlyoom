@@ -1,0 +1,3 @@
+# Kosmio OS EarlyOOM Anti-Freeze Konfiguration
+# Schützt COSMIC Desktop, systemd & den Kosmio Installer vor dem OOM-Killer.
+EARLYOOM_ARGS="-r 60 -m 5 -s 10 -n --avoid '(^|/)(systemd|cosmic-comp|cosmic-session|Xwayland|sshd|kosmio-install)$'"

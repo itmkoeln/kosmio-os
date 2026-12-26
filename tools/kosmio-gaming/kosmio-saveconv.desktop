@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Kosmio Retro-Savegame- & Memory-Card-Manager
+Comment=Konvertiert Retro-Spielstände (.srm <-> .sav, PS1 .mcr/.mcd, PS2 .ps2) inkl. Auto-Backup
+Exec=/usr/local/bin/kosmio-saveconv --gui
+Icon=media-flash-symbolic
+Terminal=false
+Categories=Game;Utility;
+Keywords=Kosmio;SaveConv;SRM;SAV;MemoryCard;PS1;PS2;RetroArch;Savegame;

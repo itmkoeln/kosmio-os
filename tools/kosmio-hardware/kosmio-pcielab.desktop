@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Kosmio PCIe-, ReBAR- & RAM-XMP/EXPO-Inspektor
+Comment=Prüft GPU-PCIe-Lanes (x16 Gen4/5), Resizable BAR, NVMe-Link-Speed & echten RAM-Takt + BIOS-Tipps
+Exec=/usr/local/bin/kosmio-pcielab --gui
+Icon=computer-symbolic
+Terminal=false
+Categories=System;HardwareSettings;
+Keywords=Kosmio;PCIeLab;ReBAR;XMP;EXPO;NVMe;PCIe;GPU;BIOS;Diagnose;

@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Kosmio Retro-CRT- & LCD-Shader-Studio
+Comment=Kuratierte Shader (Sony Trinitron, Shadow-Mask, C=1084S, VGA, Game-Boy) für alle Emulatoren
+Exec=/usr/local/bin/kosmio-crt-shaders --gui
+Icon=video-display-symbolic
+Terminal=false
+Categories=Game;Graphics;
+Keywords=Kosmio;CRT;Shader;Trinitron;Scanlines;1084S;VGA;RetroArch;DOSBox;

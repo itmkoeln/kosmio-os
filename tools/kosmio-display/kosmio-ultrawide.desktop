@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Kosmio Ultra-Wide-Fixer & Monitor-Split
+Comment=21:9/32:9/5K2K Widescreen-Fixes & Virtual-Monitor-Split (Vollbild-Spiel + OBS/Discord)
+Exec=/usr/local/bin/kosmio-ultrawide --gui
+Icon=video-display-symbolic
+Terminal=false
+Categories=Game;Settings;DesktopSettings;
+Keywords=Kosmio;Ultrawide;21:9;32:9;5K2K;Split;Gamescope;Widescreen;

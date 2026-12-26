@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Kosmio AI-Vision (Bild-KI)
+Comment=100 % lokale 4x KI-Hochskalierung (Real-ESRGAN) & 1-Klick-Hintergrund-Freisteller
+Exec=/usr/local/bin/kosmio-ai-vision --gui
+Icon=image-x-generic-symbolic
+Terminal=false
+Categories=Graphics;Photography;
+Keywords=Kosmio;AI;Vision;Upscale;ESRGAN;Freisteller;Bild;KI;

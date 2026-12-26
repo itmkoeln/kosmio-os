@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Kosmio LipSync (Audio-Delay-Kalibrator)
+Comment=Millisekunden-genaue Lip-Sync-Korrektur (-300 bis +300 ms) für Bluetooth, HDMI-TV, mpv & OBS
+Exec=/usr/local/bin/kosmio-lipsync --gui
+Icon=audio-speakers-symbolic
+Terminal=false
+Categories=AudioVideo;Audio;Settings;
+Keywords=Kosmio;LipSync;Delay;Bluetooth;HDMI;Latency;WirePlumber;mpv;

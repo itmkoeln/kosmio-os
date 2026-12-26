@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Kosmio Stems (KI-Spuren-Trenner)
+Comment=100 % lokaler Demucs-Spuren-Trenner: zerlegt Songs in Gesang, Drums, Bass & Instrumente
+Exec=/usr/local/bin/kosmio-stems --gui
+Icon=audio-x-generic-symbolic
+Terminal=false
+Categories=AudioVideo;Audio;Music;
+Keywords=Kosmio;Stems;Demucs;Karaoke;Vocals;Drums;Bass;KI;Offline;

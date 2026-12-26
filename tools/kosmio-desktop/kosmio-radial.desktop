@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Kosmio Radial (8-Zonen-Kreismenü)
+Comment=Frei belegbares 8-Zonen-Kreismenü für Maus & Gamepad (Replay, Mikro stumm, Audio, Szene, OCR)
+Exec=/usr/local/bin/kosmio-radial --gui
+Icon=view-grid-symbolic
+Terminal=false
+Categories=DesktopSettings;Utility;Game;
+Keywords=Kosmio;Radial;PieMenu;Kreismenü;Hotkey;Gamepad;QuickActions;

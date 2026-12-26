@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Kosmio OLED Care (Einbrennschutz-Suite)
+Comment=Taskbar-Auto-Hide, Büro-Helligkeits-Deckel, dunkle Fensterrahmen & Panel-Refresh-Erinnerung
+Exec=/usr/local/bin/kosmio-oled-care --gui
+Icon=video-display-symbolic
+Terminal=false
+Categories=Settings;DesktopSettings;
+Keywords=Kosmio;OLED;BurnIn;Einbrennschutz;AutoHide;PixelRefresh;Dark;

@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Kosmio ColorMatch (Dual-Monitor Weißpunkt)
+Comment=Neutralgrau-/Hautton-Abgleich über Monitorgrenzen mit feinen RGB-Gain- & Gamma-Reglern
+Exec=/usr/local/bin/kosmio-colormatch --gui
+Icon=preferences-color-symbolic
+Terminal=false
+Categories=Graphics;Settings;
+Keywords=Kosmio;ColorMatch;Weißpunkt;Gamma;RGB;DualMonitor;Kalibrierung;

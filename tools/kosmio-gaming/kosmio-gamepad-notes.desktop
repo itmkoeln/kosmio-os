@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Kosmio In-Game-Notes (Notizen- & Karten-HUD)
+Comment=Leichtes Overlay per Hotkey über Vollbild-Spielen (ohne Alt+Tab) für Codes, Rezepte & Karten
+Exec=/usr/local/bin/kosmio-gamepad-notes --gui
+Icon=document-edit-symbolic
+Terminal=false
+Categories=Game;Utility;
+Keywords=Kosmio;InGameNotes;HUD;Notizen;Karten;Overlay;Boss;Crafting;

@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Kosmio Workspaces & Zonen
+GenericName=Window Zones & Session Restore
+Comment=21:9-/4K-Fensterzonen & 1-Klick Projekt-Sitzungen für COSMIC Wayland
+Exec=kosmio-workspaces --gui
+Icon=preferences-desktop-display
+Terminal=false
+Categories=System;Settings;Utility;
+Keywords=workspaces;zones;fancyzones;tiling;sessions;windows;fenster;kosmio;
+StartupNotify=true

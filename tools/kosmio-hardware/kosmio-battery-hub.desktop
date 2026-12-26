@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Kosmio Geräte-Akku-Zentrale
+Comment=Alle Akkus auf einen Blick: Laptop-Gesundheit, BT-Kopfhörer, Funkmaus, Gamepads & < 15 % Warn-Timer
+Exec=/usr/local/bin/kosmio-battery-hub --gui
+Icon=battery
+Terminal=false
+Categories=System;HardwareSettings;
+Keywords=Akku;Battery;Laptop;Bluetooth;Kopfhörer;Maus;DualSense;Controller;Zyklen;

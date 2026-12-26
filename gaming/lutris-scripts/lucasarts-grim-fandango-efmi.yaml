@@ -1,0 +1,21 @@
+name: "LucasArts: Grim Fandango & Escape from Monkey Island (GrimE 3D)"
+game_slug: lucasarts-grim-fandango
+version: "Kosmio ScummVM GrimE 3D OpenGL Preset"
+slug: kosmio-lucasarts-grim-fandango
+runner: scummvm
+
+script:
+  game:
+    game_id: grim
+    path: $GAMEDIR/game-data
+  files:
+    - gamedata: "N/A:Wähle dein eigenes Grim-Fandango- oder Monkey-Island-4-Verzeichnis (GOG/CD)"
+  installer:
+    - merge:
+        dst: $GAMEDIR/game-data
+        src: gamedata
+  scummvm:
+    aspect: true
+    gfx_mode: opengl
+    engine_speed: 60
+    subtitles: true

@@ -1,0 +1,798 @@
+{
+  "project": "Kosmio OS",
+  "tagline": "Ein Kosmos. Alle Welten.",
+  "naming_scheme": "Esperanto Animal Codenames",
+  "version_format": "YYYY.Milestone.FixShipping",
+  "animals": [
+    {
+      "codename": "Lupo",
+      "english": "Wolf",
+      "german": "Wolf",
+      "accent_primary": "#00E5FF",
+      "accent_secondary": "#7C4DFF",
+      "bg_glow": "#071422",
+      "asset": "lupo.png",
+      "motto": "Schnell, loyal und stark im Rudel."
+    },
+    {
+      "codename": "Aglo",
+      "english": "Eagle",
+      "german": "Adler",
+      "accent_primary": "#FFB300",
+      "accent_secondary": "#FF3D00",
+      "bg_glow": "#1F1205",
+      "asset": "aglo.png",
+      "motto": "Scharfer Blick über alle Welten."
+    },
+    {
+      "codename": "Vulpo",
+      "english": "Fox",
+      "german": "Fuchs",
+      "accent_primary": "#FF6D00",
+      "accent_secondary": "#F50057",
+      "bg_glow": "#210B14",
+      "asset": "vulpo.png",
+      "motto": "Clever, wendig und anpassungsfähig."
+    },
+    {
+      "codename": "Pantero",
+      "english": "Panther",
+      "german": "Panther",
+      "accent_primary": "#D500F9",
+      "accent_secondary": "#00E676",
+      "bg_glow": "#140621",
+      "asset": "pantero.png",
+      "motto": "Lautlos, präzise und unaufhaltsam."
+    },
+    {
+      "codename": "Urso",
+      "english": "Bear",
+      "german": "Bär",
+      "accent_primary": "#29B6F6",
+      "accent_secondary": "#FFAB40",
+      "bg_glow": "#081724",
+      "asset": "urso.png",
+      "motto": "Felsenfest und unerschütterlich."
+    },
+    {
+      "codename": "Delfeno",
+      "english": "Dolphin",
+      "german": "Delfin",
+      "accent_primary": "#18FFFF",
+      "accent_secondary": "#2979FF",
+      "bg_glow": "#041A24",
+      "asset": "delfeno.png",
+      "motto": "Fließend, intelligent und spielerisch."
+    },
+    {
+      "codename": "Strigo",
+      "english": "Owl",
+      "german": "Eule",
+      "accent_primary": "#B388FF",
+      "accent_secondary": "#FFD740",
+      "bg_glow": "#150E26",
+      "asset": "strigo.png",
+      "motto": "Wachsam und klar bei Tag und Nacht."
+    },
+    {
+      "codename": "Linko",
+      "english": "Lynx",
+      "german": "Luchs",
+      "accent_primary": "#69F0AE",
+      "accent_secondary": "#00B0FF",
+      "bg_glow": "#071E17",
+      "asset": "linko.png",
+      "motto": "Fokussiert und blitzschnell."
+    },
+    {
+      "codename": "Falko",
+      "english": "Falcon",
+      "german": "Falke",
+      "accent_primary": "#FF5252",
+      "accent_secondary": "#40C4FF",
+      "bg_glow": "#220A0E",
+      "asset": "falko.png",
+      "motto": "Maximale Geschwindigkeit ohne Kompromisse."
+    },
+    {
+      "codename": "Leono",
+      "english": "Lion",
+      "german": "Löwe",
+      "accent_primary": "#FFD600",
+      "accent_secondary": "#FF6E40",
+      "bg_glow": "#211904",
+      "asset": "leono.png",
+      "motto": "Souverän auf jeder Hardware."
+    },
+    {
+      "codename": "Tigro",
+      "english": "Tiger",
+      "german": "Tiger",
+      "accent_primary": "#FF9100",
+      "accent_secondary": "#00E5FF",
+      "bg_glow": "#211205",
+      "asset": "tigro.png",
+      "motto": "Kraftvoll und kompromisslos direkt."
+    },
+    {
+      "codename": "Cervo",
+      "english": "Stag",
+      "german": "Hirsch",
+      "accent_primary": "#64FFDA",
+      "accent_secondary": "#EA80FC",
+      "bg_glow": "#071D1B",
+      "asset": "cervo.png",
+      "motto": "Elegant, beständig und zukunftssicher."
+    },
+    {
+      "codename": "Jaguaro",
+      "english": "Jaguar",
+      "german": "Jaguar",
+      "accent_primary": "#00E676",
+      "accent_secondary": "#FFD600",
+      "bg_glow": "#061E10",
+      "asset": "jaguaro.png",
+      "motto": "Geschmeidig zwischen allen Epochen."
+    },
+    {
+      "codename": "Orko",
+      "english": "Orca",
+      "german": "Orca",
+      "accent_primary": "#40C4FF",
+      "accent_secondary": "#E0F7FA",
+      "bg_glow": "#041624",
+      "asset": "orko.png",
+      "motto": "Unaufhaltsam in jeder Tiefe."
+    },
+    {
+      "codename": "Kondoro",
+      "english": "Condor",
+      "german": "Kondor",
+      "accent_primary": "#FF6E40",
+      "accent_secondary": "#B388FF",
+      "bg_glow": "#1F0D09",
+      "asset": "kondoro.png",
+      "motto": "Grenzenlose Weite und Übersicht."
+    },
+    {
+      "codename": "Pumo",
+      "english": "Puma",
+      "german": "Puma",
+      "accent_primary": "#FFAB40",
+      "accent_secondary": "#18FFFF",
+      "bg_glow": "#211505",
+      "asset": "pumo.png",
+      "motto": "Leichtfüßig und blitzschnell."
+    },
+    {
+      "codename": "Kastoro",
+      "english": "Beaver",
+      "german": "Biber",
+      "accent_primary": "#8D6E63",
+      "accent_secondary": "#64FFDA",
+      "bg_glow": "#1C1411",
+      "asset": "kastoro.png",
+      "motto": "Solide Architektur für Generationen."
+    },
+    {
+      "codename": "Lutro",
+      "english": "Otter",
+      "german": "Otter",
+      "accent_primary": "#26C6DA",
+      "accent_secondary": "#FFD54F",
+      "bg_glow": "#051B1F",
+      "asset": "lutro.png",
+      "motto": "Agil, verspielt und immer zuverlässig."
+    },
+    {
+      "codename": "Kolibro",
+      "english": "Hummingbird",
+      "german": "Kolibri",
+      "accent_primary": "#00E5FF",
+      "accent_secondary": "#FF4081",
+      "bg_glow": "#061A22",
+      "asset": "kolibro.png",
+      "motto": "Präzise, blitzschnell und in jeder Frequenz zuhause."
+    },
+    {
+      "codename": "Fenikso",
+      "english": "Phoenix",
+      "german": "Phönix",
+      "accent_primary": "#FF6D00",
+      "accent_secondary": "#00E5FF",
+      "bg_glow": "#1F0E05",
+      "asset": "fenikso.png",
+      "motto": "Erhebt sich in voller Pracht über jede Hardware."
+    },
+    {
+      "codename": "Papilio",
+      "english": "Butterfly",
+      "german": "Schmetterling",
+      "accent_primary": "#E040FB",
+      "accent_secondary": "#00E5FF",
+      "bg_glow": "#1B0622",
+      "asset": "papilio.png",
+      "motto": "Leicht, vernetzt und klar in jedem Detail."
+    },
+    {
+      "codename": "Drako",
+      "english": "Dragon",
+      "german": "Drache",
+      "accent_primary": "#00E676",
+      "accent_secondary": "#FF3D00",
+      "bg_glow": "#071A10",
+      "asset": "drako.png",
+      "motto": "Mächtig, wachsam und für jede Situation gewappnet."
+    },
+    {
+      "codename": "Pegazo",
+      "english": "Pegasus",
+      "german": "Pegasus",
+      "accent_primary": "#40C4FF",
+      "accent_secondary": "#FF80AB",
+      "bg_glow": "#071424",
+      "asset": "pegazo.png",
+      "motto": "Leichtfüßig, ausdauernd und frei von Grenzen."
+    },
+    {
+      "codename": "Cigno",
+      "english": "Swan",
+      "german": "Schwan",
+      "accent_primary": "#80D8FF",
+      "accent_secondary": "#E040FB",
+      "bg_glow": "#071222",
+      "asset": "cigno.png",
+      "motto": "Kristallklar, lautlos und präzise."
+    },
+    {
+      "codename": "Korvo",
+      "english": "Raven",
+      "german": "Rabe",
+      "accent_primary": "#448AFF",
+      "accent_secondary": "#64FFDA",
+      "bg_glow": "#061024",
+      "asset": "korvo.png",
+      "motto": "Klug, scharfsinnig und Herr über jedes Werkzeug."
+    },
+    {
+      "codename": "Gepardo",
+      "english": "Cheetah",
+      "german": "Gepard",
+      "accent_primary": "#FFD740",
+      "accent_secondary": "#00E5FF",
+      "bg_glow": "#181205",
+      "asset": "gepardo.png",
+      "motto": "Blitzschnell, vernetzt und messbar spitze."
+    },
+    {
+      "codename": "Kameleono",
+      "english": "Chameleon",
+      "german": "Chamäleon",
+      "accent_primary": "#76FF03",
+      "accent_secondary": "#00E5FF",
+      "bg_glow": "#081C0E",
+      "asset": "kameleono.png",
+      "motto": "Passt sich jedem Monitor, Dock und Medium mühelos an."
+    },
+    {
+      "codename": "Albatroso",
+      "english": "Albatross",
+      "german": "Albatros",
+      "accent_primary": "#00BFA5",
+      "accent_secondary": "#FFD180",
+      "bg_glow": "#04191D",
+      "asset": "albatroso.png",
+      "motto": "Weitreichend, ausdauernd und sicher durch jeden Sturm."
+    },
+    {
+      "codename": "Oktopo",
+      "english": "Octopus",
+      "german": "Oktopus",
+      "accent_primary": "#FF4081",
+      "accent_secondary": "#00E5FF",
+      "bg_glow": "#180618",
+      "asset": "oktopo.png",
+      "motto": "Acht Arme für System, Dateien und Klang — immer im Fluss."
+    },
+    {
+      "codename": "Flamingo",
+      "english": "Flamingo",
+      "german": "Flamingo",
+      "accent_primary": "#FF5E99",
+      "accent_secondary": "#FFB74D",
+      "bg_glow": "#1F0914",
+      "asset": "flamingo.png",
+      "motto": "Stilvoll, ausbalanciert und in jeder Auflösung gestochen scharf."
+    },
+    {
+      "codename": "Pingveno",
+      "english": "Penguin",
+      "german": "Pinguin",
+      "accent_primary": "#00E5FF",
+      "accent_secondary": "#FFCA28",
+      "bg_glow": "#041824",
+      "asset": "pingveno.png",
+      "motto": "Zuverlässig, vernetzt und in jeder Welt zuhause."
+    },
+    {
+      "codename": "Narvalo",
+      "english": "Narwhal",
+      "german": "Narwal",
+      "accent_primary": "#1DE9B6",
+      "accent_secondary": "#7C4DFF",
+      "bg_glow": "#041A1C",
+      "asset": "narvalo.png",
+      "motto": "Präzise auf Kurs — automatisiert, fokussiert und souverän."
+    },
+    {
+      "codename": "Hirundo",
+      "english": "Swallow",
+      "german": "Schwalbe",
+      "accent_primary": "#00B0FF",
+      "accent_secondary": "#FFEA00",
+      "bg_glow": "#051624",
+      "asset": "hirundo.png",
+      "motto": "Wendig im Wind — immer einen Schritt vor dem Wetter."
+    },
+    {
+      "codename": "Testudo",
+      "english": "Tortoise",
+      "german": "Schildkröte",
+      "accent_primary": "#00E5A0",
+      "accent_secondary": "#FFB74D",
+      "bg_glow": "#051A14",
+      "asset": "testudo.png",
+      "motto": "Beständig über Jahrzehnte — deine Daten, Fotos und Medien sicher geschützt."
+    },
+    {
+      "codename": "Pavo",
+      "english": "Peacock",
+      "german": "Pfau",
+      "accent_primary": "#00D4FF",
+      "accent_secondary": "#00E676",
+      "bg_glow": "#041A1E",
+      "asset": "pavo.png",
+      "motto": "Prachtvoll im Detail — blitzschnell, kreativ und klassisch zeitlos."
+    },
+    {
+      "codename": "Gazelo",
+      "english": "Gazelle",
+      "german": "Gazelle",
+      "accent_primary": "#FFAB00",
+      "accent_secondary": "#00E5FF",
+      "bg_glow": "#1A1305",
+      "asset": "gazelo.png",
+      "motto": "Leichtfüßig, wachsam und bis auf das letzte Byte präzise."
+    },
+    {
+      "codename": "Bizono",
+      "english": "Bison",
+      "german": "Bison",
+      "accent_primary": "#FF7043",
+      "accent_secondary": "#40C4FF",
+      "bg_glow": "#1F100A",
+      "asset": "bizono.png",
+      "motto": "Unerschütterliche Kraft — volle Kontrolle über Hardware, Logs und virtuelle Welten."
+    },
+    {
+      "codename": "Salamandro",
+      "english": "Salamander",
+      "german": "Salamander",
+      "accent_primary": "#FFC400",
+      "accent_secondary": "#FF3D00",
+      "bg_glow": "#1F1204",
+      "asset": "salamandro.png",
+      "motto": "Unverwüstlich über Generationen — bringt Windows 9x & XP samt 3D-Spielen zurück ins Leben."
+    },
+    {
+      "codename": "Tukano",
+      "english": "Toucan",
+      "german": "Tukan",
+      "accent_primary": "#00E5FF",
+      "accent_secondary": "#FFD600",
+      "bg_glow": "#061922",
+      "asset": "tukano.png",
+      "motto": "Farbenfroh, wachsam und vernetzt — vereint Spielewelten, Tageszeit-Themes, Familie und Heimnetz."
+    },
+    {
+      "codename": "Pando",
+      "english": "Panda",
+      "german": "Panda",
+      "accent_primary": "#00E676",
+      "accent_secondary": "#00E5FF",
+      "bg_glow": "#061A14",
+      "asset": "pando.png",
+      "motto": "Ruhig, kreativ und fokussiert — bringt digitales Whiteboard und schnelle Haftnotizen direkt auf den Desktop."
+    },
+    {
+      "codename": "Koalo",
+      "english": "Koala",
+      "german": "Koala",
+      "accent_primary": "#40C4FF",
+      "accent_secondary": "#69F0AE",
+      "bg_glow": "#071A1D",
+      "asset": "koalo.png",
+      "motto": "Entspannt im Griff — schaltet ganze Desktop-Szenen, Zeitmaschine und alle Geräte-Akkus mit einem Klick."
+    },
+    {
+      "codename": "Baleno",
+      "english": "Whale",
+      "german": "Wal",
+      "accent_primary": "#00E5FF",
+      "accent_secondary": "#536DFE",
+      "bg_glow": "#041324",
+      "asset": "baleno.png",
+      "motto": "Tief verankert und souverän — steuert Bootloader, Autostart, Bluetooth-Codecs und Standard-Apps mit ruhiger Kraft."
+    },
+    {
+      "codename": "Elefanto",
+      "english": "Elephant",
+      "german": "Elefant",
+      "accent_primary": "#00E5FF",
+      "accent_secondary": "#FFC107",
+      "bg_glow": "#071620",
+      "asset": "elefanto.png",
+      "motto": "Souverän im Klang und stark in der Gemeinschaft — steuert Audio-Ströme pro App sowie Benutzer, Gruppen und Rechte."
+    },
+    {
+      "codename": "Kanguruo",
+      "english": "Kangaroo",
+      "german": "Känguru",
+      "accent_primary": "#00E5FF",
+      "accent_secondary": "#FF6E40",
+      "bg_glow": "#1C0D07",
+      "asset": "kanguruo.png",
+      "motto": "Dynamisch, präzise und bestens organisiert — vereint Laufwerks-Automounts, AppImages, Maus/Touchpad und Ruhezeiten."
+    },
+    {
+      "codename": "Zebro",
+      "english": "Zebra",
+      "german": "Zebra",
+      "accent_primary": "#00E5FF",
+      "accent_secondary": "#E040FB",
+      "bg_glow": "#12061E",
+      "asset": "zebro.png",
+      "motto": "Kontraststark und vernetzt — vereint alle 6 Paketwelten, alle 6 OS-Subsysteme und den grafischen Rescue-Boot-Modus."
+    },
+    {
+      "codename": "Pelikano",
+      "english": "Pelican",
+      "german": "Pelikan",
+      "accent_primary": "#00E5FF",
+      "accent_secondary": "#FFB300",
+      "bg_glow": "#051922",
+      "asset": "pelikano.png",
+      "motto": "Tragfähig, wachsam und geschmeidig — vereint Mod-Werkstatt, Hardware-Doktor, Arbeitsflächen-Sitzungen und Heimkino."
+    },
+    {
+      "codename": "Leopardo",
+      "english": "Leopard",
+      "german": "Leopard",
+      "accent_primary": "#00E5FF",
+      "accent_secondary": "#FFAB00",
+      "bg_glow": "#1A1204",
+      "asset": "leopardo.png",
+      "motto": "Wendig, scharfsichtig und zeitlos — trennt Lebenswelten, sichert Kamera-Rohdaten, bewahrt Computer-Geschichte und schützt Langzeitarchive."
+    },
+    {
+      "codename": "Alko",
+      "english": "Moose",
+      "german": "Elch",
+      "accent_primary": "#00E5FF",
+      "accent_secondary": "#FF7043",
+      "bg_glow": "#1D0E09",
+      "asset": "alko.png",
+      "motto": "Standfest, weitblickend und klangstark — steuert Vortrags-Regie, Instant-Replay, AutoEQ-Kopfhörer-Kalibrierung und Tablet-Zweitmonitore."
+    },
+    {
+      "codename": "Krokodilo",
+      "english": "Crocodile",
+      "german": "Krokodil",
+      "accent_primary": "#00E676",
+      "accent_secondary": "#FFD600",
+      "bg_glow": "#061C0E",
+      "asset": "krokodilo.png",
+      "motto": "Kraftvoll, scharfsinnig und blitzschnell — vereint KI-Webcam-Effekte, lokale Bild-KI, Sim-Racing-Lenkräder und 1-Klick-Smartphone-Sync."
+    },
+    {
+      "codename": "Rinoceronto",
+      "english": "Rhinoceros",
+      "german": "Nashorn",
+      "accent_primary": "#40C4FF",
+      "accent_secondary": "#FF6E40",
+      "bg_glow": "#061622",
+      "asset": "rinoceronto.png",
+      "motto": "Unerschütterlich präzise — kalibriert Monitore, steuert Gamescope/VRR/HDR, digitalisiert VHS/Retro-Konsolen und restauriert Schallplatten."
+    },
+    {
+      "codename": "Hipopotamo",
+      "english": "Hippopotamus",
+      "german": "Nilpferd",
+      "accent_primary": "#7C4DFF",
+      "accent_secondary": "#18FFFF",
+      "bg_glow": "#110924",
+      "asset": "hipopotamo.png",
+      "motto": "Satt im Klang und raumfüllend — liefert Dual-Audio, 7.1-Surround-Bitstream, Retro-CHD-Disc-Archive und Echtzeit-Ambilight."
+    },
+    {
+      "codename": "Foko",
+      "english": "Seal",
+      "german": "Seehund",
+      "accent_primary": "#00B0FF",
+      "accent_secondary": "#64FFDA",
+      "bg_glow": "#041824",
+      "asset": "foko.png",
+      "motto": "Klar in der Stimme und elegant im Detail — vereint Broadcast-VoiceFX, Arcade-Metadaten, CRT-Shader und lokale KI-Stems."
+    },
+    {
+      "codename": "Meduzo",
+      "english": "Jellyfish",
+      "german": "Qualle",
+      "accent_primary": "#E040FB",
+      "accent_secondary": "#00E5FF",
+      "bg_glow": "#190621",
+      "asset": "meduzo.png",
+      "motto": "Leuchtend, reaktionsschnell und feinfühlig — bringt HDMI-CEC-Remote, Audio-Visualizer, Video-KI-Restauration und Controller-Drift-Labor."
+    },
+    {
+      "codename": "Skorpio",
+      "english": "Scorpion",
+      "german": "Skorpion",
+      "accent_primary": "#FF5252",
+      "accent_secondary": "#FFD740",
+      "bg_glow": "#210A0C",
+      "asset": "skorpio.png",
+      "motto": "Präzise auf jedem Kanal — verbindet Panorama-Span/OLED-Schoner, Hi-Res-Audiobibliothek, Retro-Lightguns und Multicam-Regie."
+    },
+    {
+      "codename": "Manto",
+      "english": "Manta Ray",
+      "german": "Mantarochen",
+      "accent_primary": "#18FFFF",
+      "accent_secondary": "#2979FF",
+      "bg_glow": "#041624",
+      "asset": "manto.png",
+      "motto": "Mühelos im Fluss — vereint Heimnetz-Spiele-Cache, Submix-Audio-Matrix, sched_ext-Live-Scheduler und Bit-Perfect-USB-DAC."
+    },
+    {
+      "codename": "Oceloto",
+      "english": "Ocelot",
+      "german": "Ozelot",
+      "accent_primary": "#FFAB00",
+      "accent_secondary": "#00E676",
+      "bg_glow": "#1C1404",
+      "asset": "oceloto.png",
+      "motto": "Reaktionsschnell und gestochen scharf — liefert Anti-Bufferbloat NetQoS, Ultra-Wide-Monitor-Split, 4K-PhoneCam und KI-Audio-Restauration."
+    },
+    {
+      "codename": "Kamelo",
+      "english": "Camel",
+      "german": "Kamel",
+      "accent_primary": "#FFB300",
+      "accent_secondary": "#FF6D00",
+      "bg_glow": "#1F1204",
+      "asset": "kamelo.png",
+      "motto": "Ausdauernd und messgenau — vereint Vulkan-Shader-Pre-Warming, Pro-Audio-XRUN-Labor, Frametime-Benchmarks und LipSync-Kalibrator."
+    },
+    {
+      "codename": "Lamo",
+      "english": "Llama",
+      "german": "Lama",
+      "accent_primary": "#FF80AB",
+      "accent_secondary": "#00E5FF",
+      "bg_glow": "#1D0916",
+      "asset": "lamo.png",
+      "motto": "Souverän im Überblick — vereint 8-Spur-PipeWire-Rekorder, USB-Bandbreiten-Labor, 10-Bit-HDR-Viewer und universelles PiP-Studio."
+    },
+    {
+      "codename": "Hieno",
+      "english": "Hyena",
+      "german": "Hyäne",
+      "accent_primary": "#FFAB40",
+      "accent_secondary": "#D500F9",
+      "bg_glow": "#1A0D1C",
+      "asset": "hieno.png",
+      "motto": "Wachsam und unbestechlich — schützt Audio-Prioritäten, überwacht Kamera/Mikro live, misst Broadcast-LUFS und tunt Spiele-INIs."
+    },
+    {
+      "codename": "Kormorano",
+      "english": "Cormorant",
+      "german": "Kormoran",
+      "accent_primary": "#26C6DA",
+      "accent_secondary": "#76FF03",
+      "bg_glow": "#051B1E",
+      "asset": "kormorano.png",
+      "motto": "Zielgenau und fein abgestimmt — vereint CursorPro-Mauslotse, AutoLight-Helligkeit, Radio-Audio-Ducking und Bluetooth-LE-Audio."
+    },
+    {
+      "codename": "Iguano",
+      "english": "Iguana",
+      "german": "Leguan",
+      "accent_primary": "#69F0AE",
+      "accent_secondary": "#FFEA00",
+      "bg_glow": "#071D12",
+      "asset": "iguano.png",
+      "motto": "Kaltblütig und blitzschnell — bietet Proton-/Anti-Cheat-Berater, DualSense-Haptik, 4K60-Direktrekorder und Smart-Mirror."
+    },
+    {
+      "codename": "Vombato",
+      "english": "Wombat",
+      "german": "Wombat",
+      "accent_primary": "#80D8FF",
+      "accent_secondary": "#FFAB40",
+      "bg_glow": "#071620",
+      "asset": "vombato.png",
+      "motto": "Felsenfest und augenschonend — vereint Monitor-Weißpunkt-Abgleich, WebRTC-Echo-Auslöschung, NTSYNC-StutterFix und OLED-Care."
+    },
+    {
+      "codename": "Kapibaro",
+      "english": "Capybara",
+      "german": "Wasserschwein",
+      "accent_primary": "#FFD54F",
+      "accent_secondary": "#26C6DA",
+      "bg_glow": "#1C1606",
+      "asset": "kapibaro.png",
+      "motto": "Entspannt für die ganze Runde — liefert Btrfs-Player-Slots, Retro-Turbo, abendliches NightMode-Audio und Controller-Sortierer."
+    },
+    {
+      "codename": "Tapiro",
+      "english": "Tapir",
+      "german": "Tapir",
+      "accent_primary": "#B388FF",
+      "accent_secondary": "#64FFDA",
+      "bg_glow": "#130D22",
+      "asset": "tapiro.png",
+      "motto": "Feinhörig und stimmungsvoll — verbindet Low-Latency-Sidetone, ACPI-WakeCtrl, GameGamma-Vibrance und Hardware-Video-Wallpapers."
+    },
+    {
+      "codename": "Lemuro",
+      "english": "Lemur",
+      "german": "Lemur",
+      "accent_primary": "#FFD600",
+      "accent_secondary": "#00B0FF",
+      "bg_glow": "#1B1605",
+      "asset": "lemuro.png",
+      "motto": "Flink und immer griffbereit — vereint Spielzeit-Tagebuch, Monitor-Fenster-Wurf, MouseLock-Falle und Btrfs-GameFreeze."
+    },
+    {
+      "codename": "Surikato",
+      "english": "Meerkat",
+      "german": "Erdmännchen",
+      "accent_primary": "#FF9100",
+      "accent_secondary": "#1DE9B6",
+      "bg_glow": "#1E1105",
+      "asset": "surikato.png",
+      "motto": "Immer auf Posten — schützt Ohren mit EarGuard, spart Akku mit PadWake, gestaltet Sperrbildschirme und feuert 16-Pad-Soundboards."
+    },
+    {
+      "codename": "Antilopo",
+      "english": "Antelope",
+      "german": "Antilope",
+      "accent_primary": "#00E5FF",
+      "accent_secondary": "#FF4081",
+      "bg_glow": "#061622",
+      "asset": "antilopo.png",
+      "motto": "Blitzschnell und elegant — schließt die Serie mit OLED-Kino-Vorhang, Per-Spiel-Automatik, Gyro-Aim/DSU und HDR-Spiele-Galerie."
+    },
+    {
+      "codename": "Ardeo",
+      "english": "Heron",
+      "german": "Reiher",
+      "accent_primary": "#00E5FF",
+      "accent_secondary": "#64FFDA",
+      "bg_glow": "#041A20",
+      "asset": "ardeo.png",
+      "motto": "Ruhig, weitsichtig und lokal — vereint Retro-Trophäen, System-Klangpakete, Offline-KI-Assistent und tragbares LUKS2-To-Go-OS."
+    },
+    {
+      "codename": "Reno",
+      "english": "Reindeer",
+      "german": "Rentier",
+      "accent_primary": "#40C4FF",
+      "accent_secondary": "#FFD54F",
+      "bg_glow": "#061624",
+      "asset": "reno.png",
+      "motto": "Stark im Gespann — vereint digitales StreamDeck, Theme-Baukasten, EasyMode-Barrierefreiheit und Security-Center 2.0."
+    },
+    {
+      "codename": "Melo",
+      "english": "Badger",
+      "german": "Dachs",
+      "accent_primary": "#00E676",
+      "accent_secondary": "#FFAB40",
+      "bg_glow": "#061D10",
+      "asset": "melo.png",
+      "motto": "Gründlich und energiebewusst — verbindet DevBox-Container, EcoPower-Lastplaner, Smart-Home-On-Air und Smart-Album."
+    },
+    {
+      "codename": "Marteso",
+      "english": "Marten",
+      "german": "Marder",
+      "accent_primary": "#FF9100",
+      "accent_secondary": "#00E5FF",
+      "bg_glow": "#1F1205",
+      "asset": "marteso.png",
+      "motto": "Flink auf allen Kanälen — liefert Podcast-Studio, synchrones WatchParty-Kino, AirPlay-Multiroom und PrintPro-Druckwerkstatt."
+    },
+    {
+      "codename": "Ibekso",
+      "english": "Ibex",
+      "german": "Steinbock",
+      "accent_primary": "#7C4DFF",
+      "accent_secondary": "#64FFDA",
+      "bg_glow": "#120A24",
+      "asset": "ibekso.png",
+      "motto": "Trittsicher in jedem Format — vereint PDF-Unterschrift/Diff, Mini-Display-Dashboard, 3D-PBR-Browser und Design-Asset-Mediathek."
+    },
+    {
+      "codename": "Belugo",
+      "english": "Beluga",
+      "german": "Weißwal",
+      "accent_primary": "#80D8FF",
+      "accent_secondary": "#E040FB",
+      "bg_glow": "#061422",
+      "asset": "belugo.png",
+      "motto": "Klar strukturiert — vereint Projekt-Hub, Thunderbolt-eGPU-Studio, HDR-Lossless-Cut und Dia-/Negativ-Digitalisierung."
+    },
+    {
+      "codename": "Kivio",
+      "english": "Kiwi",
+      "german": "Kiwi",
+      "accent_primary": "#76FF03",
+      "accent_secondary": "#FFD600",
+      "bg_glow": "#091D05",
+      "asset": "kivio.png",
+      "motto": "Unverwechselbar direkt — bringt QMK/VIA-Tastaturen, Leertasten-QuickLook, Big-Box-Handbücher und Monitor-Test-Labor."
+    },
+    {
+      "codename": "Marmoto",
+      "english": "Marmot",
+      "german": "Murmeltier",
+      "accent_primary": "#FFB300",
+      "accent_secondary": "#26C6DA",
+      "bg_glow": "#1D1305",
+      "asset": "marmoto.png",
+      "motto": "Präzise auf den Punkt — liefert OBS-Bauchbinden, Live-Input-Overlays, Zeitraffer/Stop-Motion und Retro-Savegame-Konverter."
+    },
+    {
+      "codename": "Pufino",
+      "english": "Puffin",
+      "german": "Papageitaucher",
+      "accent_primary": "#FF5252",
+      "accent_secondary": "#00E5FF",
+      "bg_glow": "#20090E",
+      "asset": "pufino.png",
+      "motto": "Scharfsichtig und klangtreu — verbindet In-Game-Notes-HUD, PCIe/ReBAR-Inspektor, Studio-Crossfeed und ToneGen-Akustiklabor."
+    },
+    {
+      "codename": "Cikonio",
+      "english": "Stork",
+      "german": "Storch",
+      "accent_primary": "#00E5FF",
+      "accent_secondary": "#FF6E40",
+      "bg_glow": "#051822",
+      "asset": "cikonio.png",
+      "motto": "Vollendet den gesamten Kosmos — mit 8-Zonen-Kreismenü und AppWatch-Bodyguard sind 100 % aller Roadmap-Ideen umgesetzt."
+    },
+    {
+      "codename": "Kojoto",
+      "english": "Coyote",
+      "german": "Kojote",
+      "accent_primary": "#00E5FF",
+      "accent_secondary": "#FFAB00",
+      "bg_glow": "#1B1305",
+      "asset": "kojoto.png",
+      "motto": "Clever, flink und perfekt organisiert — startet Generation 2 mit KCC Live-Suche, Startmenü-Ordnern, 10 tiefengehärteten Engines sowie GamePatch, ComicVault, SplitScreen & FlightDeck."
+    },
+    {
+      "codename": "Erinaco",
+      "english": "Hedgehog",
+      "german": "Igel",
+      "accent_primary": "#00E5FF",
+      "accent_secondary": "#76FF03",
+      "bg_glow": "#061C14",
+      "asset": "erinaco.png",
+      "motto": "Rundum stachelfest und komplett durchgehärtet — bringt GTK4-Domain-UI, 14 verifizierte Arch-Pakete, Symlink-Wallpaper-Deduplizierung sowie Montage & FontPair als Generation-2-Abschluss."
+    }
+  ]
+}

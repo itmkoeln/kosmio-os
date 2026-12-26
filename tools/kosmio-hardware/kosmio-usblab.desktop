@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Kosmio USBLab (Bandbreite & Polling-Inspektor)
+Comment=Visualisiert xHCI-Controller, Root-Hub-Bandbreite, 1000–8000-Hz-Maus-Polling & Port-Strom (mA)
+Exec=/usr/local/bin/kosmio-usblab --gui
+Icon=drive-removable-media-usb-symbolic
+Terminal=false
+Categories=System;HardwareSettings;
+Keywords=Kosmio;USBLab;xHCI;Polling;8000Hz;Bandbreite;lsusb;USB4;

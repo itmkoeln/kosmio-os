@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Kosmio Benutzer & Rechte
+GenericName=Users, Groups & Autologin Center
+Comment=Benutzerkonten, Kosmio-Hardware-Gruppen, SSH-Schlüssel und Autologin verwalten
+Exec=kosmio-users --gui
+Icon=system-users
+Terminal=false
+Categories=System;Settings;
+Keywords=users;benutzer;groups;gruppen;autologin;ssh;sudo;wheel;docker;libvirt;kosmio;
+StartupNotify=true

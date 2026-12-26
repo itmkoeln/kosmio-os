@@ -1,0 +1,38 @@
+<domain type='qemu'>
+  <name>{{VM_NAME}}</name>
+  <uuid>{{VM_UUID}}</uuid>
+  <title>Kosmio Classic Mac OS 9 (PowerPC Mac99 / OpenBIOS)</title>
+  <memory unit='KiB'>{{RAM_KIB}}</memory>
+  <vcpu placement='static'>1</vcpu>
+  <os>
+    <type arch='ppc' machine='mac99'>hvm</type>
+    <boot dev='cdrom'/>
+    <boot dev='hd'/>
+  </os>
+  <cpu mode='custom' match='exact'>
+    <model>G4</model>
+  </cpu>
+  <devices>
+    <emulator>/usr/bin/qemu-system-ppc</emulator>
+    <disk type='file' device='disk'>
+      <driver name='qemu' type='qcow2'/>
+      <source file='{{DISK_PATH}}'/>
+      <target dev='hda' bus='ide'/>
+    </disk>
+    <disk type='file' device='cdrom'>
+      <driver name='qemu' type='raw'/>
+      <source file='{{MACOS9_ISO}}'/>
+      <target dev='hdc' bus='ide'/>
+      <readonly/>
+    </disk>
+    <interface type='user'>
+      <model type='sungem'/>
+    </interface>
+    <input type='mouse' bus='usb'/>
+    <input type='keyboard' bus='usb'/>
+    <graphics type='spice' autoport='yes'/>
+    <video>
+      <model type='vga' vram='32768' heads='1'/>
+    </video>
+  </devices>
+</domain>

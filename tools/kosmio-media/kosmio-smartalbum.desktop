@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Kosmio Smart Album (Lokale Foto-Intelligenz)
+Comment=100 % offline: Serienbild-Schärfe-Picker, Fast-Duplikate, GPS-Reise-Gruppen & HTML-Fotobuch
+Exec=/usr/local/bin/kosmio-smartalbum --gui
+Icon=folder-pictures-symbolic
+Terminal=false
+Categories=Graphics;Photography;
+Keywords=Kosmio;SmartAlbum;Fotos;Duplikate;Serienbild;GPS;Fotobuch;Offline;

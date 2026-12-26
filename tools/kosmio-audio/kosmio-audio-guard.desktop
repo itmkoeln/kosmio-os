@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Kosmio Audio-Guard (Prioritäten & Pegelschutz)
+Comment=Deterministische PipeWire-Geräterangfolge (nie wieder falsches Webcam-Mikro) + Ohrenschutz-Deckel
+Exec=/usr/local/bin/kosmio-audio-guard --gui
+Icon=audio-volume-medium-symbolic
+Terminal=false
+Categories=AudioVideo;Audio;Settings;
+Keywords=Kosmio;AudioGuard;Priorität;PipeWire;WirePlumber;Pegelschutz;

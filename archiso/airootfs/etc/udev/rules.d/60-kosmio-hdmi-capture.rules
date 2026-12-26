@@ -1,0 +1,25 @@
+# Kosmio OS — Plug-and-Play udev-Regeln für gängige HDMI Capture Karten
+# Verhindert USB-Autosuspend-Frame-Drops und setzt sofortige Benutzerrechte (uaccess/video)
+
+# Elgato (Cam Link 4K, HD60 S+, HD60 X, 4K X, Game Capture Neo)
+SUBSYSTEM=="usb", ATTR{idVendor}=="0fd9", MODE="0666", TAG+="uaccess", TEST=="power/control", ATTR{power/control}="on"
+
+# AVerMedia (Live Gamer Mini, LGP 2 Plus, Live Gamer Ultra / 2.1, LGX3)
+SUBSYSTEM=="usb", ATTR{idVendor}=="07ca", MODE="0666", TAG+="uaccess", TEST=="power/control", ATTR{power/control}="on"
+
+# Magewell (USB Capture HDMI Gen2 / 4K Plus)
+SUBSYSTEM=="usb", ATTR{idVendor}=="2935", MODE="0666", TAG+="uaccess", TEST=="power/control", ATTR{power/control}="on"
+
+# Blackmagic Design (ATEM Mini, UltraStudio, Web Presenter)
+SUBSYSTEM=="usb", ATTR{idVendor}=="1edb", MODE="0666", TAG+="uaccess", TEST=="power/control", ATTR{power/control}="on"
+
+# MacroSilicon / Genki ShadowCast / UGREEN / Hagibis (MS2109, MS2130, MS2131 USB 3.0 HDMI)
+SUBSYSTEM=="usb", ATTR{idVendor}=="534d", MODE="0666", TAG+="uaccess", TEST=="power/control", ATTR{power/control}="on"
+SUBSYSTEM=="usb", ATTR{idVendor}=="345f", MODE="0666", TAG+="uaccess", TEST=="power/control", ATTR{power/control}="on"
+
+# Razer Ripsaw HD / X
+SUBSYSTEM=="usb", ATTR{idVendor}=="1532", ATTR{idProduct}=="0f1b|0f20|0f2a", MODE="0666", TAG+="uaccess", TEST=="power/control", ATTR{power/control}="on"
+
+# EVGA XR1 / XR1 Lite / XR1 Pro & ASUS TUF Gaming Capture Box
+SUBSYSTEM=="usb", ATTR{idVendor}=="3842", MODE="0666", TAG+="uaccess", TEST=="power/control", ATTR{power/control}="on"
+SUBSYSTEM=="usb", ATTR{idVendor}=="0b05", ATTR{idProduct}=="1986|1a4a|1a8c", MODE="0666", TAG+="uaccess", TEST=="power/control", ATTR{power/control}="on"

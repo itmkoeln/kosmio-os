@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Kosmio SoundPacks (System-Klangwerkstatt)
+Comment=Lizenzfreie synthetisierte Start-, Anmelde-, USB- & Hinweis-Klangpakete passend zu den 11 Themes
+Exec=/usr/local/bin/kosmio-soundpacks --gui
+Icon=audio-volume-high-symbolic
+Terminal=false
+Categories=AudioVideo;Audio;DesktopSettings;
+Keywords=Kosmio;SoundPacks;Klänge;Boot;Login;USB;Themes;WAV;OGG;

@@ -1,0 +1,22 @@
+name: "LucasArts: Full Throttle & The Dig"
+game_slug: lucasarts-full-throttle-the-dig
+version: "Kosmio ScummVM Preset (SCUMM v7)"
+slug: kosmio-lucasarts-ft-dig
+runner: scummvm
+
+script:
+  game:
+    game_id: ft
+    path: $GAMEDIR/game-data
+  files:
+    - gamedata: "N/A:Wähle dein eigenes Full-Throttle- oder The-Dig-Spieleverzeichnis (GOG/Steam/CD)"
+  installer:
+    - merge:
+        dst: $GAMEDIR/game-data
+        src: gamedata
+  scummvm:
+    aspect: true
+    gfx_mode: opengl
+    music_driver: fluidsynth
+    soundfont: /usr/share/soundfonts/FluidR3_GM.sf2
+    subtitles: true

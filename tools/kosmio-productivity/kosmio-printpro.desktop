@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Kosmio PrintPro (Poster, Broschüre & PDF-Schwärzen)
+Comment=Poster-Kacheldruck (2×2/3×3 A4), Booklet-Ausschießen, Passfoto-Raster & echtes PDF-Schwärzen
+Exec=/usr/local/bin/kosmio-printpro --gui
+Icon=printer-symbolic
+Terminal=false
+Categories=Office;Printing;Utility;
+Keywords=Kosmio;PrintPro;Poster;Broschüre;Booklet;Passfoto;PDF;Schwärzen;

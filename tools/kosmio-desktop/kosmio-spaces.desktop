@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Kosmio Spaces (Lebenswelten)
+Comment=Trennt Privat, Homeoffice & Livestream per 1 Klick (Browser-Profil, DND, Zwischenablage, Audio)
+Exec=/usr/local/bin/kosmio-spaces --gui
+Icon=preferences-desktop-workspaces-symbolic
+Terminal=false
+Categories=System;Settings;DesktopSettings;
+Keywords=Kosmio;Spaces;Profile;Homeoffice;Livestream;Privat;DND;

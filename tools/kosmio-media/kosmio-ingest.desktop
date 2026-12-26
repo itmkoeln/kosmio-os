@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Kosmio Studio-Ingest
+Comment=Automatische SD-/CFexpress-Kamera-Pipeline mit Doppel-Kopie, SHA-256-Verifikation & Proxies
+Exec=/usr/local/bin/kosmio-ingest --gui
+Icon=camera-photo-symbolic
+Terminal=false
+Categories=AudioVideo;Graphics;Photography;
+Keywords=Kosmio;Ingest;Kamera;RAW;SD;CFexpress;SHA256;Kdenlive;Proxy;

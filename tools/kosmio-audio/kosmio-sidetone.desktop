@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Kosmio Sidetone & Raum-Transparenz
+Comment=1-Klick PipeWire-Mithörton der eigenen Stimme + Raum-Transparenz für geschlossene Kopfhörer
+Exec=/usr/local/bin/kosmio-sidetone --gui
+Icon=audio-headphones-symbolic
+Terminal=false
+Categories=AudioVideo;Audio;
+Keywords=Kosmio;Sidetone;Mithörton;Transparenz;Headset;PipeWire;Loopback;

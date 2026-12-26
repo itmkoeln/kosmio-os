@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Kosmio Surround-, Bitstream- & HRTF-Center
+Comment=5.1/7.1 HDMI-Bitstream (AC3/DTS/TrueHD), virtuelles 7.1-HRTF-Downmixing & Kanal-Testtöne
+Exec=/usr/local/bin/kosmio-surround --gui
+Icon=audio-speakers-symbolic
+Terminal=false
+Categories=AudioVideo;Audio;Settings;
+Keywords=Kosmio;Surround;Dolby;DTS;TrueHD;HRTF;HDMI;5.1;7.1;

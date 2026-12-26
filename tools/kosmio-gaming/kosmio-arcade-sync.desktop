@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Kosmio Arcade Metadata & ProtonDB-Hub
+Comment=Reichert Steam, Lutris, Heroic, DOSBox, RetroArch & Win-Legacy mit Covern & ProtonDB-Badges an
+Exec=/usr/local/bin/kosmio-arcade-sync --gui
+Icon=applications-games-symbolic
+Terminal=false
+Categories=Game;Utility;
+Keywords=Kosmio;Arcade;Metadata;ProtonDB;Cover;Steam;Lutris;Heroic;

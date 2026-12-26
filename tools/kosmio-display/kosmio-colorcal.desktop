@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Kosmio ColorCal (Monitor-Kalibrierung)
+Comment=USB-Kolorimeter-Kalibrierung (SpyderX / Calibrite) mit .icc-Profilen & Delta-E-Prüfbericht
+Exec=/usr/local/bin/kosmio-colorcal --gui
+Icon=preferences-color-symbolic
+Terminal=false
+Categories=Graphics;Settings;HardwareSettings;
+Keywords=Kosmio;ColorCal;ICC;SpyderX;Calibrite;ArgyllCMS;Colord;DeltaE;

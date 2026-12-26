@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Kosmio Shader-Pre-Warming- & Vulkan-Cache-Manager
+Comment=Sichert & verwaltet Vulkan/DXVK/Mesa/NVIDIA Shader-Caches gegen Ruckeln nach Treiber-Updates
+Exec=/usr/local/bin/kosmio-shaders --gui
+Icon=applications-graphics-symbolic
+Terminal=false
+Categories=Game;System;
+Keywords=Kosmio;Shader;Vulkan;DXVK;GPL;Mesa;NVIDIA;Cache;Stutter;

@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Kosmio Retro-Achievements & Trophäen-Vitrine
+Comment=Verbindet RetroArch, DOSBox, ScummVM & Museum mit Trophäen-Popups & persönlicher Vitrine
+Exec=/usr/local/bin/kosmio-cheevos --gui
+Icon=starred-symbolic
+Terminal=false
+Categories=Game;Utility;
+Keywords=Kosmio;Cheevos;RetroAchievements;Trophäen;Vitrine;Arcade;RetroArch;

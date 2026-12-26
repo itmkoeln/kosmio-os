@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Kosmio KI-Audio-Restauration (Videos & Aufnahmen)
+Comment=100 % lokal: De-Reverb, Windgeräusch-, 50-Hz-Brummen- & De-Clip-Entfernung inkl. Remux
+Exec=/usr/local/bin/kosmio-audio-restore --gui
+Icon=audio-x-generic-symbolic
+Terminal=false
+Categories=AudioVideo;Audio;
+Keywords=Kosmio;AudioRestore;DeReverb;Brummen;Wind;DeClip;FFmpeg;KI;

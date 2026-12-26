@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Kosmio Pro-Audio Latenz-, IRQ- & XRUN-Labor
+Comment=Misst Roundtrip-Audio-Latenz (ms), überwacht PipeWire-XRUNs & ermittelt kleinstes knacksfreies Quantum
+Exec=/usr/local/bin/kosmio-audiolab --gui
+Icon=audio-card-symbolic
+Terminal=false
+Categories=AudioVideo;Audio;System;
+Keywords=Kosmio;AudioLab;XRUN;IRQ;Latenz;Quantum;PipeWire;JACK;ProAudio;

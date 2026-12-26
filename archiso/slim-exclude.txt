@@ -1,0 +1,56 @@
+# ==============================================================================
+# Kosmio OS Slim Edition — Ausgeschlossene Schwergewicht-Pakete (~4 GB Ziel-ISO)
+# Alle diese Pakete bleiben im installierten System jederzeit per
+# 'kosmio-profiles install dev|creative' oder 'pacman -S' nachinstallierbar.
+# ==============================================================================
+# Schwere Kreativ- & Medien-Suite
+blender
+krita
+kdenlive
+obs-studio
+gimp
+inkscape
+audacity
+# Schwere Office- & Dev-Toolchains (bleiben per kosmio-profiles installierbar)
+libreoffice-fresh
+libreoffice-fresh-de
+rust
+rust-analyzer
+go
+zed
+code
+clang
+lld
+# Schwere Gaming- & 32-Bit-Zusatzpakete
+steam
+lutris
+dosbox
+scummvm
+soundfont-fluid
+wine-staging
+wine-mono
+wine-gecko
+winetricks
+# Vollständige QEMU-Emulatoren-Sammlung (KVM-Basis / Guest-Tools bleiben enthalten)
+qemu-full
+edk2-aarch64
+# Schwere DAW/Pro-Audio- & RetroArch-Pakete (bleiben jederzeit nachinstallierbar)
+ardour
+carla
+calf
+lsp-plugins
+yabridge
+yabridgectl
+retroarch
+retroarch-assets-xmb
+libretro-snes9x
+libretro-mgba
+libretro-genesis-plus-gx
+# Optionale große KI-/Scanner-/Stresstest-Pakete (bleiben jederzeit nachinstallierbar)
+ollama
+clamav
+stress-ng
+handbrake
+mkvtoolnix-gui
+calibre
+xournalpp

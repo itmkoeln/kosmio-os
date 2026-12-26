@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Kosmio ModHub & Prefix-Werkstatt
+GenericName=Proton Prefix & Mod Manager
+Comment=Wine/Proton-Prefixes, Winetricks, Spiel-Umgebungsvariablen & Btrfs-Reflink-Mod-Profile
+Exec=kosmio-modhub --gui
+Icon=applications-games
+Terminal=false
+Categories=Game;Utility;
+Keywords=mod;mods;proton;wine;winetricks;prefix;btrfs;gaming;kosmio;
+StartupNotify=true

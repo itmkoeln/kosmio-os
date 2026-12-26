@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Kosmio Voice FX (Broadcast-Mikrofon)
+Comment=PipeWire/EasyEffects Stimm-Kette (Gate, Kompressor, De-Esser, Limiter) für Discord & OBS
+Exec=/usr/local/bin/kosmio-voicefx --gui
+Icon=audio-input-microphone-symbolic
+Terminal=false
+Categories=AudioVideo;Audio;
+Keywords=Kosmio;VoiceFX;Mikrofon;Broadcast;Podcast;Discord;DeEsser;Kompressor;

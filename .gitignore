@@ -1,0 +1,15 @@
+# Kosmio OS .gitignore
+out/
+work/
+secureboot/keys/*.key
+*.iso
+*.iso.sha256
+*.iso.part*
+*.img
+*.qcow2
+__pycache__/
+*.pyc
+*.pyo
+.DS_Store
+Thumbs.db
+wallpapers/codenames/_masters/

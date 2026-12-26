@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Kosmio Multicam-Regie (OBS & Kdenlive)
+Comment=Synchronisiert 2–4 Kameras (Webcam, HDMI-DSLR, Smartphone) inkl. PiP-/Split-Layouts
+Exec=/usr/local/bin/kosmio-multicam --gui
+Icon=camera-video-symbolic
+Terminal=false
+Categories=AudioVideo;Video;
+Keywords=Kosmio;Multicam;OBS;Kdenlive;DSLR;PiP;SplitScreen;Regie;

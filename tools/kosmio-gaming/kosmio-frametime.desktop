@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Kosmio Frametime- & Proton-Benchmark-Suite
+Comment=Avg FPS, 1%- & 0.1%-Lows + Vorher/Nachher-Vergleich (Proton, scx_lavd, FSR)
+Exec=/usr/local/bin/kosmio-frametime --gui
+Icon=utilities-system-monitor-symbolic
+Terminal=false
+Categories=Game;System;
+Keywords=Kosmio;Frametime;MangoHud;Benchmark;FPS;Lows;Proton;FSR;

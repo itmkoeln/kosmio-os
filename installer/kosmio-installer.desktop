@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Kosmio OS installieren
+Name[en]=Install Kosmio OS
+Comment=Geführter grafischer Installer für Kosmio OS (Btrfs A/B, Treiber, Offline-Pakete & Subsysteme)
+Exec=/usr/local/bin/kosmio-installer-gui --scale auto
+Icon=system-software-install
+Terminal=false
+Categories=System;Settings;
+Keywords=install;installer;kosmio;setup;btrfs;
+StartupNotify=true

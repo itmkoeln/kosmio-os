@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Kosmio GameConfig (1-Klick Spiele-INI-Tuner)
+Comment=Sichere 1-Klick-Schalter (mit Backup) für Intro-Skip, FOV, Motion-Blur aus & Maus-Glättung aus
+Exec=/usr/local/bin/kosmio-gameconfig --gui
+Icon=preferences-system-symbolic
+Terminal=false
+Categories=Game;Settings;
+Keywords=Kosmio;GameConfig;INI;FOV;MotionBlur;IntroSkip;Wine;Steam;

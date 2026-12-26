@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Kosmio Cinema-Curtain (OLED-Kino-Vorhang)
+Comment=Hotkey (Super+B) legt tiefschwarzen Vorhang über Neben-Monitore ohne Fenster zu verschieben
+Exec=/usr/local/bin/kosmio-curtain --gui
+Icon=weather-clear-night-symbolic
+Terminal=false
+Categories=DesktopSettings;AudioVideo;
+Keywords=Kosmio;Curtain;OLED;Blackout;MultiMonitor;Kino;Gaming;

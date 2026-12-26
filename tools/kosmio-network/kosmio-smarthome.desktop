@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Kosmio Smart-Home- & On-Air-Brücke
+Comment=Lokale Steuerung für Home Assistant, Philips Hue & Shelly/Tasmota (0 Cloud) gekoppelt an Szenen
+Exec=/usr/local/bin/kosmio-smarthome --gui
+Icon=network-workgroup-symbolic
+Terminal=false
+Categories=Network;Utility;
+Keywords=Kosmio;SmartHome;HomeAssistant;Hue;Shelly;Tasmota;OnAir;MQTT;

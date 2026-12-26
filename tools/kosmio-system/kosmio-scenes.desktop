@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Kosmio Szenen & Fokus-Modi
+Comment=1-Klick-Desktop-Szenen (Arbeit, Gaming, Studio/Aufnahme, Reise/Akku & eigene Workflows)
+Exec=/usr/local/bin/kosmio-scenes --gui
+Icon=preferences-system
+Terminal=false
+Categories=Settings;System;
+Keywords=Szenen;Fokus;Modi;Arbeit;Gaming;Studio;Reise;Workflow;Makro;

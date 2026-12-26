@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Kosmio Clipboard-History Watcher
+Comment=Zeichnet kopierte Texte & Bilder auf COSMIC Wayland im lokalen Verlauf (cliphist) auf
+Exec=/usr/local/bin/kosmio-clipboard watch
+X-GNOME-Autostart-enabled=true
+NoDisplay=true

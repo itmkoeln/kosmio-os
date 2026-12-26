@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Kosmio Standard-Apps & MIME
+GenericName=Default Applications Studio
+Comment=Standard-Apps für Dateitypen, Link-Protokolle, 1-Klick-Vorlagen & MIME-Bereinigung
+Exec=kosmio-mimes --gui
+Icon=preferences-desktop-default-applications
+Terminal=false
+Categories=System;Settings;
+Keywords=mime;default;standard;apps;filetypes;protocol;xdg-mime;kosmio;
+StartupNotify=true

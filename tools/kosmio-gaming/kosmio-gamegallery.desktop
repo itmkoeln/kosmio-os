@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Kosmio GameGallery (Spiele-Screenshot-Chronik)
+Comment=Sammelt Screenshots aus Steam, Lutris, Heroic, RetroArch & Win-Legacy inkl. HDR->SDR & < 8-MB Discord
+Exec=/usr/local/bin/kosmio-gamegallery --gui
+Icon=camera-photo-symbolic
+Terminal=false
+Categories=Game;Graphics;Photography;
+Keywords=Kosmio;GameGallery;Screenshots;HDR;Steam;Lutris;Discord;Wallpaper;

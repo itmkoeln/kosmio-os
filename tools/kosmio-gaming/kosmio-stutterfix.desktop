@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Kosmio StutterFix (NTSYNC & Mikroruckler)
+Comment=1-Klick-Prüfung & Aktivierung von /dev/ntsync, split_lock_mitigate=0 & vm.max_map_count
+Exec=/usr/local/bin/kosmio-stutterfix --gui
+Icon=utilities-system-monitor-symbolic
+Terminal=false
+Categories=Game;System;
+Keywords=Kosmio;StutterFix;NTSYNC;SplitLock;FSYNC;ESYNC;Proton;Mikroruckler;

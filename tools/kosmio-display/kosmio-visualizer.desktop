@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Kosmio Visualizer (Audio-Live-Display)
+Comment=Audio-reaktive Desktop-Visualisierungen & MPRIS-Vinyl-Cover mit Auto-Pause bei Gaming/Akku
+Exec=/usr/local/bin/kosmio-visualizer --gui
+Icon=audio-x-generic-symbolic
+Terminal=false
+Categories=AudioVideo;Graphics;
+Keywords=Kosmio;Visualizer;MPRIS;Cover;Vinyl;Spektrum;PipeWire;

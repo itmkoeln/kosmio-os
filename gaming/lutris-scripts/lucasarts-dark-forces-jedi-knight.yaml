@@ -1,0 +1,26 @@
+name: "LucasArts: Star Wars Dark Forces & Jedi Knight (Wine/DXVK)"
+game_slug: lucasarts-jedi-knight
+version: "Kosmio Wine-Staging + DXVK Preset"
+slug: kosmio-lucasarts-jedi-knight
+runner: wine
+
+script:
+  game:
+    arch: win64
+    exe: $GAMEDIR/drive_c/LucasArts/JediKnight/JK.EXE
+    prefix: $GAMEDIR
+  files:
+    - installer_exe: "N/A:Wähle deinen eigenen GOG-/CD-Installer für Dark Forces / Jedi Knight"
+  installer:
+    - task:
+        name: create_prefix
+        prefix: $GAMEDIR
+        arch: win64
+    - task:
+        name: wineexec
+        executable: installer_exe
+        prefix: $GAMEDIR
+  wine:
+    dxvk: true
+    esync: true
+    fsync: true

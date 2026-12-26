@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Kosmio OS High-DPI Auto-Scaling
+Comment=Erkennt 4K/5K/HiDPI-Displays und VM-Auflösungen automatisch und skaliert COSMIC Wayland lesbar
+Exec=/usr/local/bin/kosmio-hidpi apply --scale auto
+OnlyShowIn=COSMIC;GNOME;XFCE;
+X-GNOME-Autostart-Phase=Initialization
+X-GNOME-Autostart-enabled=true
+NoDisplay=true

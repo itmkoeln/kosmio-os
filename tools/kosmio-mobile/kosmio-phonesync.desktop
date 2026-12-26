@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Kosmio PhoneSync (USB-Backup)
+Comment=1-Klick USB-Backup & deduplizierter Foto-Sync für iPhone & Android ohne Cloud
+Exec=/usr/local/bin/kosmio-phonesync --gui
+Icon=phone-symbolic
+Terminal=false
+Categories=System;Utility;Archiving;
+Keywords=Kosmio;PhoneSync;iPhone;Android;Backup;Fotos;USB;HEIC;

@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Kosmio Audio-Matrix (GoXLR / Submix-Konsole)
+Comment=Trennt Kopfhörer-Monitor-Mix vom Stream-/Aufnahme-Mix inkl. Loopback & Interface-Reconnect
+Exec=/usr/local/bin/kosmio-audio-matrix --gui
+Icon=audio-card-symbolic
+Terminal=false
+Categories=AudioVideo;Audio;Mixer;
+Keywords=Kosmio;AudioMatrix;GoXLR;WaveLink;VoiceMeeter;Submix;PipeWire;

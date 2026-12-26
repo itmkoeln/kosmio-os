@@ -1,0 +1,11 @@
+[Trigger]
+Operation = Install
+Operation = Upgrade
+Operation = Remove
+Type = Package
+Target = *
+
+[Action]
+Description = Aktualisiere Kosmio OS Third-Party Notices für den About-Dialog...
+When = PostTransaction
+Exec = /usr/local/bin/kosmio-notices --quiet

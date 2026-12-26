@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Kosmio Heimnetz- & Wake-on-LAN-Hub
+Comment=1-Klick Wake-on-LAN (Magic Packet), Zeitpläne, mDNS/Bonjour-Geräte, WLAN-Kanäle & Latenz-Check
+Exec=/usr/local/bin/kosmio-lan --gui
+Icon=network-wired
+Terminal=false
+Categories=Network;Utility;
+Keywords=Wake-on-LAN;WoL;LAN;Heimnetz;WLAN;Signal;Kanal;mDNS;Bonjour;Ping;Latenz;

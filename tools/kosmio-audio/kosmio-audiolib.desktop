@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Kosmio Hi-Res Musikbibliotheks- & ReplayGain-Studio
+Comment=Fake-FLAC Spektral-Check, automatischer ReplayGain-Abgleich & 1-Klick-Opus-Mirror fürs Handy
+Exec=/usr/local/bin/kosmio-audiolib --gui
+Icon=folder-music-symbolic
+Terminal=false
+Categories=AudioVideo;Audio;Music;
+Keywords=Kosmio;AudioLib;FLAC;ReplayGain;Opus;Spektrum;HiRes;Strawberry;

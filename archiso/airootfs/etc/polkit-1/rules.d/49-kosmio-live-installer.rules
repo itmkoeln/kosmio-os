@@ -1,0 +1,8 @@
+// Kosmio OS Live-ISO Polkit-Regel: Autorisiert den Live-Benutzer 'kosmio'
+// automatisch ohne Passwortabfrage für den grafischen Installer & Systemtools.
+// Wird von kosmio-install.sh auf dem installierten Zielsystem wieder entfernt!
+polkit.addRule(function(action, subject) {
+    if (subject.user === "kosmio" && subject.isInGroup("wheel")) {
+        return polkit.Result.YES;
+    }
+});

@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Kosmio WinThrow (Monitor-Tausch & Fenster-Wurf)
+Comment=Wirft aktive Fenster samt Mauszeiger auf Nachbar-Monitore oder tauscht Monitor A <-> B mit 1 Klick
+Exec=/usr/local/bin/kosmio-winthrow --gui
+Icon=view-dual-symbolic
+Terminal=false
+Categories=DesktopSettings;Utility;
+Keywords=Kosmio;WinThrow;Monitor;Swap;Window;MultiMonitor;COSMIC;

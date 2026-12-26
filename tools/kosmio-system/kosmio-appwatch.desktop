@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Kosmio AppWatch (Freeze- & Wine-Bodyguard)
+Comment=Erkennt RAM-Lecks, hängende Browser-Tabs & eingefrorene Spiele/Wine + 1-Klick wineserver -k
+Exec=/usr/local/bin/kosmio-appwatch --gui
+Icon=utilities-system-monitor-symbolic
+Terminal=false
+Categories=System;Utility;
+Keywords=Kosmio;AppWatch;Freeze;RAMLeak;Wineserver;Kill;EarlyOOM;Bodyguard;

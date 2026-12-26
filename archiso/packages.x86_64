@@ -1,0 +1,596 @@
+# ==============================================================================
+# Kosmio OS — Arch Mainline Package Manifest (x86_64)
+# ==============================================================================
+
+# --- Core Base & Arch Mainline Kernel ---
+base
+base-devel
+linux
+linux-headers
+linux-firmware
+amd-ucode
+intel-ucode
+mkinitcpio
+mkinitcpio-archiso
+mkinitcpio-nfs-utils
+syslinux
+systemd-sysvcompat
+efibootmgr
+sbctl
+sbsigntools
+mokutil
+efitools
+openssl
+btrfs-progs
+cryptsetup
+tpm2-tss
+parted
+snapper
+dosfstools
+mtools
+e2fsprogs
+ntfs-3g
+exfatprogs
+veracrypt
+os-prober
+udisks2
+gvfs-mtp
+bolt
+memtest86+
+memtest86+-efi
+edk2-shell
+squashfs-tools
+rsync
+pv
+gnupg
+sudo
+git
+curl
+wget
+nano
+vim
+htop
+fastfetch
+bash-completion
+zsh
+man-db
+man-pages
+usbutils
+pciutils
+dmidecode
+arch-install-scripts
+pacman-contrib
+
+# --- COSMIC Desktop Environment (System76, Wayland) ---
+cosmic-session
+cosmic-greeter
+cosmic-icon-theme
+cosmic-comp
+cosmic-panel
+cosmic-files
+cosmic-terminal
+cosmic-settings
+cosmic-settings-daemon
+cosmic-applets
+cosmic-app-library
+cosmic-bg
+cosmic-text-editor
+cosmic-idle
+cosmic-launcher
+cosmic-notifications
+cosmic-osd
+cosmic-randr
+cosmic-screenshot
+cosmic-store
+cosmic-workspaces
+xdg-desktop-portal
+xdg-desktop-portal-cosmic
+xdg-desktop-portal-gtk
+xdg-user-dirs
+xdg-utils
+polkit
+polkit-gnome
+wayland
+wayland-protocols
+xorg-xwayland
+qt6-wayland
+qt5-wayland
+
+# --- Audio (PipeWire) & Bluetooth (BT 4.x–5.4, LDAC, aptX, LE Audio LC3, OBEX) ---
+pipewire
+pipewire-alsa
+pipewire-pulse
+pipewire-jack
+pipewire-v4l2
+wireplumber
+pavucontrol
+qpwgraph
+bluez
+bluez-utils
+bluez-obex
+blueman
+libldac
+libfreeaptx
+liblc3
+
+# --- Graphical Bootscreen (Plymouth) & Kosmio Native UI ---
+plymouth
+gtk4
+libadwaita
+python
+python-gobject
+python-pillow
+librsvg
+ttf-liberation
+ttf-dejavu
+ttf-carlito
+ttf-caladea
+ttf-croscore
+noto-fonts
+noto-fonts-extra
+noto-fonts-emoji
+noto-fonts-cjk
+inter-font
+ttf-ubuntu-font-family
+ttf-roboto
+ttf-opensans
+ttf-ibm-plex
+ttf-jetbrains-mono-nerd
+ttf-firacode-nerd
+ttf-cascadia-code-nerd
+otf-font-awesome
+terminus-font
+
+# --- Browser, Office & Remote Desktop (Vivaldi, LibreOffice, RustDesk, VNC & RDP) ---
+vivaldi
+vivaldi-ffmpeg-codecs
+discord
+bitwarden
+libreoffice-fresh
+libreoffice-fresh-de
+hunspell
+hunspell-de
+hunspell-en_us
+remmina
+freerdp
+libvncserver
+tigervnc
+libsecret
+gtk3
+xdotool
+libappindicator-gtk3
+
+# --- Developer-Workstation-Profil (IDEs, Toolchains & CLI-Powertools) ---
+zed
+code
+neovim
+rust
+rust-analyzer
+nodejs
+npm
+pnpm
+go
+uv
+github-cli
+lazygit
+ripgrep
+fd
+bat
+fzf
+jq
+tmux
+direnv
+
+# --- Kreativ- & Medien-Studio (Video, 3D, Grafik & Audio — Wayland/PipeWire) ---
+obs-studio
+v4l-utils
+svt-av1
+dav1d
+aom
+gimp
+inkscape
+kdenlive
+ffmpeg
+audacity
+blender
+krita
+
+# --- Gaming: Steam, Proton, Lutris, DOSBox & ScummVM (LucasArts & Retro-Gaming) ---
+steam
+lutris
+scummvm
+fluidsynth
+soundfont-fluid
+python-yaml
+gamemode
+lib32-gamemode
+lib32-alsa-plugins
+gamescope
+mangohud
+lib32-mangohud
+vulkan-icd-loader
+lib32-vulkan-icd-loader
+vulkan-tools
+mesa-utils
+
+# --- GPU Drivers: NVIDIA (nvdriver), Intel HD/Arc, AMD (AMDGPU/RADV) ---
+# NVIDIA (Turing+ open kernel module for Arch Mainline + userspace + 32-bit Steam/Proton)
+nvidia-open
+nvidia-utils
+lib32-nvidia-utils
+nvidia-settings
+egl-wayland
+opencl-nvidia
+
+# Intel HD / Iris / Arc Graphics
+mesa
+lib32-mesa
+vulkan-intel
+lib32-vulkan-intel
+intel-media-driver
+libva-intel-driver
+vpl-gpu-rt
+libvpl
+intel-gpu-tools
+
+# AMD Radeon / AMDGPU
+vulkan-radeon
+lib32-vulkan-radeon
+xf86-video-amdgpu
+libva-utils
+
+# --- WLAN (802.11n-be) & 4G/LTE/5G WWAN Cellular Modems (Qualcomm, Fibocom, Quectel, Intel, MediaTek, Sierra) ---
+wireless-regdb
+networkmanager
+modemmanager
+libqmi
+libmbim
+libqrtr-glib
+mobile-broadband-provider-info
+usb_modeswitch
+iwd
+wpa_supplicant
+iw
+rfkill
+dnsmasq
+nftables
+openssh
+firewalld
+wireguard-tools
+systemd-resolvconf
+qrencode
+
+# --- Android Subsystem Base (Waydroid / LXC / BinderFS) ---
+lxc
+dbus-python
+python-pip
+
+# --- Virtualisierung (Host & Guest Tools: VMware, QEMU, VirtualBox, Hyper-V, KVM) ---
+# Host (KVM/QEMU/Libvirt)
+qemu-full
+libvirt
+virt-manager
+edk2-ovmf
+edk2-aarch64
+swtpm
+openbsd-netcat
+# Guest Tools (automatisch per systemd-detect-virt aktiviert)
+qemu-guest-agent
+spice-vdagent
+open-vm-tools
+gtkmm3
+virtualbox-guest-utils
+hyperv
+
+# --- macOS Subsystem Base (Darling Runtime Deps) ---
+fuse3
+cmake
+clang
+lld
+
+# --- Windows Subsystem Base (Wine-Staging / Proton / VKD3D / DXVK / Bottles) ---
+wine-staging
+wine-mono
+wine-gecko
+winetricks
+vkd3d
+lib32-vkd3d
+samba
+cabextract
+dosbox
+freetype2
+lib32-freetype2
+lib32-gnutls
+gst-plugins-base
+gst-plugins-good
+gst-plugins-bad
+gst-plugins-ugly
+
+# --- Container & App-Ökosystem (Docker Engine/Desktop, Flatpak/Flathub, Snap, .deb/.rpm Support) ---
+docker
+docker-compose
+docker-buildx
+podman
+distrobox
+dpkg
+rpm-tools
+cpio
+apparmor
+pass
+gnome-keyring
+flatpak
+
+# --- Hardware-Sicherheit (YubiKey / FIDO2 / Smartcard PAM & LUKS2) ---
+pam-u2f
+libfido2
+yubikey-manager
+pcsclite
+ccid
+
+# --- Verschlüsseltes Backup-Center (USB, NAS & Cloud) ---
+restic
+borg
+rclone
+
+# --- Pro-Audio / DAW Low-Latency Studio (PipeWire Realtime, MIDI & VST) ---
+realtime-privileges
+ardour
+carla
+calf
+lsp-plugins
+yabridge
+yabridgectl
+
+# --- Erweiterter Gaming-, Emulations-, Game-Streaming- & PCVR-Stack ---
+retroarch
+retroarch-assets-xmb
+libretro-core-info
+libretro-snes9x
+libretro-mgba
+libretro-genesis-plus-gx
+moonlight-qt
+openxr
+android-tools
+
+# --- Lokale KI-Suite (Ollama + Open WebUI Offline LLMs) ---
+ollama
+
+# --- Drucken & Scannen Out-of-the-Box (CUPS, AirPrint/mDNS, SANE AirScan) ---
+cups
+cups-pdf
+cups-browsed
+avahi
+nss-mdns
+sane
+sane-airscan
+simple-scan
+system-config-printer
+
+# --- Laptop-Energie, Display-Pro (ICC/HDR/Nachtlicht) & Hardware-Diagnose ---
+power-profiles-daemon
+upower
+acpi
+colord
+wlsunset
+smartmontools
+nvme-cli
+lm_sensors
+stress-ng
+
+# --- Mesh-VPN (Tailscale & ZeroTier) & Schutzschild (USBGuard + ClamAV) ---
+tailscale
+zerotier-one
+usbguard
+clamav
+
+# --- AirDrop- & Smartphone-Brücke (KDE Connect + LocalSend via Chaotic-AUR/Flathub) ---
+kdeconnect
+
+# --- Screenshot-OCR (Tesseract DE/EN + Wayland Capture) & PDF-Pro-Suite ---
+tesseract
+tesseract-data-deu
+tesseract-data-eng
+pdfarranger
+evince
+grim
+slurp
+wl-clipboard
+
+# --- LVFS Hardware-Firmware-Updates, Eingabe-/Gaming-Peripherie, Clipboard, Hi-Res Media & Sandbox/Kiosk ---
+fwupd
+openrgb
+piper
+libratbag
+solaar
+cliphist
+mpv
+vlc
+yt-dlp
+firejail
+cage
+
+# --- RAM-Turbo (ZRAM + EarlyOOM Anti-Freeze) & Speicher-/Archiv-Pro-Tools ---
+zram-generator
+earlyoom
+7zip
+unrar
+btop
+baobab
+meld
+
+# --- Video-Mastering (HandBrake AV1/NVENC, MKVToolNix, MediaInfo) & PDF-Annotation/E-Book ---
+handbrake
+mkvtoolnix-gui
+mediainfo
+xournalpp
+calibre
+
+# --- Input-Ergonomie (keyd Tastatur-Remapping), Barrierefreiheit (Orca) & KI-Mikrofon (RNNoise) ---
+keyd
+orca
+noise-suppression-for-voice
+
+# --- Controller-, DualSense- & Grafiktablett-Hub (AntiMicroX, libwacom, evtest) ---
+antimicrox
+libwacom
+evtest
+
+# --- Laufwerks-, Partitions- & USB-Image-Werkstatt (GParted & GNOME Disks) ---
+gparted
+gnome-disk-utility
+
+# --- RAW-Foto-Studio & Privacy-Metadaten-Cleaner (Darktable, ExifTool & mat2) ---
+darktable
+perl-image-exiftool
+mat2
+
+# --- Fingerabdruck- & Biometrie-Login (fprintd & libfprint) ---
+fprintd
+libfprint
+
+# --- iPhone/iPad USB-Bridge & Tethering (usbmuxd, libimobiledevice, ifuse, gvfs-afc) ---
+usbmuxd
+libimobiledevice
+ifuse
+gvfs-afc
+
+# --- DSLR-/Systemkamera-Bridge (gphoto2, libgphoto2, gvfs-gphoto2) ---
+gphoto2
+libgphoto2
+gvfs-gphoto2
+
+# --- Hardware-Benchmark- & Durchsatz-Suite (fio NVMe/SSD, sysbench CPU/RAM, iperf3 LAN/VPN) ---
+fio
+sysbench
+iperf3
+
+# --- Multi-Monitor- & Dock-Profil-Management + Präsentationsmodus (kanshi & wlr-randr) ---
+kanshi
+wlr-randr
+
+# --- CD-, DVD- & Blu-ray-Werkstatt (Wiedergabe, Audio-CD FLAC-Ripper & Disc-Brenner) ---
+libdvdcss
+libbluray
+libaacs
+cdrtools
+dvd+rw-tools
+cdparanoia
+flac
+xfburn
+
+# --- Systemweiter PipeWire-Sound-DSP & Kopfhörer-/Laptop-Equalizer ---
+easyeffects
+
+# --- Nahtloses Maus- & Tastatur-Sharing (Software-KVM über LAN: Windows/macOS/Linux) ---
+deskflow
+lan-mouse
+
+# --- Notfall-Datenrettungs- & SD-Karten-Labor (TestDisk, PhotoRec & GNU ddrescue) ---
+testdisk
+ddrescue
+
+# --- USV- / Notstrom-Manager für Workstations (NUT — APC, Eaton, CyberPower) ---
+nut
+
+# --- Moderner Task-Manager, Autostart- & Live-Prozess-Netzwerk-Wächter ---
+resources
+bandwhich
+
+# --- PowerFiles Datei-Werkstatt (Duplikat-Finder, Bild-Konverter & PDF-Komprimierer) ---
+fdupes
+imagemagick
+ghostscript
+
+# --- Hi-Res Musik-Bibliothek, Auto-Tagging & Smart-TV DLNA-Medienserver ---
+strawberry
+picard
+playerctl
+minidlna
+
+# --- Font- & Schriftglättungs-Studio ---
+font-manager
+
+# --- Download- & Medien-Archivierungs-Zentrale (aria2c 16x & qBittorrent) ---
+aria2
+qbittorrent
+
+# --- Videokonferenz-, Virtuelle-Kamera- & Meeting-Studio (v4l2loopback) ---
+dkms
+v4l2loopback-dkms
+
+# --- Desktop-Grundausstattung & Kalender/Kontakte (CalDAV/CardDAV PIM) ---
+loupe
+file-roller
+qalculate-gtk
+gnome-clocks
+gnome-calendar
+gnome-contacts
+evolution-data-server
+
+# --- Papierloses Büro & Dokumenten-Volltextsuche (Poppler & ripgrep-all) ---
+poppler
+ripgrep-all
+
+# --- Webradio-, Podcast- & RSS-Nachrichten-Zentrale ---
+newsflash
+shortwave
+gpodder
+
+# --- Karten-, GPS-Track- & Reise-Werkstatt ---
+gnome-maps
+gpxsee
+gpsbabel
+
+# --- Privates Haushaltsbuch & Finanzen (100 % Lokal) ---
+homebank
+
+# --- Wetter-, Luftqualitäts- & Unwetter-Zentrale ---
+gnome-weather
+
+# --- Daten-Integrität, Prüfsummen & PAR 2.0 Langzeit-Archiv-Schutz ---
+collision
+par2cmdline
+
+# --- Foto-Alben-Verwaltung & Diashow-Galerie ---
+shotwell
+
+# --- Video-Untertitel- & Synchronisations-Studio ---
+aegisub
+
+# --- Sprachmemo-Rekorder ---
+gnome-sound-recorder
+
+# --- Mindmap- & Flussdiagramm-Studio ---
+vym
+graphviz
+
+# --- Klassische Offline-Pausenspiele (Solitär, Schach, Sudoku, Minesweeper, Mahjongg) ---
+aisleriot
+gnome-chess
+gnuchess
+gnome-sudoku
+gnome-mines
+gnome-mahjongg
+
+# --- Hex-Editor & Binär-/Savegame-Inspektor ---
+ghex
+
+# --- System-Protokoll-Konsole & 1-Klick-VM-Labor ---
+gnome-logs
+gnome-boxes
+
+# --- Verifizierte Native-Engine-CLI-Pakete (Audio, Display, Hardware, Retro, Scheduler) ---
+alsa-utils
+argyllcms
+brightnessctl
+cava
+cdrdao
+gptfdisk
+libcec
+mame-tools
+psmisc
+scx-scheds
+sox
+swayidle
+wl-mirror
+xdelta3

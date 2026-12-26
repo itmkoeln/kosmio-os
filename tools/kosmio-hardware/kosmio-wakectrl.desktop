@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Kosmio WakeCtrl (Standby-Aufwach-Wächter)
+Comment=Übersetzt /proc/acpi/wakeup in Klartext-Geräte mit persistenten Schaltern (Funkmaus AUS, Tastatur AN)
+Exec=/usr/local/bin/kosmio-wakectrl --gui
+Icon=system-suspend-symbolic
+Terminal=false
+Categories=System;HardwareSettings;Settings;
+Keywords=Kosmio;WakeCtrl;ACPI;Standby;Suspend;USB;Wakeup;Funkmaus;

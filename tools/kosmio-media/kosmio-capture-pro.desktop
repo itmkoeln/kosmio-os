@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Kosmio Retro-Konsolen- & VHS-Studio
+Comment=VHS-/MiniDV-/Retro-Konsolen-Digitalisierung mit bwdif-Deinterlacing, 4:3-Crop & FFV1-Archiv
+Exec=/usr/local/bin/kosmio-capture-pro --gui
+Icon=camera-video-symbolic
+Terminal=false
+Categories=AudioVideo;Video;Recorder;
+Keywords=Kosmio;Capture;VHS;MiniDV;Hi8;PS2;SNES;FFV1;Deinterlace;

@@ -1,0 +1,22 @@
+name: "LucasArts: Star Wars X-Wing & TIE Fighter (DOSBox)"
+game_slug: lucasarts-xwing-tiefighter
+version: "Kosmio DOSBox Collector's CD Preset (Joystick + FluidSynth MIDI)"
+slug: kosmio-lucasarts-xwing-tiefighter
+runner: dosbox
+
+script:
+  game:
+    main_file: $GAMEDIR/dosbox-game.conf
+    working_dir: $GAMEDIR
+  files:
+    - gamedata: "N/A:Wähle dein eigenes X-Wing- oder TIE-Fighter-Spieleverzeichnis (GOG/Steam/CD)"
+  installer:
+    - merge:
+        dst: $GAMEDIR/game
+        src: gamedata
+    - copy:
+        dst: $GAMEDIR/dosbox-game.conf
+        src: /usr/share/kosmio/dosbox/dosbox-kosmio.conf
+  dosbox:
+    config_file: $GAMEDIR/dosbox-game.conf
+    scaler: normal3x

@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Kosmio Bluetooth LE Audio (LC3 & Low-Latency)
+Comment=Aktiviert Bluetooth 5.3/5.4 LE Audio (LC3 / PipeWire BAP) für ~35 ms Gaming-Audio & Auracast
+Exec=/usr/local/bin/kosmio-bt-le --gui
+Icon=bluetooth-active-symbolic
+Terminal=false
+Categories=Network;Audio;HardwareSettings;
+Keywords=Kosmio;Bluetooth;LEAudio;LC3;BAP;Auracast;LowLatency;Gaming;

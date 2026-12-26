@@ -1,0 +1,12 @@
+# Kosmio OS — Sunshine Gamepad-Streaming (uinput) & PCVR / Quest / SteamVR USB-Geräte
+KERNEL=="uinput", SUBSYSTEM=="misc", OPTIONS+="static_node=uinput", TAG+="uaccess", MODE="0660", GROUP="input"
+# Meta / Oculus Quest (2, 3, 3S, Pro) — ADB & USB Link / ALVR / WiVRn
+SUBSYSTEM=="usb", ATTR{idVendor}=="2833", MODE="0666", TAG+="uaccess"
+# Valve Index / SteamVR Lighthouse & Watchman Dongles
+SUBSYSTEM=="usb", ATTR{idVendor}=="28de", MODE="0666", TAG+="uaccess"
+# HTC Vive / Focus
+SUBSYSTEM=="usb", ATTR{idVendor}=="0bb4", MODE="0666", TAG+="uaccess"
+# Pico XR Headsets
+SUBSYSTEM=="usb", ATTR{idVendor}=="2d40", MODE="0666", TAG+="uaccess"
+# Bigscreen Beyond
+SUBSYSTEM=="usb", ATTR{idVendor}=="35bd", MODE="0666", TAG+="uaccess"

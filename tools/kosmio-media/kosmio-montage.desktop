@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Kosmio Montage
+Comment=1-Klick-Highlight-Clip-Composer mit FFmpeg-Crossfades, Titelkarten & Musik-Ducking
+Exec=/usr/local/bin/kosmio-montage --gui
+Icon=video-x-generic
+Terminal=false
+Categories=AudioVideo;Video;AudioVideoEditing;X-Kosmio;
+StartupNotify=true

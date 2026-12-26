@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Kosmio Retro-Computer-Museum
+Comment=BYO-Profile für Amiga 500/1200, C64, Atari ST, MSX2 & Haiku/BeOS inkl. CRT-Shader & Arcade-Sync
+Exec=/usr/local/bin/kosmio-museum --gui
+Icon=input-gaming-symbolic
+Terminal=false
+Categories=Game;Emulator;
+Keywords=Kosmio;Museum;Amiga;C64;Atari;MSX;Haiku;BeOS;CRT;Retro;

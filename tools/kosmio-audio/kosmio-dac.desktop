@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Kosmio Bit-Perfect USB-DAC & Hi-Res Center
+Comment=Dynamic Sample-Rate Switching (44.1–384 kHz) & DSD-over-PCM ohne Resampling in PipeWire
+Exec=/usr/local/bin/kosmio-dac --gui
+Icon=audio-card-symbolic
+Terminal=false
+Categories=AudioVideo;Audio;Settings;
+Keywords=Kosmio;DAC;BitPerfect;HiRes;384kHz;DSD;PipeWire;Audiophile;

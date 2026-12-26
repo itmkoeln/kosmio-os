@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Kosmio LiveWall (Video-Live-Wallpapers)
+Comment=Hardware-beschleunigte MP4/WebM/AV1-Loop-Wallpapers mit Auto-Pause bei Gaming & Akkubetrieb
+Exec=/usr/local/bin/kosmio-livewall --gui
+Icon=preferences-desktop-wallpaper-symbolic
+Terminal=false
+Categories=DesktopSettings;AudioVideo;
+Keywords=Kosmio;LiveWall;VideoWallpaper;AV1;MP4;Loop;Wayland;mpvpaper;

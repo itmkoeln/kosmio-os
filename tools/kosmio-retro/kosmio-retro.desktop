@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Kosmio Retro & LucasArts (Lutris / ScummVM / DOSBox)
+Comment=Startet Lutris mit den mitgelieferten LucasArts- & DOSBox-Skripten
+Exec=lutris
+Icon=lutris
+Terminal=false
+Categories=Game;Emulator;
+Keywords=dosbox;lutris;scummvm;lucasarts;monkey island;grim fandango;retro;

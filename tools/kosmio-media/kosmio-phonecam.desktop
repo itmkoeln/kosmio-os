@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Kosmio PhoneCam (4K60 Smartphone-Webcam)
+Comment=Nutzt iPhone/Android per USB oder 5/6-GHz-WLAN (0 Cloud) als 4K-60fps-Webcam (/dev/video11)
+Exec=/usr/local/bin/kosmio-phonecam --gui
+Icon=camera-web-symbolic
+Terminal=false
+Categories=AudioVideo;Video;
+Keywords=Kosmio;PhoneCam;Webcam;iPhone;Android;4K;60fps;v4l2loopback;

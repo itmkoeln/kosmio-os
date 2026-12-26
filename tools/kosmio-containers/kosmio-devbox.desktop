@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Kosmio DevBox (Isolierte Projekt-Container)
+Comment=1-Klick Ubuntu LTS, Debian, Fedora & Python/CUDA AI-Boxen via Distrobox/Podman für Zed & VS Code
+Exec=/usr/local/bin/kosmio-devbox --gui
+Icon=utilities-terminal-symbolic
+Terminal=false
+Categories=Development;System;
+Keywords=Kosmio;DevBox;Distrobox;Podman;Docker;Ubuntu;Fedora;CUDA;Container;

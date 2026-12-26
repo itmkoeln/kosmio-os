@@ -1,0 +1,7 @@
+# Kosmio OS — USB 3.x (xHCI) & Thunderbolt 3/4 / USB4 udev-Regeln
+# 1. USB 3.x xHCI Host-Controller aktiv halten (verhindert Disconnects bei Docks/Capture-Cards)
+ACTION=="add", SUBSYSTEM=="pci", ATTR{class}=="0x0c0330", TEST=="power/control", ATTR{power/control}="on"
+
+# 2. USB4 / Thunderbolt 3/4: Geräteschutz über boltd (bolt.service); bei IOMMU-geschützten
+#    Systemen dürfen USB4-Docks & Displays im User-Modus nahtlos autorisiert werden.
+ACTION=="add", SUBSYSTEM=="thunderbolt", ATTR{authorized}=="0", ENV{IOMMU_DMA_PROTECTION}=="1", ATTR{authorized}="1"

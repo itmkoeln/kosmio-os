@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Kosmio PadWake (Controller-Auto-Sleep)
+Comment=Auto-Sleep-Timer (5/10/15 Min.) für Bluetooth-Gamepads, Quick-Disconnect & Akku-Popup
+Exec=/usr/local/bin/kosmio-padwake --gui
+Icon=battery-good-symbolic
+Terminal=false
+Categories=Game;HardwareSettings;
+Keywords=Kosmio;PadWake;Controller;Sleep;Bluetooth;Akku;DualSense;Xbox;

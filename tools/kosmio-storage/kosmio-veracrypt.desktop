@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Kosmio VeraCrypt & Storage
+GenericName=Encrypted Images & Filesystems
+Comment=VeraCrypt Container (.hc/.tc) sowie ReFS, NTFS & FAT32 Datenträger verwalten
+Exec=veracrypt
+Icon=drive-harddisk-encrypted
+Terminal=false
+Categories=System;Security;Utility;
+MimeType=application/x-veracrypt-volume;
+Keywords=veracrypt;truecrypt;refs;ntfs;fat32;storage;encrypt;

@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Kosmio eGPU- & Multi-GPU-Hotplug-Studio
+Comment=Thunderbolt-3/4/USB4 eGPU-Verwaltung: Per-App-GPU-Zuweisung, sicheres Auswerfen & PCIe-Check
+Exec=/usr/local/bin/kosmio-egpu --gui
+Icon=computer-symbolic
+Terminal=false
+Categories=System;HardwareSettings;
+Keywords=Kosmio;eGPU;Thunderbolt;USB4;MultiGPU;PCIe;Hotplug;DRI_PRIME;

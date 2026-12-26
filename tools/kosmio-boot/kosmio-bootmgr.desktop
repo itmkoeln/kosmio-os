@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Kosmio Boot- & UEFI-Manager
+GenericName=Bootloader & UEFI Manager
+Comment=Dual-Boot Standard-OS, Timeout, Einmal-Neustart, UEFI-BIOS & Kernel-Parameter verwalten
+Exec=kosmio-bootmgr --gui
+Icon=drive-harddisk-system
+Terminal=false
+Categories=System;Settings;
+Keywords=boot;uefi;bios;dualboot;systemd-boot;kernel;kosmio;
+StartupNotify=true

@@ -1,0 +1,171 @@
+// ============================================================================
+// Kosmio OS — Graphical Colorful Animal Bootscreen (Plymouth Script)
+// Automatically updated on every Esperanto Codename Shipment by
+// kosmio-bootscreen-sync!
+// ============================================================================
+
+// --- BEGIN KOSMIO DYNAMIC METADATA ---
+kosmio_version = "2026.79.1";
+kosmio_codename = "Erinaco";
+kosmio_codename_de = "Igel";
+accent_r = 0.00;
+accent_g = 0.90;
+accent_b = 1.00;
+accent2_r = 0.46;
+accent2_g = 1.00;
+accent2_b = 0.01;
+// --- END KOSMIO DYNAMIC METADATA ---
+
+Window.SetBackgroundTopColor(0.0, 0.0, 0.0);
+Window.SetBackgroundBottomColor(0.02, 0.03, 0.06);
+
+screen_w = Window.GetWidth();
+screen_h = Window.GetHeight();
+center_x = screen_w / 2;
+center_y = screen_h / 2;
+
+// Load colorful Esperanto animal emblem (active codename artwork)
+animal_raw = Image("animal.png");
+target_size = Math.Min(screen_w, screen_h) * 0.36;
+if (target_size < 220) target_size = 220;
+if (target_size > 440) target_size = 440;
+
+animal_img = animal_raw.Scale(target_size, target_size);
+animal_sprite = Sprite(animal_img);
+animal_sprite.SetX(center_x - animal_img.GetWidth() / 2);
+animal_sprite.SetY(center_y - animal_img.GetHeight() / 2 - 58);
+animal_sprite.SetZ(10);
+animal_sprite.SetOpacity(0.0);
+
+// Title & Release Codename Badge (pure ASCII separator avoids initramfs missing-glyph tofu boxes)
+title_img = Image.Text("KOSMIO OS", 1.0, 1.0, 1.0, 1.0, "DejaVu Sans Bold 22");
+title_sprite = Sprite(title_img);
+title_sprite.SetX(center_x - title_img.GetWidth() / 2);
+title_sprite.SetY(center_y + target_size / 2 - 32);
+title_sprite.SetZ(20);
+
+badge_text = kosmio_version + "  -  " + kosmio_codename + " (" + kosmio_codename_de + ")";
+badge_img = Image.Text(badge_text, accent_r, accent_g, accent_b, 1.0, "DejaVu Sans 13");
+badge_sprite = Sprite(badge_img);
+badge_sprite.SetX(center_x - badge_img.GetWidth() / 2);
+badge_sprite.SetY(title_sprite.GetY() + title_img.GetHeight() + 8);
+badge_sprite.SetZ(20);
+
+// Progress bar track & glowing fill
+bar_w = Math.Int(Math.Min(screen_w * 0.34, 420));
+bar_h = 6;
+bar_x = center_x - bar_w / 2;
+bar_y = badge_sprite.GetY() + badge_img.GetHeight() + 24;
+
+bar_bg_img = Image("bar-bg.png");
+if (bar_bg_img) {
+    bar_bg_scaled = bar_bg_img.Scale(bar_w, bar_h);
+    bar_bg_sprite = Sprite(bar_bg_scaled);
+    bar_bg_sprite.SetPosition(bar_x, bar_y, 15);
+}
+
+bar_fg_img = Image("bar-fg.png");
+bar_fg_sprite = Sprite();
+bar_fg_sprite.SetPosition(bar_x, bar_y, 16);
+
+status_sprite = Sprite();
+status_sprite.SetZ(25);
+
+// Animation state
+tick = 0;
+fade_in = 0.0;
+password_mode = 0;
+
+fun refresh_callback() {
+    tick++;
+    if (fade_in < 1.0) {
+        fade_in += 0.04;
+        if (fade_in > 1.0) fade_in = 1.0;
+    }
+    // Gentle cosmic pulse on the colorful animal emblem
+    pulse = 0.92 + 0.08 * Math.Sin(tick * 0.06);
+    animal_sprite.SetOpacity(fade_in * pulse);
+}
+Plymouth.SetRefreshFunction(refresh_callback);
+
+fun progress_callback(duration, progress) {
+    if (bar_fg_img && password_mode == 0) {
+        p = progress;
+        if (p < 0.04) p = 0.04;
+        if (p > 1.0) p = 1.0;
+        fill_w = Math.Int(bar_w * p);
+        if (fill_w < 4) fill_w = 4;
+        bar_fg_sprite.SetImage(bar_fg_img.Scale(fill_w, bar_h));
+    }
+}
+Plymouth.SetBootProgressFunction(progress_callback);
+
+fun message_callback(text) {
+    msg_img = Image.Text(text, 0.78, 0.84, 0.92, 0.95, "DejaVu Sans 11");
+    status_sprite.SetImage(msg_img);
+    status_sprite.SetX(center_x - msg_img.GetWidth() / 2);
+    status_sprite.SetY(bar_y + 18);
+    status_sprite.SetOpacity(1);
+}
+Plymouth.SetMessageFunction(message_callback);
+
+// LUKS2 / Disk encryption prompt support (explicitly restores Opacity=1!)
+prompt_sprite = Sprite();
+prompt_sprite.SetZ(30);
+prompt_sprite.SetOpacity(0);
+
+bullets_sprite = Sprite();
+bullets_sprite.SetZ(30);
+bullets_sprite.SetOpacity(0);
+
+hint_sprite = Sprite();
+hint_sprite.SetZ(30);
+hint_sprite.SetOpacity(0);
+
+fun display_password_callback(prompt, bullets) {
+    password_mode = 1;
+    p_text = prompt;
+    if (!p_text || p_text == "") {
+        p_text = "LUKS2-Passwort eingeben:";
+    }
+    p_img = Image.Text(p_text, 1.0, 1.0, 1.0, 1.0, "DejaVu Sans Bold 13");
+    prompt_sprite.SetImage(p_img);
+    prompt_sprite.SetX(center_x - p_img.GetWidth() / 2);
+    prompt_sprite.SetY(bar_y + 42);
+    prompt_sprite.SetOpacity(1);
+
+    dot_str = "[ ";
+    if (bullets == 0) {
+        dot_str += "_";
+    } else {
+        for (i = 0; i < bullets; i++) {
+            dot_str += "* ";
+        }
+    }
+    dot_str += " ]";
+    b_img = Image.Text(dot_str, accent_r, accent_g, accent_b, 1.0, "DejaVu Sans Bold 15");
+    bullets_sprite.SetImage(b_img);
+    bullets_sprite.SetX(center_x - b_img.GetWidth() / 2);
+    bullets_sprite.SetY(bar_y + 72);
+    bullets_sprite.SetOpacity(1);
+
+    h_img = Image.Text("Passwort eintippen und mit Enter bestaetigen (ESC = Boot-Log)", 0.72, 0.80, 0.92, 0.95, "DejaVu Sans 10");
+    hint_sprite.SetImage(h_img);
+    hint_sprite.SetX(center_x - h_img.GetWidth() / 2);
+    hint_sprite.SetY(bar_y + 106);
+    hint_sprite.SetOpacity(1);
+}
+Plymouth.SetDisplayPasswordFunction(display_password_callback);
+
+fun display_question_callback(prompt, entry) {
+    display_password_callback(prompt, 0);
+}
+Plymouth.SetDisplayQuestionFunction(display_question_callback);
+
+fun display_normal_callback() {
+    password_mode = 0;
+    prompt_sprite.SetOpacity(0);
+    bullets_sprite.SetOpacity(0);
+    hint_sprite.SetOpacity(0);
+}
+Plymouth.SetDisplayNormalFunction(display_normal_callback);

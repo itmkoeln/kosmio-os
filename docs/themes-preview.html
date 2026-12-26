@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Kosmio OS — Oberflächen-Themes &amp; Light/Dark-Hintergründe</title>
+<style>
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:'Segoe UI',system-ui,sans-serif; background:#090e1a; color:#eaf1fc; padding:2rem; transition:.25s; }
+  body.light-ui { background:#eef3fa; color:#131b29; }
+  .wrap { max-width:1320px; margin:0 auto; }
+  .bar { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem; margin-bottom:1.6rem; }
+  h1 { margin:0; background:linear-gradient(90deg,#00E5FF,#7C4DFF); -webkit-background-clip:text; color:transparent; }
+  .controls { display:flex; gap:.6rem; flex-wrap:wrap; }
+  button { padding:.6rem 1.15rem; border-radius:10px; border:1px solid #2b3f63; background:#121c30; color:#d7e5fb; cursor:pointer; font-weight:600; }
+  button.active { background:linear-gradient(90deg,#00E5FF,#7C4DFF); color:#04101a; border-color:transparent; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(390px,1fr)); gap:1.35rem; }
+  .card { border-radius:16px; overflow:hidden; border:1px solid rgba(120,150,200,.25); transition:.2s; }
+  .card:hover { transform:translateY(-3px); }
+  .card img { width:100%; aspect-ratio:16/9; object-fit:cover; display:block; }
+  .card.ultra img { aspect-ratio:21/9; }
+  .mock-bar { height:26px; display:flex; align-items:center; justify-content:space-between; padding:0 .8rem; font-size:.73rem; font-weight:600; }
+  .meta { padding:1rem 1.15rem; }
+  .swatches { display:flex; gap:6px; margin:.5rem 0; }
+  .sw { width:22px; height:22px; border-radius:6px; border:1px solid rgba(128,128,128,.4); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="bar">
+    <div>
+      <h1>Kosmio OS — 11 Oberflächen-Themes (Light &amp; Dark Mode)</h1>
+      <p style="margin:.3rem 0 0;opacity:.78">macOS/OS X • Classic Mac OS 9 (Platinum) • Windows 98, 2000, XP, Vista, 7, 8, 10, 11 • Ubuntu — inkl. 4K &amp; 21:9 Hintergründen • Copyright &copy; 2026 Thomas Müller (itm)</p>
+    </div>
+    <div class="controls">
+      <button id="btnDark" class="active" onclick="setMode('dark')">Dark Mode</button>
+      <button id="btnLight" onclick="setMode('light')">Light Mode</button>
+      <button id="btn169" class="active" onclick="setAspect('3840x2160')">16:9 4K (3840×2160)</button>
+      <button id="btn219" onclick="setAspect('3440x1440')">21:9 Ultrawide (3440×1440)</button>
+    </div>
+  </div>
+  <div class="grid" id="grid"></div>
+</div>
+<script>
+const themes = [{"id": "macos-x", "name": "macOS / Mac OS X", "layout": "Top-Menüleiste + schwebendes Dock unten", "corner_radius": 12, "light": {"bg": "#F5F7FA", "surface": "#FFFFFF", "accent": "#007AFF", "fg": "#1C1C1E", "panel": "rgba(255,255,255,0.78)"}, "dark": {"bg": "#111622", "surface": "#1C2333", "accent": "#0A84FF", "fg": "#F2F4F8", "panel": "rgba(22,28,42,0.82)"}}, {"id": "classic-macos", "name": "Classic Mac OS 9 (Platinum)", "layout": "Klassische Platinum-Menüleiste oben + eckige 3D-Fenster", "corner_radius": 0, "light": {"bg": "#DDDDDD", "surface": "#EEEEEE", "accent": "#6666CC", "fg": "#111111", "panel": "#DDDDDD"}, "dark": {"bg": "#141622", "surface": "#1E2235", "accent": "#8A8AFF", "fg": "#EEF0FA", "panel": "#181B2A"}}, {"id": "windows-98", "name": "Windows 98 Classic", "layout": "Klassische Taskleiste unten (eckige 3D-Optik)", "corner_radius": 0, "light": {"bg": "#C0C0C0", "surface": "#DFDFDF", "accent": "#008080", "fg": "#000000", "panel": "#C0C0C0"}, "dark": {"bg": "#0A1D20", "surface": "#132E33", "accent": "#00C8C8", "fg": "#E6FAFA", "panel": "#0D2428"}}, {"id": "windows-2000", "name": "Windows 2000 Professional", "layout": "Klassische Taskleiste unten (Slate-Steel)", "corner_radius": 2, "light": {"bg": "#D4D0C8", "surface": "#ECE9E2", "accent": "#3A6EA5", "fg": "#111111", "panel": "#D4D0C8"}, "dark": {"bg": "#0E1A2B", "surface": "#182940", "accent": "#5B9BD5", "fg": "#EAF1FB", "panel": "#112036"}}, {"id": "windows-xp", "name": "Windows XP Luna", "layout": "Taskleiste unten (Luna Blau & Wiesengrün)", "corner_radius": 8, "light": {"bg": "#ECE9D8", "surface": "#FFFFFF", "accent": "#245EDB", "fg": "#161B26", "panel": "#245EDB"}, "dark": {"bg": "#0F1930", "surface": "#182748", "accent": "#4D8BFF", "fg": "#EEF4FF", "panel": "#132346"}}, {"id": "windows-vista", "name": "Windows Vista Aero", "layout": "Transparente Glas-Taskleiste unten (Smaragd-Aero)", "corner_radius": 8, "light": {"bg": "#E8F6F4", "surface": "#F7FCFB", "accent": "#00A884", "fg": "#0D2220", "panel": "rgba(215,245,240,0.82)"}, "dark": {"bg": "#071A1E", "surface": "#0E2B31", "accent": "#00E6A8", "fg": "#E8FAF7", "panel": "rgba(7,26,30,0.84)"}}, {"id": "windows-7", "name": "Windows 7 Aero Sky", "layout": "Glas-Taskleiste unten (Aero-Himmelblau)", "corner_radius": 10, "light": {"bg": "#EAF3FC", "surface": "#FFFFFF", "accent": "#1E90FF", "fg": "#102033", "panel": "rgba(210,235,255,0.82)"}, "dark": {"bg": "#0A182D", "surface": "#132949", "accent": "#38BDF8", "fg": "#EDF6FF", "panel": "rgba(10,24,45,0.84)"}}, {"id": "windows-8", "name": "Windows 8 Metro", "layout": "Flache Taskleiste unten (Modern Flat 0px)", "corner_radius": 0, "light": {"bg": "#F2F7FC", "surface": "#FFFFFF", "accent": "#0078D7", "fg": "#111A24", "panel": "#0078D7"}, "dark": {"bg": "#081426", "surface": "#102340", "accent": "#00B7C3", "fg": "#ECF5FF", "panel": "#0C1C36"}}, {"id": "windows-10", "name": "Windows 10 Fluent", "layout": "Fluent-Taskleiste unten (linksbündig)", "corner_radius": 4, "light": {"bg": "#F3F3F3", "surface": "#FFFFFF", "accent": "#0078D4", "fg": "#1A1A1A", "panel": "#EEEEEE"}, "dark": {"bg": "#10141C", "surface": "#1B212E", "accent": "#3AA0F3", "fg": "#F3F6FA", "panel": "#141923"}}, {"id": "windows-11", "name": "Windows 11 Mica Bloom", "layout": "Zentrierte Mica-Taskleiste unten (abgerundet)", "corner_radius": 12, "light": {"bg": "#F3F6FB", "surface": "#FFFFFF", "accent": "#0067C0", "fg": "#181C24", "panel": "rgba(243,246,251,0.85)"}, "dark": {"bg": "#0C1222", "surface": "#162038", "accent": "#60CDFF", "fg": "#F2F6FF", "panel": "rgba(16,24,44,0.86)"}}, {"id": "ubuntu", "name": "Ubuntu Yaru", "layout": "Linkes vertikales Dock + Top-Bar", "corner_radius": 10, "light": {"bg": "#F7F4F6", "surface": "#FFFFFF", "accent": "#E95420", "fg": "#2C1626", "panel": "#2C001E"}, "dark": {"bg": "#1D0E1A", "surface": "#2D1628", "accent": "#FF7A45", "fg": "#FAF2F7", "panel": "#240D1E"}}];
+let mode = 'dark';
+let res = '3840x2160';
+function setMode(m) {
+  mode = m;
+  document.body.classList.toggle('light-ui', m === 'light');
+  document.getElementById('btnDark').classList.toggle('active', m === 'dark');
+  document.getElementById('btnLight').classList.toggle('active', m === 'light');
+  render();
+}
+function setAspect(r) {
+  res = r;
+  document.getElementById('btn169').classList.toggle('active', r === '3840x2160');
+  document.getElementById('btn219').classList.toggle('active', r === '3440x1440');
+  render();
+}
+function render() {
+  const ultra = res === '3440x1440';
+  document.getElementById('grid').innerHTML = themes.map(t => {
+    const p = t[mode];
+    const img = `../wallpapers/themes/${t.id}/${mode}/kosmio-${t.id}-${mode}-${res}.jpg`;
+    return `
+      <div class="card ${ultra ? 'ultra' : ''}" style="background:${p.surface};color:${p.fg};border-radius:${Math.max(4, t.corner_radius)}px">
+        <img src="${img}" alt="${t.name} ${mode}">
+        <div class="mock-bar" style="background:${p.panel};color:${p.fg}">
+          <span>${t.name} (${mode.toUpperCase()})</span>
+          <span style="color:${p.accent}">● Ecken: ${t.corner_radius}px</span>
+        </div>
+        <div class="meta">
+          <strong style="font-size:1.05rem">${t.name}</strong>
+          <div style="font-size:.82rem;opacity:.8;margin-top:2px">${t.layout}</div>
+          <div class="swatches">
+            <span class="sw" title="Hintergrund" style="background:${p.bg}"></span>
+            <span class="sw" title="Fläche" style="background:${p.surface}"></span>
+            <span class="sw" title="Akzent" style="background:${p.accent}"></span>
+          </div>
+          <code style="font-size:.76rem;opacity:.85">kosmio-theme apply ${t.id} --mode ${mode}</code>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+render();
+</script>
+</body>
+</html>

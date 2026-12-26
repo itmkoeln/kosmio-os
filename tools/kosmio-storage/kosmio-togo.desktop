@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Kosmio To-Go (Tragbares LUKS2-USB/NVMe-OS)
+Comment=Erstellt hardware-agnostisches, LUKS2-verschlüsseltes Kosmio OS (UEFI+BIOS, Btrfs) auf USB/NVMe
+Exec=/usr/local/bin/kosmio-togo --gui
+Icon=drive-removable-media-usb-symbolic
+Terminal=false
+Categories=System;Utility;
+Keywords=Kosmio;ToGo;USB;NVMe;LUKS2;Portable;Btrfs;UEFI;BIOS;

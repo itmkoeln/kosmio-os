@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Kosmio OS Welcome Assistent — 2026.79.1 „Erinaco“</title>
+<style>
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:'Segoe UI',system-ui,sans-serif; background:#070c16; color:#eaf3ff; min-height:100vh; display:flex; align-items:center; justify-content:center; padding:1.5rem; }
+  .win { width:960px; max-width:100%; background:#0f1728; border:1px solid rgba(64,196,255,.28); border-radius:22px; overflow:hidden; box-shadow:0 28px 80px rgba(0,0,0,.65); }
+  .top { display:flex; align-items:center; justify-content:space-between; padding:1rem 1.5rem; background:#0b1220; border-bottom:1px solid rgba(130,175,255,.15); }
+  .dots { display:flex; gap:.45rem; }
+  .dot { width:10px; height:10px; border-radius:50%; background:#233352; transition:.2s; }
+  .dot.active { width:28px; border-radius:99px; background:linear-gradient(90deg,#00E5FF,#76FF03); }
+  .body { padding:2rem 2.2rem; min-height:460px; }
+  .pane { display:none; }
+  .pane.active { display:block; }
+  .hero { display:flex; align-items:center; gap:1.4rem; margin-bottom:1.3rem; }
+  .hero img { width:96px; height:96px; border-radius:18px; background:#000; border:2px solid #00E5FF; }
+  h1 { margin:0; font-size:1.55rem; background:linear-gradient(90deg,#00E5FF,#76FF03); -webkit-background-clip:text; color:transparent; }
+  .cards { display:grid; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:.9rem; margin-top:1rem; }
+  .card { background:#142038; border:1px solid rgba(130,175,255,.18); border-radius:14px; padding:.95rem 1.05rem; }
+  .t-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(160px,1fr)); gap:.7rem; margin-top:.9rem; max-height:260px; overflow:auto; }
+  .t-item { border-radius:12px; overflow:hidden; border:2px solid transparent; background:#142038; cursor:pointer; }
+  .t-item.sel { border-color:#00E5FF; }
+  .t-item img { width:100%; aspect-ratio:16/9; object-fit:cover; display:block; }
+  .t-item div { padding:.45rem .6rem; font-size:.78rem; font-weight:600; }
+  .foot { display:flex; align-items:center; justify-content:space-between; padding:1rem 1.6rem; background:#0b1220; border-top:1px solid rgba(130,175,255,.15); }
+  button { padding:.6rem 1.2rem; border-radius:10px; border:1px solid rgba(130,175,255,.25); background:#162440; color:#eaf3ff; font-weight:600; cursor:pointer; }
+  button.pri { background:linear-gradient(90deg,#00E5FF,#76FF03); color:#04101a; border-color:transparent; }
+  .status { font-family:ui-monospace,monospace; font-size:.82rem; color:#00E5FF; margin-top:.8rem; }
+</style>
+</head>
+<body>
+<div class="win">
+  <div class="top">
+    <strong>Kosmio OS Welcome Assistent • 2026.79.1 „Erinaco“</strong>
+    <div class="dots" id="dots"></div>
+  </div>
+  <div class="body">
+    <section class="pane active" id="p0">
+      <div class="hero">
+        <img src="../bootscreen/assets/animals/erinaco.png" alt="Erinaco">
+        <div>
+          <h1>Willkommen bei Kosmio OS!</h1>
+          <p style="color:#9cb3d1;margin:.35rem 0 0">Arch Mainline • COSMIC Wayland • Btrfs A/B + LUKS2/TPM2 • Copyright &copy; 2026 Thomas Müller (itm)</p>
+        </div>
+      </div>
+      <div class="cards">
+        <div class="card"><strong>Grafik &amp; Funk</strong><p style="color:#9cb3d1;font-size:.86rem">NVIDIA/Intel/AMD, Wi-Fi n–be, BT 5.x (LDAC/aptX/LC3) &amp; 4G/5G WWAN bereit.</p></div>
+        <div class="card"><strong>Standard-Apps</strong><p style="color:#9cb3d1;font-size:.86rem">Vivaldi (Browser) &amp; MailCraft (E-Mail) vorkonfiguriert.</p></div>
+        <div class="card"><strong>Jederzeit startbar</strong><p style="color:#9cb3d1;font-size:.86rem">Über das Startmenü neben dem Kosmio Control Center (KCC) wieder aufrufbar.</p></div>
+      </div>
+    </section>
+
+    <section class="pane" id="p1">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:1rem">
+        <div><h1>Dein Desktop-Stil (11 Themes)</h1><p style="color:#9cb3d1;margin:.25rem 0 0">Wähle ein Oberflächen-Theme inkl. 4K/21:9-Hintergrund im Light oder Dark Mode:</p></div>
+        <div><button onclick="setMode('dark')">Dark</button> <button onclick="setMode('light')">Light</button></div>
+      </div>
+      <div class="t-grid" id="tgrid"></div>
+      <div class="status" id="themeStatus">Ausgewählt: macOS / Mac OS X (DARK)</div>
+    </section>
+
+    <section class="pane" id="p2">
+      <h1>Sicherheit, Privacy &amp; Btrfs-Zeitreise</h1>
+      <div class="cards">
+        <div class="card"><strong>Firewall (firewalld)</strong><p style="color:#9cb3d1;font-size:.86rem">Standard-Zone „public“ aktiv; 1-Klick-Wechsel im KCC.</p><button onclick="setMsg('kosmio-privacy zone home')">Zone: Home</button></div>
+        <div class="card"><strong>DNS-over-TLS</strong><p style="color:#9cb3d1;font-size:.86rem">Verschlüsselte DNS-Anfragen via Quad9 oder Mullvad Adblock.</p><button class="pri" onclick="setMsg('kosmio-privacy dns quad9')">Quad9 aktivieren</button></div>
+        <div class="card"><strong>Btrfs-Zeitreise</strong><p style="color:#9cb3d1;font-size:.86rem">Ersten Read-Only-Snapshot direkt nach Einrichtung anlegen.</p><button onclick="setMsg('kosmio-timemachine create --desc First-Boot')">Snapshot erstellen</button></div>
+      </div>
+      <div class="status" id="privStatus">Bereit.</div>
+    </section>
+
+    <section class="pane" id="p3">
+      <h1>6 OS-Welten &amp; Studio vereint</h1>
+      <div class="cards">
+        <div class="card"><strong>Android (Waydroid)</strong><p style="color:#9cb3d1;font-size:.85rem">Offline-LineageOS-GAPPS-Images im Multi-Window-Modus.</p></div>
+        <div class="card"><strong>macOS &amp; Classic Mac OS 9</strong><p style="color:#9cb3d1;font-size:.85rem">Darling, KVM/QEMU sowie PowerPC Mac99 &amp; 68k Quadra 800.</p></div>
+        <div class="card"><strong>Windows, DOSBox &amp; iOS/iDroid</strong><p style="color:#9cb3d1;font-size:.85rem">Wine-Staging/VKD3D/Proton, DOSBox/ScummVM &amp; experimentelle ARM64-QEMU-VM.</p></div>
+      </div>
+    </section>
+
+    <section class="pane" id="p4" style="text-align:center;padding-top:1.8rem">
+      <img src="../bootscreen/assets/animals/erinaco.png" style="width:110px;height:110px;border-radius:18px;background:#000;border:2px solid #00E5FF" alt="Erinaco">
+      <h1 style="margin-top:.8rem">Alles startklar!</h1>
+      <p style="color:#9cb3d1">Öffne jetzt das <strong>Kosmio Control Center (KCC)</strong> oder starte direkt auf deinem COSMIC-Desktop.</p>
+      <label style="display:inline-flex;align-items:center;gap:.5rem;color:#9cb3d1;margin:.8rem 0"><input type="checkbox" checked> Beim nächsten Start automatisch anzeigen</label><br>
+      <a href="control-center-preview.html" style="text-decoration:none"><button class="pri">Kosmio Control Center (KCC) öffnen</button></a>
+    </section>
+  </div>
+  <div class="foot">
+    <button id="bPrev" onclick="go(step-1)">Zurück</button>
+    <span style="color:#8ca4c4;font-size:.85rem" id="lblStep">Schritt 1 von 5</span>
+    <button class="pri" id="bNext" onclick="go(step+1)">Weiter</button>
+  </div>
+</div>
+<script>
+const themes = [{"id": "macos-x", "name": "macOS / Mac OS X", "layout": "Top-Menüleiste + schwebendes Dock unten", "corner_radius": 12, "light": {"bg": "#F5F7FA", "surface": "#FFFFFF", "accent": "#007AFF", "fg": "#1C1C1E", "panel": "rgba(255,255,255,0.78)"}, "dark": {"bg": "#111622", "surface": "#1C2333", "accent": "#0A84FF", "fg": "#F2F4F8", "panel": "rgba(22,28,42,0.82)"}}, {"id": "classic-macos", "name": "Classic Mac OS 9 (Platinum)", "layout": "Klassische Platinum-Menüleiste oben + eckige 3D-Fenster", "corner_radius": 0, "light": {"bg": "#DDDDDD", "surface": "#EEEEEE", "accent": "#6666CC", "fg": "#111111", "panel": "#DDDDDD"}, "dark": {"bg": "#141622", "surface": "#1E2235", "accent": "#8A8AFF", "fg": "#EEF0FA", "panel": "#181B2A"}}, {"id": "windows-98", "name": "Windows 98 Classic", "layout": "Klassische Taskleiste unten (eckige 3D-Optik)", "corner_radius": 0, "light": {"bg": "#C0C0C0", "surface": "#DFDFDF", "accent": "#008080", "fg": "#000000", "panel": "#C0C0C0"}, "dark": {"bg": "#0A1D20", "surface": "#132E33", "accent": "#00C8C8", "fg": "#E6FAFA", "panel": "#0D2428"}}, {"id": "windows-2000", "name": "Windows 2000 Professional", "layout": "Klassische Taskleiste unten (Slate-Steel)", "corner_radius": 2, "light": {"bg": "#D4D0C8", "surface": "#ECE9E2", "accent": "#3A6EA5", "fg": "#111111", "panel": "#D4D0C8"}, "dark": {"bg": "#0E1A2B", "surface": "#182940", "accent": "#5B9BD5", "fg": "#EAF1FB", "panel": "#112036"}}, {"id": "windows-xp", "name": "Windows XP Luna", "layout": "Taskleiste unten (Luna Blau & Wiesengrün)", "corner_radius": 8, "light": {"bg": "#ECE9D8", "surface": "#FFFFFF", "accent": "#245EDB", "fg": "#161B26", "panel": "#245EDB"}, "dark": {"bg": "#0F1930", "surface": "#182748", "accent": "#4D8BFF", "fg": "#EEF4FF", "panel": "#132346"}}, {"id": "windows-vista", "name": "Windows Vista Aero", "layout": "Transparente Glas-Taskleiste unten (Smaragd-Aero)", "corner_radius": 8, "light": {"bg": "#E8F6F4", "surface": "#F7FCFB", "accent": "#00A884", "fg": "#0D2220", "panel": "rgba(215,245,240,0.82)"}, "dark": {"bg": "#071A1E", "surface": "#0E2B31", "accent": "#00E6A8", "fg": "#E8FAF7", "panel": "rgba(7,26,30,0.84)"}}, {"id": "windows-7", "name": "Windows 7 Aero Sky", "layout": "Glas-Taskleiste unten (Aero-Himmelblau)", "corner_radius": 10, "light": {"bg": "#EAF3FC", "surface": "#FFFFFF", "accent": "#1E90FF", "fg": "#102033", "panel": "rgba(210,235,255,0.82)"}, "dark": {"bg": "#0A182D", "surface": "#132949", "accent": "#38BDF8", "fg": "#EDF6FF", "panel": "rgba(10,24,45,0.84)"}}, {"id": "windows-8", "name": "Windows 8 Metro", "layout": "Flache Taskleiste unten (Modern Flat 0px)", "corner_radius": 0, "light": {"bg": "#F2F7FC", "surface": "#FFFFFF", "accent": "#0078D7", "fg": "#111A24", "panel": "#0078D7"}, "dark": {"bg": "#081426", "surface": "#102340", "accent": "#00B7C3", "fg": "#ECF5FF", "panel": "#0C1C36"}}, {"id": "windows-10", "name": "Windows 10 Fluent", "layout": "Fluent-Taskleiste unten (linksbündig)", "corner_radius": 4, "light": {"bg": "#F3F3F3", "surface": "#FFFFFF", "accent": "#0078D4", "fg": "#1A1A1A", "panel": "#EEEEEE"}, "dark": {"bg": "#10141C", "surface": "#1B212E", "accent": "#3AA0F3", "fg": "#F3F6FA", "panel": "#141923"}}, {"id": "windows-11", "name": "Windows 11 Mica Bloom", "layout": "Zentrierte Mica-Taskleiste unten (abgerundet)", "corner_radius": 12, "light": {"bg": "#F3F6FB", "surface": "#FFFFFF", "accent": "#0067C0", "fg": "#181C24", "panel": "rgba(243,246,251,0.85)"}, "dark": {"bg": "#0C1222", "surface": "#162038", "accent": "#60CDFF", "fg": "#F2F6FF", "panel": "rgba(16,24,44,0.86)"}}, {"id": "ubuntu", "name": "Ubuntu Yaru", "layout": "Linkes vertikales Dock + Top-Bar", "corner_radius": 10, "light": {"bg": "#F7F4F6", "surface": "#FFFFFF", "accent": "#E95420", "fg": "#2C1626", "panel": "#2C001E"}, "dark": {"bg": "#1D0E1A", "surface": "#2D1628", "accent": "#FF7A45", "fg": "#FAF2F7", "panel": "#240D1E"}}];
+let step = 0, mode = 'dark', selTheme = 'macos-x';
+function setMode(m) { mode = m; renderThemes(); }
+function setMsg(cmd) { document.getElementById('privStatus').textContent = '[Ausgeführt] $ ' + cmd; }
+function renderThemes() {
+  document.getElementById('tgrid').innerHTML = themes.map(t => `
+    <div class="t-item ${t.id === selTheme ? 'sel' : ''}" onclick="selTheme='${t.id}'; renderThemes(); document.getElementById('themeStatus').textContent='Ausgewählt: ${t.name} ('+mode.toUpperCase()+') → kosmio-theme apply ${t.id} --mode '+mode;">
+      <img src="../wallpapers/themes/${t.id}/${mode}/kosmio-${t.id}-${mode}-3840x2160.jpg" alt="${t.name}">
+      <div>${t.name}</div>
+    </div>`).join('');
+}
+function go(n) {
+  step = Math.max(0, Math.min(4, n));
+  for (let i = 0; i < 5; i++) document.getElementById('p'+i).classList.toggle('active', i === step);
+  document.getElementById('dots').innerHTML = [0,1,2,3,4].map(i => `<span class="dot ${i===step?'active':''}"></span>`).join('');
+  document.getElementById('lblStep').textContent = `Schritt ${step+1} von 5`;
+  document.getElementById('bPrev').style.visibility = step === 0 ? 'hidden' : 'visible';
+  document.getElementById('bNext').style.visibility = step === 4 ? 'hidden' : 'visible';
+}
+renderThemes();
+go(0);
+</script>
+</body>
+</html>

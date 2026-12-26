@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Kosmio PiP-Studio (Always-on-Top Mini-Fenster)
+Comment=Dockt Video, OBS-Vorschau, Chat oder Kamera als rahmenloses PiP-Fenster inkl. Click-Through an
+Exec=/usr/local/bin/kosmio-pip --gui
+Icon=window-new-symbolic
+Terminal=false
+Categories=Utility;DesktopSettings;
+Keywords=Kosmio;PiP;PictureInPicture;Overlay;ClickThrough;AlwaysOnTop;

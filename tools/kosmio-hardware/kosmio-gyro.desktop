@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Kosmio Gyro-Aim & DSU-Motion-Server
+Comment=Präzises Gyro-Zielen für DualSense/Switch Pro/Steam Controller + DSU-Server für Dolphin/Cemu
+Exec=/usr/local/bin/kosmio-gyro --gui
+Icon=input-gaming-symbolic
+Terminal=false
+Categories=Game;HardwareSettings;
+Keywords=Kosmio;Gyro;Motion;DSU;Cemuhook;DualSense;SwitchPro;Dolphin;

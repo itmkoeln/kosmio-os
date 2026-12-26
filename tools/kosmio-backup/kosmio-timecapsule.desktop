@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Kosmio Zeitkapsel (Langzeitarchiv)
+Comment=30-Jahre-Langzeitarchive mit offenen Formaten, SHA-256, PAR2-Redundanz & M-DISC-Planer
+Exec=/usr/local/bin/kosmio-timecapsule --gui
+Icon=drive-optical-symbolic
+Terminal=false
+Categories=System;Archiving;Utility;
+Keywords=Kosmio;Zeitkapsel;Archiv;Backup;PAR2;SHA256;MDISC;Bitrot;

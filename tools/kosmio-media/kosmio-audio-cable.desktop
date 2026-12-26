@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Kosmio Virtual Audio Cable
+GenericName=PipeWire Virtual Audio Routing
+Comment=Virtuelle Audiokabel (Sink + Virtual Mic) für OBS, Discord, Browser & Gaming verwalten
+Exec=/usr/local/bin/kosmio-audio-cable --gui
+Icon=audio-card
+Terminal=false
+Categories=AudioVideo;Audio;Mixer;Settings;
+Keywords=virtual audio cable;vb-cable;pipewire;obs;discord;patchbay;qpwgraph;

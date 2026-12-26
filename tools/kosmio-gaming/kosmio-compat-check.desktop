@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Kosmio Anti-Cheat- & Proton-Berater
+Comment=Offline-fähiger Check (AreWeAntiCheatYet + ProtonDB) inkl. empfohlener GE-Proton & Launch-Flags
+Exec=/usr/local/bin/kosmio-compat-check --gui
+Icon=applications-games-symbolic
+Terminal=false
+Categories=Game;Utility;
+Keywords=Kosmio;ProtonDB;AntiCheat;EAC;BattlEye;GEProton;Steam;Kompatibilität;

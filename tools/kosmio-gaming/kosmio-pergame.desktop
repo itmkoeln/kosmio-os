@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Kosmio PerGame (Auto-Spielprofil-Wechsler)
+Comment=Erkennt laufende Spiele & schaltet scx_lavd, GameGamma, HDR, Haptics & PadOrder automatisch
+Exec=/usr/local/bin/kosmio-pergame --gui
+Icon=applications-games-symbolic
+Terminal=false
+Categories=Game;System;
+Keywords=Kosmio;PerGame;Automatik;Profile;scx_lavd;HDR;GameGamma;Haptics;

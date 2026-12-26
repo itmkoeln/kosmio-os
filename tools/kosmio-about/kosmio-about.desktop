@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Über Kosmio OS
+Name[en]=About Kosmio OS
+Comment=Systeminformationen, Esperanto-Tier-Codename und aktuelle Third-Party Notices
+Exec=/usr/local/bin/kosmio-about
+Icon=help-about
+Terminal=false
+Categories=System;Settings;
+Keywords=about;kosmio;license;third-party;notices;version;

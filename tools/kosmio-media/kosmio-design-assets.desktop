@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Kosmio Design-Asset- & LUT-Mediathek
+Comment=Zentrale für Farbpaletten (WCAG-Check), Video-LUTs (.cube), SVG-Icons & Kdenlive/GIMP-Übergabe
+Exec=/usr/local/bin/kosmio-design-assets --gui
+Icon=preferences-color-symbolic
+Terminal=false
+Categories=Graphics;2DGraphics;AudioVideo;
+Keywords=Kosmio;Design;LUT;Cube;WCAG;Farbpalette;SVG;Kdenlive;GIMP;Inkscape;

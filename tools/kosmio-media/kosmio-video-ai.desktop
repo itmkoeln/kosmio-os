@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Kosmio Video-KI-Restauration & 60fps-RIFE
+Comment=Lokale Video-KI: VHS/DVD-Upscaling (1080p/4K), Entrauschung & RIFE-60fps-Interpolation
+Exec=/usr/local/bin/kosmio-video-ai --gui
+Icon=video-x-generic-symbolic
+Terminal=false
+Categories=AudioVideo;Video;
+Keywords=Kosmio;VideoAI;RIFE;60fps;Upscaling;VHS;DVD;Restauration;

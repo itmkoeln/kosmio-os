@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Kosmio AutoLight (Umgebungslicht & Nachtdimmer)
+Comment=IIO-Lichtsensor, Laptop-Backlight & sanfte Tageszeit-/OLED-Nacht-Helligkeitskurve
+Exec=/usr/local/bin/kosmio-autolight --gui
+Icon=display-brightness-symbolic
+Terminal=false
+Categories=Settings;HardwareSettings;
+Keywords=Kosmio;AutoLight;Helligkeit;Backlight;IIO;OLED;Nachtdimmer;

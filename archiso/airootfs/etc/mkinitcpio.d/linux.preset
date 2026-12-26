@@ -1,0 +1,4 @@
+# Kosmio OS mkinitcpio preset for Arch Mainline kernel
+ALL_kver="/boot/vmlinuz-linux"
+PRESETS=('default')
+default_image="/boot/initramfs-linux.img"

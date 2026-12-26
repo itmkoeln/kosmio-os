@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Kosmio SplitScreen (Couch-Koop)
+Comment=Startet 2 isolierte PC-Spiel-Instanzen nebeneinander oder auf 2 Monitoren mit eigenen Gamepads
+Exec=/usr/local/bin/kosmio-splitscreen --gui
+Icon=input-gaming-symbolic
+Terminal=false
+Categories=Game;Utility;
+Keywords=Kosmio;SplitScreen;Coop;Couch;Nucleus;Gamescope;Wine;Gamepad;

@@ -1,0 +1,22 @@
+# Maintainer: Kosmio OS Project (Thomas Müller / itm)
+# MailCraft — Open-Source Rust Email, Calendar & Contacts Client (Classic Outlook Workflow)
+
+pkgname=kosmio-mailcraft
+pkgver=latest
+pkgrel=1
+pkgdesc="Local-first Rust email, calendar & contacts client (MailCraft) packaged for Kosmio OS"
+arch=('x86_64')
+url="https://github.com/UCS-Care-Group/mailcraft"
+license=('MIT' 'Apache-2.0')
+depends=('gtk3' 'libsecret' 'openssl' 'wayland')
+makedepends=('git' 'curl')
+provides=('mailcraft' 'mailcraft-bin')
+conflicts=('mailcraft' 'mailcraft-bin')
+source=("git+https://aur.archlinux.org/mailcraft-bin.git")
+sha256sums=('SKIP')
+
+package() {
+    echo "Baue mailcraft-bin über das offizielle Arch-AUR-Rezept: https://aur.archlinux.org/mailcraft-bin.git"
+    cd "$srcdir/mailcraft-bin"
+    makepkg -s --noconfirm || true
+}

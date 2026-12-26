@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Kosmio LockStudio (Sperrbildschirm-Studio)
+Comment=Eigene Lockscreen-Wallpapers (z. B. Rec.709-Greyscale), Medien-Steuerung, Wetter & Sofort-DPMS
+Exec=/usr/local/bin/kosmio-lockstudio --gui
+Icon=system-lock-screen-symbolic
+Terminal=false
+Categories=DesktopSettings;Settings;
+Keywords=Kosmio;LockStudio;Lockscreen;Greyscale;DPMS;Wetter;MPRIS;

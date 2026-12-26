@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Kosmio Metadaten-Cleaner (Privacy)
+Name[en]=Kosmio Metadata Privacy Cleaner
+Comment=Entfernt GPS-, Kamera- & Autoren-Metadaten aus Bildern und PDFs (mat2 & ExifTool)
+Exec=kosmio-photo-privacy clean --file %f
+Icon=security-high
+Terminal=false
+Categories=Utility;Graphics;Security;
+MimeType=image/jpeg;image/png;image/webp;image/tiff;application/pdf;
+StartupNotify=true

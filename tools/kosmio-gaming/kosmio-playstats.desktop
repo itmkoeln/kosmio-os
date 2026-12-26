@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Kosmio PlayStats (Spielzeit-Tagebuch)
+Comment=100 % lokale Statistik über Steam, Lutris, Heroic, DOSBox, RetroArch, Museum & Win-Legacy
+Exec=/usr/local/bin/kosmio-playstats --gui
+Icon=org.gnome.Calendar-symbolic
+Terminal=false
+Categories=Game;Utility;
+Keywords=Kosmio;PlayStats;Spielzeit;Tagebuch;Backlog;Jahresrückblick;Arcade;

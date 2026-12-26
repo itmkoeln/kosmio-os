@@ -1,0 +1,1756 @@
+{
+  "collection": "Kosmio OS Codename Real-Animal Wallpaper Pack (Full Color & Greyscale)",
+  "copyright": "Copyright © 2026 Thomas Müller (itm)",
+  "total_animals": 79,
+  "total_files": 632,
+  "resolutions": [
+    "1920x1080",
+    "3840x2160",
+    "3440x1440",
+    "5120x2160"
+  ],
+  "tones": [
+    "color",
+    "greyscale"
+  ],
+  "animals": [
+    {
+      "id": "lupo",
+      "codename": "Lupo",
+      "german": "Wolf",
+      "english": "Wolf",
+      "source": "Wikimedia Commons",
+      "license": "CC0",
+      "artist": "Wilfredo Rodríguez (Wilfredor)",
+      "url": "https://commons.wikimedia.org/wiki/File:Canis_lupus_lupus_in_Alpenzoo,_Innsbruck.jpg",
+      "color": {
+        "3440x1440": "codenames/lupo/color/kosmio-codename-lupo-color-3440x1440.jpg",
+        "3840x2160": "codenames/lupo/color/kosmio-codename-lupo-color-3840x2160.jpg",
+        "1920x1080": "codenames/lupo/color/kosmio-codename-lupo-color-1920x1080.jpg",
+        "5120x2160": "codenames/lupo/color/kosmio-codename-lupo-color-5120x2160.jpg"
+      },
+      "greyscale": {
+        "3440x1440": "codenames/lupo/greyscale/kosmio-codename-lupo-greyscale-3440x1440.jpg",
+        "3840x2160": "codenames/lupo/greyscale/kosmio-codename-lupo-greyscale-3840x2160.jpg",
+        "1920x1080": "codenames/lupo/greyscale/kosmio-codename-lupo-greyscale-1920x1080.jpg",
+        "5120x2160": "codenames/lupo/greyscale/kosmio-codename-lupo-greyscale-5120x2160.jpg"
+      }
+    },
+    {
+      "id": "aglo",
+      "codename": "Aglo",
+      "german": "Adler",
+      "english": "Eagle",
+      "source": "Kosmio OS Original Photorealistic Wildlife Render",
+      "license": "Kosmio OS Project (CC0 / Public Domain)",
+      "artist": "Thomas Müller (itm) — Kosmio OS",
+      "url": "",
+      "color": {
+        "3440x1440": "codenames/aglo/color/kosmio-codename-aglo-color-3440x1440.jpg",
+        "3840x2160": "codenames/aglo/color/kosmio-codename-aglo-color-3840x2160.jpg",
+        "1920x1080": "codenames/aglo/color/kosmio-codename-aglo-color-1920x1080.jpg",
+        "5120x2160": "codenames/aglo/color/kosmio-codename-aglo-color-5120x2160.jpg"
+      },
+      "greyscale": {
+        "3440x1440": "codenames/aglo/greyscale/kosmio-codename-aglo-greyscale-3440x1440.jpg",
+        "3840x2160": "codenames/aglo/greyscale/kosmio-codename-aglo-greyscale-3840x2160.jpg",
+        "1920x1080": "codenames/aglo/greyscale/kosmio-codename-aglo-greyscale-1920x1080.jpg",
+        "5120x2160": "codenames/aglo/greyscale/kosmio-codename-aglo-greyscale-5120x2160.jpg"
+      }
+    },
+    {
+      "id": "vulpo",
+      "codename": "Vulpo",
+      "german": "Fuchs",
+      "english": "Fox",
+      "source": "Kosmio OS Original Photorealistic Wildlife Render",
+      "license": "Kosmio OS Project (CC0 / Public Domain)",
+      "artist": "Thomas Müller (itm) — Kosmio OS",
+      "url": "",
+      "color": {
+        "3440x1440": "codenames/vulpo/color/kosmio-codename-vulpo-color-3440x1440.jpg",
+        "3840x2160": "codenames/vulpo/color/kosmio-codename-vulpo-color-3840x2160.jpg",
+        "1920x1080": "codenames/vulpo/color/kosmio-codename-vulpo-color-1920x1080.jpg",
+        "5120x2160": "codenames/vulpo/color/kosmio-codename-vulpo-color-5120x2160.jpg"
+      },
+      "greyscale": {
+        "3440x1440": "codenames/vulpo/greyscale/kosmio-codename-vulpo-greyscale-3440x1440.jpg",
+        "3840x2160": "codenames/vulpo/greyscale/kosmio-codename-vulpo-greyscale-3840x2160.jpg",
+        "1920x1080": "codenames/vulpo/greyscale/kosmio-codename-vulpo-greyscale-1920x1080.jpg",
+        "5120x2160": "codenames/vulpo/greyscale/kosmio-codename-vulpo-greyscale-5120x2160.jpg"
+      }
+    },
+    {
+      "id": "pantero",
+      "codename": "Pantero",
+      "german": "Panther",
+      "english": "Panther",
+      "source": "Wikimedia Commons",
+      "license": "CC BY 2.0",
+      "artist": "shankar s. from Dubai, united arab emirates",
+      "url": "https://commons.wikimedia.org/wiki/File:Black_Panther_Leopard_(8455637704).jpg",
+      "color": {
+        "3440x1440": "codenames/pantero/color/kosmio-codename-pantero-color-3440x1440.jpg",
+        "3840x2160": "codenames/pantero/color/kosmio-codename-pantero-color-3840x2160.jpg",
+        "1920x1080": "codenames/pantero/color/kosmio-codename-pantero-color-1920x1080.jpg",
+        "5120x2160": "codenames/pantero/color/kosmio-codename-pantero-color-5120x2160.jpg"
+      },
+      "greyscale": {
+        "3440x1440": "codenames/pantero/greyscale/kosmio-codename-pantero-greyscale-3440x1440.jpg",
+        "3840x2160": "codenames/pantero/greyscale/kosmio-codename-pantero-greyscale-3840x2160.jpg",
+        "1920x1080": "codenames/pantero/greyscale/kosmio-codename-pantero-greyscale-1920x1080.jpg",
+        "5120x2160": "codenames/pantero/greyscale/kosmio-codename-pantero-greyscale-5120x2160.jpg"
+      }
+    },
+    {
+      "id": "urso",
+      "codename": "Urso",
+      "german": "Bär",
+      "english": "Bear",
+      "source": "Kosmio OS Original Photorealistic Wildlife Render",
+      "license": "Kosmio OS Project (CC0 / Public Domain)",
+      "artist": "Thomas Müller (itm) — Kosmio OS",
+      "url": "",
+      "color": {
+        "3440x1440": "codenames/urso/color/kosmio-codename-urso-color-3440x1440.jpg",
+        "3840x2160": "codenames/urso/color/kosmio-codename-urso-color-3840x2160.jpg",
+        "1920x1080": "codenames/urso/color/kosmio-codename-urso-color-1920x1080.jpg",
+        "5120x2160": "codenames/urso/color/kosmio-codename-urso-color-5120x2160.jpg"
+      },
+      "greyscale": {
+        "3440x1440": "codenames/urso/greyscale/kosmio-codename-urso-greyscale-3440x1440.jpg",
+        "3840x2160": "codenames/urso/greyscale/kosmio-codename-urso-greyscale-3840x2160.jpg",
+        "1920x1080": "codenames/urso/greyscale/kosmio-codename-urso-greyscale-1920x1080.jpg",
+        "5120x2160": "codenames/urso/greyscale/kosmio-codename-urso-greyscale-5120x2160.jpg"
+      }
+    },
+    {
+      "id": "delfeno",
+      "codename": "Delfeno",
+      "german": "Delfin",
+      "english": "Dolphin",
+      "source": "Wikimedia Commons",
+      "license": "Public domain",
+      "artist": "NOAA Photo Library",
+      "url": "https://commons.wikimedia.org/wiki/File:Anim1069_-_Flickr_-_NOAA_Photo_Library.jpg",
+      "color": {
+        "3440x1440": "codenames/delfeno/color/kosmio-codename-delfeno-color-3440x1440.jpg",
+        "3840x2160": "codenames/delfeno/color/kosmio-codename-delfeno-color-3840x2160.jpg",
+        "1920x1080": "codenames/delfeno/color/kosmio-codename-delfeno-color-1920x1080.jpg",
+        "5120x2160": "codenames/delfeno/color/kosmio-codename-delfeno-color-5120x2160.jpg"
+      },
+      "greyscale": {
+        "3440x1440": "codenames/delfeno/greyscale/kosmio-codename-delfeno-greyscale-3440x1440.jpg",
+        "3840x2160": "codenames/delfeno/greyscale/kosmio-codename-delfeno-greyscale-3840x2160.jpg",
+        "1920x1080": "codenames/delfeno/greyscale/kosmio-codename-delfeno-greyscale-1920x1080.jpg",
+        "5120x2160": "codenames/delfeno/greyscale/kosmio-codename-delfeno-greyscale-5120x2160.jpg"
+      }
+    },
+    {
+      "id": "strigo",
+      "codename": "Strigo",
+      "german": "Eule",
+      "english": "Owl",
+      "source": "Kosmio OS Original Photorealistic Wildlife Render",
+      "license": "Kosmio OS Project (CC0 / Public Domain)",
+      "artist": "Thomas Müller (itm) — Kosmio OS",
+      "url": "",
+      "color": {
+        "3440x1440": "codenames/strigo/color/kosmio-codename-strigo-color-3440x1440.jpg",
+        "3840x2160": "codenames/strigo/color/kosmio-codename-strigo-color-3840x2160.jpg",
+        "1920x1080": "codenames/strigo/color/kosmio-codename-strigo-color-1920x1080.jpg",
+        "5120x2160": "codenames/strigo/color/kosmio-codename-strigo-color-5120x2160.jpg"
+      },
+      "greyscale": {
+        "3440x1440": "codenames/strigo/greyscale/kosmio-codename-strigo-greyscale-3440x1440.jpg",
+        "3840x2160": "codenames/strigo/greyscale/kosmio-codename-strigo-greyscale-3840x2160.jpg",
+        "1920x1080": "codenames/strigo/greyscale/kosmio-codename-strigo-greyscale-1920x1080.jpg",
+        "5120x2160": "codenames/strigo/greyscale/kosmio-codename-strigo-greyscale-5120x2160.jpg"
+      }
+    },
+    {
+      "id": "linko",
+      "codename": "Linko",
+      "german": "Luchs",
+      "english": "Lynx",
+      "source": "Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "artist": "Anil Öztas",
+      "url": "https://commons.wikimedia.org/wiki/File:Strix_aluco,_Neuss_(DE)_--_2022_--_0132.jpg",
+      "color": {
+        "3440x1440": "codenames/linko/color/kosmio-codename-linko-color-3440x1440.jpg",
+        "3840x2160": "codenames/linko/color/kosmio-codename-linko-color-3840x2160.jpg",
+        "1920x1080": "codenames/linko/color/kosmio-codename-linko-color-1920x1080.jpg",
+        "5120x2160": "codenames/linko/color/kosmio-codename-linko-color-5120x2160.jpg"
+      },
+      "greyscale": {
+        "3440x1440": "codenames/linko/greyscale/kosmio-codename-linko-greyscale-3440x1440.jpg",
+        "3840x2160": "codenames/linko/greyscale/kosmio-codename-linko-greyscale-3840x2160.jpg",
+        "1920x1080": "codenames/linko/greyscale/kosmio-codename-linko-greyscale-1920x1080.jpg",
+        "5120x2160": "codenames/linko/greyscale/kosmio-codename-linko-greyscale-5120x2160.jpg"
+      }
+    },
+    {
+      "id": "falko",
+      "codename": "Falko",
+      "german": "Falke",
+      "english": "Falcon",
+      "source": "Kosmio OS Original Photorealistic Wildlife Render",
+      "license": "Kosmio OS Project (CC0 / Public Domain)",
+      "artist": "Thomas Müller (itm) — Kosmio OS",
+      "url": "",
+      "color": {
+        "3440x1440": "codenames/falko/color/kosmio-codename-falko-color-3440x1440.jpg",
+        "3840x2160": "codenames/falko/color/kosmio-codename-falko-color-3840x2160.jpg",
+        "1920x1080": "codenames/falko/color/kosmio-codename-falko-color-1920x1080.jpg",
+        "5120x2160": "codenames/falko/color/kosmio-codename-falko-color-5120x2160.jpg"
+      },
+      "greyscale": {
+        "3440x1440": "codenames/falko/greyscale/kosmio-codename-falko-greyscale-3440x1440.jpg",
+        "3840x2160": "codenames/falko/greyscale/kosmio-codename-falko-greyscale-3840x2160.jpg",
+        "1920x1080": "codenames/falko/greyscale/kosmio-codename-falko-greyscale-1920x1080.jpg",
+        "5120x2160": "codenames/falko/greyscale/kosmio-codename-falko-greyscale-5120x2160.jpg"
+      }
+    },
+    {
+      "id": "leono",
+      "codename": "Leono",
+      "german": "Löwe",
+      "english": "Lion",
+      "source": "Wikimedia Commons",
+      "license": "CC BY-SA 2.0",
+      "artist": "Bernard DUPONT from FRANCE",
+      "url": "https://commons.wikimedia.org/wiki/File:Lion_(Panthera_leo)_marking_its_territory_..._(51847917653).jpg",
+      "color": {
+        "3440x1440": "codenames/leono/color/kosmio-codename-leono-color-3440x1440.jpg",
+        "3840x2160": "codenames/leono/color/kosmio-codename-leono-color-3840x2160.jpg",
+        "1920x1080": "codenames/leono/color/kosmio-codename-leono-color-1920x1080.jpg",
+        "5120x2160": "codenames/leono/color/kosmio-codename-leono-color-5120x2160.jpg"
+      },
+      "greyscale": {
+        "3440x1440": "codenames/leono/greyscale/kosmio-codename-leono-greyscale-3440x1440.jpg",
+        "3840x2160": "codenames/leono/greyscale/kosmio-codename-leono-greyscale-3840x2160.jpg",
+        "1920x1080": "codenames/leono/greyscale/kosmio-codename-leono-greyscale-1920x1080.jpg",
+        "5120x2160": "codenames/leono/greyscale/kosmio-codename-leono-greyscale-5120x2160.jpg"
+      }
+    },
+    {
+      "id": "tigro",
+      "codename": "Tigro",
+      "german": "Tiger",
+      "english": "Tiger",
+      "source": "Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "artist": "Tisha Mukherjee",
+      "url": "https://commons.wikimedia.org/wiki/File:Bengal_tiger_in_Sanjay_Dubri_Tiger_Reserve_December_2024_by_Tisha_Mukherjee_11.jpg",
+      "color": {
+        "3440x1440": "codenames/tigro/color/kosmio-codename-tigro-color-3440x1440.jpg",
+        "3840x2160": "codenames/tigro/color/kosmio-codename-tigro-color-3840x2160.jpg",
+        "1920x1080": "codenames/tigro/color/kosmio-codename-tigro-color-1920x1080.jpg",
+        "5120x2160": "codenames/tigro/color/kosmio-codename-tigro-color-5120x2160.jpg"
+      },
+      "greyscale": {
+        "3440x1440": "codenames/tigro/greyscale/kosmio-codename-tigro-greyscale-3440x1440.jpg",
+        "3840x2160": "codenames/tigro/greyscale/kosmio-codename-tigro-greyscale-3840x2160.jpg",
+        "1920x1080": "codenames/tigro/greyscale/kosmio-codename-tigro-greyscale-1920x1080.jpg",
+        "5120x2160": "codenames/tigro/greyscale/kosmio-codename-tigro-greyscale-5120x2160.jpg"
+      }
+    },
+    {
+      "id": "cervo",
+      "codename": "Cervo",
+      "german": "Hirsch",
+      "english": "Stag",
+      "source": "Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "artist": "Charles J. Sharp",
+      "url": "https://commons.wikimedia.org/wiki/File:Red_deer_(Cervus_elaphus)_young_stag.jpg",
+      "color": {
+        "3440x1440": "codenames/cervo/color/kosmio-codename-cervo-color-3440x1440.jpg",
+        "3840x2160": "codenames/cervo/color/kosmio-codename-cervo-color-3840x2160.jpg",
+        "1920x1080": "codenames/cervo/color/kosmio-codename-cervo-color-1920x1080.jpg",
+        "5120x2160": "codenames/cervo/color/kosmio-codename-cervo-color-5120x2160.jpg"
+      },
+      "greyscale": {
+        "3440x1440": "codenames/cervo/greyscale/kosmio-codename-cervo-greyscale-3440x1440.jpg",
+        "3840x2160": "codenames/cervo/greyscale/kosmio-codename-cervo-greyscale-3840x2160.jpg",
+        "1920x1080": "codenames/cervo/greyscale/kosmio-codename-cervo-greyscale-1920x1080.jpg",
+        "5120x2160": "codenames/cervo/greyscale/kosmio-codename-cervo-greyscale-5120x2160.jpg"
+      }
+    },
+    {
+      "id": "jaguaro",
+      "codename": "Jaguaro",
+      "german": "Jaguar",
+      "english": "Jaguar",
+      "source": "Wikimedia Commons",
+      "license": "CC BY-SA 2.0",
+      "artist": "Bernard DUPONT from FRANCE",
+      "url": "https://commons.wikimedia.org/wiki/File:Jaguars_(Panthera_onca)_brothers_on_the_beach_..._(48471886126).jpg",
+      "color": {
+        "3440x1440": "codenames/jaguaro/color/kosmio-codename-jaguaro-color-3440x1440.jpg",
+        "3840x2160": "codenames/jaguaro/color/kosmio-codename-jaguaro-color-3840x2160.jpg",
+        "1920x1080": "codenames/jaguaro/color/kosmio-codename-jaguaro-color-1920x1080.jpg",
+        "5120x2160": "codenames/jaguaro/color/kosmio-codename-jaguaro-color-5120x2160.jpg"
+      },
+      "greyscale": {
+        "3440x1440": "codenames/jaguaro/greyscale/kosmio-codename-jaguaro-greyscale-3440x1440.jpg",
+        "3840x2160": "codenames/jaguaro/greyscale/kosmio-codename-jaguaro-greyscale-3840x2160.jpg",
+        "1920x1080": "codenames/jaguaro/greyscale/kosmio-codename-jaguaro-greyscale-1920x1080.jpg",
+        "5120x2160": "codenames/jaguaro/greyscale/kosmio-codename-jaguaro-greyscale-5120x2160.jpg"
+      }
+    },
+    {
+      "id": "orko",
+      "codename": "Orko",
+      "german": "Orca",
+      "english": "Orca",
+      "source": "Wikimedia Commons",
+      "license": "Public domain",
+      "artist": "Holly Fearnbach / NOAA",
+      "url": "https://commons.wikimedia.org/wiki/File:White_Killer_Whale_2008-02-23_003.jpg",
+      "color": {
+        "3440x1440": "codenames/orko/color/kosmio-codename-orko-color-3440x1440.jpg",
+        "3840x2160": "codenames/orko/color/kosmio-codename-orko-color-3840x2160.jpg",
+        "1920x1080": "codenames/orko/color/kosmio-codename-orko-color-1920x1080.jpg",
+        "5120x2160": "codenames/orko/color/kosmio-codename-orko-color-5120x2160.jpg"
+      },
+      "greyscale": {
+        "3440x1440": "codenames/orko/greyscale/kosmio-codename-orko-greyscale-3440x1440.jpg",
+        "3840x2160": "codenames/orko/greyscale/kosmio-codename-orko-greyscale-3840x2160.jpg",
+        "1920x1080": "codenames/orko/greyscale/kosmio-codename-orko-greyscale-1920x1080.jpg",
+        "5120x2160": "codenames/orko/greyscale/kosmio-codename-orko-greyscale-5120x2160.jpg"
+      }
+    },
+    {
+      "id": "kondoro",
+      "codename": "Kondoro",
+      "german": "Kondor",
+      "english": "Condor",
+      "source": "Wikimedia Commons",
+      "license": "CC BY 2.0",
+      "artist": "pululante",
+      "url": "https://commons.wikimedia.org/wiki/File:Vultur_gryphus_-Colca_Canyon,_Peru_-flying-8_(5).jpg",
+      "color": {
+        "3440x1440": "codenames/kondoro/color/kosmio-codename-kondoro-color-3440x1440.jpg",
+        "3840x2160": "codenames/kondoro/color/kosmio-codename-kondoro-color-3840x2160.jpg",
+        "1920x1080": "codenames/kondoro/color/kosmio-codename-kondoro-color-1920x1080.jpg",
+        "5120x2160": "codenames/kondoro/color/kosmio-codename-kondoro-color-5120x2160.jpg"
+      },
+      "greyscale": {
+        "3440x1440": "codenames/kondoro/greyscale/kosmio-codename-kondoro-greyscale-3440x1440.jpg",
+        "3840x2160": "codenames/kondoro/greyscale/kosmio-codename-kondoro-greyscale-3840x2160.jpg",
+        "1920x1080": "codenames/kondoro/greyscale/kosmio-codename-kondoro-greyscale-1920x1080.jpg",
+        "5120x2160": "codenames/kondoro/greyscale/kosmio-codename-kondoro-greyscale-5120x2160.jpg"
+      }
+    },
+    {
+      "id": "pumo",
+      "codename": "Pumo",
+      "german": "Puma",
+      "english": "Puma",
+      "source": "Wikimedia Commons",
+      "license": "Public domain",
+      "artist": "U.S. Fish and Wildlife Service",
+      "url": "https://commons.wikimedia.org/wiki/File:Mountain_lion_cougar_animal_in_urban_area_puma_concolor.jpg",
+      "color": {
+        "3440x1440": "codenames/pumo/color/kosmio-codename-pumo-color-3440x1440.jpg",
+        "3840x2160": "codenames/pumo/color/kosmio-codename-pumo-color-3840x2160.jpg",
+        "1920x1080": "codenames/pumo/color/kosmio-codename-pumo-color-1920x1080.jpg",
+        "5120x2160": "codenames/pumo/color/kosmio-codename-pumo-color-5120x2160.jpg"
+      },
+      "greyscale": {
+        "3440x1440": "codenames/pumo/greyscale/kosmio-codename-pumo-greyscale-3440x1440.jpg",
+        "3840x2160": "codenames/pumo/greyscale/kosmio-codename-pumo-greyscale-3840x2160.jpg",
+        "1920x1080": "codenames/pumo/greyscale/kosmio-codename-pumo-greyscale-1920x1080.jpg",
+        "5120x2160": "codenames/pumo/greyscale/kosmio-codename-pumo-greyscale-5120x2160.jpg"
+      }
+    },
+    {
+      "id": "kastoro",
+      "codename": "Kastoro",
+      "german": "Biber",
+      "english": "Beaver",
+      "source": "Wikimedia Commons",
+      "license": "Public domain",
+      "artist": "Nyttend",
+      "url": "https://commons.wikimedia.org/wiki/File:Beaver_River_partially_frozen_from_north_Beaver_Falls_overlook.jpg",
+      "color": {
+        "3440x1440": "codenames/kastoro/color/kosmio-codename-kastoro-color-3440x1440.jpg",
+        "3840x2160": "codenames/kastoro/color/kosmio-codename-kastoro-color-3840x2160.jpg",
+        "1920x1080": "codenames/kastoro/color/kosmio-codename-kastoro-color-1920x1080.jpg",
+        "5120x2160": "codenames/kastoro/color/kosmio-codename-kastoro-color-5120x2160.jpg"
+      },
+      "greyscale": {
+        "3440x1440": "codenames/kastoro/greyscale/kosmio-codename-kastoro-greyscale-3440x1440.jpg",
+        "3840x2160": "codenames/kastoro/greyscale/kosmio-codename-kastoro-greyscale-3840x2160.jpg",
+        "1920x1080": "codenames/kastoro/greyscale/kosmio-codename-kastoro-greyscale-1920x1080.jpg",
+        "5120x2160": "codenames/kastoro/greyscale/kosmio-codename-kastoro-greyscale-5120x2160.jpg"
+      }
+    },
+    {
+      "id": "lutro",
+      "codename": "Lutro",
+      "german": "Otter",
+      "english": "Otter",
+      "source": "Wikimedia Commons",
+      "license": "Public domain",
+      "artist": "Neal Herbert",
+      "url": "https://commons.wikimedia.org/wiki/File:River_Otter_(Lontra_canadensis).jpg",
+      "color": {
+        "3440x1440": "codenames/lutro/color/kosmio-codename-lutro-color-3440x1440.jpg",
+        "3840x2160": "codenames/lutro/color/kosmio-codename-lutro-color-3840x2160.jpg",
+        "1920x1080": "codenames/lutro/color/kosmio-codename-lutro-color-1920x1080.jpg",
+        "5120x2160": "codenames/lutro/color/kosmio-codename-lutro-color-5120x2160.jpg"
+      },
+      "greyscale": {
+        "3440x1440": "codenames/lutro/greyscale/kosmio-codename-lutro-greyscale-3440x1440.jpg",
+        "3840x2160": "codenames/lutro/greyscale/kosmio-codename-lutro-greyscale-3840x2160.jpg",
+        "1920x1080": "codenames/lutro/greyscale/kosmio-codename-lutro-greyscale-1920x1080.jpg",
+        "5120x2160": "codenames/lutro/greyscale/kosmio-codename-lutro-greyscale-5120x2160.jpg"
+      }
+    },
+    {
+      "id": "kolibro",
+      "codename": "Kolibro",
+      "german": "Kolibri",
+      "english": "Hummingbird",
+      "source": "Wikimedia Commons",
+      "license": "CC0",
+      "artist": "JoyD Smiths PTMr8",
+      "url": "https://commons.wikimedia.org/wiki/File:Hummingbird_in_a_pine_tree.jpg",
+      "color": {
+        "3440x1440": "codenames/kolibro/color/kosmio-codename-kolibro-color-3440x1440.jpg",
+        "3840x2160": "codenames/kolibro/color/kosmio-codename-kolibro-color-3840x2160.jpg",
+        "1920x1080": "codenames/kolibro/color/kosmio-codename-kolibro-color-1920x1080.jpg",
+        "5120x2160": "codenames/kolibro/color/kosmio-codename-kolibro-color-5120x2160.jpg"
+      },
+      "greyscale": {
+        "3440x1440": "codenames/kolibro/greyscale/kosmio-codename-kolibro-greyscale-3440x1440.jpg",
+        "3840x2160": "codenames/kolibro/greyscale/kosmio-codename-kolibro-greyscale-3840x2160.jpg",
+        "1920x1080": "codenames/kolibro/greyscale/kosmio-codename-kolibro-greyscale-1920x1080.jpg",
+        "5120x2160": "codenames/kolibro/greyscale/kosmio-codename-kolibro-greyscale-5120x2160.jpg"
+      }
+    },
+    {
+      "id": "fenikso",
+      "codename": "Fenikso",
+      "german": "Phönix",
+      "english": "Phoenix",
+      "source": "Wikimedia Commons",
+      "license": "CC0",
+      "artist": "Cmarsch",
+      "url": "https://commons.wikimedia.org/wiki/File:Female_Northern_Cardinal_At_Birdfeeder.jpg",
+      "color": {
+        "3440x1440": "codenames/fenikso/color/kosmio-codename-fenikso-color-3440x1440.jpg",
+        "3840x2160": "codenames/fenikso/color/kosmio-codename-fenikso-color-3840x2160.jpg",
+        "1920x1080": "codenames/fenikso/color/kosmio-codename-fenikso-color-1920x1080.jpg",
+        "5120x2160": "codenames/fenikso/color/kosmio-codename-fenikso-color-5120x2160.jpg"
+      },
+      "greyscale": {
+        "3440x1440": "codenames/fenikso/greyscale/kosmio-codename-fenikso-greyscale-3440x1440.jpg",
+        "3840x2160": "codenames/fenikso/greyscale/kosmio-codename-fenikso-greyscale-3840x2160.jpg",
+        "1920x1080": "codenames/fenikso/greyscale/kosmio-codename-fenikso-greyscale-1920x1080.jpg",
+        "5120x2160": "codenames/fenikso/greyscale/kosmio-codename-fenikso-greyscale-5120x2160.jpg"
+      }
+    },
+    {
+      "id": "papilio",
+      "codename": "Papilio",
+      "german": "Schmetterling",
+      "english": "Butterfly",
+      "source": "Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "artist": "Ivar Leidus",
+      "url": "https://commons.wikimedia.org/wiki/File:Papilio_machaon_-_Daucus_carota_-_Keila.jpg",
+      "color": {
+        "3440x1440": "codenames/papilio/color/kosmio-codename-papilio-color-3440x1440.jpg",
+        "3840x2160": "codenames/papilio/color/kosmio-codename-papilio-color-3840x2160.jpg",
+        "1920x1080": "codenames/papilio/color/kosmio-codename-papilio-color-1920x1080.jpg",
+        "5120x2160": "codenames/papilio/color/kosmio-codename-papilio-color-5120x2160.jpg"
+      },
+      "greyscale": {
+        "3440x1440": "codenames/papilio/greyscale/kosmio-codename-papilio-greyscale-3440x1440.jpg",
+        "3840x2160": "codenames/papilio/greyscale/kosmio-codename-papilio-greyscale-3840x2160.jpg",
+        "1920x1080": "codenames/papilio/greyscale/kosmio-codename-papilio-greyscale-1920x1080.jpg",
+        "5120x2160": "codenames/papilio/greyscale/kosmio-codename-papilio-greyscale-5120x2160.jpg"
+      }
+    },
+    {
+      "id": "drako",
+      "codename": "Drako",
+      "german": "Drache",
+      "english": "Dragon",
+      "source": "Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "artist": "H. Zell",
+      "url": "https://commons.wikimedia.org/wiki/File:Draco_volans_01.JPG",
+      "color": {
+        "3440x1440": "codenames/drako/color/kosmio-codename-drako-color-3440x1440.jpg",
+        "3840x2160": "codenames/drako/color/kosmio-codename-drako-color-3840x2160.jpg",
+        "1920x1080": "codenames/drako/color/kosmio-codename-drako-color-1920x1080.jpg",
+        "5120x2160": "codenames/drako/color/kosmio-codename-drako-color-5120x2160.jpg"
+      },
+      "greyscale": {
+        "3440x1440": "codenames/drako/greyscale/kosmio-codename-drako-greyscale-3440x1440.jpg",
+        "3840x2160": "codenames/drako/greyscale/kosmio-codename-drako-greyscale-3840x2160.jpg",
+        "1920x1080": "codenames/drako/greyscale/kosmio-codename-drako-greyscale-1920x1080.jpg",
+        "5120x2160": "codenames/drako/greyscale/kosmio-codename-drako-greyscale-5120x2160.jpg"
+      }
+    },
+    {
+      "id": "pegazo",
+      "codename": "Pegazo",
+      "german": "Pegasus",
+      "english": "Pegasus",
+      "source": "Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "artist": "Benjamin Smith",
+      "url": "https://commons.wikimedia.org/wiki/File:Saint-Laurent-d%27Aigouze_-_Camargue_horses_-_07.jpg",
+      "color": {
+        "3440x1440": "codenames/pegazo/color/kosmio-codename-pegazo-color-3440x1440.jpg",
+        "3840x2160": "codenames/pegazo/color/kosmio-codename-pegazo-color-3840x2160.jpg",
+        "1920x1080": "codenames/pegazo/color/kosmio-codename-pegazo-color-1920x1080.jpg",
+        "5120x2160": "codenames/pegazo/color/kosmio-codename-pegazo-color-5120x2160.jpg"
+      },
+      "greyscale": {
+        "3440x1440": "codenames/pegazo/greyscale/kosmio-codename-pegazo-greyscale-3440x1440.jpg",
+        "3840x2160": "codenames/pegazo/greyscale/kosmio-codename-pegazo-greyscale-3840x2160.jpg",
+        "1920x1080": "codenames/pegazo/greyscale/kosmio-codename-pegazo-greyscale-1920x1080.jpg",
+        "5120x2160": "codenames/pegazo/greyscale/kosmio-codename-pegazo-greyscale-5120x2160.jpg"
+      }
+    },
+    {
+      "id": "cigno",
+      "codename": "Cigno",
+      "german": "Schwan",
+      "english": "Swan",
+      "source": "Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "artist": "Rhododendrites",
+      "url": "https://commons.wikimedia.org/wiki/File:Mute_swan_cygnet_pontoon_in_Prospect_Park_(80364).jpg",
+      "color": {
+        "3440x1440": "codenames/cigno/color/kosmio-codename-cigno-color-3440x1440.jpg",
+        "3840x2160": "codenames/cigno/color/kosmio-codename-cigno-color-3840x2160.jpg",
+        "1920x1080": "codenames/cigno/color/kosmio-codename-cigno-color-1920x1080.jpg",
+        "5120x2160": "codenames/cigno/color/kosmio-codename-cigno-color-5120x2160.jpg"
+      },
+      "greyscale": {
+        "3440x1440": "codenames/cigno/greyscale/kosmio-codename-cigno-greyscale-3440x1440.jpg",
+        "3840x2160": "codenames/cigno/greyscale/kosmio-codename-cigno-greyscale-3840x2160.jpg",
+        "1920x1080": "codenames/cigno/greyscale/kosmio-codename-cigno-greyscale-1920x1080.jpg",
+        "5120x2160": "codenames/cigno/greyscale/kosmio-codename-cigno-greyscale-5120x2160.jpg"
+      }
+    },
+    {
+      "id": "korvo",
+      "codename": "Korvo",
+      "german": "Rabe",
+      "english": "Raven",
+      "source": "Wikimedia Commons",
+      "license": "CC BY 4.0",
+      "artist": "Marie-Lan Taÿ Pamart",
+      "url": "https://commons.wikimedia.org/wiki/File:Corvus_corax_massif_du_Sancy_20230506.jpg",
+      "color": {
+        "3440x1440": "codenames/korvo/color/kosmio-codename-korvo-color-3440x1440.jpg",
+        "3840x2160": "codenames/korvo/color/kosmio-codename-korvo-color-3840x2160.jpg",
+        "1920x1080": "codenames/korvo/color/kosmio-codename-korvo-color-1920x1080.jpg",
+        "5120x2160": "codenames/korvo/color/kosmio-codename-korvo-color-5120x2160.jpg"
+      },
+      "greyscale": {
+        "3440x1440": "codenames/korvo/greyscale/kosmio-codename-korvo-greyscale-3440x1440.jpg",
+        "3840x2160": "codenames/korvo/greyscale/kosmio-codename-korvo-greyscale-3840x2160.jpg",
+        "1920x1080": "codenames/korvo/greyscale/kosmio-codename-korvo-greyscale-1920x1080.jpg",
+        "5120x2160": "codenames/korvo/greyscale/kosmio-codename-korvo-greyscale-5120x2160.jpg"
+      }
+    },
+    {
+      "id": "gepardo",
+      "codename": "Gepardo",
+      "german": "Gepard",
+      "english": "Cheetah",
+      "source": "Wikimedia Commons",
+      "license": "CC BY 4.0",
+      "artist": "Alexander Klink",
+      "url": "https://commons.wikimedia.org/wiki/File:Namibia_Otjiwarongo_Cheetah_Conservation_Fund_Cheetah_Standing.jpg",
+      "color": {
+        "3440x1440": "codenames/gepardo/color/kosmio-codename-gepardo-color-3440x1440.jpg",
+        "3840x2160": "codenames/gepardo/color/kosmio-codename-gepardo-color-3840x2160.jpg",
+        "1920x1080": "codenames/gepardo/color/kosmio-codename-gepardo-color-1920x1080.jpg",
+        "5120x2160": "codenames/gepardo/color/kosmio-codename-gepardo-color-5120x2160.jpg"
+      },
+      "greyscale": {
+        "3440x1440": "codenames/gepardo/greyscale/kosmio-codename-gepardo-greyscale-3440x1440.jpg",
+        "3840x2160": "codenames/gepardo/greyscale/kosmio-codename-gepardo-greyscale-3840x2160.jpg",
+        "1920x1080": "codenames/gepardo/greyscale/kosmio-codename-gepardo-greyscale-1920x1080.jpg",
+        "5120x2160": "codenames/gepardo/greyscale/kosmio-codename-gepardo-greyscale-5120x2160.jpg"
+      }
+    },
+    {
+      "id": "kameleono",
+      "codename": "Kameleono",
+      "german": "Chamäleon",
+      "english": "Chameleon",
+      "source": "Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "artist": "Charles J. Sharp",
+      "url": "https://commons.wikimedia.org/wiki/File:Panther_chameleon_(Furcifer_pardalis)_female_Montagne_d%E2%80%99Ambre.jpg",
+      "color": {
+        "3440x1440": "codenames/kameleono/color/kosmio-codename-kameleono-color-3440x1440.jpg",
+        "3840x2160": "codenames/kameleono/color/kosmio-codename-kameleono-color-3840x2160.jpg",
+        "1920x1080": "codenames/kameleono/color/kosmio-codename-kameleono-color-1920x1080.jpg",
+        "5120x2160": "codenames/kameleono/color/kosmio-codename-kameleono-color-5120x2160.jpg"
+      },
+      "greyscale": {
+        "3440x1440": "codenames/kameleono/greyscale/kosmio-codename-kameleono-greyscale-3440x1440.jpg",
+        "3840x2160": "codenames/kameleono/greyscale/kosmio-codename-kameleono-greyscale-3840x2160.jpg",
+        "1920x1080": "codenames/kameleono/greyscale/kosmio-codename-kameleono-greyscale-1920x1080.jpg",
+        "5120x2160": "codenames/kameleono/greyscale/kosmio-codename-kameleono-greyscale-5120x2160.jpg"
+      }
+    },
+    {
+      "id": "albatroso",
+      "codename": "Albatroso",
+      "german": "Albatros",
+      "english": "Albatross",
+      "source": "Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "artist": "Antoine Lamielle",
+      "url": "https://commons.wikimedia.org/wiki/File:2020-11_Crozet_Islands_-_Wandering_albatross_07.jpg",
+      "color": {
+        "3440x1440": "codenames/albatroso/color/kosmio-codename-albatroso-color-3440x1440.jpg",
+        "3840x2160": "codenames/albatroso/color/kosmio-codename-albatroso-color-3840x2160.jpg",
+        "1920x1080": "codenames/albatroso/color/kosmio-codename-albatroso-color-1920x1080.jpg",
+        "5120x2160": "codenames/albatroso/color/kosmio-codename-albatroso-color-5120x2160.jpg"
+      },
+      "greyscale": {
+        "3440x1440": "codenames/albatroso/greyscale/kosmio-codename-albatroso-greyscale-3440x1440.jpg",
+        "3840x2160": "codenames/albatroso/greyscale/kosmio-codename-albatroso-greyscale-3840x2160.jpg",
+        "1920x1080": "codenames/albatroso/greyscale/kosmio-codename-albatroso-greyscale-1920x1080.jpg",
+        "5120x2160": "codenames/albatroso/greyscale/kosmio-codename-albatroso-greyscale-5120x2160.jpg"
+      }
+    },
+    {
+      "id": "oktopo",
+      "codename": "Oktopo",
+      "german": "Oktopus",
+      "english": "Octopus",
+      "source": "Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "artist": "H. Zell",
+      "url": "https://commons.wikimedia.org/wiki/File:Octopus_vulgaris_03.jpg",
+      "color": {
+        "3440x1440": "codenames/oktopo/color/kosmio-codename-oktopo-color-3440x1440.jpg",
+        "3840x2160": "codenames/oktopo/color/kosmio-codename-oktopo-color-3840x2160.jpg",
+        "1920x1080": "codenames/oktopo/color/kosmio-codename-oktopo-color-1920x1080.jpg",
+        "5120x2160": "codenames/oktopo/color/kosmio-codename-oktopo-color-5120x2160.jpg"
+      },
+      "greyscale": {
+        "3440x1440": "codenames/oktopo/greyscale/kosmio-codename-oktopo-greyscale-3440x1440.jpg",
+        "3840x2160": "codenames/oktopo/greyscale/kosmio-codename-oktopo-greyscale-3840x2160.jpg",
+        "1920x1080": "codenames/oktopo/greyscale/kosmio-codename-oktopo-greyscale-1920x1080.jpg",
+        "5120x2160": "codenames/oktopo/greyscale/kosmio-codename-oktopo-greyscale-5120x2160.jpg"
+      }
+    },
+    {
+      "id": "flamingo",
+      "codename": "Flamingo",
+      "german": "Flamingo",
+      "english": "Flamingo",
+      "source": "Wikimedia Commons",
+      "license": "CC0",
+      "artist": "E bailey",
+      "url": "https://commons.wikimedia.org/wiki/File:American_flamingo_in_Gal%C3%A1pagos_(Phoenicopterus_ruber).jpg",
+      "color": {
+        "3440x1440": "codenames/flamingo/color/kosmio-codename-flamingo-color-3440x1440.jpg",
+        "3840x2160": "codenames/flamingo/color/kosmio-codename-flamingo-color-3840x2160.jpg",
+        "1920x1080": "codenames/flamingo/color/kosmio-codename-flamingo-color-1920x1080.jpg",
+        "5120x2160": "codenames/flamingo/color/kosmio-codename-flamingo-color-5120x2160.jpg"
+      },
+      "greyscale": {
+        "3440x1440": "codenames/flamingo/greyscale/kosmio-codename-flamingo-greyscale-3440x1440.jpg",
+        "3840x2160": "codenames/flamingo/greyscale/kosmio-codename-flamingo-greyscale-3840x2160.jpg",
+        "1920x1080": "codenames/flamingo/greyscale/kosmio-codename-flamingo-greyscale-1920x1080.jpg",
+        "5120x2160": "codenames/flamingo/greyscale/kosmio-codename-flamingo-greyscale-5120x2160.jpg"
+      }
+    },
+    {
+      "id": "pingveno",
+      "codename": "Pingveno",
+      "german": "Pinguin",
+      "english": "Penguin",
+      "source": "Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "artist": "Antoine Lamielle",
+      "url": "https://commons.wikimedia.org/wiki/File:2020-11_Crozet_Islands_-_King_Penguin_07.jpg",
+      "color": {
+        "3440x1440": "codenames/pingveno/color/kosmio-codename-pingveno-color-3440x1440.jpg",
+        "3840x2160": "codenames/pingveno/color/kosmio-codename-pingveno-color-3840x2160.jpg",
+        "1920x1080": "codenames/pingveno/color/kosmio-codename-pingveno-color-1920x1080.jpg",
+        "5120x2160": "codenames/pingveno/color/kosmio-codename-pingveno-color-5120x2160.jpg"
+      },
+      "greyscale": {
+        "3440x1440": "codenames/pingveno/greyscale/kosmio-codename-pingveno-greyscale-3440x1440.jpg",
+        "3840x2160": "codenames/pingveno/greyscale/kosmio-codename-pingveno-greyscale-3840x2160.jpg",
+        "1920x1080": "codenames/pingveno/greyscale/kosmio-codename-pingveno-greyscale-1920x1080.jpg",
+        "5120x2160": "codenames/pingveno/greyscale/kosmio-codename-pingveno-greyscale-5120x2160.jpg"
+      }
+    },
+    {
+      "id": "narvalo",
+      "codename": "Narvalo",
+      "german": "Narwal",
+      "english": "Narwhal",
+      "source": "Wikimedia Commons",
+      "license": "Public domain",
+      "artist": "Dr. Kristin Laidre, Polar Science Center, UW NOAA/OAR/OER",
+      "url": "https://commons.wikimedia.org/wiki/File:Monodon_monoceros_pod.jpg",
+      "color": {
+        "3440x1440": "codenames/narvalo/color/kosmio-codename-narvalo-color-3440x1440.jpg",
+        "3840x2160": "codenames/narvalo/color/kosmio-codename-narvalo-color-3840x2160.jpg",
+        "1920x1080": "codenames/narvalo/color/kosmio-codename-narvalo-color-1920x1080.jpg",
+        "5120x2160": "codenames/narvalo/color/kosmio-codename-narvalo-color-5120x2160.jpg"
+      },
+      "greyscale": {
+        "3440x1440": "codenames/narvalo/greyscale/kosmio-codename-narvalo-greyscale-3440x1440.jpg",
+        "3840x2160": "codenames/narvalo/greyscale/kosmio-codename-narvalo-greyscale-3840x2160.jpg",
+        "1920x1080": "codenames/narvalo/greyscale/kosmio-codename-narvalo-greyscale-1920x1080.jpg",
+        "5120x2160": "codenames/narvalo/greyscale/kosmio-codename-narvalo-greyscale-5120x2160.jpg"
+      }
+    },
+    {
+      "id": "hirundo",
+      "codename": "Hirundo",
+      "german": "Schwalbe",
+      "english": "Swallow",
+      "source": "Wikimedia Commons",
+      "license": "Public domain",
+      "artist": "U.S. Fish and Wildlife Service - Midwest Region",
+      "url": "https://commons.wikimedia.org/wiki/File:Barn_swallow_(53108257242).jpg",
+      "color": {
+        "3440x1440": "codenames/hirundo/color/kosmio-codename-hirundo-color-3440x1440.jpg",
+        "3840x2160": "codenames/hirundo/color/kosmio-codename-hirundo-color-3840x2160.jpg",
+        "1920x1080": "codenames/hirundo/color/kosmio-codename-hirundo-color-1920x1080.jpg",
+        "5120x2160": "codenames/hirundo/color/kosmio-codename-hirundo-color-5120x2160.jpg"
+      },
+      "greyscale": {
+        "3440x1440": "codenames/hirundo/greyscale/kosmio-codename-hirundo-greyscale-3440x1440.jpg",
+        "3840x2160": "codenames/hirundo/greyscale/kosmio-codename-hirundo-greyscale-3840x2160.jpg",
+        "1920x1080": "codenames/hirundo/greyscale/kosmio-codename-hirundo-greyscale-1920x1080.jpg",
+        "5120x2160": "codenames/hirundo/greyscale/kosmio-codename-hirundo-greyscale-5120x2160.jpg"
+      }
+    },
+    {
+      "id": "testudo",
+      "codename": "Testudo",
+      "german": "Schildkröte",
+      "english": "Tortoise",
+      "source": "Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "artist": "NorbertNagel",
+      "url": "https://commons.wikimedia.org/wiki/File:Aldabra_giant_tortoise_(Aldabrachelys_gigantea)_in_La_Digue_-_01.jpg",
+      "color": {
+        "3440x1440": "codenames/testudo/color/kosmio-codename-testudo-color-3440x1440.jpg",
+        "3840x2160": "codenames/testudo/color/kosmio-codename-testudo-color-3840x2160.jpg",
+        "1920x1080": "codenames/testudo/color/kosmio-codename-testudo-color-1920x1080.jpg",
+        "5120x2160": "codenames/testudo/color/kosmio-codename-testudo-color-5120x2160.jpg"
+      },
+      "greyscale": {
+        "3440x1440": "codenames/testudo/greyscale/kosmio-codename-testudo-greyscale-3440x1440.jpg",
+        "3840x2160": "codenames/testudo/greyscale/kosmio-codename-testudo-greyscale-3840x2160.jpg",
+        "1920x1080": "codenames/testudo/greyscale/kosmio-codename-testudo-greyscale-1920x1080.jpg",
+        "5120x2160": "codenames/testudo/greyscale/kosmio-codename-testudo-greyscale-5120x2160.jpg"
+      }
+    },
+    {
+      "id": "pavo",
+      "codename": "Pavo",
+      "german": "Pfau",
+      "english": "Peacock",
+      "source": "Wikimedia Commons",
+      "license": "CC BY 2.0",
+      "artist": "Rick Obst",
+      "url": "https://commons.wikimedia.org/wiki/File:Peacock_displaying_tail_feathers_in_Mildred_Kanipe_Memorial_County_Park.jpg",
+      "color": {
+        "3440x1440": "codenames/pavo/color/kosmio-codename-pavo-color-3440x1440.jpg",
+        "3840x2160": "codenames/pavo/color/kosmio-codename-pavo-color-3840x2160.jpg",
+        "1920x1080": "codenames/pavo/color/kosmio-codename-pavo-color-1920x1080.jpg",
+        "5120x2160": "codenames/pavo/color/kosmio-codename-pavo-color-5120x2160.jpg"
+      },
+      "greyscale": {
+        "3440x1440": "codenames/pavo/greyscale/kosmio-codename-pavo-greyscale-3440x1440.jpg",
+        "3840x2160": "codenames/pavo/greyscale/kosmio-codename-pavo-greyscale-3840x2160.jpg",
+        "1920x1080": "codenames/pavo/greyscale/kosmio-codename-pavo-greyscale-1920x1080.jpg",
+        "5120x2160": "codenames/pavo/greyscale/kosmio-codename-pavo-greyscale-5120x2160.jpg"
+      }
+    },
+    {
+      "id": "gazelo",
+      "codename": "Gazelo",
+      "german": "Gazelle",
+      "english": "Gazelle",
+      "source": "Wikimedia Commons",
+      "license": "CC0",
+      "artist": "Retired electrician",
+      "url": "https://commons.wikimedia.org/wiki/File:Moscow,_Olimpiysky_Prospect,_Gazelle_in_Vseinstrumenti_livery,_Sept_2025_01.jpg",
+      "color": {
+        "3440x1440": "codenames/gazelo/color/kosmio-codename-gazelo-color-3440x1440.jpg",
+        "3840x2160": "codenames/gazelo/color/kosmio-codename-gazelo-color-3840x2160.jpg",
+        "1920x1080": "codenames/gazelo/color/kosmio-codename-gazelo-color-1920x1080.jpg",
+        "5120x2160": "codenames/gazelo/color/kosmio-codename-gazelo-color-5120x2160.jpg"
+      },
+      "greyscale": {
+        "3440x1440": "codenames/gazelo/greyscale/kosmio-codename-gazelo-greyscale-3440x1440.jpg",
+        "3840x2160": "codenames/gazelo/greyscale/kosmio-codename-gazelo-greyscale-3840x2160.jpg",
+        "1920x1080": "codenames/gazelo/greyscale/kosmio-codename-gazelo-greyscale-1920x1080.jpg",
+        "5120x2160": "codenames/gazelo/greyscale/kosmio-codename-gazelo-greyscale-5120x2160.jpg"
+      }
+    },
+    {
+      "id": "bizono",
+      "codename": "Bizono",
+      "german": "Bison",
+      "english": "Bison",
+      "source": "Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "artist": "Achim Lammerts (Syntaxys)",
+      "url": "https://commons.wikimedia.org/wiki/File:2026-06-07_D500-97584M_Achim-Lammerts_Karlsruhe-Oberwald_Bison-bonasus.jpg",
+      "color": {
+        "3440x1440": "codenames/bizono/color/kosmio-codename-bizono-color-3440x1440.jpg",
+        "3840x2160": "codenames/bizono/color/kosmio-codename-bizono-color-3840x2160.jpg",
+        "1920x1080": "codenames/bizono/color/kosmio-codename-bizono-color-1920x1080.jpg",
+        "5120x2160": "codenames/bizono/color/kosmio-codename-bizono-color-5120x2160.jpg"
+      },
+      "greyscale": {
+        "3440x1440": "codenames/bizono/greyscale/kosmio-codename-bizono-greyscale-3440x1440.jpg",
+        "3840x2160": "codenames/bizono/greyscale/kosmio-codename-bizono-greyscale-3840x2160.jpg",
+        "1920x1080": "codenames/bizono/greyscale/kosmio-codename-bizono-greyscale-1920x1080.jpg",
+        "5120x2160": "codenames/bizono/greyscale/kosmio-codename-bizono-greyscale-5120x2160.jpg"
+      }
+    },
+    {
+      "id": "salamandro",
+      "codename": "Salamandro",
+      "german": "Salamander",
+      "english": "Salamander",
+      "source": "Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "artist": "Ermell",
+      "url": "https://commons.wikimedia.org/wiki/File:Tiefenst%C3%BCrmig_Feuersalamander_-20200314-RM-165910.jpg",
+      "color": {
+        "3440x1440": "codenames/salamandro/color/kosmio-codename-salamandro-color-3440x1440.jpg",
+        "3840x2160": "codenames/salamandro/color/kosmio-codename-salamandro-color-3840x2160.jpg",
+        "1920x1080": "codenames/salamandro/color/kosmio-codename-salamandro-color-1920x1080.jpg",
+        "5120x2160": "codenames/salamandro/color/kosmio-codename-salamandro-color-5120x2160.jpg"
+      },
+      "greyscale": {
+        "3440x1440": "codenames/salamandro/greyscale/kosmio-codename-salamandro-greyscale-3440x1440.jpg",
+        "3840x2160": "codenames/salamandro/greyscale/kosmio-codename-salamandro-greyscale-3840x2160.jpg",
+        "1920x1080": "codenames/salamandro/greyscale/kosmio-codename-salamandro-greyscale-1920x1080.jpg",
+        "5120x2160": "codenames/salamandro/greyscale/kosmio-codename-salamandro-greyscale-5120x2160.jpg"
+      }
+    },
+    {
+      "id": "tukano",
+      "codename": "Tukano",
+      "german": "Tukan",
+      "english": "Toucan",
+      "source": "Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "artist": "AntanO",
+      "url": "https://commons.wikimedia.org/wiki/File:Toco_toucan_(Ramphastos_toco)_close-up.jpg",
+      "color": {
+        "3440x1440": "codenames/tukano/color/kosmio-codename-tukano-color-3440x1440.jpg",
+        "3840x2160": "codenames/tukano/color/kosmio-codename-tukano-color-3840x2160.jpg",
+        "1920x1080": "codenames/tukano/color/kosmio-codename-tukano-color-1920x1080.jpg",
+        "5120x2160": "codenames/tukano/color/kosmio-codename-tukano-color-5120x2160.jpg"
+      },
+      "greyscale": {
+        "3440x1440": "codenames/tukano/greyscale/kosmio-codename-tukano-greyscale-3440x1440.jpg",
+        "3840x2160": "codenames/tukano/greyscale/kosmio-codename-tukano-greyscale-3840x2160.jpg",
+        "1920x1080": "codenames/tukano/greyscale/kosmio-codename-tukano-greyscale-1920x1080.jpg",
+        "5120x2160": "codenames/tukano/greyscale/kosmio-codename-tukano-greyscale-5120x2160.jpg"
+      }
+    },
+    {
+      "id": "pando",
+      "codename": "Pando",
+      "german": "Panda",
+      "english": "Panda",
+      "source": "Wikimedia Commons",
+      "license": "CC0",
+      "artist": "Adam Harangozó",
+      "url": "https://commons.wikimedia.org/wiki/File:Giant_panda_in_Edinburgh_Zoo_01.jpg",
+      "color": {
+        "3440x1440": "codenames/pando/color/kosmio-codename-pando-color-3440x1440.jpg",
+        "3840x2160": "codenames/pando/color/kosmio-codename-pando-color-3840x2160.jpg",
+        "1920x1080": "codenames/pando/color/kosmio-codename-pando-color-1920x1080.jpg",
+        "5120x2160": "codenames/pando/color/kosmio-codename-pando-color-5120x2160.jpg"
+      },
+      "greyscale": {
+        "3440x1440": "codenames/pando/greyscale/kosmio-codename-pando-greyscale-3440x1440.jpg",
+        "3840x2160": "codenames/pando/greyscale/kosmio-codename-pando-greyscale-3840x2160.jpg",
+        "1920x1080": "codenames/pando/greyscale/kosmio-codename-pando-greyscale-1920x1080.jpg",
+        "5120x2160": "codenames/pando/greyscale/kosmio-codename-pando-greyscale-5120x2160.jpg"
+      }
+    },
+    {
+      "id": "koalo",
+      "codename": "Koalo",
+      "german": "Koala",
+      "english": "Koala",
+      "source": "Wikimedia Commons",
+      "license": "CC0",
+      "artist": "Evad37",
+      "url": "https://commons.wikimedia.org/wiki/File:Koala_Conservation_Centre_(7_January_2020)_06.jpg",
+      "color": {
+        "3440x1440": "codenames/koalo/color/kosmio-codename-koalo-color-3440x1440.jpg",
+        "3840x2160": "codenames/koalo/color/kosmio-codename-koalo-color-3840x2160.jpg",
+        "1920x1080": "codenames/koalo/color/kosmio-codename-koalo-color-1920x1080.jpg",
+        "5120x2160": "codenames/koalo/color/kosmio-codename-koalo-color-5120x2160.jpg"
+      },
+      "greyscale": {
+        "3440x1440": "codenames/koalo/greyscale/kosmio-codename-koalo-greyscale-3440x1440.jpg",
+        "3840x2160": "codenames/koalo/greyscale/kosmio-codename-koalo-greyscale-3840x2160.jpg",
+        "1920x1080": "codenames/koalo/greyscale/kosmio-codename-koalo-greyscale-1920x1080.jpg",
+        "5120x2160": "codenames/koalo/greyscale/kosmio-codename-koalo-greyscale-5120x2160.jpg"
+      }
+    },
+    {
+      "id": "baleno",
+      "codename": "Baleno",
+      "german": "Wal",
+      "english": "Whale",
+      "source": "Kosmio OS",
+      "license": "CC0",
+      "artist": "Kosmio OS",
+      "url": "",
+      "color": {
+        "3440x1440": "codenames/baleno/color/kosmio-codename-baleno-color-3440x1440.jpg",
+        "3840x2160": "codenames/baleno/color/kosmio-codename-baleno-color-3840x2160.jpg",
+        "1920x1080": "codenames/baleno/color/kosmio-codename-baleno-color-1920x1080.jpg",
+        "5120x2160": "codenames/baleno/color/kosmio-codename-baleno-color-5120x2160.jpg"
+      },
+      "greyscale": {
+        "3440x1440": "codenames/baleno/greyscale/kosmio-codename-baleno-greyscale-3440x1440.jpg",
+        "3840x2160": "codenames/baleno/greyscale/kosmio-codename-baleno-greyscale-3840x2160.jpg",
+        "1920x1080": "codenames/baleno/greyscale/kosmio-codename-baleno-greyscale-1920x1080.jpg",
+        "5120x2160": "codenames/baleno/greyscale/kosmio-codename-baleno-greyscale-5120x2160.jpg"
+      }
+    },
+    {
+      "id": "elefanto",
+      "codename": "Elefanto",
+      "german": "Elefant",
+      "english": "Elephant",
+      "source": "Kosmio OS",
+      "license": "CC0",
+      "artist": "Kosmio OS",
+      "url": "",
+      "color": {
+        "3440x1440": "codenames/elefanto/color/kosmio-codename-elefanto-color-3440x1440.jpg",
+        "3840x2160": "codenames/elefanto/color/kosmio-codename-elefanto-color-3840x2160.jpg",
+        "1920x1080": "codenames/elefanto/color/kosmio-codename-elefanto-color-1920x1080.jpg",
+        "5120x2160": "codenames/elefanto/color/kosmio-codename-elefanto-color-5120x2160.jpg"
+      },
+      "greyscale": {
+        "3440x1440": "codenames/elefanto/greyscale/kosmio-codename-elefanto-greyscale-3440x1440.jpg",
+        "3840x2160": "codenames/elefanto/greyscale/kosmio-codename-elefanto-greyscale-3840x2160.jpg",
+        "1920x1080": "codenames/elefanto/greyscale/kosmio-codename-elefanto-greyscale-1920x1080.jpg",
+        "5120x2160": "codenames/elefanto/greyscale/kosmio-codename-elefanto-greyscale-5120x2160.jpg"
+      }
+    },
+    {
+      "id": "kanguruo",
+      "codename": "Kanguruo",
+      "german": "Känguru",
+      "english": "Kangaroo",
+      "source": "Kosmio OS",
+      "license": "CC0",
+      "artist": "Kosmio OS",
+      "url": "",
+      "color": {
+        "3440x1440": "codenames/kanguruo/color/kosmio-codename-kanguruo-color-3440x1440.jpg",
+        "3840x2160": "codenames/kanguruo/color/kosmio-codename-kanguruo-color-3840x2160.jpg",
+        "1920x1080": "codenames/kanguruo/color/kosmio-codename-kanguruo-color-1920x1080.jpg",
+        "5120x2160": "codenames/kanguruo/color/kosmio-codename-kanguruo-color-5120x2160.jpg"
+      },
+      "greyscale": {
+        "3440x1440": "codenames/kanguruo/greyscale/kosmio-codename-kanguruo-greyscale-3440x1440.jpg",
+        "3840x2160": "codenames/kanguruo/greyscale/kosmio-codename-kanguruo-greyscale-3840x2160.jpg",
+        "1920x1080": "codenames/kanguruo/greyscale/kosmio-codename-kanguruo-greyscale-1920x1080.jpg",
+        "5120x2160": "codenames/kanguruo/greyscale/kosmio-codename-kanguruo-greyscale-5120x2160.jpg"
+      }
+    },
+    {
+      "id": "zebro",
+      "codename": "Zebro",
+      "german": "Zebra",
+      "english": "Zebra",
+      "source": "Kosmio OS",
+      "license": "CC0",
+      "artist": "Kosmio OS",
+      "url": "",
+      "color": {
+        "3440x1440": "codenames/zebro/color/kosmio-codename-zebro-color-3440x1440.jpg",
+        "3840x2160": "codenames/zebro/color/kosmio-codename-zebro-color-3840x2160.jpg",
+        "1920x1080": "codenames/zebro/color/kosmio-codename-zebro-color-1920x1080.jpg",
+        "5120x2160": "codenames/zebro/color/kosmio-codename-zebro-color-5120x2160.jpg"
+      },
+      "greyscale": {
+        "3440x1440": "codenames/zebro/greyscale/kosmio-codename-zebro-greyscale-3440x1440.jpg",
+        "3840x2160": "codenames/zebro/greyscale/kosmio-codename-zebro-greyscale-3840x2160.jpg",
+        "1920x1080": "codenames/zebro/greyscale/kosmio-codename-zebro-greyscale-1920x1080.jpg",
+        "5120x2160": "codenames/zebro/greyscale/kosmio-codename-zebro-greyscale-5120x2160.jpg"
+      }
+    },
+    {
+      "id": "pelikano",
+      "codename": "Pelikano",
+      "german": "Pelikan",
+      "english": "Pelican",
+      "source": "Kosmio OS",
+      "license": "CC0",
+      "artist": "Kosmio OS",
+      "url": "",
+      "color": {
+        "3440x1440": "codenames/pelikano/color/kosmio-codename-pelikano-color-3440x1440.jpg",
+        "3840x2160": "codenames/pelikano/color/kosmio-codename-pelikano-color-3840x2160.jpg",
+        "1920x1080": "codenames/pelikano/color/kosmio-codename-pelikano-color-1920x1080.jpg",
+        "5120x2160": "codenames/pelikano/color/kosmio-codename-pelikano-color-5120x2160.jpg"
+      },
+      "greyscale": {
+        "3440x1440": "codenames/pelikano/greyscale/kosmio-codename-pelikano-greyscale-3440x1440.jpg",
+        "3840x2160": "codenames/pelikano/greyscale/kosmio-codename-pelikano-greyscale-3840x2160.jpg",
+        "1920x1080": "codenames/pelikano/greyscale/kosmio-codename-pelikano-greyscale-1920x1080.jpg",
+        "5120x2160": "codenames/pelikano/greyscale/kosmio-codename-pelikano-greyscale-5120x2160.jpg"
+      }
+    },
+    {
+      "id": "leopardo",
+      "codename": "Leopardo",
+      "german": "Leopard",
+      "english": "Leopard",
+      "source": "Kosmio OS",
+      "license": "CC0",
+      "artist": "Kosmio OS",
+      "url": "",
+      "color": {
+        "3440x1440": "codenames/leopardo/color/kosmio-codename-leopardo-color-3440x1440.jpg",
+        "3840x2160": "codenames/leopardo/color/kosmio-codename-leopardo-color-3840x2160.jpg",
+        "1920x1080": "codenames/leopardo/color/kosmio-codename-leopardo-color-1920x1080.jpg",
+        "5120x2160": "codenames/leopardo/color/kosmio-codename-leopardo-color-5120x2160.jpg"
+      },
+      "greyscale": {
+        "3440x1440": "codenames/leopardo/greyscale/kosmio-codename-leopardo-greyscale-3440x1440.jpg",
+        "3840x2160": "codenames/leopardo/greyscale/kosmio-codename-leopardo-greyscale-3840x2160.jpg",
+        "1920x1080": "codenames/leopardo/greyscale/kosmio-codename-leopardo-greyscale-1920x1080.jpg",
+        "5120x2160": "codenames/leopardo/greyscale/kosmio-codename-leopardo-greyscale-5120x2160.jpg"
+      }
+    },
+    {
+      "id": "alko",
+      "codename": "Alko",
+      "german": "Elch",
+      "english": "Moose",
+      "source": "Kosmio OS",
+      "license": "CC0",
+      "artist": "Kosmio OS",
+      "url": "",
+      "color": {
+        "3440x1440": "codenames/alko/color/kosmio-codename-alko-color-3440x1440.jpg",
+        "3840x2160": "codenames/alko/color/kosmio-codename-alko-color-3840x2160.jpg",
+        "1920x1080": "codenames/alko/color/kosmio-codename-alko-color-1920x1080.jpg",
+        "5120x2160": "codenames/alko/color/kosmio-codename-alko-color-5120x2160.jpg"
+      },
+      "greyscale": {
+        "3440x1440": "codenames/alko/greyscale/kosmio-codename-alko-greyscale-3440x1440.jpg",
+        "3840x2160": "codenames/alko/greyscale/kosmio-codename-alko-greyscale-3840x2160.jpg",
+        "1920x1080": "codenames/alko/greyscale/kosmio-codename-alko-greyscale-1920x1080.jpg",
+        "5120x2160": "codenames/alko/greyscale/kosmio-codename-alko-greyscale-5120x2160.jpg"
+      }
+    },
+    {
+      "id": "krokodilo",
+      "codename": "Krokodilo",
+      "german": "Krokodil",
+      "english": "Crocodile",
+      "source": "Kosmio OS",
+      "license": "CC0",
+      "artist": "Kosmio OS",
+      "url": "",
+      "color": {
+        "3440x1440": "codenames/krokodilo/color/kosmio-codename-krokodilo-color-3440x1440.jpg",
+        "3840x2160": "codenames/krokodilo/color/kosmio-codename-krokodilo-color-3840x2160.jpg",
+        "1920x1080": "codenames/krokodilo/color/kosmio-codename-krokodilo-color-1920x1080.jpg",
+        "5120x2160": "codenames/krokodilo/color/kosmio-codename-krokodilo-color-5120x2160.jpg"
+      },
+      "greyscale": {
+        "3440x1440": "codenames/krokodilo/greyscale/kosmio-codename-krokodilo-greyscale-3440x1440.jpg",
+        "3840x2160": "codenames/krokodilo/greyscale/kosmio-codename-krokodilo-greyscale-3840x2160.jpg",
+        "1920x1080": "codenames/krokodilo/greyscale/kosmio-codename-krokodilo-greyscale-1920x1080.jpg",
+        "5120x2160": "codenames/krokodilo/greyscale/kosmio-codename-krokodilo-greyscale-5120x2160.jpg"
+      }
+    },
+    {
+      "id": "rinoceronto",
+      "codename": "Rinoceronto",
+      "german": "Nashorn",
+      "english": "Rhinoceros",
+      "source": "Kosmio OS",
+      "license": "CC0",
+      "artist": "Kosmio OS",
+      "url": "",
+      "color": {
+        "3440x1440": "codenames/rinoceronto/color/kosmio-codename-rinoceronto-color-3440x1440.jpg",
+        "3840x2160": "codenames/rinoceronto/color/kosmio-codename-rinoceronto-color-3840x2160.jpg",
+        "1920x1080": "codenames/rinoceronto/color/kosmio-codename-rinoceronto-color-1920x1080.jpg",
+        "5120x2160": "codenames/rinoceronto/color/kosmio-codename-rinoceronto-color-5120x2160.jpg"
+      },
+      "greyscale": {
+        "3440x1440": "codenames/rinoceronto/greyscale/kosmio-codename-rinoceronto-greyscale-3440x1440.jpg",
+        "3840x2160": "codenames/rinoceronto/greyscale/kosmio-codename-rinoceronto-greyscale-3840x2160.jpg",
+        "1920x1080": "codenames/rinoceronto/greyscale/kosmio-codename-rinoceronto-greyscale-1920x1080.jpg",
+        "5120x2160": "codenames/rinoceronto/greyscale/kosmio-codename-rinoceronto-greyscale-5120x2160.jpg"
+      }
+    },
+    {
+      "id": "hipopotamo",
+      "codename": "Hipopotamo",
+      "german": "Nilpferd",
+      "english": "Hippopotamus",
+      "source": "Kosmio OS",
+      "license": "CC0",
+      "artist": "Kosmio OS",
+      "url": "",
+      "color": {
+        "3440x1440": "codenames/hipopotamo/color/kosmio-codename-hipopotamo-color-3440x1440.jpg",
+        "3840x2160": "codenames/hipopotamo/color/kosmio-codename-hipopotamo-color-3840x2160.jpg",
+        "1920x1080": "codenames/hipopotamo/color/kosmio-codename-hipopotamo-color-1920x1080.jpg",
+        "5120x2160": "codenames/hipopotamo/color/kosmio-codename-hipopotamo-color-5120x2160.jpg"
+      },
+      "greyscale": {
+        "3440x1440": "codenames/hipopotamo/greyscale/kosmio-codename-hipopotamo-greyscale-3440x1440.jpg",
+        "3840x2160": "codenames/hipopotamo/greyscale/kosmio-codename-hipopotamo-greyscale-3840x2160.jpg",
+        "1920x1080": "codenames/hipopotamo/greyscale/kosmio-codename-hipopotamo-greyscale-1920x1080.jpg",
+        "5120x2160": "codenames/hipopotamo/greyscale/kosmio-codename-hipopotamo-greyscale-5120x2160.jpg"
+      }
+    },
+    {
+      "id": "foko",
+      "codename": "Foko",
+      "german": "Seehund",
+      "english": "Seal",
+      "source": "Kosmio OS",
+      "license": "CC0",
+      "artist": "Kosmio OS",
+      "url": "",
+      "color": {
+        "3440x1440": "codenames/foko/color/kosmio-codename-foko-color-3440x1440.jpg",
+        "3840x2160": "codenames/foko/color/kosmio-codename-foko-color-3840x2160.jpg",
+        "1920x1080": "codenames/foko/color/kosmio-codename-foko-color-1920x1080.jpg",
+        "5120x2160": "codenames/foko/color/kosmio-codename-foko-color-5120x2160.jpg"
+      },
+      "greyscale": {
+        "3440x1440": "codenames/foko/greyscale/kosmio-codename-foko-greyscale-3440x1440.jpg",
+        "3840x2160": "codenames/foko/greyscale/kosmio-codename-foko-greyscale-3840x2160.jpg",
+        "1920x1080": "codenames/foko/greyscale/kosmio-codename-foko-greyscale-1920x1080.jpg",
+        "5120x2160": "codenames/foko/greyscale/kosmio-codename-foko-greyscale-5120x2160.jpg"
+      }
+    },
+    {
+      "id": "meduzo",
+      "codename": "Meduzo",
+      "german": "Qualle",
+      "english": "Jellyfish",
+      "source": "Kosmio OS",
+      "license": "CC0",
+      "artist": "Kosmio OS",
+      "url": "",
+      "color": {
+        "3440x1440": "codenames/meduzo/color/kosmio-codename-meduzo-color-3440x1440.jpg",
+        "3840x2160": "codenames/meduzo/color/kosmio-codename-meduzo-color-3840x2160.jpg",
+        "1920x1080": "codenames/meduzo/color/kosmio-codename-meduzo-color-1920x1080.jpg",
+        "5120x2160": "codenames/meduzo/color/kosmio-codename-meduzo-color-5120x2160.jpg"
+      },
+      "greyscale": {
+        "3440x1440": "codenames/meduzo/greyscale/kosmio-codename-meduzo-greyscale-3440x1440.jpg",
+        "3840x2160": "codenames/meduzo/greyscale/kosmio-codename-meduzo-greyscale-3840x2160.jpg",
+        "1920x1080": "codenames/meduzo/greyscale/kosmio-codename-meduzo-greyscale-1920x1080.jpg",
+        "5120x2160": "codenames/meduzo/greyscale/kosmio-codename-meduzo-greyscale-5120x2160.jpg"
+      }
+    },
+    {
+      "id": "skorpio",
+      "codename": "Skorpio",
+      "german": "Skorpion",
+      "english": "Scorpion",
+      "source": "Kosmio OS",
+      "license": "CC0",
+      "artist": "Kosmio OS",
+      "url": "",
+      "color": {
+        "3440x1440": "codenames/skorpio/color/kosmio-codename-skorpio-color-3440x1440.jpg",
+        "3840x2160": "codenames/skorpio/color/kosmio-codename-skorpio-color-3840x2160.jpg",
+        "1920x1080": "codenames/skorpio/color/kosmio-codename-skorpio-color-1920x1080.jpg",
+        "5120x2160": "codenames/skorpio/color/kosmio-codename-skorpio-color-5120x2160.jpg"
+      },
+      "greyscale": {
+        "3440x1440": "codenames/skorpio/greyscale/kosmio-codename-skorpio-greyscale-3440x1440.jpg",
+        "3840x2160": "codenames/skorpio/greyscale/kosmio-codename-skorpio-greyscale-3840x2160.jpg",
+        "1920x1080": "codenames/skorpio/greyscale/kosmio-codename-skorpio-greyscale-1920x1080.jpg",
+        "5120x2160": "codenames/skorpio/greyscale/kosmio-codename-skorpio-greyscale-5120x2160.jpg"
+      }
+    },
+    {
+      "id": "manto",
+      "codename": "Manto",
+      "german": "Mantarochen",
+      "english": "Manta Ray",
+      "source": "Kosmio OS",
+      "license": "CC0",
+      "artist": "Kosmio OS",
+      "url": "",
+      "color": {
+        "3440x1440": "codenames/manto/color/kosmio-codename-manto-color-3440x1440.jpg",
+        "3840x2160": "codenames/manto/color/kosmio-codename-manto-color-3840x2160.jpg",
+        "1920x1080": "codenames/manto/color/kosmio-codename-manto-color-1920x1080.jpg",
+        "5120x2160": "codenames/manto/color/kosmio-codename-manto-color-5120x2160.jpg"
+      },
+      "greyscale": {
+        "3440x1440": "codenames/manto/greyscale/kosmio-codename-manto-greyscale-3440x1440.jpg",
+        "3840x2160": "codenames/manto/greyscale/kosmio-codename-manto-greyscale-3840x2160.jpg",
+        "1920x1080": "codenames/manto/greyscale/kosmio-codename-manto-greyscale-1920x1080.jpg",
+        "5120x2160": "codenames/manto/greyscale/kosmio-codename-manto-greyscale-5120x2160.jpg"
+      }
+    },
+    {
+      "id": "oceloto",
+      "codename": "Oceloto",
+      "german": "Ozelot",
+      "english": "Ocelot",
+      "source": "Kosmio OS",
+      "license": "CC0",
+      "artist": "Kosmio OS",
+      "url": "",
+      "color": {
+        "3440x1440": "codenames/oceloto/color/kosmio-codename-oceloto-color-3440x1440.jpg",
+        "3840x2160": "codenames/oceloto/color/kosmio-codename-oceloto-color-3840x2160.jpg",
+        "1920x1080": "codenames/oceloto/color/kosmio-codename-oceloto-color-1920x1080.jpg",
+        "5120x2160": "codenames/oceloto/color/kosmio-codename-oceloto-color-5120x2160.jpg"
+      },
+      "greyscale": {
+        "3440x1440": "codenames/oceloto/greyscale/kosmio-codename-oceloto-greyscale-3440x1440.jpg",
+        "3840x2160": "codenames/oceloto/greyscale/kosmio-codename-oceloto-greyscale-3840x2160.jpg",
+        "1920x1080": "codenames/oceloto/greyscale/kosmio-codename-oceloto-greyscale-1920x1080.jpg",
+        "5120x2160": "codenames/oceloto/greyscale/kosmio-codename-oceloto-greyscale-5120x2160.jpg"
+      }
+    },
+    {
+      "id": "kamelo",
+      "codename": "Kamelo",
+      "german": "Kamel",
+      "english": "Camel",
+      "source": "Kosmio OS",
+      "license": "CC0",
+      "artist": "Kosmio OS",
+      "url": "",
+      "color": {
+        "3440x1440": "codenames/kamelo/color/kosmio-codename-kamelo-color-3440x1440.jpg",
+        "3840x2160": "codenames/kamelo/color/kosmio-codename-kamelo-color-3840x2160.jpg",
+        "1920x1080": "codenames/kamelo/color/kosmio-codename-kamelo-color-1920x1080.jpg",
+        "5120x2160": "codenames/kamelo/color/kosmio-codename-kamelo-color-5120x2160.jpg"
+      },
+      "greyscale": {
+        "3440x1440": "codenames/kamelo/greyscale/kosmio-codename-kamelo-greyscale-3440x1440.jpg",
+        "3840x2160": "codenames/kamelo/greyscale/kosmio-codename-kamelo-greyscale-3840x2160.jpg",
+        "1920x1080": "codenames/kamelo/greyscale/kosmio-codename-kamelo-greyscale-1920x1080.jpg",
+        "5120x2160": "codenames/kamelo/greyscale/kosmio-codename-kamelo-greyscale-5120x2160.jpg"
+      }
+    },
+    {
+      "id": "lamo",
+      "codename": "Lamo",
+      "german": "Lama",
+      "english": "Llama",
+      "source": "Kosmio OS",
+      "license": "CC0",
+      "artist": "Kosmio OS",
+      "url": "",
+      "color": {
+        "3440x1440": "codenames/lamo/color/kosmio-codename-lamo-color-3440x1440.jpg",
+        "3840x2160": "codenames/lamo/color/kosmio-codename-lamo-color-3840x2160.jpg",
+        "1920x1080": "codenames/lamo/color/kosmio-codename-lamo-color-1920x1080.jpg",
+        "5120x2160": "codenames/lamo/color/kosmio-codename-lamo-color-5120x2160.jpg"
+      },
+      "greyscale": {
+        "3440x1440": "codenames/lamo/greyscale/kosmio-codename-lamo-greyscale-3440x1440.jpg",
+        "3840x2160": "codenames/lamo/greyscale/kosmio-codename-lamo-greyscale-3840x2160.jpg",
+        "1920x1080": "codenames/lamo/greyscale/kosmio-codename-lamo-greyscale-1920x1080.jpg",
+        "5120x2160": "codenames/lamo/greyscale/kosmio-codename-lamo-greyscale-5120x2160.jpg"
+      }
+    },
+    {
+      "id": "hieno",
+      "codename": "Hieno",
+      "german": "Hyäne",
+      "english": "Hyena",
+      "source": "Kosmio OS",
+      "license": "CC0",
+      "artist": "Kosmio OS",
+      "url": "",
+      "color": {
+        "3440x1440": "codenames/hieno/color/kosmio-codename-hieno-color-3440x1440.jpg",
+        "3840x2160": "codenames/hieno/color/kosmio-codename-hieno-color-3840x2160.jpg",
+        "1920x1080": "codenames/hieno/color/kosmio-codename-hieno-color-1920x1080.jpg",
+        "5120x2160": "codenames/hieno/color/kosmio-codename-hieno-color-5120x2160.jpg"
+      },
+      "greyscale": {
+        "3440x1440": "codenames/hieno/greyscale/kosmio-codename-hieno-greyscale-3440x1440.jpg",
+        "3840x2160": "codenames/hieno/greyscale/kosmio-codename-hieno-greyscale-3840x2160.jpg",
+        "1920x1080": "codenames/hieno/greyscale/kosmio-codename-hieno-greyscale-1920x1080.jpg",
+        "5120x2160": "codenames/hieno/greyscale/kosmio-codename-hieno-greyscale-5120x2160.jpg"
+      }
+    },
+    {
+      "id": "kormorano",
+      "codename": "Kormorano",
+      "german": "Kormoran",
+      "english": "Cormorant",
+      "source": "Kosmio OS",
+      "license": "CC0",
+      "artist": "Kosmio OS",
+      "url": "",
+      "color": {
+        "3440x1440": "codenames/kormorano/color/kosmio-codename-kormorano-color-3440x1440.jpg",
+        "3840x2160": "codenames/kormorano/color/kosmio-codename-kormorano-color-3840x2160.jpg",
+        "1920x1080": "codenames/kormorano/color/kosmio-codename-kormorano-color-1920x1080.jpg",
+        "5120x2160": "codenames/kormorano/color/kosmio-codename-kormorano-color-5120x2160.jpg"
+      },
+      "greyscale": {
+        "3440x1440": "codenames/kormorano/greyscale/kosmio-codename-kormorano-greyscale-3440x1440.jpg",
+        "3840x2160": "codenames/kormorano/greyscale/kosmio-codename-kormorano-greyscale-3840x2160.jpg",
+        "1920x1080": "codenames/kormorano/greyscale/kosmio-codename-kormorano-greyscale-1920x1080.jpg",
+        "5120x2160": "codenames/kormorano/greyscale/kosmio-codename-kormorano-greyscale-5120x2160.jpg"
+      }
+    },
+    {
+      "id": "iguano",
+      "codename": "Iguano",
+      "german": "Leguan",
+      "english": "Iguana",
+      "source": "Kosmio OS",
+      "license": "CC0",
+      "artist": "Kosmio OS",
+      "url": "",
+      "color": {
+        "3440x1440": "codenames/iguano/color/kosmio-codename-iguano-color-3440x1440.jpg",
+        "3840x2160": "codenames/iguano/color/kosmio-codename-iguano-color-3840x2160.jpg",
+        "1920x1080": "codenames/iguano/color/kosmio-codename-iguano-color-1920x1080.jpg",
+        "5120x2160": "codenames/iguano/color/kosmio-codename-iguano-color-5120x2160.jpg"
+      },
+      "greyscale": {
+        "3440x1440": "codenames/iguano/greyscale/kosmio-codename-iguano-greyscale-3440x1440.jpg",
+        "3840x2160": "codenames/iguano/greyscale/kosmio-codename-iguano-greyscale-3840x2160.jpg",
+        "1920x1080": "codenames/iguano/greyscale/kosmio-codename-iguano-greyscale-1920x1080.jpg",
+        "5120x2160": "codenames/iguano/greyscale/kosmio-codename-iguano-greyscale-5120x2160.jpg"
+      }
+    },
+    {
+      "id": "vombato",
+      "codename": "Vombato",
+      "german": "Wombat",
+      "english": "Wombat",
+      "source": "Kosmio OS",
+      "license": "CC0",
+      "artist": "Kosmio OS",
+      "url": "",
+      "color": {
+        "3440x1440": "codenames/vombato/color/kosmio-codename-vombato-color-3440x1440.jpg",
+        "3840x2160": "codenames/vombato/color/kosmio-codename-vombato-color-3840x2160.jpg",
+        "1920x1080": "codenames/vombato/color/kosmio-codename-vombato-color-1920x1080.jpg",
+        "5120x2160": "codenames/vombato/color/kosmio-codename-vombato-color-5120x2160.jpg"
+      },
+      "greyscale": {
+        "3440x1440": "codenames/vombato/greyscale/kosmio-codename-vombato-greyscale-3440x1440.jpg",
+        "3840x2160": "codenames/vombato/greyscale/kosmio-codename-vombato-greyscale-3840x2160.jpg",
+        "1920x1080": "codenames/vombato/greyscale/kosmio-codename-vombato-greyscale-1920x1080.jpg",
+        "5120x2160": "codenames/vombato/greyscale/kosmio-codename-vombato-greyscale-5120x2160.jpg"
+      }
+    },
+    {
+      "id": "kapibaro",
+      "codename": "Kapibaro",
+      "german": "Wasserschwein",
+      "english": "Capybara",
+      "source": "Kosmio OS",
+      "license": "CC0",
+      "artist": "Kosmio OS",
+      "url": "",
+      "color": {
+        "3440x1440": "codenames/kapibaro/color/kosmio-codename-kapibaro-color-3440x1440.jpg",
+        "3840x2160": "codenames/kapibaro/color/kosmio-codename-kapibaro-color-3840x2160.jpg",
+        "1920x1080": "codenames/kapibaro/color/kosmio-codename-kapibaro-color-1920x1080.jpg",
+        "5120x2160": "codenames/kapibaro/color/kosmio-codename-kapibaro-color-5120x2160.jpg"
+      },
+      "greyscale": {
+        "3440x1440": "codenames/kapibaro/greyscale/kosmio-codename-kapibaro-greyscale-3440x1440.jpg",
+        "3840x2160": "codenames/kapibaro/greyscale/kosmio-codename-kapibaro-greyscale-3840x2160.jpg",
+        "1920x1080": "codenames/kapibaro/greyscale/kosmio-codename-kapibaro-greyscale-1920x1080.jpg",
+        "5120x2160": "codenames/kapibaro/greyscale/kosmio-codename-kapibaro-greyscale-5120x2160.jpg"
+      }
+    },
+    {
+      "id": "tapiro",
+      "codename": "Tapiro",
+      "german": "Tapir",
+      "english": "Tapir",
+      "source": "Kosmio OS",
+      "license": "CC0",
+      "artist": "Kosmio OS",
+      "url": "",
+      "color": {
+        "3440x1440": "codenames/tapiro/color/kosmio-codename-tapiro-color-3440x1440.jpg",
+        "3840x2160": "codenames/tapiro/color/kosmio-codename-tapiro-color-3840x2160.jpg",
+        "1920x1080": "codenames/tapiro/color/kosmio-codename-tapiro-color-1920x1080.jpg",
+        "5120x2160": "codenames/tapiro/color/kosmio-codename-tapiro-color-5120x2160.jpg"
+      },
+      "greyscale": {
+        "3440x1440": "codenames/tapiro/greyscale/kosmio-codename-tapiro-greyscale-3440x1440.jpg",
+        "3840x2160": "codenames/tapiro/greyscale/kosmio-codename-tapiro-greyscale-3840x2160.jpg",
+        "1920x1080": "codenames/tapiro/greyscale/kosmio-codename-tapiro-greyscale-1920x1080.jpg",
+        "5120x2160": "codenames/tapiro/greyscale/kosmio-codename-tapiro-greyscale-5120x2160.jpg"
+      }
+    },
+    {
+      "id": "lemuro",
+      "codename": "Lemuro",
+      "german": "Lemur",
+      "english": "Lemur",
+      "source": "Kosmio OS",
+      "license": "CC0",
+      "artist": "Kosmio OS",
+      "url": "",
+      "color": {
+        "3440x1440": "codenames/lemuro/color/kosmio-codename-lemuro-color-3440x1440.jpg",
+        "3840x2160": "codenames/lemuro/color/kosmio-codename-lemuro-color-3840x2160.jpg",
+        "1920x1080": "codenames/lemuro/color/kosmio-codename-lemuro-color-1920x1080.jpg",
+        "5120x2160": "codenames/lemuro/color/kosmio-codename-lemuro-color-5120x2160.jpg"
+      },
+      "greyscale": {
+        "3440x1440": "codenames/lemuro/greyscale/kosmio-codename-lemuro-greyscale-3440x1440.jpg",
+        "3840x2160": "codenames/lemuro/greyscale/kosmio-codename-lemuro-greyscale-3840x2160.jpg",
+        "1920x1080": "codenames/lemuro/greyscale/kosmio-codename-lemuro-greyscale-1920x1080.jpg",
+        "5120x2160": "codenames/lemuro/greyscale/kosmio-codename-lemuro-greyscale-5120x2160.jpg"
+      }
+    },
+    {
+      "id": "surikato",
+      "codename": "Surikato",
+      "german": "Erdmännchen",
+      "english": "Meerkat",
+      "source": "Kosmio OS",
+      "license": "CC0",
+      "artist": "Kosmio OS",
+      "url": "",
+      "color": {
+        "3440x1440": "codenames/surikato/color/kosmio-codename-surikato-color-3440x1440.jpg",
+        "3840x2160": "codenames/surikato/color/kosmio-codename-surikato-color-3840x2160.jpg",
+        "1920x1080": "codenames/surikato/color/kosmio-codename-surikato-color-1920x1080.jpg",
+        "5120x2160": "codenames/surikato/color/kosmio-codename-surikato-color-5120x2160.jpg"
+      },
+      "greyscale": {
+        "3440x1440": "codenames/surikato/greyscale/kosmio-codename-surikato-greyscale-3440x1440.jpg",
+        "3840x2160": "codenames/surikato/greyscale/kosmio-codename-surikato-greyscale-3840x2160.jpg",
+        "1920x1080": "codenames/surikato/greyscale/kosmio-codename-surikato-greyscale-1920x1080.jpg",
+        "5120x2160": "codenames/surikato/greyscale/kosmio-codename-surikato-greyscale-5120x2160.jpg"
+      }
+    },
+    {
+      "id": "antilopo",
+      "codename": "Antilopo",
+      "german": "Antilope",
+      "english": "Antelope",
+      "source": "Kosmio OS",
+      "license": "CC0",
+      "artist": "Kosmio OS",
+      "url": "",
+      "color": {
+        "3440x1440": "codenames/antilopo/color/kosmio-codename-antilopo-color-3440x1440.jpg",
+        "3840x2160": "codenames/antilopo/color/kosmio-codename-antilopo-color-3840x2160.jpg",
+        "1920x1080": "codenames/antilopo/color/kosmio-codename-antilopo-color-1920x1080.jpg",
+        "5120x2160": "codenames/antilopo/color/kosmio-codename-antilopo-color-5120x2160.jpg"
+      },
+      "greyscale": {
+        "3440x1440": "codenames/antilopo/greyscale/kosmio-codename-antilopo-greyscale-3440x1440.jpg",
+        "3840x2160": "codenames/antilopo/greyscale/kosmio-codename-antilopo-greyscale-3840x2160.jpg",
+        "1920x1080": "codenames/antilopo/greyscale/kosmio-codename-antilopo-greyscale-1920x1080.jpg",
+        "5120x2160": "codenames/antilopo/greyscale/kosmio-codename-antilopo-greyscale-5120x2160.jpg"
+      }
+    },
+    {
+      "id": "ardeo",
+      "codename": "Ardeo",
+      "german": "Reiher",
+      "english": "Heron",
+      "source": "Kosmio OS",
+      "license": "CC0",
+      "artist": "Kosmio OS",
+      "url": "",
+      "color": {
+        "3440x1440": "codenames/ardeo/color/kosmio-codename-ardeo-color-3440x1440.jpg",
+        "3840x2160": "codenames/ardeo/color/kosmio-codename-ardeo-color-3840x2160.jpg",
+        "1920x1080": "codenames/ardeo/color/kosmio-codename-ardeo-color-1920x1080.jpg",
+        "5120x2160": "codenames/ardeo/color/kosmio-codename-ardeo-color-5120x2160.jpg"
+      },
+      "greyscale": {
+        "3440x1440": "codenames/ardeo/greyscale/kosmio-codename-ardeo-greyscale-3440x1440.jpg",
+        "3840x2160": "codenames/ardeo/greyscale/kosmio-codename-ardeo-greyscale-3840x2160.jpg",
+        "1920x1080": "codenames/ardeo/greyscale/kosmio-codename-ardeo-greyscale-1920x1080.jpg",
+        "5120x2160": "codenames/ardeo/greyscale/kosmio-codename-ardeo-greyscale-5120x2160.jpg"
+      }
+    },
+    {
+      "id": "reno",
+      "codename": "Reno",
+      "german": "Rentier",
+      "english": "Reindeer",
+      "source": "Kosmio OS",
+      "license": "CC0",
+      "artist": "Kosmio OS",
+      "url": "",
+      "color": {
+        "3440x1440": "codenames/reno/color/kosmio-codename-reno-color-3440x1440.jpg",
+        "3840x2160": "codenames/reno/color/kosmio-codename-reno-color-3840x2160.jpg",
+        "1920x1080": "codenames/reno/color/kosmio-codename-reno-color-1920x1080.jpg",
+        "5120x2160": "codenames/reno/color/kosmio-codename-reno-color-5120x2160.jpg"
+      },
+      "greyscale": {
+        "3440x1440": "codenames/reno/greyscale/kosmio-codename-reno-greyscale-3440x1440.jpg",
+        "3840x2160": "codenames/reno/greyscale/kosmio-codename-reno-greyscale-3840x2160.jpg",
+        "1920x1080": "codenames/reno/greyscale/kosmio-codename-reno-greyscale-1920x1080.jpg",
+        "5120x2160": "codenames/reno/greyscale/kosmio-codename-reno-greyscale-5120x2160.jpg"
+      }
+    },
+    {
+      "id": "melo",
+      "codename": "Melo",
+      "german": "Dachs",
+      "english": "Badger",
+      "source": "Kosmio OS",
+      "license": "CC0",
+      "artist": "Kosmio OS",
+      "url": "",
+      "color": {
+        "3440x1440": "codenames/melo/color/kosmio-codename-melo-color-3440x1440.jpg",
+        "3840x2160": "codenames/melo/color/kosmio-codename-melo-color-3840x2160.jpg",
+        "1920x1080": "codenames/melo/color/kosmio-codename-melo-color-1920x1080.jpg",
+        "5120x2160": "codenames/melo/color/kosmio-codename-melo-color-5120x2160.jpg"
+      },
+      "greyscale": {
+        "3440x1440": "codenames/melo/greyscale/kosmio-codename-melo-greyscale-3440x1440.jpg",
+        "3840x2160": "codenames/melo/greyscale/kosmio-codename-melo-greyscale-3840x2160.jpg",
+        "1920x1080": "codenames/melo/greyscale/kosmio-codename-melo-greyscale-1920x1080.jpg",
+        "5120x2160": "codenames/melo/greyscale/kosmio-codename-melo-greyscale-5120x2160.jpg"
+      }
+    },
+    {
+      "id": "marteso",
+      "codename": "Marteso",
+      "german": "Marder",
+      "english": "Marten",
+      "source": "Kosmio OS",
+      "license": "CC0",
+      "artist": "Kosmio OS",
+      "url": "",
+      "color": {
+        "3440x1440": "codenames/marteso/color/kosmio-codename-marteso-color-3440x1440.jpg",
+        "3840x2160": "codenames/marteso/color/kosmio-codename-marteso-color-3840x2160.jpg",
+        "1920x1080": "codenames/marteso/color/kosmio-codename-marteso-color-1920x1080.jpg",
+        "5120x2160": "codenames/marteso/color/kosmio-codename-marteso-color-5120x2160.jpg"
+      },
+      "greyscale": {
+        "3440x1440": "codenames/marteso/greyscale/kosmio-codename-marteso-greyscale-3440x1440.jpg",
+        "3840x2160": "codenames/marteso/greyscale/kosmio-codename-marteso-greyscale-3840x2160.jpg",
+        "1920x1080": "codenames/marteso/greyscale/kosmio-codename-marteso-greyscale-1920x1080.jpg",
+        "5120x2160": "codenames/marteso/greyscale/kosmio-codename-marteso-greyscale-5120x2160.jpg"
+      }
+    },
+    {
+      "id": "ibekso",
+      "codename": "Ibekso",
+      "german": "Steinbock",
+      "english": "Ibex",
+      "source": "Kosmio OS",
+      "license": "CC0",
+      "artist": "Kosmio OS",
+      "url": "",
+      "color": {
+        "3440x1440": "codenames/ibekso/color/kosmio-codename-ibekso-color-3440x1440.jpg",
+        "3840x2160": "codenames/ibekso/color/kosmio-codename-ibekso-color-3840x2160.jpg",
+        "1920x1080": "codenames/ibekso/color/kosmio-codename-ibekso-color-1920x1080.jpg",
+        "5120x2160": "codenames/ibekso/color/kosmio-codename-ibekso-color-5120x2160.jpg"
+      },
+      "greyscale": {
+        "3440x1440": "codenames/ibekso/greyscale/kosmio-codename-ibekso-greyscale-3440x1440.jpg",
+        "3840x2160": "codenames/ibekso/greyscale/kosmio-codename-ibekso-greyscale-3840x2160.jpg",
+        "1920x1080": "codenames/ibekso/greyscale/kosmio-codename-ibekso-greyscale-1920x1080.jpg",
+        "5120x2160": "codenames/ibekso/greyscale/kosmio-codename-ibekso-greyscale-5120x2160.jpg"
+      }
+    },
+    {
+      "id": "belugo",
+      "codename": "Belugo",
+      "german": "Weißwal",
+      "english": "Beluga",
+      "source": "Kosmio OS",
+      "license": "CC0",
+      "artist": "Kosmio OS",
+      "url": "",
+      "color": {
+        "3440x1440": "codenames/belugo/color/kosmio-codename-belugo-color-3440x1440.jpg",
+        "3840x2160": "codenames/belugo/color/kosmio-codename-belugo-color-3840x2160.jpg",
+        "1920x1080": "codenames/belugo/color/kosmio-codename-belugo-color-1920x1080.jpg",
+        "5120x2160": "codenames/belugo/color/kosmio-codename-belugo-color-5120x2160.jpg"
+      },
+      "greyscale": {
+        "3440x1440": "codenames/belugo/greyscale/kosmio-codename-belugo-greyscale-3440x1440.jpg",
+        "3840x2160": "codenames/belugo/greyscale/kosmio-codename-belugo-greyscale-3840x2160.jpg",
+        "1920x1080": "codenames/belugo/greyscale/kosmio-codename-belugo-greyscale-1920x1080.jpg",
+        "5120x2160": "codenames/belugo/greyscale/kosmio-codename-belugo-greyscale-5120x2160.jpg"
+      }
+    },
+    {
+      "id": "kivio",
+      "codename": "Kivio",
+      "german": "Kiwi",
+      "english": "Kiwi",
+      "source": "Kosmio OS",
+      "license": "CC0",
+      "artist": "Kosmio OS",
+      "url": "",
+      "color": {
+        "3440x1440": "codenames/kivio/color/kosmio-codename-kivio-color-3440x1440.jpg",
+        "3840x2160": "codenames/kivio/color/kosmio-codename-kivio-color-3840x2160.jpg",
+        "1920x1080": "codenames/kivio/color/kosmio-codename-kivio-color-1920x1080.jpg",
+        "5120x2160": "codenames/kivio/color/kosmio-codename-kivio-color-5120x2160.jpg"
+      },
+      "greyscale": {
+        "3440x1440": "codenames/kivio/greyscale/kosmio-codename-kivio-greyscale-3440x1440.jpg",
+        "3840x2160": "codenames/kivio/greyscale/kosmio-codename-kivio-greyscale-3840x2160.jpg",
+        "1920x1080": "codenames/kivio/greyscale/kosmio-codename-kivio-greyscale-1920x1080.jpg",
+        "5120x2160": "codenames/kivio/greyscale/kosmio-codename-kivio-greyscale-5120x2160.jpg"
+      }
+    },
+    {
+      "id": "marmoto",
+      "codename": "Marmoto",
+      "german": "Murmeltier",
+      "english": "Marmot",
+      "source": "Kosmio OS",
+      "license": "CC0",
+      "artist": "Kosmio OS",
+      "url": "",
+      "color": {
+        "3440x1440": "codenames/marmoto/color/kosmio-codename-marmoto-color-3440x1440.jpg",
+        "3840x2160": "codenames/marmoto/color/kosmio-codename-marmoto-color-3840x2160.jpg",
+        "1920x1080": "codenames/marmoto/color/kosmio-codename-marmoto-color-1920x1080.jpg",
+        "5120x2160": "codenames/marmoto/color/kosmio-codename-marmoto-color-5120x2160.jpg"
+      },
+      "greyscale": {
+        "3440x1440": "codenames/marmoto/greyscale/kosmio-codename-marmoto-greyscale-3440x1440.jpg",
+        "3840x2160": "codenames/marmoto/greyscale/kosmio-codename-marmoto-greyscale-3840x2160.jpg",
+        "1920x1080": "codenames/marmoto/greyscale/kosmio-codename-marmoto-greyscale-1920x1080.jpg",
+        "5120x2160": "codenames/marmoto/greyscale/kosmio-codename-marmoto-greyscale-5120x2160.jpg"
+      }
+    },
+    {
+      "id": "pufino",
+      "codename": "Pufino",
+      "german": "Papageitaucher",
+      "english": "Puffin",
+      "source": "Kosmio OS",
+      "license": "CC0",
+      "artist": "Kosmio OS",
+      "url": "",
+      "color": {
+        "3440x1440": "codenames/pufino/color/kosmio-codename-pufino-color-3440x1440.jpg",
+        "3840x2160": "codenames/pufino/color/kosmio-codename-pufino-color-3840x2160.jpg",
+        "1920x1080": "codenames/pufino/color/kosmio-codename-pufino-color-1920x1080.jpg",
+        "5120x2160": "codenames/pufino/color/kosmio-codename-pufino-color-5120x2160.jpg"
+      },
+      "greyscale": {
+        "3440x1440": "codenames/pufino/greyscale/kosmio-codename-pufino-greyscale-3440x1440.jpg",
+        "3840x2160": "codenames/pufino/greyscale/kosmio-codename-pufino-greyscale-3840x2160.jpg",
+        "1920x1080": "codenames/pufino/greyscale/kosmio-codename-pufino-greyscale-1920x1080.jpg",
+        "5120x2160": "codenames/pufino/greyscale/kosmio-codename-pufino-greyscale-5120x2160.jpg"
+      }
+    },
+    {
+      "id": "cikonio",
+      "codename": "Cikonio",
+      "german": "Storch",
+      "english": "Stork",
+      "source": "Kosmio OS",
+      "license": "CC0",
+      "artist": "Kosmio OS",
+      "url": "",
+      "color": {
+        "3440x1440": "codenames/cikonio/color/kosmio-codename-cikonio-color-3440x1440.jpg",
+        "3840x2160": "codenames/cikonio/color/kosmio-codename-cikonio-color-3840x2160.jpg",
+        "1920x1080": "codenames/cikonio/color/kosmio-codename-cikonio-color-1920x1080.jpg",
+        "5120x2160": "codenames/cikonio/color/kosmio-codename-cikonio-color-5120x2160.jpg"
+      },
+      "greyscale": {
+        "3440x1440": "codenames/cikonio/greyscale/kosmio-codename-cikonio-greyscale-3440x1440.jpg",
+        "3840x2160": "codenames/cikonio/greyscale/kosmio-codename-cikonio-greyscale-3840x2160.jpg",
+        "1920x1080": "codenames/cikonio/greyscale/kosmio-codename-cikonio-greyscale-1920x1080.jpg",
+        "5120x2160": "codenames/cikonio/greyscale/kosmio-codename-cikonio-greyscale-5120x2160.jpg"
+      }
+    },
+    {
+      "id": "kojoto",
+      "codename": "Kojoto",
+      "german": "Kojote",
+      "english": "Coyote",
+      "source": "Kosmio OS",
+      "license": "CC0",
+      "artist": "Kosmio OS",
+      "url": "",
+      "color": {
+        "3440x1440": "codenames/kojoto/color/kosmio-codename-kojoto-color-3440x1440.jpg",
+        "3840x2160": "codenames/kojoto/color/kosmio-codename-kojoto-color-3840x2160.jpg",
+        "1920x1080": "codenames/kojoto/color/kosmio-codename-kojoto-color-1920x1080.jpg",
+        "5120x2160": "codenames/kojoto/color/kosmio-codename-kojoto-color-5120x2160.jpg"
+      },
+      "greyscale": {
+        "3440x1440": "codenames/kojoto/greyscale/kosmio-codename-kojoto-greyscale-3440x1440.jpg",
+        "3840x2160": "codenames/kojoto/greyscale/kosmio-codename-kojoto-greyscale-3840x2160.jpg",
+        "1920x1080": "codenames/kojoto/greyscale/kosmio-codename-kojoto-greyscale-1920x1080.jpg",
+        "5120x2160": "codenames/kojoto/greyscale/kosmio-codename-kojoto-greyscale-5120x2160.jpg"
+      }
+    },
+    {
+      "id": "erinaco",
+      "codename": "Erinaco",
+      "german": "Igel",
+      "english": "Hedgehog",
+      "source": "Kosmio OS",
+      "license": "CC0",
+      "artist": "Kosmio OS",
+      "url": "",
+      "color": {
+        "3440x1440": "codenames/erinaco/color/kosmio-codename-erinaco-color-3440x1440.jpg",
+        "3840x2160": "codenames/erinaco/color/kosmio-codename-erinaco-color-3840x2160.jpg",
+        "1920x1080": "codenames/erinaco/color/kosmio-codename-erinaco-color-1920x1080.jpg",
+        "5120x2160": "codenames/erinaco/color/kosmio-codename-erinaco-color-5120x2160.jpg"
+      },
+      "greyscale": {
+        "3440x1440": "codenames/erinaco/greyscale/kosmio-codename-erinaco-greyscale-3440x1440.jpg",
+        "3840x2160": "codenames/erinaco/greyscale/kosmio-codename-erinaco-greyscale-3840x2160.jpg",
+        "1920x1080": "codenames/erinaco/greyscale/kosmio-codename-erinaco-greyscale-1920x1080.jpg",
+        "5120x2160": "codenames/erinaco/greyscale/kosmio-codename-erinaco-greyscale-5120x2160.jpg"
+      }
+    }
+  ]
+}

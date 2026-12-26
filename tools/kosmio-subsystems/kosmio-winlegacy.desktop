@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Kosmio Windows 3.11 / 9x / XP / Vista Mode (DX9 & DX10)
+Comment=Bring-Your-Own-ISO Windows 3.11–Vista Mode mit DirectX 9.0c (SM 3.0), Vista DirectX 10/10.1 (SM 4.0/4.1, WDDM, Q35 VFIO) & Glide
+Exec=/usr/local/bin/kosmio-winlegacy --gui
+Icon=computer
+Terminal=false
+Categories=System;Emulator;Game;
+Keywords=Windows 3.11;Windows 95;Windows 98;Windows ME;Windows 2000;Windows XP;Windows Vista;DirectX 9;DirectX 10;Shader Model 3.0;Shader Model 4.0;WDDM;WineD3D;QEMU;VirtualBox;SoftGPU;Retro;

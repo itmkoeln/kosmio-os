@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Kosmio AirPlay & Multiroom-Audio-Hub
+Comment=PipeWire RAOP/AirPlay-Empfänger & lippensynchrones Multiroom-Streaming im Heimnetz
+Exec=/usr/local/bin/kosmio-multiroom --gui
+Icon=audio-speakers-symbolic
+Terminal=false
+Categories=AudioVideo;Audio;Network;
+Keywords=Kosmio;Multiroom;AirPlay;RAOP;PipeWire;Streaming;Heimnetz;

@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Kosmio Soundboard (16-Pad PipeWire)
+Comment=16 Hotkey-Pads (MP3/WAV/OGG/FLAC) über Virtual Audio Cable in Discord/OBS inkl. Stop-All-Panik
+Exec=/usr/local/bin/kosmio-soundboard --gui
+Icon=audio-x-generic-symbolic
+Terminal=false
+Categories=AudioVideo;Audio;
+Keywords=Kosmio;Soundboard;16Pad;Discord;OBS;PipeWire;VAC;Hotkeys;

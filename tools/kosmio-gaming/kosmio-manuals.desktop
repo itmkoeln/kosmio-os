@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Kosmio Spiel-Handbücher & Big-Box-Begleiter
+Comment=Ordnet Retro- & PC-Spielen PDF-Handbücher, Weltkarten & Code-Wheels für den Zweitmonitor zu
+Exec=/usr/local/bin/kosmio-manuals --gui
+Icon=accessories-dictionary-symbolic
+Terminal=false
+Categories=Game;Office;
+Keywords=Kosmio;Manuals;Handbuch;BigBox;Weltkarte;CodeWheel;Retro;PDF;

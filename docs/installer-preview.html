@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Kosmio OS 2026.79.1 — Grafischer Installer</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin:0; font-family:'Segoe UI',system-ui,sans-serif; background:#070b14; color:#e9f0fb; min-height:100vh; display:flex; align-items:center; justify-content:center; padding:1.5rem; }
+  .window { width:1120px; max-width:100%; min-height:690px; background:#0f1626; border:1px solid #24324d; border-radius:20px; overflow:hidden; display:grid; grid-template-columns:280px 1fr; box-shadow:0 30px 90px rgba(0,0,0,.65); }
+  .sidebar { background:#0b101d; border-right:1px solid #1e2a42; padding:1.4rem; display:flex; flex-direction:column; gap:.55rem; }
+  .brand { display:flex; align-items:center; gap:.85rem; padding-bottom:1rem; margin-bottom:.6rem; border-bottom:1px solid #1e2a42; }
+  .brand img { width:54px; height:54px; border-radius:12px; border:2px solid #00E5FF; background:#000; }
+  .brand h2 { margin:0; font-size:1.15rem; background:linear-gradient(90deg,#00E5FF,#76FF03); -webkit-background-clip:text; color:transparent; }
+  .brand span { font-size:.8rem; color:#96aac7; }
+  .step-item { display:flex; gap:.75rem; align-items:center; padding:.6rem .7rem; border-radius:12px; cursor:pointer; transition:.2s; color:#9eb0cb; }
+  .step-item:hover { background:#151f33; }
+  .step-item.active { background:linear-gradient(90deg, rgba(0,229,255,.16), rgba(124,77,255,.14)); color:#fff; border:1px solid rgba(0,229,255,.35); }
+  .step-item.done .dot { background:#00e676; color:#04120a; }
+  .step-item .dot { width:26px; height:26px; border-radius:50%; background:#1b273e; display:grid; place-items:center; font-weight:700; font-size:.8rem; flex:none; }
+  .step-item.active .dot { background:#00E5FF; color:#041019; }
+  .step-item small { display:block; font-size:.73rem; color:#7f93b2; }
+  .content { display:flex; flex-direction:column; justify-content:space-between; }
+  .pane { display:none; padding:1.6rem 2rem; animation:fade .22s ease; }
+  .pane.active { display:block; }
+  @keyframes fade { from { opacity:0; transform:translateY(6px); } to { opacity:1; transform:none; } }
+  .hero-img { width:100%; height:220px; object-fit:cover; border-radius:14px; border:1px solid #24334e; margin-bottom:1.1rem; }
+  h1 { margin:.2rem 0 .4rem; font-size:1.55rem; }
+  p.lead { color:#9eb2ce; margin-top:0; line-height:1.5; }
+  .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:1rem; }
+  .card { background:#141e33; border:1px solid #243451; border-radius:14px; padding:1rem 1.1rem; }
+  .card label { display:block; font-size:.82rem; color:#92a8c8; margin-bottom:.35rem; }
+  select, input[type=text], input[type=password] { width:100%; padding:.6rem .75rem; border-radius:9px; border:1px solid #2d4061; background:#0a101d; color:#fff; font-size:.92rem; }
+  .toggle { display:flex; align-items:flex-start; gap:.75rem; padding:.75rem; border-radius:12px; background:#141e33; border:1px solid #243451; margin-bottom:.65rem; }
+  .toggle input { margin-top:4px; transform:scale(1.2); accent-color:#00E5FF; }
+  .bar-layout { display:flex; height:28px; border-radius:9px; overflow:hidden; margin:.8rem 0; border:1px solid #2d4163; font-size:.72rem; font-weight:700; }
+  .bar-layout div { display:grid; place-items:center; color:#05101a; }
+  .footer { display:flex; justify-content:space-between; align-items:center; padding:1rem 2rem; border-top:1px solid #1e2a42; background:#0c1220; }
+  button { padding:.68rem 1.35rem; border-radius:10px; border:0; font-weight:600; cursor:pointer; font-size:.93rem; }
+  .btn-sec { background:#1a263d; color:#d7e3f5; }
+  .btn-pri { background:linear-gradient(90deg,#00E5FF,#76FF03); color:#04101a; }
+  .prog-track { width:100%; height:12px; background:#19253b; border-radius:999px; overflow:hidden; margin:1rem 0 .5rem; }
+  .prog-fill { height:100%; width:0%; background:linear-gradient(90deg,#00E5FF,#76FF03); transition:width .35s; }
+  .badge { display:inline-block; padding:3px 9px; border-radius:999px; font-size:.78rem; background:#192842; color:#00E5FF; border:1px solid rgba(0,229,255,.3); }
+</style>
+</head>
+<body>
+<div class="window">
+  <aside class="sidebar">
+    <div class="brand">
+      <img src="file:///C:/Users/itm/.gemini/antigravity/scratch/kosmio-os/bootscreen/assets/animals/erinaco.png" alt="Erinaco">
+      <div>
+        <h2>Kosmio OS</h2>
+        <span>2026.79.1 • „Erinaco“</span>
+      </div>
+    </div>
+    <div class='step-item' data-step='0' onclick='goStep(0)'><span class='dot'>1</span><div><strong>Willkommen</strong><small>Sprache, Tastatur &amp; Zeitzone</small></div></div><div class='step-item' data-step='1' onclick='goStep(1)'><span class='dot'>2</span><div><strong>Treiber &amp; Pakete</strong><small>GPU, WLAN, USB4/TB &amp; Pakete</small></div></div><div class='step-item' data-step='2' onclick='goStep(2)'><span class='dot'>3</span><div><strong>Subsysteme</strong><small>Android, macOS, Classic Mac, Win, DOSBox &amp; iOS</small></div></div><div class='step-item' data-step='3' onclick='goStep(3)'><span class='dot'>4</span><div><strong>Laufwerk &amp; Dual-Boot</strong><small>Koexistenz (Ubuntu-Stil) oder Btrfs A/B</small></div></div><div class='step-item' data-step='4' onclick='goStep(4)'><span class='dot'>5</span><div><strong>Benutzerkonto</strong><small>Name, Passwort &amp; Hostname</small></div></div><div class='step-item' data-step='5' onclick='goStep(5)'><span class='dot'>6</span><div><strong>Übersicht</strong><small>Einstellungen prüfen &amp; starten</small></div></div><div class='step-item' data-step='6' onclick='goStep(6)'><span class='dot'>7</span><div><strong>Installation</strong><small>System &amp; Pakete werden installiert</small></div></div><div class='step-item' data-step='7' onclick='goStep(7)'><span class='dot'>8</span><div><strong>Fertig</strong><small>Kosmio OS ist startklar</small></div></div>
+  </aside>
+  <main class="content">
+    <div>
+      <!-- 0: Willkommen -->
+      <section class="pane active" id="pane-0">
+        <img class="hero-img" src="file:///C:/Users/itm/.gemini/antigravity/scratch/kosmio-os/installer/assets/welcome-banner.png" alt="Willkommen bei Kosmio OS">
+        <span class="badge">Arch Mainline • COSMIC Wayland • Esperanto-Release „Erinaco“</span>
+        <h1>Willkommen bei Kosmio OS</h1>
+        <p class="lead">Dieser geführte Assistent richtet Kosmio OS mit atomarem Btrfs-A/B-System, aktuellen Build-Time-Paketen, allen Grafik-/WLAN-Treibern und deinen Wunsch-Subsystemen ein.</p>
+        <div class="grid2">
+          <div class="card">
+            <label>Systemsprache</label>
+            <select id="locale"><option value="de_DE.UTF-8">Deutsch (Deutschland)</option><option value="de_AT.UTF-8">Deutsch (Österreich)</option><option value="de_CH.UTF-8">Deutsch (Schweiz)</option><option value="en_US.UTF-8">English (US)</option></select>
+          </div>
+          <div class="card">
+            <label>Tastaturlayout & Zeitzone</label>
+            <select id="keymap"><option value="de-latin1">Deutsch (QWERTZ)</option><option value="us">English (US QWERTY)</option></select>
+          </div>
+          <div class="card" style="grid-column:span 2">
+            <label>Anzeige-Skalierung (High DPI für 4K/5K &amp; VMs)</label>
+            <select id="displayScale" onchange="applyPreviewScale(this.value)">
+              <option value="auto" selected>Automatisch (HiDPI empfohlen — erkennt 4K/QHD automatisch)</option>
+              <option value="1.0">100% (Standard)</option>
+              <option value="1.25">125% (QHD / 1440p)</option>
+              <option value="1.5">150% (HiDPI)</option>
+              <option value="1.75">175% (4K UHD empfohlen)</option>
+              <option value="2.0">200% (4K / 5K Retina)</option>
+            </select>
+          </div>
+        </div>
+      </section>
+
+      <!-- 1: Treiber & Build-Time Pakete -->
+      <section class="pane" id="pane-1">
+        <img class="hero-img" src="file:///C:/Users/itm/.gemini/antigravity/scratch/kosmio-os/installer/assets/drivers-gaming.png" alt="Treiber & Gaming">
+        <h1>Hardware, Treiber & Offline-Paket-Snapshot</h1>
+        <p class="lead"><strong>Grafik:</strong> NVIDIA (nvdriver) / Intel HD &amp; Arc / AMD AMDGPU — Multi-GPU-Stack bereit<br><strong>WLAN:</strong> Intel (iwlwifi) / AMD MediaTek (mt792x) / Qualcomm (ath10k-12k) 802.11n–be bereit</p>
+        <div class="toggle"><input type="checkbox" id="offlineRepo" checked><div><strong>Build-Time-Paket-Snapshot mit ausliefern (460 Pakete • 0.0 MiB)</strong><br><small>Kopiert das zum Build-Zeitpunkt tagesaktuelle Offline-Repo (<code>/opt/kosmio-offline-repo</code>) direkt auf das Zielsystem.</small></div></div>
+        <div class="toggle"><input type="checkbox" id="gamingStack" checked><div><strong>Vivaldi Browser, MailCraft, LibreOffice, Steam/Proton &amp; Lutris/DOSBox/ScummVM</strong><br><small>Inkl. Gamescope, GameMode, MangoHud und 8 kuratierten LucasArts-/DOSBox-Lutris-Skripten.</small></div></div>
+        <div class="toggle"><input type="checkbox" id="profDev" checked><div><strong>Developer-Workstation-Profil (Zed, Code - OSS, Neovim, Rust, Python/uv, Node.js/pnpm, Go, GitHub CLI)</strong><br><small>Sofort einsatzbereite Entwicklungsumgebung inkl. Docker Desktop, Lazygit, ripgrep &amp; tmux.</small></div></div>
+        <div class="toggle"><input type="checkbox" id="profCreative" checked><div><strong>Kreativ- &amp; Medien-Studio (OBS Studio, GIMP, Inkscape, Kdenlive, Audacity, Blender, Krita)</strong><br><small>Hardware-beschleunigte Medienproduktion mit PipeWire/Wayland Screen-Capture.</small></div></div>
+        <div class="toggle"><input type="checkbox" id="proAudio" checked><div><strong>Pro-Audio / DAW Low-Latency Studio (Ardour, Carla, Calf, LSP-Plugins, Yabridge &amp; Realtime-Tuning)</strong><br><small>PipeWire/JACK-Echtzeit-Limits (<code>rtprio 98</code>), MIDI &amp; Windows VST2/VST3-Unterstützung.</small></div></div>
+        <div class="toggle"><input type="checkbox" id="fido2Hw" checked><div><strong>Hardware-Sicherheit &amp; Backup-Center (YubiKey/FIDO2 PAM/LUKS2 + Restic/Borg/Rclone)</strong><br><small>YubiKey/FIDO2-Touch für Login/sudo/LUKS2, Smartcard (<code>pcscd</code>) &amp; verschlüsselte Backups.</small></div></div>
+        <div class="toggle"><input type="checkbox" id="localAi" checked><div><strong>Lokale KI-Suite (Ollama + Open WebUI, 100% Offline mit CUDA/ROCm/Vulkan Auto-Setup)</strong><br><small>Plus AirPrint/AirScan, Laptop-Energiecenter, Display-Pro (ICC/HDR), Tailscale/ZeroTier &amp; USBGuard/ClamAV.</small></div></div>
+        <div class="toggle"><input type="checkbox" id="nvidiaKms" checked><div><strong>Multi-GPU-Stack (NVIDIA nvdriver KMS, Intel HD/Arc, AMD RADV)</strong><br><small>Automatische Wayland-KMS-Optimierung für COSMIC Desktop &amp; Plymouth.</small></div></div>
+      </section>
+
+      <!-- 2: Subsysteme -->
+      <section class="pane" id="pane-2">
+        <img class="hero-img" src="file:///C:/Users/itm/.gemini/antigravity/scratch/kosmio-os/installer/assets/subsystems-worlds.png" alt="Multi-OS Subsysteme">
+        <h1>Multi-OS Subsysteme auswählen (6 Welten)</h1>
+        <p class="lead">Wähle explizit aus, welche zusätzlichen Betriebssystem-Welten direkt auf Kosmio OS eingerichtet werden sollen:</p>
+        <div class="toggle"><input type="checkbox" id="subAndroid" checked><div><strong>Android-Subsystem (Waydroid + LineageOS GAPPS + BinderFS)</strong><br><small>Native Android-Apps im Multi-Window-Modus direkt im COSMIC Wayland Desktop.</small></div></div>
+        <div class="toggle"><input type="checkbox" id="subMacos" checked><div><strong>macOS / OS X Subsystem (Darling + KVM/QEMU Q35/OVMF)</strong><br><small>Open-Source Darling-Schicht für Mach-O/CLI plus Q35+OVMF-Assistent für eigenes macOS-Image.</small></div></div>
+        <div class="toggle"><input type="checkbox" id="subClassicMac" checked><div><strong>Classic Mac OS Subsystem (System 7.1–Mac OS 9.2.2)</strong><br><small>PowerPC Mac99 + OpenBIOS (<code>qemu-system-ppc</code>, kein Apple-ROM nötig) &amp; 68k Quadra 800 (<code>qemu-system-m68k</code>) inkl. Platinum-Theme.</small></div></div>
+        <div class="toggle"><input type="checkbox" id="subWindows" checked><div><strong>Windows-Subsystem (Wine-Staging + DXVK + VKD3D + Steam Proton)</strong><br><small>Direkter Start von <code>.exe</code>/<code>.msi</code>-Programmen und Bottles-Integration.</small></div></div>
+        <div class="toggle"><input type="checkbox" id="subDosbox" checked><div><strong>DOSBox / Retro-DOS &amp; LucasArts Subsystem (DOSBox + ScummVM + FluidSynth)</strong><br><small>Klassische DOS-Spiele &amp; Programme inkl. 8 kuratierter LucasArts-Lutris-Skripte (Monkey Island, Indy, Day of the Tentacle …).</small></div></div>
+        <div class="toggle"><input type="checkbox" id="subIos"><div><strong>iOS / iDroid Subsystem (Experimentell via qemu-system-aarch64 + VirGL)</strong><br><small>ARM64-QEMU-VM mit EDK2 AArch64 UEFI &amp; iDroid-Bootstrap (experimentell, eigenes iOS-IPSW erforderlich).</small></div></div>
+      </section>
+
+      <!-- 3: Laufwerk, Koexistenz (Dual-Boot) & Btrfs A/B -->
+      <section class="pane" id="pane-3">
+        <img class="hero-img" src="file:///C:/Users/itm/.gemini/antigravity/scratch/kosmio-os/installer/assets/btrfs-atomic.png" alt="Atomares Btrfs A/B & Koexistenz">
+        <h1>Installationsart, Koexistenz &amp; Btrfs A/B-Layout</h1>
+        <p class="lead"><strong>Erkannte Systeme:</strong> Windows 11 / Bestehendes OS (Live-Erkennung via os-prober &amp; EFI-Partition)</p>
+        <div class="card" style="margin-bottom:.85rem">
+          <label>Installationsmodus (automatischer Vorschlag: Komplette SSD nutzen)</label>
+          <select id="installMode" onchange="updateCoexistUi()">
+            <option value="erase" selected>Komplette SSD / Gesamtes Laufwerk für Kosmio OS nutzen (Empfohlen — GPT + EFI + Btrfs A/B)</option>
+            <option value="coexist">Kosmio OS neben bestehendem Betriebssystem installieren (Dual-Boot / Koexistenz)</option>
+          </select>
+          <div id="coexistSliderBox" style="margin-top:.8rem;display:none">
+            <label>Speicherplatz-Aufteilung (Dual-Boot): <strong id="coexistGbLbl">120 GB für Kosmio OS</strong></label>
+            <input type="range" id="coexistGb" min="40" max="500" step="10" value="120" style="width:100%" oninput="updateCoexistUi()">
+            <div class="bar-layout">
+              <div id="barOther" style="width:65%;background:#3b82f6">Bestehendes OS (Windows/Linux) — bleibt erhalten</div>
+              <div style="width:8%;background:#ffb300">EFI</div>
+              <div id="barKosmio" style="width:27%;background:#00E5FF">Kosmio Btrfs A/B (120G)</div>
+            </div>
+            <small style="color:#92a8c8">Nutzt die vorhandene EFI-Systempartition • <code>systemd-boot</code> &amp; <code>os-prober</code> zeigen beide Systeme im Bootmenü.</small>
+          </div>
+        </div>
+        <div class="card">
+          <label>Ziellaufwerk</label>
+          <select id="disk"><option value='/dev/nvme0n1'>/dev/nvme0n1 — 1.0 TB (NVMe SSD (Beispiel/Live-Erkennung))</option><option value='/dev/sda'>/dev/sda — 512 GB (SATA SSD (Beispiel/Live-Erkennung))</option></select>
+          <div class="bar-layout">
+            <div style="width:12%;background:#ffb300">EFI 1G</div>
+            <div style="width:24%;background:#00E5FF">@root-a</div>
+            <div style="width:24%;background:#76FF03">@root-b</div>
+            <div style="width:25%;background:#00e676">@home</div>
+            <div style="width:15%;background:#ff6d00">@snapshots</div>
+          </div>
+          <small style="color:#92a8c8">Komprimiertes Btrfs (zstd:3) • USB 3.x / USB4 / Thunderbolt Boot-Unterstützung integriert.</small>
+        </div>
+        <div class="toggle" style="margin-top:.85rem"><input type="checkbox" id="secureBoot" checked><div><strong>UEFI Secure Boot aktivieren (sbctl + MOK + Microsoft-OEM-Keys)</strong><br><small>Signiert Kernel &amp; systemd-boot automatisch bei Installation, Updates und atomaren A/B-Upgrades.</small></div></div>
+        <div class="toggle"><input type="checkbox" id="luksEnc" checked><div><strong>LUKS2-Vollverschlüsselung aktivieren (Argon2id + 32-Zeichen Recovery-Key)</strong><br><small>Verschlüsselt die Kosmio Btrfs-A/B-Partition inkl. /home &amp; Subsystemen.</small></div></div>
+        <div class="toggle"><input type="checkbox" id="tpm2Auto" checked><div><strong>TPM2 Auto-Unlock aktivieren (systemd-cryptenroll PCR 7)</strong><br><small>Entsperrt die LUKS2-Partition automatisch auf dieser Hardware (wie BitLocker/FileVault); Recovery-Key bleibt als Fallback.</small></div></div>
+      </section>
+
+      <!-- 4: Benutzerkonto -->
+      <section class="pane" id="pane-4">
+        <h1>Benutzerkonto & Computername</h1>
+        <p class="lead">Erstelle dein persönliches Administratorkonto für Kosmio OS.</p>
+        <div class="grid2">
+          <div class="card"><label>Vollständiger Name</label><input type="text" id="fullname" value="Kosmio Benutzer"></div>
+          <div class="card"><label>Benutzername</label><input type="text" id="username" value="kosmio"></div>
+          <div class="card"><label>Computername (Hostname)</label><input type="text" id="hostname" value="kosmio"></div>
+          <div class="card"><label>Passwort</label><input type="password" id="password" value="kosmio"></div>
+        </div>
+      </section>
+
+      <!-- 5: Übersicht -->
+      <section class="pane" id="pane-5">
+        <h1>Installations-Übersicht</h1>
+        <p class="lead">Bitte prüfe deine Einstellungen vor dem Start der Installation:</p>
+        <div class="card" id="summaryBox" style="line-height:1.8"></div>
+        <div class="toggle" style="margin-top:1rem"><input type="checkbox" id="confirmErase" checked><div><strong>Ich bestätige, dass das ausgewählte Ziellaufwerk für das Kosmio Btrfs-A/B-Layout formatiert wird.</strong></div></div>
+      </section>
+
+      <!-- 6: Installation & Slideshow -->
+      <section class="pane" id="pane-6">
+        <img class="hero-img" id="slideImg" src="file:///C:/Users/itm/.gemini/antigravity/scratch/kosmio-os/installer/assets/welcome-banner.png" alt="Kosmio Slideshow">
+        <h1 id="slideTitle">Kosmio OS wird installiert...</h1>
+        <p class="lead" id="slideDesc">Richte atomares Btrfs A/B-Layout ein und liefere aktuelle Build-Time-Pakete aus.</p>
+        <div class="prog-track"><div class="prog-fill" id="progFill"></div></div>
+        <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem;margin-top:.35rem">
+          <small id="progStatus" style="color:#00E5FF">Bereit...</small>
+          <small id="progEta" style="color:#a7bddf">Voraussichtlich noch ca. 2 Min. 10 Sek.</small>
+        </div>
+        <small id="progPkgStats" style="display:block;color:#8fa6cb;margin-top:.3rem">Pakete: 0 von 460 • 0,0 von 0.0 MB</small>
+      </section>
+
+      <!-- 7: Fertig -->
+      <section class="pane" id="pane-7" style="text-align:center;padding-top:2.5rem">
+        <img src="file:///C:/Users/itm/.gemini/antigravity/scratch/kosmio-os/bootscreen/assets/animals/erinaco.png" style="width:148px;height:148px;border-radius:20px;border:2px solid #00E5FF;background:#000" alt="Lupo">
+        <h1>Installation abgeschlossen!</h1>
+        <p class="lead"><strong>Kosmio OS 2026.79.1 „Erinaco“</strong> ist in Btrfs <strong>Slot A</strong> installiert – inklusive aktuellem Paket-Snapshot, farbigem Bootscreen und Third-Party Notices.</p>
+        <p><span class="badge">systemd-boot +3 Auto-Rollback aktiv</span> <span class="badge">UEFI Secure Boot signiert</span> <span class="badge">COSMIC Wayland bereit</span></p>
+      </section>
+    </div>
+
+    <footer class="footer">
+      <button class="btn-sec" id="btnBack" onclick="prevStep()">Zurück</button>
+      <div style="display:flex;align-items:center;gap:.6rem">
+        <span style="color:#7d91b0;font-size:.85rem" id="stepCounter">Schritt 1 von 8</span>
+        <span style="color:#314466">|</span>
+        <button class="btn-sec" style="padding:.3rem .65rem;font-size:.8rem" onclick="stepPreviewScale(-1)" title="Kleiner">A−</button>
+        <span id="zoomBadge" style="font-size:.8rem;color:#00E5FF;min-width:52px;text-align:center">HiDPI</span>
+        <button class="btn-sec" style="padding:.3rem .65rem;font-size:.8rem" onclick="stepPreviewScale(1)" title="Größer">A+</button>
+      </div>
+      <button class="btn-pri" id="btnNext" onclick="nextStep()">Weiter</button>
+    </footer>
+  </main>
+</div>
+<script>
+let cur = 0;
+const slides = [
+  { img: "file:///C:/Users/itm/.gemini/antigravity/scratch/kosmio-os/installer/assets/welcome-banner.png", title: "COSMIC Desktop (Wayland)", desc: "Schnell, modern und ressourcenschonend auf Arch Mainline." },
+  { img: "file:///C:/Users/itm/.gemini/antigravity/scratch/kosmio-os/installer/assets/drivers-gaming.png", title: "Gaming & Multi-GPU ab Werk", desc: "Vivaldi, Steam, Proton Experimental sowie NVIDIA, Intel & AMD Treiber sind direkt einsatzbereit." },
+  { img: "file:///C:/Users/itm/.gemini/antigravity/scratch/kosmio-os/installer/assets/subsystems-worlds.png", title: "Alle Welten vereint", desc: "Android (Waydroid), macOS (Darling + KVM) und Windows (Wine/DXVK/Proton) unter einem Dach." },
+  { img: "file:///C:/Users/itm/.gemini/antigravity/scratch/kosmio-os/installer/assets/btrfs-atomic.png", title: "Sorgenfreie In-Place-Upgrades", desc: "Atomare Btrfs-A/B-Slots und Snapshots schützen zuverlässig vor Datenverlust und Paketkonflikten." }
+];
+function updateCoexistUi() {
+  const isCoexist = document.getElementById('installMode').value === 'coexist';
+  document.getElementById('coexistSliderBox').style.display = isCoexist ? 'block' : 'none';
+  const gb = parseInt(document.getElementById('coexistGb').value, 10) || 120;
+  document.getElementById('coexistGbLbl').textContent = `${gb} GB für Kosmio OS`;
+  const kPct = Math.min(70, Math.max(18, Math.round(gb / 6)));
+  document.getElementById('barKosmio').style.width = `${kPct}%`;
+  document.getElementById('barKosmio').textContent = `Kosmio Btrfs A/B (${gb}G)`;
+  document.getElementById('barOther').style.width = `${92 - kPct}%`;
+}
+function applyPreviewScale(val) {
+  const winEl = document.querySelector('.window');
+  const sel = document.getElementById('displayScale');
+  if (sel && sel.value !== val) sel.value = val;
+  const z = val === 'auto' ? 1.0 : Math.max(0.85, Math.min(1.4, parseFloat(val) || 1.0));
+  winEl.style.zoom = z;
+  document.getElementById('zoomBadge').textContent = val === 'auto' ? 'HiDPI' : Math.round((parseFloat(val) || 1.0) * 100) + '%';
+}
+function stepPreviewScale(delta) {
+  const steps = ['1.0', '1.25', '1.5', '1.75', '2.0'];
+  const curVal = document.getElementById('displayScale').value;
+  let idx = steps.indexOf(curVal);
+  if (idx < 0) idx = 0;
+  idx = Math.max(0, Math.min(steps.length - 1, idx + delta));
+  applyPreviewScale(steps[idx]);
+}
+function renderSummary() {
+  const modeVal = document.getElementById('installMode').value;
+  const modeDesc = modeVal === 'coexist'
+    ? `Dual-Boot / Koexistenz (${document.getElementById('coexistGb').value} GB Kosmio neben bestehendem OS, EFI bleibt erhalten)`
+    : 'Gesamtes Laufwerk löschen (GPT + EFI + Btrfs A/B)';
+  document.getElementById('summaryBox').innerHTML =
+    `<strong>Release:</strong> Kosmio OS 2026.79.1 („Erinaco“)<br>` +
+    `<strong>Sprache / Tastatur:</strong> ${document.getElementById('locale').value} / ${document.getElementById('keymap').value}<br>` +
+    `<strong>Anzeige-Skalierung (HiDPI):</strong> ${document.getElementById('displayScale').value}<br>` +
+    `<strong>Installationsart:</strong> ${modeDesc}<br>` +
+    `<strong>Ziellaufwerk:</strong> ${document.getElementById('disk').value}<br>` +
+    `<strong>Offline-Paket-Snapshot:</strong> ${document.getElementById('offlineRepo').checked ? 'Ja (mit ausliefern)' : 'Nein'}<br>` +
+    `<strong>UEFI Secure Boot:</strong> ${document.getElementById('secureBoot').checked ? 'Aktiv (sbctl + MOK + Microsoft-OEM-Keys)' : 'Deaktiviert'}<br>` +
+    `<strong>Verschlüsselung:</strong> ${document.getElementById('luksEnc').checked ? ('LUKS2 Argon2id + Recovery-Key' + (document.getElementById('tpm2Auto').checked ? ' + TPM2 Auto-Unlock' : '')) : 'Unverschlüsselt'}<br>` +
+    `<strong>Subsysteme:</strong> ` +
+    [
+      document.getElementById('subAndroid').checked ? 'Android (Waydroid)' : null,
+      document.getElementById('subMacos').checked ? 'macOS/OS X' : null,
+      document.getElementById('subClassicMac').checked ? 'Classic Mac OS (Sys 7–9)' : null,
+      document.getElementById('subWindows').checked ? 'Windows (Wine/Proton)' : null,
+      document.getElementById('subDosbox').checked ? 'DOSBox & LucasArts' : null,
+      document.getElementById('subIos').checked ? 'iOS/iDroid (exp.)' : null,
+    ].filter(Boolean).join(', ') +
+    `<br><strong>Benutzer:</strong> ${document.getElementById('fullname').value} (${document.getElementById('username').value}@${document.getElementById('hostname').value})`;
+}
+function goStep(n) {
+  cur = Math.max(0, Math.min(7, n));
+  if (cur === 5) renderSummary();
+  document.querySelectorAll('.pane').forEach((p, i) => p.classList.toggle('active', i === cur));
+  document.querySelectorAll('.step-item').forEach((s, i) => {
+    s.classList.toggle('active', i === cur);
+    s.classList.toggle('done', i < cur);
+  });
+  document.getElementById('stepCounter').textContent = `Schritt ${cur + 1} von 8`;
+  document.getElementById('btnBack').style.visibility = cur === 0 || cur === 6 || cur === 7 ? 'hidden' : 'visible';
+  const nextBtn = document.getElementById('btnNext');
+  if (cur === 5) nextBtn.textContent = 'Jetzt installieren';
+  else if (cur === 7) nextBtn.textContent = 'Jetzt neu starten';
+  else nextBtn.textContent = 'Weiter';
+  nextBtn.disabled = (cur === 6);
+  if (cur === 6) runDemoInstall();
+}
+function nextStep() { if (cur < 7) goStep(cur + 1); }
+function prevStep() { if (cur > 0) goStep(cur - 1); }
+function runDemoInstall() {
+  const totalPkgs = 460;
+  const totalMb = 6045.1;
+  const stages = [
+    [15, 'Partitioniere komplette SSD & erstelle Btrfs A/B-Subvolumes...', 0, 0, 'Voraussichtlich noch ca. 1 Min. 50 Sek.'],
+    [42, 'Kopiere Kosmio OS Systemdateien atomar nach @root-a...', Math.round(totalPkgs * 0.35), (totalMb * 0.35).toFixed(1), 'Voraussichtlich noch ca. 1 Min. 05 Sek.'],
+    [70, 'Liefere aktuelle Build-Time-Paketversionen in /opt/kosmio-offline-repo aus...', Math.round(totalPkgs * 0.85), (totalMb * 0.85).toFixed(1), 'Voraussichtlich noch ca. 28 Sek.'],
+    [88, 'Richte Benutzer, Subsysteme, Multithread-initramfs (-T0) & Secure Boot ein...', totalPkgs, totalMb.toFixed(1), 'Voraussichtlich noch ca. 10 Sek.'],
+    [100, 'Installation in Btrfs Slot A abgeschlossen!', totalPkgs, totalMb.toFixed(1), 'Abgeschlossen']
+  ];
+  let idx = 0;
+  const iv = setInterval(() => {
+    const s = slides[idx % slides.length];
+    document.getElementById('slideImg').src = s.img;
+    document.getElementById('slideTitle').textContent = s.title;
+    document.getElementById('slideDesc').textContent = s.desc;
+    const [pct, msg, doneP, doneM, etaTxt] = stages[idx];
+    document.getElementById('progFill').style.width = pct + '%';
+    document.getElementById('progStatus').textContent = `${pct}% — ${msg}`;
+    document.getElementById('progEta').textContent = etaTxt;
+    document.getElementById('progPkgStats').textContent = `Pakete: ${doneP} von ${totalPkgs} • ${doneM} von ${totalMb.toFixed(1)} MB`;
+    idx++;
+    if (idx >= stages.length) {
+      clearInterval(iv);
+      setTimeout(() => goStep(7), 700);
+    }
+  }, 900);
+}
+</script>
+</body>
+</html>

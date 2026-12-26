@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Kosmio NightMode Audio (Abend-Kino-Modus)
+Comment=Hebt Dialoge (1–4 kHz) glasklar an und bremst Explosions-Spitzen & Tiefbass nachbarschaftsfreundlich
+Exec=/usr/local/bin/kosmio-nightmode --gui
+Icon=weather-clear-night-symbolic
+Terminal=false
+Categories=AudioVideo;Audio;
+Keywords=Kosmio;NightMode;DialogBoost;Kompressor;Nachtmodus;PipeWire;Film;

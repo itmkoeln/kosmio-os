@@ -1,0 +1,11 @@
+[Trigger]
+Operation = Install
+Operation = Upgrade
+Type = Package
+Target = linux
+Target = systemd
+
+[Action]
+Description = Signiere Kernel & UEFI-Bootloader für Kosmio OS UEFI Secure Boot...
+When = PostTransaction
+Exec = /bin/sh -c 'if [ -x /usr/local/bin/kosmio-secureboot ] && [ -d /usr/share/secureboot/keys -o -d /var/lib/sbctl/keys ]; then /usr/local/bin/kosmio-secureboot sign-all; fi'

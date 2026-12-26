@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Kosmio Hardware-Durchreichen-Assistent (GPU & USB)
+Comment=Geführtes VFIO GPU-, HDMI-Audio- & USB-Passthrough für Windows Vista DX10, XP, Windows 11 & Linux VMs
+Exec=/usr/local/bin/kosmio-passthrough --gui
+Icon=video-display
+Terminal=false
+Categories=System;Settings;HardwareSettings;
+Keywords=VFIO;IOMMU;Passthrough;GPU;Durchreichen;PCIe;USB;DirectX 10;QEMU;KVM;VirtualBox;

@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Kosmio FastCap (4K60/10-Bit-Direktrekorder)
+Comment=Ultraleichter Hardware-Rekorder (NVENC/VAAPI/AV1) direkt für Capture-Karten & Clean-HDMI ohne OBS
+Exec=/usr/local/bin/kosmio-fastcap --gui
+Icon=media-record-symbolic
+Terminal=false
+Categories=AudioVideo;Video;Recorder;
+Keywords=Kosmio;FastCap;4K60;10Bit;AV1;NVENC;VAAPI;Capture;HDMI;

@@ -1,0 +1,23 @@
+# Maintainer: Kosmio OS Project (Thomas Müller / itm)
+# RustDesk — Open-Source Remote Desktop (Wayland/PipeWire + COSMIC Portal)
+
+pkgname=kosmio-rustdesk
+pkgver=latest
+pkgrel=1
+pkgdesc="Open-source remote desktop client & server (RustDesk) packaged for Kosmio OS"
+arch=('x86_64')
+url="https://rustdesk.com/"
+license=('AGPL-3.0-only')
+depends=('gtk3' 'xdotool' 'libxcb' 'libxfixes' 'alsa-lib' 'pipewire' 'xdg-desktop-portal' 'libappindicator-gtk3' 'gst-plugins-base' 'gst-plugins-good')
+provides=('rustdesk')
+conflicts=('rustdesk' 'rustdesk-bin')
+source=()
+sha256sums=()
+
+package() {
+    local url
+    url="$(curl -fsSL https://api.github.com/repos/rustdesk/rustdesk/releases/latest \
+        | python3 -c 'import json,sys; d=json.load(sys.stdin); print(next(a["browser_download_url"] for a in d.get("assets",[]) if a["name"].endswith("x86_64.pkg.tar.zst")))')"
+    curl -fL "$url" -o "$srcdir/rustdesk.pkg.tar.zst"
+    tar --zstd -xf "$srcdir/rustdesk.pkg.tar.zst" -C "$pkgdir" --exclude='.PKGINFO' --exclude='.BUILDINFO' --exclude='.MTREE' --exclude='.INSTALL'
+}

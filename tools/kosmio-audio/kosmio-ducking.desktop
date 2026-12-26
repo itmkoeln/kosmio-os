@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Kosmio Audio-Ducking (Radio-Sprach-Vorrang)
+Comment=Senkt Musik, Browser & Spielton in PipeWire automatisch sanft ab (-12 dB), sobald gesprochen wird
+Exec=/usr/local/bin/kosmio-ducking --gui
+Icon=audio-input-microphone-symbolic
+Terminal=false
+Categories=AudioVideo;Audio;
+Keywords=Kosmio;Ducking;Sidechain;Discord;Radio;PipeWire;Sprachvorrang;

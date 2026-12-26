@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Kosmio DualSense Adaptive-Trigger & Haptik
+Comment=Adaptive Trigger-Widerstände (Gaspedal, Abzug, Bogen), HD-Haptik & DualSense-Edge-Profile
+Exec=/usr/local/bin/kosmio-haptics --gui
+Icon=input-gaming-symbolic
+Terminal=false
+Categories=Game;HardwareSettings;
+Keywords=Kosmio;DualSense;PS5;Haptik;AdaptiveTrigger;Edge;Controller;

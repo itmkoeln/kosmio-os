@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Kosmio Multi-Monitor & Dock Auto-Switch (kanshi)
+Comment=Schaltet gespeicherte Monitor- und Thunderbolt-/USB-C-Dock-Profile automatisch um
+Exec=/bin/sh -c '[ -f "$HOME/.config/kanshi/config" ] && command -v kanshi >/dev/null && exec kanshi'
+X-GNOME-Autostart-enabled=true
+OnlyShowIn=COSMIC;GNOME;XFCE;KDE;
+NoDisplay=true

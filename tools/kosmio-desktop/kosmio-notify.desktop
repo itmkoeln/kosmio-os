@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Kosmio Mitteilungen & Ruhezeit
+GenericName=Notifications, Quiet Hours & Sound Themes
+Comment=Ruhezeit-Zeitplan (Nicht-Stören), Benachrichtigungs-Verlauf & System-Klangschemata
+Exec=kosmio-notify --gui
+Icon=preferences-system-notifications
+Terminal=false
+Categories=System;Settings;
+Keywords=notifications;mitteilungen;dnd;ruhezeit;quiet;sound;klang;kosmio;
+StartupNotify=true

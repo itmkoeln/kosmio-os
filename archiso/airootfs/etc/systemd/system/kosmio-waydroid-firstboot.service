@@ -1,0 +1,18 @@
+[Unit]
+Description=Kosmio OS Waydroid Offline First-Boot Initialisierung (Android Subsystem)
+After=dev-binderfs.mount local-fs.target
+ConditionPathExists=!/run/archiso
+ConditionPathExists=/usr/bin/waydroid
+ConditionPathExists=/usr/share/waydroid-extra/images/system.img
+ConditionPathExists=!/var/lib/waydroid/waydroid.cfg
+
+[Service]
+Type=oneshot
+TimeoutStartSec=25s
+ExecStart=/usr/bin/waydroid init -f
+ExecStartPost=/bin/sh -c 'waydroid prop set persist.waydroid.multi_windows true || true'
+ExecStartPost=-/usr/bin/systemctl restart --no-block waydroid-container.service
+RemainAfterExit=yes
+
+[Install]
+WantedBy=graphical.target
