@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import re
 import shutil
 import subprocess
@@ -283,6 +284,108 @@ def configure_obs(encoder: str, dry_run: bool) -> int:
     return 0
 
 
+def _user_service_state(unit: str) -> str:
+    if not shutil.which("systemctl"):
+        return "unavailable"
+    p = subprocess.run(["systemctl", "--user", "is-active", unit], capture_output=True, text=True, check=False)
+    return (p.stdout or p.stderr or "unknown").strip()
+
+
+def collect_portal_diagnostics(env: dict[str, str] | None = None, portal_conf: Path | None = None) -> dict[str, Any]:
+    """Prüft Wayland-ScreenShare-Stack (xdg-desktop-portal-cosmic, PipeWire, WirePlumber, D-Bus Env & Portals-Config)."""
+    e = env if env is not None else dict(os.environ)
+    session_type = e.get("XDG_SESSION_TYPE", "")
+    wayland_display = e.get("WAYLAND_DISPLAY", "")
+    current_desktop = e.get("XDG_CURRENT_DESKTOP", "")
+    services = {
+        unit: _user_service_state(unit)
+        for unit in (
+            "pipewire.service",
+            "wireplumber.service",
+            "xdg-desktop-portal.service",
+            "xdg-desktop-portal-cosmic.service",
+        )
+    }
+    conf_path = portal_conf or (Path.home() / ".config" / "xdg-desktop-portal" / "cosmic-portals.conf")
+    sys_conf = Path("/usr/share/xdg-desktop-portal/cosmic-portals.conf")
+    conf_active = conf_path.exists() or sys_conf.exists()
+    issues: list[str] = []
+    if session_type and session_type.lower() != "wayland":
+        issues.append(f"XDG_SESSION_TYPE ist '{session_type}' statt 'wayland'")
+    if not wayland_display:
+        issues.append("WAYLAND_DISPLAY ist in der aktuellen Umgebung nicht gesetzt")
+    for unit, st in services.items():
+        if st not in ("active", "unavailable"):
+            issues.append(f"Benutzerdienst {unit} ist '{st}' statt 'active'")
+    if not conf_active:
+        issues.append(f"Portal-Zuordnung ({conf_path}) fehlt")
+    return {
+        "tool": "Kosmio Wayland-ScreenShare- & Portal-Heiler",
+        "session_type": session_type or "headless",
+        "wayland_display": wayland_display,
+        "xdg_current_desktop": current_desktop or "COSMIC",
+        "services": services,
+        "portal_conf_path": str(conf_path),
+        "portal_conf_present": conf_active,
+        "healthy": len(issues) == 0,
+        "issues": issues,
+    }
+
+
+def cmd_check_portal(fix: bool, dry_run: bool, as_json: bool, portal_conf: Path | None = None) -> int:
+    diag = collect_portal_diagnostics(portal_conf=portal_conf)
+    conf_path = Path(diag["portal_conf_path"])
+    fix_actions: list[dict[str, Any]] = []
+    if fix:
+        portal_text = (
+            "# Kosmio OS COSMIC Wayland ScreenCast & Screenshot Portal Mapping\n"
+            "[preferred]\n"
+            "default=cosmic;gtk\n"
+            "org.freedesktop.impl.portal.ScreenCast=cosmic\n"
+            "org.freedesktop.impl.portal.Screenshot=cosmic\n"
+        )
+        fix_actions.append({"step": "write_portal_conf", "target": str(conf_path), "executed": False})
+        if not dry_run:
+            conf_path.parent.mkdir(parents=True, exist_ok=True)
+            conf_path.write_text(portal_text, encoding="utf-8", newline="\n")
+            fix_actions[-1]["executed"] = True
+
+        dbus_cmd = ["dbus-update-activation-environment", "--systemd", "WAYLAND_DISPLAY", "XDG_CURRENT_DESKTOP", "XDG_SESSION_TYPE"]
+        fix_actions.append({"step": "dbus_env_sync", "cmd": dbus_cmd, "executed": False})
+        if not dry_run and shutil.which(dbus_cmd[0]):
+            subprocess.run(dbus_cmd, check=False)
+            fix_actions[-1]["executed"] = True
+
+        for unit in ("pipewire.service", "wireplumber.service", "xdg-desktop-portal-cosmic.service", "xdg-desktop-portal.service"):
+            cmd = ["systemctl", "--user", "restart", unit]
+            fix_actions.append({"step": f"restart_{unit}", "cmd": cmd, "executed": False})
+            if not dry_run and shutil.which("systemctl"):
+                subprocess.run(cmd, check=False)
+                fix_actions[-1]["executed"] = True
+        diag["portal_conf_present"] = True
+
+    payload = {**diag, "fix_requested": fix, "dry_run": dry_run, "fix_actions": fix_actions}
+    if as_json:
+        print(json.dumps(payload, indent=2, ensure_ascii=False))
+        return 0
+    print("=== Kosmio OS Wayland-ScreenShare- & Portal-Diagnose ===")
+    print(f"Session / Desktop : {diag['session_type']} / {diag['xdg_current_desktop']} (WAYLAND_DISPLAY={diag['wayland_display'] or '-'})")
+    for unit, st in diag["services"].items():
+        print(f"  - {unit:36s}: {st}")
+    print(f"Portal-Config     : {'OK' if diag['portal_conf_present'] else 'FEHLT'} ({diag['portal_conf_path']})")
+    if diag["issues"]:
+        print("Hinweise:")
+        for iss in diag["issues"]:
+            print(f"  ! {iss}")
+    if fix_actions:
+        print("Reparatur-Schritte:")
+        for fa in fix_actions:
+            tag = "DRY-RUN" if dry_run else ("OK" if fa["executed"] else "ÜBERSPRUNGEN")
+            detail = fa.get("target") or " ".join(fa.get("cmd", []))
+            print(f"  [{tag}] {fa['step']}: {detail}")
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
         prog="kosmio-obs-setup",
@@ -299,6 +402,11 @@ def main(argv: list[str] | None = None) -> int:
     cf.add_argument("--encoder", choices=["auto", "nvenc-av1", "nvenc-new", "intel-av1", "amd-av1", "svt-av1"], default="auto")
 
     sub.add_parser("list-capture", help="Erkannte HDMI Capture Karten & V4L2-Geräte anzeigen")
+
+    cp = sub.add_parser("check-portal", help="Wayland-ScreenShare- & Portal-Stack (COSMIC/PipeWire/OBS/Discord) prüfen & heilen")
+    cp.add_argument("--fix", action="store_true", help="Portal-Config schreiben, D-Bus-Umgebung synchronisieren & Portal/PipeWire neu starten")
+    cp.add_argument("--portal-conf", default="", help="Optionaler benutzerdefinierter Pfad für cosmic-portals.conf")
+    cp.add_argument("--json", action="store_true", default=argparse.SUPPRESS)
 
     args = parser.parse_args(argv)
     if args.command == "status":
@@ -334,6 +442,10 @@ def main(argv: list[str] | None = None) -> int:
             subprocess.run(["v4l2-ctl", "--list-devices"], check=False)
         print("  Plug-and-Play udev-Regeln aktiv für: " + ", ".join(KNOWN_CAPTURE_VENDORS.values()))
         return 0
+
+    if args.command == "check-portal":
+        pconf = Path(args.portal_conf) if args.portal_conf else None
+        return cmd_check_portal(args.fix, args.dry_run, args.json, portal_conf=pconf)
 
     return 1
 

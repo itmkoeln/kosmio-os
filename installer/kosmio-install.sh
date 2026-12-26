@@ -887,6 +887,11 @@ arch-chroot /mnt systemctl enable fstrim.timer 2>/dev/null || true
 arch-chroot /mnt systemctl enable btrfs-scrub@-.timer 2>/dev/null || true
 arch-chroot /mnt systemctl enable kosmio-storage-guard.timer 2>/dev/null || true
 
+# NVIDIA-Wayland-Suspend/Resume-Dienste automatisch aktivieren, sobald NVIDIA-Treiber/GPU vorhanden ist
+if [[ "${ENABLE_NVIDIA_KMS}" == "true" ]] || [[ -f /mnt/usr/lib/systemd/system/nvidia-suspend.service ]]; then
+    arch-chroot /mnt systemctl enable nvidia-suspend.service nvidia-hibernate.service nvidia-resume.service 2>/dev/null || true
+fi
+
 # Multithread-zstd (-T0 -3) im Zielsystem erzwingen (10x schnelleres mkinitcpio auf Mehrkern-CPUs!)
 if [[ -f /mnt/etc/mkinitcpio.conf ]]; then
     sed -i 's/^COMPRESSION_OPTIONS=.*/COMPRESSION_OPTIONS=(-T0 -3)/' /mnt/etc/mkinitcpio.conf

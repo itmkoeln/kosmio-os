@@ -248,20 +248,20 @@ Dieses Dokument hält alle großen Architektur-Ideen fest, die bewusst für kün
   - ✅ **#50:** Btrfs `nodatacow` (`chattr +C`) automatisch für VM-Images (`/var/lib/libvirt/images` & `~/.local/share/kosmio/vms`).
   - ✅ **#53:** Journald- (`256 MiB / 30 Tage`) & Coredump-Speicherdeckel (`512 MiB`) ab Werk.
 
+- **2026.82.0 („Mustelo“ / Wiesel — Generation 3 Milestone 3: Hardware, Wayland, Audio, Funk & Treiber-Heiler):**
+  - ✅ **#24:** 15-Sekunden-Bestätigungs-Schutz (`kosmio-hidpi apply --confirm` mit automatischem Rollback) & Notfall-Reset (`kosmio-hidpi reset`).
+  - ✅ **#26:** 1-Klick-Audio- & Bluetooth-Blechdosen-Heiler (`kosmio-mixer heal`: PipeWire/WirePlumber-Reset, HFP→A2DP, Unmute & Testton + GTK4-Button & KCC).
+  - ✅ **#32:** Wayland-ScreenShare- & Portal-Heiler (`kosmio-obs-setup check-portal --fix`: `cosmic-portals.conf`, D-Bus-Env-Sync & Portal/PipeWire-Neustart).
+  - ✅ **#33:** NVIDIA-Wayland-Suspend/Resume-Härtung ab Werk (`NVreg_PreserveVideoMemoryAllocations=1`, `NVreg_TemporaryFilePath=/var/tmp`, `modeset=1`, `fbdev=1` & Auto-Enable von `nvidia-suspend/hibernate/resume`).
+  - ✅ **#34:** Bluetooth-Gamepad- & Kopfhörer-Turbo ab Werk (`/etc/bluetooth/main.conf` mit `ControllerMode=dual`, `JustWorksRepairing=always`, `UserspaceHID=true`, `ClassicBondedOnly=false` + `kosmio-bluetooth fix-gamepad` mit `disable_ertm=1`).
+  - ✅ **#36:** Datenschutz-Netzwerk-Defaults ab Werk (`/etc/NetworkManager/conf.d/30-kosmio-privacy.conf`: `wifi.scan-rand-mac-address=yes`, `ipv6.ip6-privacy=2`, `wifi.cloned-mac-address=stable`).
+  - ✅ **#51:** 1-Klick-WLAN- & Bluetooth-Heiler nach Standby (`kosmio-hwdoc reset-wifi-bt`: `rfkill`, `nmcli radio`, Modul-Reload & Dienst-Neustart).
+  - ✅ **#55:** Hardware-Video-Beschleunigungs-Check (`kosmio-hwdoc check-vaapi` für Intel/AMD/NVIDIA H.264/HEVC/VP9/AV1).
+  - ✅ **#27 *(Vielleicht)*:** Laptop- & Desktop-Schlaf-Schutz in `kosmio-power` (`sleep-guard` mit `suspend-then-hibernate` gegen `s2idle`-Entladung + `/proc/acpi/wakeup` USB-/PCIe-Fehl-Aufwach-Filter + `wakeup-status`).
+
 ---
 
-## Geplante thematische Milestones (Generation 3 — verbleibende 3 Milestones: M3–M5)
-
-### Milestone 3 — `2026.82.0` („Mustelo“ / Wiesel): *Hardware, Wayland, Audio, Funk & Treiber-Heiler* (8 Ja + 1 Vielleicht)
-- **#24:** 15-Sekunden-Bestätigungs-Schutz (`kosmio-hidpi apply --confirm`) & Notfall-Reset (`kosmio-hidpi reset`).
-- **#26:** 1-Klick-Audio- & Bluetooth-Blechdosen-Heiler (`kosmio-mixer heal`: PipeWire/WirePlumber-Reset, HFP→A2DP, Unmute, Testton).
-- **#32:** Wayland-ScreenShare- & Portal-Heiler (`kosmio-obs-setup check-portal --fix`).
-- **#33:** NVIDIA-Wayland-Suspend/Resume-Härtung ab Werk (`PreserveVideoMemoryAllocations=1`, `modeset=1`, `fbdev=1`, `nvidia-suspend/hibernate/resume`).
-- **#34:** Bluetooth-Gamepad- & Kopfhörer-Turbo ab Werk (`/etc/bluetooth/main.conf` + `kosmio-bluetooth fix-gamepad`).
-- **#36:** Datenschutz-Netzwerk-Defaults ab Werk (`/etc/NetworkManager/conf.d/30-kosmio-privacy.conf`, `ipv6.ip6-privacy=2`).
-- **#51:** 1-Klick-WLAN- & Bluetooth-Heiler nach Standby (`kosmio-hwdoc reset-wifi-bt`).
-- **#55:** Hardware-Video-Beschleunigungs-Check (`kosmio-hwdoc check-vaapi` für Intel/AMD/NVIDIA).
-- **#27 *(Vielleicht)*:** Laptop- & Desktop-Schlaf-Schutz in `kosmio-power` (`suspend-then-hibernate` gegen nächtliche `s2idle`-Entladung + `/proc/acpi/wakeup` USB-/PCIe-Fehl-Aufwach-Filter).
+## Geplante thematische Milestones (Generation 3 — verbleibende 2 Milestones: M4–M5)
 
 ### Milestone 4 — `2026.83.0` („Struto“ / Strauß): *Desktop-Politur, Themes, Umsteiger-UX & Profil-Backup* (9 Punkte)
 - **#14:** 1-Tasten-Spickzettel für Windows-/macOS-Umsteiger (`Super + F1`, GTK4 & KCC).

@@ -5,12 +5,12 @@
 // ============================================================================
 
 // --- BEGIN KOSMIO DYNAMIC METADATA ---
-kosmio_version = "2026.81.0";
-kosmio_codename = "Fureto";
-kosmio_codename_de = "Frettchen";
-accent_r = 0.00;
-accent_g = 0.90;
-accent_b = 0.46;
+kosmio_version = "2026.82.0";
+kosmio_codename = "Mustelo";
+kosmio_codename_de = "Wiesel";
+accent_r = 1.00;
+accent_g = 0.70;
+accent_b = 0.00;
 accent2_r = 0.00;
 accent2_g = 0.90;
 accent2_b = 1.00;

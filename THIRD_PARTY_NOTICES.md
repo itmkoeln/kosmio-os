@@ -1,10 +1,10 @@
-# Kosmio OS 2026.81.0 (Fureto) — Third-Party Notices
+# Kosmio OS 2026.82.0 (Mustelo) — Third-Party Notices
 
 - **Copyright:** `Copyright © 2026 Thomas Müller (itm)`
-- **Aktualisiert am:** `2026-12-26T22:47:44+01:00`
+- **Aktualisiert am:** `2026-12-26T23:03:53+01:00`
 - **Quelle:** `iso-manifest+snapshot`
 - **Einträge gesamt:** `570` (davon `108` Kernkomponenten, `0` Flatpak-Apps)
-- **Integritäts-SHA256:** `eb87002dfeeb2dd8…`
+- **Integritäts-SHA256:** `a0787b5ce73aa8f2…`
 
 ## Kernkomponenten, Treiber, Virtualisierung, Container & Subsysteme
 

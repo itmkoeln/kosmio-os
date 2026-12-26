@@ -34,6 +34,82 @@ def user_env_path() -> Path:
     return Path.home() / ".config" / "environment.d" / "70-kosmio-hidpi.conf"
 
 
+def user_previous_state_path() -> Path:
+    return Path.home() / ".config" / "kosmio" / "hidpi-previous.json"
+
+
+def _build_scale_commands(displays: list[dict[str, Any]], token: str) -> tuple[list[list[str]], float]:
+    commands: list[list[str]] = []
+    chosen_scales: list[float] = []
+    for d in displays:
+        if not d.get("enabled", True):
+            continue
+        w = int(d.get("width", 0))
+        h = int(d.get("height", 0))
+        cur_s = float(d.get("scale", 1.0))
+        target_s = (
+            compute_recommended_scale(w, h, cur_s, d.get("physical_width_mm"))
+            if token == "auto"
+            else float(token)
+        )
+        chosen_scales.append(target_s)
+        if w > 0 and h > 0:
+            if shutil.which("cosmic-randr"):
+                commands.append(["cosmic-randr", "mode", str(d["name"]), str(w), str(h), "--scale", f"{target_s:.2f}"])
+            elif shutil.which("wlr-randr"):
+                commands.append(["wlr-randr", "--output", str(d["name"]), "--scale", f"{target_s:.2f}"])
+    effective = max(chosen_scales) if chosen_scales else (1.0 if token == "auto" else float(token))
+    return commands, effective
+
+
+def _save_previous_snapshot(prev_scale: str, displays: list[dict[str, Any]], conf_path: Path, env_path: Path, snap_path: Path) -> None:
+    payload = {
+        "previous_scale": prev_scale,
+        "displays": displays,
+        "conf_existed": conf_path.exists(),
+        "conf_text": conf_path.read_text(encoding="utf-8", errors="replace") if conf_path.exists() else "",
+        "env_existed": env_path.exists(),
+        "env_text": env_path.read_text(encoding="utf-8", errors="replace") if env_path.exists() else "",
+    }
+    snap_path.parent.mkdir(parents=True, exist_ok=True)
+    snap_path.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
+
+
+def _prompt_confirm_scale(timeout_sec: int, scale_label: str, override_response: str | None = None) -> bool:
+    """Fragt den Benutzer innerhalb von timeout_sec Sekunden nach Bestätigung; bei Timeout -> False (Rollback)."""
+    if override_response is not None:
+        return override_response.strip().lower() in ("keep", "yes", "y", "ja", "ok", "1", "true")
+    sec = max(1, int(timeout_sec))
+    if (os.environ.get("WAYLAND_DISPLAY") or os.environ.get("DISPLAY")) and shutil.which("zenity"):
+        proc = subprocess.run(
+            [
+                "zenity",
+                "--question",
+                "--title=Kosmio OS Display-Skalierung bestätigen",
+                f"--text=Neue Skalierung ({scale_label}) behalten?\nOhne Bestätigung wird in {sec} Sekunden automatisch zurückgesetzt.",
+                "--ok-label=Behalten",
+                "--cancel-label=Zurücksetzen",
+                f"--timeout={sec}",
+            ],
+            check=False,
+        )
+        return proc.returncode == 0
+    if not sys.stdin.isatty():
+        return False
+    print(f"[HiDPI] Neue Skalierung ({scale_label}) innerhalb von {sec} s mit 'j' bestätigen (sonst automatischer Rollback): ", end="", flush=True)
+    if os.name == "posix":
+        import select
+
+        ready, _, _ = select.select([sys.stdin], [], [], sec)
+        if not ready:
+            print("\n[HiDPI] Zeitüberschreitung — setze Skalierung automatisch zurück.")
+            return False
+        ans = sys.stdin.readline().strip().lower()
+        return ans in ("j", "ja", "y", "yes", "k", "keep")
+    ans = sys.stdin.readline().strip().lower()
+    return ans in ("j", "ja", "y", "yes", "k", "keep")
+
+
 def parse_scale_token(value: str | float | None) -> str:
     """Normalisiert Eingaben wie '150%', '1.5', 'auto' auf einen kanonischen Scale-Wert."""
     if value is None:
@@ -298,47 +374,43 @@ def cmd_status(as_json: bool) -> int:
     return 0
 
 
-def cmd_apply(scale_arg: str, persist: bool, dry_run: bool) -> int:
+def cmd_apply(
+    scale_arg: str,
+    persist: bool,
+    dry_run: bool,
+    confirm: bool = False,
+    confirm_timeout: int = 15,
+    confirm_response: str | None = None,
+) -> int:
+    prev_scale = load_saved_scale()
+    conf_p = user_conf_path()
+    env_p = user_env_path()
+    snap_p = user_previous_state_path()
+    prev_conf_existed = conf_p.exists()
+    prev_conf_text = conf_p.read_text(encoding="utf-8", errors="replace") if prev_conf_existed else ""
+    prev_env_existed = env_p.exists()
+    prev_env_text = env_p.read_text(encoding="utf-8", errors="replace") if prev_env_existed else ""
+
     token = parse_scale_token(scale_arg)
     if token == "auto":
-        saved = load_saved_scale()
-        if saved != "auto":
-            token = saved
+        if prev_scale != "auto":
+            token = prev_scale
     displays = detect_displays()
-
-    commands: list[list[str]] = []
-    chosen_scales: list[float] = []
-
-    for d in displays:
-        if not d.get("enabled", True):
-            continue
-        w = int(d.get("width", 0))
-        h = int(d.get("height", 0))
-        cur_s = float(d.get("scale", 1.0))
-        target_s = (
-            compute_recommended_scale(w, h, cur_s, d.get("physical_width_mm"))
-            if token == "auto"
-            else float(token)
-        )
-        chosen_scales.append(target_s)
-        if w > 0 and h > 0:
-            if shutil.which("cosmic-randr"):
-                commands.append(["cosmic-randr", "mode", str(d["name"]), str(w), str(h), "--scale", f"{target_s:.2f}"])
-            elif shutil.which("wlr-randr"):
-                commands.append(["wlr-randr", "--output", str(d["name"]), "--scale", f"{target_s:.2f}"])
-
-    effective = max(chosen_scales) if chosen_scales else (1.0 if token == "auto" else float(token))
+    commands, effective = _build_scale_commands(displays, token)
 
     print(f"[HiDPI] Ziel-Skalierung: {token} (effektiv: {int(round(effective * 100))}%)")
+    if confirm and not dry_run:
+        _save_previous_snapshot(prev_scale, displays, conf_p, env_p, snap_p)
+
     for cmd in commands:
         print(f"  -> {' '.join(cmd)}")
         if not dry_run:
             subprocess.run(cmd, check=False)
 
     if persist:
-        print(f"  -> Persistiere Konfiguration nach {user_conf_path()} & {user_env_path()}")
+        print(f"  -> Persistiere Konfiguration nach {conf_p} & {env_p}")
         if not dry_run:
-            write_hidpi_config(token, effective)
+            write_hidpi_config(token, effective, target_conf=conf_p, target_env=env_p)
 
     # GTK/GNOME Text-Skalierungs-Fallback für Desktop-Sessions ohne cosmic-randr
     if not commands and shutil.which("gsettings") and effective > 1.0:
@@ -347,6 +419,65 @@ def cmd_apply(scale_arg: str, persist: bool, dry_run: bool) -> int:
         if not dry_run:
             subprocess.run(g_cmd, check=False)
 
+    if confirm:
+        scale_label = f"{int(round(effective * 100))}%"
+        if dry_run:
+            print(f"[HiDPI/Schutz] [DRY-RUN] {confirm_timeout}s Bestätigungs-Timer aktiv (Auto-Rollback auf '{prev_scale}').")
+            return 0
+        kept = _prompt_confirm_scale(confirm_timeout, scale_label, override_response=confirm_response)
+        if kept:
+            snap_p.unlink(missing_ok=True)
+            print(f"[HiDPI/Schutz] Skalierung {scale_label} bestätigt und beibehalten.")
+            return 0
+        # Automatischer Rollback auf vorherige Skalierung & Dateien
+        print(f"[HiDPI/Schutz] Keine Bestätigung erhalten -> automatischer Rollback auf '{prev_scale}'...")
+        rb_cmds, _ = _build_scale_commands(displays, prev_scale)
+        for cmd in rb_cmds:
+            subprocess.run(cmd, check=False)
+        if not rb_cmds and shutil.which("gsettings"):
+            rb_eff = 1.0 if prev_scale == "auto" else float(prev_scale)
+            subprocess.run(["gsettings", "set", "org.gnome.desktop.interface", "text-scaling-factor", f"{rb_eff:.2f}"], check=False)
+        if prev_conf_existed:
+            conf_p.parent.mkdir(parents=True, exist_ok=True)
+            conf_p.write_text(prev_conf_text, encoding="utf-8", newline="\n")
+        else:
+            conf_p.unlink(missing_ok=True)
+        if prev_env_existed:
+            env_p.parent.mkdir(parents=True, exist_ok=True)
+            env_p.write_text(prev_env_text, encoding="utf-8", newline="\n")
+        else:
+            env_p.unlink(missing_ok=True)
+        snap_p.unlink(missing_ok=True)
+        print(f"[HiDPI/Schutz] Rollback abgeschlossen (vorheriger Zustand '{prev_scale}' wiederhergestellt).")
+        return 2
+
+    return 0
+
+
+def cmd_reset(scale_arg: str, dry_run: bool) -> int:
+    """Notfall-Reset: Setzt alle Displays & Konfigurationsdateien sofort sicher auf 100 % (1.0) zurück."""
+    token = parse_scale_token(scale_arg)
+    if token == "auto":
+        token = "1.0"
+    displays = detect_displays()
+    commands, effective = _build_scale_commands(displays, token)
+    print(f"[HiDPI/Notfall-Reset] Setze alle Displays & HiDPI-Dateien sofort auf {int(round(effective * 100))}% ({token}) zurück...")
+    for cmd in commands:
+        print(f"  -> {' '.join(cmd)}")
+        if not dry_run:
+            subprocess.run(cmd, check=False)
+    if shutil.which("gsettings"):
+        g_cmd = ["gsettings", "set", "org.gnome.desktop.interface", "text-scaling-factor", f"{effective:.2f}"]
+        print(f"  -> {' '.join(g_cmd)}")
+        if not dry_run:
+            subprocess.run(g_cmd, check=False)
+    conf_p = user_conf_path()
+    env_p = user_env_path()
+    snap_p = user_previous_state_path()
+    if not dry_run:
+        write_hidpi_config(token, effective, target_conf=conf_p, target_env=env_p)
+        snap_p.unlink(missing_ok=True)
+    print(f"[HiDPI/Notfall-Reset] Fertig ({conf_p}).")
     return 0
 
 
@@ -364,12 +495,27 @@ def main(argv: list[str] | None = None) -> int:
     p_app = sub.add_parser("apply", help="HiDPI-Skalierung anwenden (auto oder 1.0..2.0 / 100%%..200%%)")
     p_app.add_argument("--scale", default="auto", help="auto, 1.0, 1.25, 1.5, 1.75, 2.0 oder 100%%..200%%")
     p_app.add_argument("--persist", action="store_true", help="Skalierung dauerhaft speichern")
+    p_app.add_argument("--confirm", action="store_true", help="15-Sekunden-Bestätigungs-Schutz mit automatischem Rollback")
+    p_app.add_argument("--confirm-timeout", type=int, default=15, help="Timeout in Sekunden für --confirm (Standard: 15)")
+    p_app.add_argument("--confirm-response", choices=["keep", "revert"], default=None, help="Nicht-interaktive Antwort für Tests/Skripte")
+
+    p_rst = sub.add_parser("reset", help="Notfall-Reset: Alle Displays sofort sicher auf 100%% (1.0) zurücksetzen")
+    p_rst.add_argument("--scale", default="1.0", help="Ziel-Reset-Skalierung (Standard: 1.0)")
 
     args = parser.parse_args(argv)
     if args.command == "status":
         return cmd_status(args.json)
     if args.command == "apply":
-        return cmd_apply(args.scale, args.persist, args.dry_run)
+        return cmd_apply(
+            args.scale,
+            args.persist,
+            args.dry_run,
+            confirm=args.confirm,
+            confirm_timeout=args.confirm_timeout,
+            confirm_response=args.confirm_response,
+        )
+    if args.command == "reset":
+        return cmd_reset(args.scale, args.dry_run)
     return 1
 
 

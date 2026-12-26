@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "mode": "check-only",
-  "built_at": "2026-12-26T22:47:27+01:00",
+  "built_at": "2026-12-26T23:03:35+01:00",
   "repo_path": "/opt/kosmio-offline-repo",
   "repo_db": "/opt/kosmio-offline-repo/kosmio-offline.db.tar.gz",
   "package_count": 462,

@@ -13,12 +13,175 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
 import tempfile
 from pathlib import Path
 from typing import Any
+
+NOISY_WAKEUP_PREFIXES = ("XHC", "EHC", "OHC", "UHC", "USB", "PXSX", "RP", "GPP", "PTXH")
+PROTECTED_WAKEUP_DEVICES = ("PWRB", "PBTN", "LID", "LID0", "SLPB", "PS2K")
+
+
+def parse_acpi_wakeup(text: str) -> list[dict[str, Any]]:
+    """Parst /proc/acpi/wakeup und klassifiziert USB-/PCIe-Fehl-Aufwach-Quellen vs. geschützte Tasten (Power/Lid)."""
+    entries: list[dict[str, Any]] = []
+    for raw in text.splitlines():
+        line = raw.strip()
+        if not line or line.lower().startswith("device"):
+            continue
+        parts = line.split()
+        if len(parts) < 3:
+            continue
+        dev = parts[0].strip()
+        s_state = parts[1].strip()
+        status = parts[2].lstrip("*").strip().lower()
+        sysfs_node = parts[3].strip() if len(parts) >= 4 else ""
+        is_protected = dev.upper() in PROTECTED_WAKEUP_DEVICES
+        is_noisy = (not is_protected) and any(dev.upper().startswith(p) for p in NOISY_WAKEUP_PREFIXES)
+        entries.append(
+            {
+                "device": dev,
+                "s_state": s_state,
+                "enabled": status == "enabled",
+                "status": status,
+                "sysfs_node": sysfs_node,
+                "protected": is_protected,
+                "noisy_candidate": is_noisy,
+            }
+        )
+    return entries
+
+
+def _write_root_dropin(target: Path, content: str) -> int:
+    try:
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text(content, encoding="utf-8", newline="\n")
+        return 0
+    except OSError:
+        pass
+    with tempfile.NamedTemporaryFile("w", encoding="utf-8", newline="\n", delete=False) as tmp:
+        tmp.write(content)
+        tmp_path = Path(tmp.name)
+    try:
+        return subprocess.run(elevate_cmd(["install", "-D", "-m", "644", str(tmp_path), str(target)]), check=False).returncode
+    finally:
+        tmp_path.unlink(missing_ok=True)
+
+
+def _remove_root_dropin(target: Path) -> int:
+    if not target.exists():
+        return 0
+    try:
+        target.unlink(missing_ok=True)
+        return 0
+    except OSError:
+        return subprocess.run(elevate_cmd(["rm", "-f", str(target)]), check=False).returncode
+
+
+def cmd_wakeup_status(wakeup_file: Path, as_json: bool) -> int:
+    txt = wakeup_file.read_text(encoding="utf-8", errors="replace") if wakeup_file.exists() else ""
+    entries = parse_acpi_wakeup(txt)
+    noisy_enabled = [e for e in entries if e["enabled"] and e["noisy_candidate"]]
+    payload = {
+        "tool": "Kosmio ACPI Wakeup-Filter & Schlaf-Schutz",
+        "wakeup_file": str(wakeup_file),
+        "entries": entries,
+        "noisy_enabled_devices": [e["device"] for e in noisy_enabled],
+    }
+    if as_json:
+        print(json.dumps(payload, indent=2, ensure_ascii=False))
+        return 0
+    print("=== Kosmio OS ACPI Wakeup-Quellen (/proc/acpi/wakeup) ===")
+    if not entries:
+        print("  Keine /proc/acpi/wakeup Einträge verfügbar (Windows-Host / Container).")
+        return 0
+    for e in entries:
+        tag = "FEHL-AUFWACH-KANDIDAT" if (e["enabled"] and e["noisy_candidate"]) else ("GESCHÜTZT" if e["protected"] else "-")
+        print(f"  - {e['device']:8s} {e['s_state']:4s} {e['status']:9s} {e['sysfs_node']:20s} [{tag}]")
+    return 0
+
+
+def cmd_sleep_guard(
+    enable: bool,
+    hibernate_delay: str,
+    disable_usb_wake: bool,
+    root_dir: Path,
+    wakeup_file: Path,
+    dry_run: bool,
+    as_json: bool,
+) -> int:
+    """Laptop- & Desktop-Schlaf-Schutz: suspend-then-hibernate gegen s2idle-Entladung + /proc/acpi/wakeup Fehl-Aufwach-Filter."""
+    delay = hibernate_delay.strip() or "120min"
+    if not re.match(r"^[0-9]+(s|sec|min|m|h|hr)?$", delay):
+        delay = "120min"
+    sleep_conf = root_dir / "etc" / "systemd" / "sleep.conf.d" / "60-kosmio-sleep-guard.conf"
+    logind_conf = root_dir / "etc" / "systemd" / "logind.conf.d" / "60-kosmio-sleep-guard.conf"
+    tmpfiles_conf = root_dir / "etc" / "tmpfiles.d" / "60-kosmio-wakeup-filter.conf"
+
+    wakeup_txt = wakeup_file.read_text(encoding="utf-8", errors="replace") if wakeup_file.exists() else ""
+    noisy_enabled = [e["device"] for e in parse_acpi_wakeup(wakeup_txt) if e["enabled"] and e["noisy_candidate"]]
+
+    actions: list[dict[str, Any]] = []
+    if enable:
+        sleep_txt = (
+            "# Kosmio OS Laptop- & Desktop-Schlaf-Schutz (verhindert nächtliches s2idle-Entladen)\n"
+            "[Sleep]\n"
+            "AllowSuspend=yes\n"
+            "AllowHibernation=yes\n"
+            "AllowSuspendThenHibernate=yes\n"
+            f"HibernateDelaySec={delay}\n"
+        )
+        logind_txt = (
+            "# Kosmio OS Laptop-Deckel Schlaf-Schutz (suspend-then-hibernate im Akkubetrieb)\n"
+            "[Login]\n"
+            "HandleLidSwitch=suspend-then-hibernate\n"
+            "HandleLidSwitchExternalPower=suspend\n"
+        )
+        actions.append({"step": "write_sleep_conf", "target": str(sleep_conf), "executed": False})
+        actions.append({"step": "write_logind_conf", "target": str(logind_conf), "executed": False})
+        if not dry_run:
+            actions[0]["executed"] = _write_root_dropin(sleep_conf, sleep_txt) == 0
+            actions[1]["executed"] = _write_root_dropin(logind_conf, logind_txt) == 0
+        if disable_usb_wake:
+            lines = ["# Kosmio OS ACPI Fehl-Aufwach-Filter (USB/XHCI/PCIe im Standby stummschalten, Power/Lid bleiben aktiv)"]
+            for dev in noisy_enabled:
+                lines.append(f"w /proc/acpi/wakeup - - - - {dev}")
+            tmp_txt = "\n".join(lines) + "\n"
+            actions.append({"step": "write_wakeup_filter", "target": str(tmpfiles_conf), "devices": noisy_enabled, "executed": False})
+            if not dry_run:
+                actions[-1]["executed"] = _write_root_dropin(tmpfiles_conf, tmp_txt) == 0
+                if root_dir == Path("/") and wakeup_file == Path("/proc/acpi/wakeup"):
+                    for dev in noisy_enabled:
+                        subprocess.run(elevate_cmd(["sh", "-c", f"echo {dev} > /proc/acpi/wakeup"]), check=False)
+    else:
+        for step_name, path in (("remove_sleep_conf", sleep_conf), ("remove_logind_conf", logind_conf), ("remove_wakeup_filter", tmpfiles_conf)):
+            actions.append({"step": step_name, "target": str(path), "executed": False})
+            if not dry_run:
+                actions[-1]["executed"] = _remove_root_dropin(path) == 0
+
+    payload = {
+        "tool": "Kosmio Laptop- & Desktop-Schlaf-Schutz",
+        "enabled": enable,
+        "hibernate_delay": delay,
+        "disable_usb_wake": disable_usb_wake,
+        "noisy_wakeup_devices": noisy_enabled,
+        "root_dir": str(root_dir),
+        "dry_run": dry_run,
+        "actions": actions,
+    }
+    if as_json:
+        print(json.dumps(payload, indent=2, ensure_ascii=False))
+        return 0
+    print(f"=== Kosmio OS Schlaf-Schutz ({'AKTIVIERT' if enable else 'DEAKTIVIERT'}) ===")
+    print(f"Hibernate-Verzögerung   : {delay}")
+    print(f"Gefilterte Wakeup-Geräte: {', '.join(noisy_enabled) if noisy_enabled else 'keine aktiven Störquellen'}")
+    for a in actions:
+        tag = "DRY-RUN" if dry_run else ("OK" if a["executed"] else "FEHLER")
+        print(f"  [{tag}] {a['step']} -> {a['target']}")
+    return 0
 
 
 def elevate_cmd(cmd: list[str]) -> list[str]:
@@ -204,7 +367,9 @@ def run_gtk4_gui() -> int:
             b_g.connect("clicked", lambda *_: (cmd_gpu_mode(self.gmodes[int(self.dd_gpu.get_selected())], False), self.lbl.set_text("Hybrid-GPU-Modus gespeichert.")))
             b_bh = Gtk.Button(label="Geräte-Akku-Zentrale")
             b_bh.connect("clicked", lambda *_: subprocess.Popen([shutil.which("kosmio-battery-hub") or "kosmio-battery-hub", "--gui"], stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, start_new_session=True) if shutil.which("kosmio-battery-hub") else None)
-            for b in (b_p, b_l, b_g, b_bh):
+            b_sg = Gtk.Button(label="Schlaf-Schutz aktivieren")
+            b_sg.connect("clicked", lambda *_: (cmd_sleep_guard(True, "120min", True, Path("/"), Path("/proc/acpi/wakeup"), False, False), self.lbl.set_text("Schlaf-Schutz (suspend-then-hibernate + USB-Wakeup-Filter) aktiviert.")))
+            for b in (b_p, b_l, b_g, b_sg, b_bh):
                 row.append(b)
             box.append(row)
 
@@ -235,6 +400,18 @@ def main(argv: list[str] | None = None) -> int:
     p_gm = sub.add_parser("gpu-mode", help="Hybrid-GPU-Modus konfigurieren")
     p_gm.add_argument("--mode", choices=["hybrid", "integrated", "dedicated"], default="hybrid")
 
+    p_ws = sub.add_parser("wakeup-status", help="ACPI-Aufwachquellen (/proc/acpi/wakeup) analysieren")
+    p_ws.add_argument("--wakeup-file", default="/proc/acpi/wakeup", help="Pfad zu /proc/acpi/wakeup")
+    p_ws.add_argument("--json", action="store_true", help="Als JSON ausgeben")
+
+    p_sg = sub.add_parser("sleep-guard", help="Laptop- & Desktop-Schlaf-Schutz (suspend-then-hibernate & USB-Wakeup-Filter)")
+    p_sg.add_argument("--disable", action="store_true", help="Schlaf-Schutz-Drop-ins wieder entfernen")
+    p_sg.add_argument("--delay", default="120min", help="Verzögerung bis Hibernate (Standard: 120min)")
+    p_sg.add_argument("--disable-usb-wake", action="store_true", help="Aktive USB-/XHCI-/PCIe-Fehl-Aufwachquellen filtern")
+    p_sg.add_argument("--root-dir", default="/", help="Ziel-Root-Verzeichnis (Standard: /)")
+    p_sg.add_argument("--wakeup-file", default="/proc/acpi/wakeup", help="Pfad zu /proc/acpi/wakeup")
+    p_sg.add_argument("--json", action="store_true", help="Als JSON ausgeben")
+
     args = parser.parse_args(argv)
     if args.gui or (args.command is None and (os.environ.get("WAYLAND_DISPLAY") or os.environ.get("DISPLAY"))):
         try:
@@ -250,6 +427,18 @@ def main(argv: list[str] | None = None) -> int:
         return cmd_battery_limit(args.percent, args.dry_run)
     if args.command == "gpu-mode":
         return cmd_gpu_mode(args.mode, args.dry_run)
+    if args.command == "wakeup-status":
+        return cmd_wakeup_status(Path(args.wakeup_file), args.json)
+    if args.command == "sleep-guard":
+        return cmd_sleep_guard(
+            enable=not args.disable,
+            hibernate_delay=args.delay,
+            disable_usb_wake=args.disable_usb_wake,
+            root_dir=Path(args.root_dir),
+            wakeup_file=Path(args.wakeup_file),
+            dry_run=args.dry_run,
+            as_json=args.json,
+        )
     return 1
 
 

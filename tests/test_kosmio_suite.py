@@ -450,11 +450,11 @@ class TestKosmioOS(unittest.TestCase):
     def test_17_retrospective_releases_and_changelog_delivery(self) -> None:
         rel_data = json.loads((REPO_ROOT / "releases" / "releases.json").read_text(encoding="utf-8"))
         versions = [r["version"] for r in rel_data["releases"]]
-        self.assertEqual(versions, ["2026.1.0", "2026.1.1", "2026.2.0", "2026.3.0", "2026.4.0", "2026.5.0", "2026.5.1", "2026.6.0", "2026.6.1", "2026.7.0", "2026.7.1", "2026.7.2", "2026.7.3", "2026.8.0", "2026.9.0", "2026.10.0", "2026.11.0", "2026.11.1", "2026.12.0", "2026.12.1", "2026.13.0", "2026.14.0", "2026.14.1", "2026.14.2", "2026.14.3", "2026.14.4", "2026.14.5", "2026.14.6", "2026.15.0", "2026.15.1", "2026.16.0", "2026.17.0", "2026.17.1", "2026.17.2", "2026.17.3", "2026.17.4", "2026.18.0", "2026.18.1", "2026.19.0", "2026.20.0", "2026.21.0", "2026.22.0", "2026.23.0", "2026.24.0", "2026.25.0", "2026.25.1", "2026.26.0", "2026.27.0", "2026.28.0", "2026.28.1", "2026.28.2", "2026.28.3", "2026.28.4", "2026.29.0", "2026.30.0", "2026.31.0", "2026.32.0", "2026.33.0", "2026.34.0", "2026.35.0", "2026.36.0", "2026.37.0", "2026.38.0", "2026.38.1", "2026.38.2", "2026.38.3", "2026.38.4", "2026.39.0", "2026.40.0", "2026.41.0", "2026.41.1", "2026.42.0", "2026.43.0", "2026.44.0", "2026.45.0", "2026.46.0", "2026.47.0", "2026.48.0", "2026.49.0", "2026.50.0", "2026.51.0", "2026.52.0", "2026.53.0", "2026.54.0", "2026.55.0", "2026.56.0", "2026.57.0", "2026.58.0", "2026.59.0", "2026.60.0", "2026.61.0", "2026.62.0", "2026.63.0", "2026.64.0", "2026.65.0", "2026.66.0", "2026.67.0", "2026.68.0", "2026.69.0", "2026.70.0", "2026.71.0", "2026.72.0", "2026.73.0", "2026.74.0", "2026.75.0", "2026.76.0", "2026.77.0", "2026.77.1", "2026.78.0", "2026.78.1", "2026.78.2", "2026.78.3", "2026.78.4", "2026.79.0", "2026.79.1", "2026.79.2", "2026.79.3", "2026.79.4", "2026.80.0", "2026.81.0"])
+        self.assertEqual(versions, ["2026.1.0", "2026.1.1", "2026.2.0", "2026.3.0", "2026.4.0", "2026.5.0", "2026.5.1", "2026.6.0", "2026.6.1", "2026.7.0", "2026.7.1", "2026.7.2", "2026.7.3", "2026.8.0", "2026.9.0", "2026.10.0", "2026.11.0", "2026.11.1", "2026.12.0", "2026.12.1", "2026.13.0", "2026.14.0", "2026.14.1", "2026.14.2", "2026.14.3", "2026.14.4", "2026.14.5", "2026.14.6", "2026.15.0", "2026.15.1", "2026.16.0", "2026.17.0", "2026.17.1", "2026.17.2", "2026.17.3", "2026.17.4", "2026.18.0", "2026.18.1", "2026.19.0", "2026.20.0", "2026.21.0", "2026.22.0", "2026.23.0", "2026.24.0", "2026.25.0", "2026.25.1", "2026.26.0", "2026.27.0", "2026.28.0", "2026.28.1", "2026.28.2", "2026.28.3", "2026.28.4", "2026.29.0", "2026.30.0", "2026.31.0", "2026.32.0", "2026.33.0", "2026.34.0", "2026.35.0", "2026.36.0", "2026.37.0", "2026.38.0", "2026.38.1", "2026.38.2", "2026.38.3", "2026.38.4", "2026.39.0", "2026.40.0", "2026.41.0", "2026.41.1", "2026.42.0", "2026.43.0", "2026.44.0", "2026.45.0", "2026.46.0", "2026.47.0", "2026.48.0", "2026.49.0", "2026.50.0", "2026.51.0", "2026.52.0", "2026.53.0", "2026.54.0", "2026.55.0", "2026.56.0", "2026.57.0", "2026.58.0", "2026.59.0", "2026.60.0", "2026.61.0", "2026.62.0", "2026.63.0", "2026.64.0", "2026.65.0", "2026.66.0", "2026.67.0", "2026.68.0", "2026.69.0", "2026.70.0", "2026.71.0", "2026.72.0", "2026.73.0", "2026.74.0", "2026.75.0", "2026.76.0", "2026.77.0", "2026.77.1", "2026.78.0", "2026.78.1", "2026.78.2", "2026.78.3", "2026.78.4", "2026.79.0", "2026.79.1", "2026.79.2", "2026.79.3", "2026.79.4", "2026.80.0", "2026.81.0", "2026.82.0"])
         codenames = [r["codename"] for r in rel_data["releases"]]
-        self.assertEqual(codenames, ["Lupo", "Lupo", "Aglo", "Vulpo", "Pantero", "Urso", "Urso", "Delfeno", "Delfeno", "Strigo", "Strigo", "Strigo", "Strigo", "Linko", "Falko", "Leono", "Tigro", "Tigro", "Cervo", "Cervo", "Jaguaro", "Orko", "Orko", "Orko", "Orko", "Orko", "Orko", "Orko", "Kondoro", "Kondoro", "Pumo", "Kastoro", "Kastoro", "Kastoro", "Kastoro", "Kastoro", "Lutro", "Lutro", "Kolibro", "Fenikso", "Papilio", "Drako", "Pegazo", "Cigno", "Korvo", "Korvo", "Gepardo", "Kameleono", "Albatroso", "Albatroso", "Albatroso", "Albatroso", "Albatroso", "Oktopo", "Flamingo", "Pingveno", "Narvalo", "Hirundo", "Testudo", "Pavo", "Gazelo", "Bizono", "Salamandro", "Salamandro", "Salamandro", "Salamandro", "Salamandro", "Tukano", "Pando", "Koalo", "Koalo", "Baleno", "Elefanto", "Kanguruo", "Zebro", "Pelikano", "Leopardo", "Alko", "Krokodilo", "Rinoceronto", "Hipopotamo", "Foko", "Meduzo", "Skorpio", "Manto", "Oceloto", "Kamelo", "Lamo", "Hieno", "Kormorano", "Iguano", "Vombato", "Kapibaro", "Tapiro", "Lemuro", "Surikato", "Antilopo", "Ardeo", "Reno", "Melo", "Marteso", "Ibekso", "Belugo", "Kivio", "Marmoto", "Pufino", "Cikonio", "Cikonio", "Kojoto", "Kojoto", "Kojoto", "Kojoto", "Kojoto", "Erinaco", "Erinaco", "Erinaco", "Erinaco", "Erinaco", "Sciuro", "Fureto"])
-        self.assertEqual(rel_data["current_version"], "2026.81.0")
-        self.assertEqual(rel_data["current_codename"], "Fureto")
+        self.assertEqual(codenames, ["Lupo", "Lupo", "Aglo", "Vulpo", "Pantero", "Urso", "Urso", "Delfeno", "Delfeno", "Strigo", "Strigo", "Strigo", "Strigo", "Linko", "Falko", "Leono", "Tigro", "Tigro", "Cervo", "Cervo", "Jaguaro", "Orko", "Orko", "Orko", "Orko", "Orko", "Orko", "Orko", "Kondoro", "Kondoro", "Pumo", "Kastoro", "Kastoro", "Kastoro", "Kastoro", "Kastoro", "Lutro", "Lutro", "Kolibro", "Fenikso", "Papilio", "Drako", "Pegazo", "Cigno", "Korvo", "Korvo", "Gepardo", "Kameleono", "Albatroso", "Albatroso", "Albatroso", "Albatroso", "Albatroso", "Oktopo", "Flamingo", "Pingveno", "Narvalo", "Hirundo", "Testudo", "Pavo", "Gazelo", "Bizono", "Salamandro", "Salamandro", "Salamandro", "Salamandro", "Salamandro", "Tukano", "Pando", "Koalo", "Koalo", "Baleno", "Elefanto", "Kanguruo", "Zebro", "Pelikano", "Leopardo", "Alko", "Krokodilo", "Rinoceronto", "Hipopotamo", "Foko", "Meduzo", "Skorpio", "Manto", "Oceloto", "Kamelo", "Lamo", "Hieno", "Kormorano", "Iguano", "Vombato", "Kapibaro", "Tapiro", "Lemuro", "Surikato", "Antilopo", "Ardeo", "Reno", "Melo", "Marteso", "Ibekso", "Belugo", "Kivio", "Marmoto", "Pufino", "Cikonio", "Cikonio", "Kojoto", "Kojoto", "Kojoto", "Kojoto", "Kojoto", "Erinaco", "Erinaco", "Erinaco", "Erinaco", "Erinaco", "Sciuro", "Fureto", "Mustelo"])
+        self.assertEqual(rel_data["current_version"], "2026.82.0")
+        self.assertEqual(rel_data["current_codename"], "Mustelo")
 
         for cl_path in (
             REPO_ROOT / "CHANGELOG.md",
@@ -463,7 +463,7 @@ class TestKosmioOS(unittest.TestCase):
         ):
             self.assertTrue(cl_path.exists(), f"Changelog fehlt: {cl_path}")
             txt = cl_path.read_text(encoding="utf-8")
-            for ver in ("2026.1.0", "2026.45.0", "2026.80.0", "2026.81.0", "Fureto"):
+            for ver in ("2026.1.0", "2026.45.0", "2026.81.0", "2026.82.0", "Mustelo"):
                 self.assertIn(ver, txt)
 
         about_html = (REPO_ROOT / "docs" / "about-preview.html").read_text(encoding="utf-8")
@@ -706,7 +706,7 @@ class TestKosmioOS(unittest.TestCase):
             htxt = prev.read_text(encoding="utf-8")
             self.assertIn("Kosmio Control Center", htxt)
             self.assertIn("Copyright &copy; 2026 Thomas Müller (itm)", htxt)
-            self.assertIn("fureto.png", htxt)
+            self.assertIn("mustelo.png", htxt)
 
         # Prüfen, dass alle Build- & kosmetischen Warning-Quellen bereinigt sind
         self.assertEqual((REPO_ROOT / "archiso" / "airootfs" / "etc" / "vconsole.conf").read_text(encoding="utf-8").strip().splitlines()[-1], "FONT=eurlatgr")
@@ -5632,6 +5632,135 @@ class TestKosmioOS(unittest.TestCase):
         inst_sh = (REPO_ROOT / "installer" / "kosmio-install.sh").read_text(encoding="utf-8")
         for tok in ("kosmio-safe-graphics.conf", "nomodeset", "chattr +C /mnt/var/lib/libvirt/images", "fstrim.timer", "btrfs-scrub@-.timer", "kosmio-storage-guard.timer"):
             self.assertIn(tok, inst_sh)
+
+    def test_114_milestone_m3_mustelo_hardware_wayland_audio_bt_sleep_guards(self) -> None:
+        import importlib.util
+
+        # 1. Mustelo Emblem & 8 echte Wiesel-Wallpapers
+        mu_png = REPO_ROOT / "bootscreen" / "assets" / "animals" / "mustelo.png"
+        self.assertTrue(mu_png.exists() and mu_png.read_bytes().startswith(b"\x89PNG\r\n\x1a\n"))
+        for tone in ("color", "greyscale"):
+            for res_tag in ("1920x1080", "3840x2160", "3440x1440", "5120x2160"):
+                wp = REPO_ROOT / "wallpapers" / "codenames" / "mustelo" / tone / f"kosmio-codename-mustelo-{tone}-{res_tag}.jpg"
+                self.assertTrue(wp.exists(), f"Fehlendes Mustelo-Wallpaper: {wp}")
+                self.assertGreater(wp.stat().st_size, 10_000)
+
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            home_env = dict(os.environ)
+            home_env["HOME"] = str(root)
+            home_env["USERPROFILE"] = str(root)
+
+            # 2. #24 kosmio-hidpi apply --confirm (Auto-Rollback bei revert) & kosmio-hidpi reset
+            hidpi_py = REPO_ROOT / "tools" / "kosmio-display" / "kosmio_hidpi.py"
+            subprocess.run([sys.executable, "-W", "error", str(hidpi_py), "apply", "--scale", "1.25", "--persist"], check=True, capture_output=True, text=True, env=home_env)
+            r_rev = subprocess.run(
+                [sys.executable, "-W", "error", str(hidpi_py), "apply", "--scale", "2.0", "--persist", "--confirm", "--confirm-response", "revert"],
+                capture_output=True, text=True, env=home_env,
+            )
+            self.assertEqual(r_rev.returncode, 2)
+            self.assertIn("KOSMIO_HIDPI_SCALE=1.25", (root / ".config" / "kosmio" / "hidpi.conf").read_text(encoding="utf-8"))
+            subprocess.run([sys.executable, "-W", "error", str(hidpi_py), "reset"], check=True, capture_output=True, text=True, env=home_env)
+            self.assertIn("KOSMIO_HIDPI_SCALE=1.0", (root / ".config" / "kosmio" / "hidpi.conf").read_text(encoding="utf-8"))
+
+            # 3. #26 kosmio-mixer heal + HFP->A2DP Parser
+            mixer_py = REPO_ROOT / "tools" / "kosmio-audio" / "kosmio_mixer.py"
+            r_hl = subprocess.run([sys.executable, "-W", "error", str(mixer_py), "--dry-run", "heal", "--json"], check=True, capture_output=True, text=True)
+            hl_d = json.loads(r_hl.stdout)
+            steps = [a["step"] for a in hl_d["actions"]]
+            self.assertIn("pipewire_restart", steps)
+            self.assertIn("unmute_default_sink", steps)
+            spec_m = importlib.util.spec_from_file_location("k_mix", mixer_py)
+            assert spec_m and spec_m.loader
+            mix_mod = importlib.util.module_from_spec(spec_m)
+            sys.modules[spec_m.name] = mix_mod
+            spec_m.loader.exec_module(mix_mod)
+            sample_cards = (
+                "Card #42\n"
+                "\tName: bluez_card.AA_BB_CC_DD_EE_FF\n"
+                "\tProfiles:\n"
+                "\t\ta2dp-sink-ldac: High Fidelity\n"
+                "\t\theadset-head-unit-msbc: Headset\n"
+                "\tActive Profile: headset-head-unit-msbc\n"
+            )
+            stuck = mix_mod.find_hfp_stuck_bt_cards(sample_cards)
+            self.assertEqual(stuck, [{"card": "bluez_card.AA_BB_CC_DD_EE_FF", "from_profile": "headset-head-unit-msbc", "to_profile": "a2dp-sink-ldac"}])
+
+            # 4. #32 kosmio-obs-setup check-portal --fix
+            obs_py = REPO_ROOT / "tools" / "kosmio-media" / "kosmio_obs_setup.py"
+            pconf = root / "cosmic-portals.conf"
+            r_cp = subprocess.run(
+                [sys.executable, "-W", "error", str(obs_py), "check-portal", "--fix", "--portal-conf", str(pconf), "--json"],
+                check=True, capture_output=True, text=True,
+            )
+            self.assertTrue(json.loads(r_cp.stdout)["portal_conf_present"])
+            self.assertIn("org.freedesktop.impl.portal.ScreenCast=cosmic", pconf.read_text(encoding="utf-8"))
+
+            # 5. #34 kosmio-bluetooth fix-gamepad + /etc/bluetooth/main.conf
+            bt_py = REPO_ROOT / "tools" / "kosmio-hardware" / "kosmio_bluetooth.py"
+            sysr = root / "sysroot"
+            r_gp = subprocess.run([sys.executable, "-W", "error", str(bt_py), "fix-gamepad", "--root-dir", str(sysr), "--json"], check=True, capture_output=True, text=True)
+            self.assertTrue(json.loads(r_gp.stdout)["disable_ertm"])
+            self.assertIn("disable_ertm=1", (sysr / "etc" / "modprobe.d" / "70-kosmio-bt-gamepad.conf").read_text(encoding="utf-8"))
+            self.assertIn("ClassicBondedOnly=false", (sysr / "etc" / "bluetooth" / "input.conf").read_text(encoding="utf-8"))
+            bt_main = (REPO_ROOT / "archiso" / "airootfs" / "etc" / "bluetooth" / "main.conf").read_text(encoding="utf-8")
+            self.assertIn("UserspaceHID = true", bt_main)
+            self.assertIn("ClassicBondedOnly = false", bt_main)
+
+            # 6. #51 & #55 kosmio-hwdoc reset-wifi-bt & check-vaapi
+            hw_py = REPO_ROOT / "tools" / "kosmio-hardware" / "kosmio_hwdoc.py"
+            r_wb = subprocess.run([sys.executable, "-W", "error", str(hw_py), "--dry-run", "reset-wifi-bt", "--json"], check=True, capture_output=True, text=True)
+            wb_steps = [s["step"] for s in json.loads(r_wb.stdout)["steps"]]
+            self.assertIn("rfkill_unblock_wifi", wb_steps)
+            self.assertIn("restart_networkmanager", wb_steps)
+            spec_h = importlib.util.spec_from_file_location("k_hw", hw_py)
+            assert spec_h and spec_h.loader
+            hw_mod = importlib.util.module_from_spec(spec_h)
+            sys.modules[spec_h.name] = hw_mod
+            spec_h.loader.exec_module(hw_mod)
+            va = hw_mod.parse_vaapi_info(
+                "vainfo: Driver version: Intel iHD driver\nVAProfileH264High : VAEntrypointVLD\nVAProfileAV1Profile0 : VAEntrypointVLD\n",
+                "00:02.0 VGA compatible controller: Intel Corporation Arc Graphics",
+            )
+            self.assertEqual(va["gpu_vendor"], "intel")
+            self.assertTrue(va["codecs"]["h264_decode"] and va["codecs"]["av1_decode"])
+            r_va = subprocess.run([sys.executable, "-W", "error", str(hw_py), "check-vaapi", "--json"], check=True, capture_output=True, text=True)
+            self.assertIn("codecs", json.loads(r_va.stdout))
+
+            # 7. #27 kosmio-power sleep-guard & /proc/acpi/wakeup Filter
+            pw_py = REPO_ROOT / "tools" / "kosmio-hardware" / "kosmio_power.py"
+            wake_f = root / "acpi_wakeup"
+            wake_f.write_text(
+                "Device\tS-state\t  Status   Sysfs node\n"
+                "PWRB\t  S4\t*enabled   platform:PNP0C0C:00\n"
+                "XHC0\t  S3\t*enabled   pci:0000:00:14.0\n"
+                "LID0\t  S4\t*enabled   platform:PNP0C0D:00\n",
+                encoding="utf-8",
+            )
+            r_sg = subprocess.run(
+                [sys.executable, "-W", "error", str(pw_py), "sleep-guard", "--delay", "90min", "--disable-usb-wake", "--root-dir", str(sysr), "--wakeup-file", str(wake_f), "--json"],
+                check=True, capture_output=True, text=True,
+            )
+            sg_d = json.loads(r_sg.stdout)
+            self.assertEqual(sg_d["noisy_wakeup_devices"], ["XHC0"])
+            self.assertIn("HibernateDelaySec=90min", (sysr / "etc" / "systemd" / "sleep.conf.d" / "60-kosmio-sleep-guard.conf").read_text(encoding="utf-8"))
+            self.assertIn("HandleLidSwitch=suspend-then-hibernate", (sysr / "etc" / "systemd" / "logind.conf.d" / "60-kosmio-sleep-guard.conf").read_text(encoding="utf-8"))
+            tf_txt = (sysr / "etc" / "tmpfiles.d" / "60-kosmio-wakeup-filter.conf").read_text(encoding="utf-8")
+            self.assertIn("XHC0", tf_txt)
+            self.assertNotIn("PWRB", tf_txt)
+            self.assertNotIn("LID0", tf_txt)
+
+        # 8. #33 NVIDIA Suspend-Härtung & #36 Privacy Network Defaults ab Werk
+        inst_sh = (REPO_ROOT / "installer" / "kosmio-install.sh").read_text(encoding="utf-8")
+        nv_conf = (REPO_ROOT / "archiso" / "airootfs" / "etc" / "modprobe.d" / "kosmio-nvidia.conf").read_text(encoding="utf-8")
+        self.assertIn("NVreg_PreserveVideoMemoryAllocations=1", nv_conf)
+        self.assertIn("NVreg_TemporaryFilePath=/var/tmp", nv_conf)
+        self.assertIn("nvidia-suspend.service", inst_sh)
+        priv_nm = (REPO_ROOT / "archiso" / "airootfs" / "etc" / "NetworkManager" / "conf.d" / "30-kosmio-privacy.conf").read_text(encoding="utf-8")
+        self.assertIn("ipv6.ip6-privacy=2", priv_nm)
+        self.assertIn("wifi.scan-rand-mac-address=yes", priv_nm)
+        sleep_def = (REPO_ROOT / "archiso" / "airootfs" / "etc" / "systemd" / "sleep.conf.d" / "60-kosmio-sleep-guard.conf").read_text(encoding="utf-8")
+        self.assertIn("AllowSuspendThenHibernate=yes", sleep_def)
 
 
 if __name__ == "__main__":

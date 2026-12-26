@@ -1,6 +1,6 @@
 # Kosmio OS — Vollständige Lizenz-Übersicht & MIT-Veröffentlichungsprüfung
 
-*Copyright © 2026 Thomas Müller (itm) • Stand: Kosmio OS 2026.81.0 („Fureto“)*
+*Copyright © 2026 Thomas Müller (itm) • Stand: Kosmio OS 2026.82.0 („Mustelo“)*
 
 ---
 

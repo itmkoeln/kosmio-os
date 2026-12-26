@@ -813,6 +813,16 @@
       "bg_glow": "#041F16",
       "asset": "fureto.png",
       "motto": "Wendiger Systemwächter — liefert Generation 3 (M2) mit bootbaren Btrfs-Snapshots & Safe-Graphics in systemd-boot, DKMS Secure-Boot-Signierung, Letzter-Absturz-Diagnose, paccache-/Btrfs-Volllaufschutz, SSD-TRIM/Scrub, SteamOS-Kernel-Limits, USB-I/O-Schutz, VM-nodatacow & Journald/Coredump-Deckeln."
+    },
+    {
+      "codename": "Mustelo",
+      "english": "Weasel",
+      "german": "Wiesel",
+      "accent_primary": "#FFB300",
+      "accent_secondary": "#00E5FF",
+      "bg_glow": "#211703",
+      "asset": "mustelo.png",
+      "motto": "Blitzschneller Hardware- & Funk-Heiler — liefert Generation 3 (M3) mit 15s-HiDPI-Rollback & Reset, 1-Klick Audio-/Bluetooth-Heiler, Wayland-ScreenShare-Portal-Fix, NVIDIA-Wayland-Suspend-Härtung, BT-Gamepad-Turbo, Privacy-Netzwerk-Defaults, WLAN/BT-Standby-Heiler, VA-API-Check & Schlaf-Schutz."
     }
   ]
 }

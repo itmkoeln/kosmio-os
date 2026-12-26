@@ -179,6 +179,182 @@ def cmd_apply_recommended(root_dir: Path, dry_run: bool) -> int:
     return rc
 
 
+KNOWN_WIRELESS_MODULES = (
+    "iwlmvm",
+    "iwlwifi",
+    "rtw89_pci",
+    "rtw88_pci",
+    "mt7925e",
+    "mt7921e",
+    "mt7921u",
+    "ath12k",
+    "ath11k_pci",
+    "ath10k_pci",
+    "brcmfmac",
+    "btusb",
+)
+
+
+def detect_wireless_kernel_modules(lsmod_text: str | None = None) -> list[str]:
+    """Ermittelt aktiv geladene WLAN- & Bluetooth-Kernelmodule für sauberen Treiber-Reload."""
+    txt = lsmod_text
+    if txt is None:
+        proc_mods = Path("/proc/modules")
+        if proc_mods.exists():
+            txt = proc_mods.read_text(encoding="utf-8", errors="replace")
+        elif shutil.which("lsmod"):
+            p = subprocess.run(["lsmod"], capture_output=True, text=True, check=False)
+            txt = p.stdout if p.returncode == 0 else ""
+        else:
+            txt = ""
+    loaded = {ln.split()[0].strip() for ln in txt.splitlines() if ln.strip()}
+    return [m for m in KNOWN_WIRELESS_MODULES if m in loaded]
+
+
+def cmd_reset_wifi_bt(dry_run: bool, as_json: bool) -> int:
+    """1-Klick WLAN- & Bluetooth-Heiler nach Standby: rfkill unblock, nmcli radio cycle, Modprobe-Reload & Dienst-Neustart."""
+    mods = detect_wireless_kernel_modules()
+    steps: list[dict[str, Any]] = [
+        {"step": "rfkill_unblock_wifi", "cmd": ["rfkill", "unblock", "wifi"], "executed": False},
+        {"step": "rfkill_unblock_bt", "cmd": ["rfkill", "unblock", "bluetooth"], "executed": False},
+        {"step": "nmcli_wifi_off", "cmd": ["nmcli", "radio", "wifi", "off"], "executed": False},
+        {"step": "nmcli_wifi_on", "cmd": ["nmcli", "radio", "wifi", "on"], "executed": False},
+    ]
+    for m in mods:
+        steps.append({"step": f"reload_module_{m}", "cmd": elevate_cmd(["sh", "-c", f"modprobe -r {m} && modprobe {m}"]), "executed": False})
+    steps.append({"step": "restart_networkmanager", "cmd": elevate_cmd(["systemctl", "restart", "NetworkManager.service"]), "executed": False})
+    steps.append({"step": "restart_bluetooth", "cmd": elevate_cmd(["systemctl", "restart", "bluetooth.service"]), "executed": False})
+
+    for st in steps:
+        if not dry_run and shutil.which(st["cmd"][0]):
+            subprocess.run(st["cmd"], check=False)
+            st["executed"] = True
+
+    payload = {
+        "tool": "Kosmio 1-Klick WLAN- & Bluetooth-Heiler",
+        "dry_run": dry_run,
+        "detected_wireless_modules": mods,
+        "steps": steps,
+    }
+    if as_json:
+        print(json.dumps(payload, indent=2, ensure_ascii=False))
+        return 0
+    print("=== Kosmio OS 1-Klick WLAN- & Bluetooth-Heiler (nach Standby) ===")
+    print(f"Erkannte Funk-Module : {', '.join(mods) if mods else '(keine / VM / Host)'}")
+    for st in steps:
+        tag = "DRY-RUN" if dry_run else ("OK" if st["executed"] else "ÜBERSPRUNGEN")
+        print(f"  [{tag}] {st['step']}: {' '.join(st['cmd'])}")
+    return 0
+
+
+def parse_vaapi_info(vainfo_text: str, lspci_text: str = "", env: dict[str, str] | None = None) -> dict[str, Any]:
+    """Parst `vainfo` & `lspci` für Hardware-Video-Beschleunigung (H.264, HEVC, VP9, AV1) auf Intel, AMD & NVIDIA."""
+    e = env if env is not None else dict(os.environ)
+    low_pci = lspci_text.lower()
+    if "nvidia" in low_pci:
+        vendor = "nvidia"
+        recommended_driver = "nvidia"
+        recommended_pkg = "libva-nvidia-driver"
+    elif "amd" in low_pci or "radeon" in low_pci:
+        vendor = "amd"
+        recommended_driver = "radeonsi"
+        recommended_pkg = "mesa"
+    elif "intel" in low_pci:
+        vendor = "intel"
+        recommended_driver = "iHD"
+        recommended_pkg = "intel-media-driver"
+    else:
+        vendor = "generic"
+        recommended_driver = e.get("LIBVA_DRIVER_NAME", "auto")
+        recommended_pkg = "libva-utils"
+
+    driver_line = ""
+    codecs = {
+        "h264_decode": False,
+        "h264_encode": False,
+        "hevc_decode": False,
+        "hevc_encode": False,
+        "vp9_decode": False,
+        "av1_decode": False,
+        "av1_encode": False,
+    }
+    for raw in vainfo_text.splitlines():
+        line = raw.strip()
+        if "Driver version:" in line:
+            driver_line = line.split("Driver version:", 1)[1].strip()
+        if "VAProfileH264" in line:
+            if "VAEntrypointVLD" in line:
+                codecs["h264_decode"] = True
+            if "VAEntrypointEncSlice" in line:
+                codecs["h264_encode"] = True
+        if "VAProfileHEVC" in line:
+            if "VAEntrypointVLD" in line:
+                codecs["hevc_decode"] = True
+            if "VAEntrypointEncSlice" in line:
+                codecs["hevc_encode"] = True
+        if "VAProfileVP9" in line and "VAEntrypointVLD" in line:
+            codecs["vp9_decode"] = True
+        if "VAProfileAV1" in line:
+            if "VAEntrypointVLD" in line:
+                codecs["av1_decode"] = True
+            if "VAEntrypointEncSlice" in line:
+                codecs["av1_encode"] = True
+
+    active_ok = any(codecs.values())
+    hints: list[str] = []
+    if not active_ok:
+        hints.append(f"Paket '{recommended_pkg}' prüfen und LIBVA_DRIVER_NAME={recommended_driver} setzen.")
+    elif not codecs["av1_decode"]:
+        hints.append("Kein Hardware-AV1-Decode erkannt (ältere GPU-Generation — H.264/HEVC/VP9 aktiv).")
+
+    return {
+        "tool": "Kosmio Hardware-Video-Beschleunigungs-Check (VA-API / NVDEC)",
+        "gpu_vendor": vendor,
+        "libva_driver_env": e.get("LIBVA_DRIVER_NAME", ""),
+        "recommended_driver": recommended_driver,
+        "recommended_package": recommended_pkg,
+        "driver_version": driver_line,
+        "render_node_present": Path("/dev/dri/renderD128").exists(),
+        "codecs": codecs,
+        "hardware_accel_active": active_ok,
+        "hints": hints,
+    }
+
+
+def cmd_check_vaapi(as_json: bool, vainfo_sample: str | None = None) -> int:
+    lspci_out = ""
+    if shutil.which("lspci"):
+        p = subprocess.run(["lspci"], capture_output=True, text=True, check=False)
+        lspci_out = p.stdout if p.returncode == 0 else ""
+    vainfo_out = vainfo_sample
+    if vainfo_out is None:
+        if shutil.which("vainfo"):
+            p = subprocess.run(["vainfo"], capture_output=True, text=True, check=False)
+            vainfo_out = (p.stdout or "") + "\n" + (p.stderr or "")
+        else:
+            vainfo_out = ""
+    res = parse_vaapi_info(vainfo_out, lspci_out)
+    if as_json:
+        print(json.dumps(res, indent=2, ensure_ascii=False))
+        return 0
+    print("=== Kosmio OS Hardware-Video-Beschleunigungs-Check (VA-API / NVDEC) ===")
+    print(f"GPU-Hersteller    : {res['gpu_vendor']} (empfohlen: LIBVA_DRIVER_NAME={res['recommended_driver']}, Paket: {res['recommended_package']})")
+    print(f"VA-API Treiber    : {res['driver_version'] or 'nicht aktiv / vainfo nicht verfügbar'}")
+    print(f"Render-Node       : {'/dev/dri/renderD128 OK' if res['render_node_present'] else 'nicht vorhanden (VM/Host)'}")
+    c = res["codecs"]
+    print(
+        f"Codecs (Decode)   : H.264={'JA' if c['h264_decode'] else 'NEIN'} | HEVC={'JA' if c['hevc_decode'] else 'NEIN'} "
+        f"| VP9={'JA' if c['vp9_decode'] else 'NEIN'} | AV1={'JA' if c['av1_decode'] else 'NEIN'}"
+    )
+    print(
+        f"Codecs (Encode)   : H.264={'JA' if c['h264_encode'] else 'NEIN'} | HEVC={'JA' if c['hevc_encode'] else 'NEIN'} "
+        f"| AV1={'JA' if c['av1_encode'] else 'NEIN'}"
+    )
+    for h in res["hints"]:
+        print(f"  Hinweis: {h}")
+    return 0
+
+
 def cmd_status(root_dir: Path, as_json: bool) -> int:
     st = collect_status(root_dir)
     if as_json:
@@ -221,10 +397,17 @@ def run_gtk4_gui(root_dir: Path) -> int:
             scroll = Gtk.ScrolledWindow()
             box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=14, margin_top=16, margin_bottom=16, margin_start=20, margin_end=20)
 
-            b_rec = Gtk.Button(label="Alle empfohlenen Hardware-Fixes mit 1 Klick aktivieren")
+            action_bar = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=8)
+            b_rec = Gtk.Button(label="Alle empfohlenen Hardware-Fixes aktivieren")
             b_rec.add_css_class("suggested-action")
             b_rec.connect("clicked", lambda *_: (cmd_apply_recommended(root_dir, False), self.lbl.set_text("Empfohlene Quirks angewendet (wirksam ab nächstem Neustart).")))
-            box.append(b_rec)
+            b_wbt = Gtk.Button(label="1-Klick WLAN & Bluetooth heilen")
+            b_wbt.connect("clicked", lambda *_: (cmd_reset_wifi_bt(False, False), self.lbl.set_text("WLAN & Bluetooth neu initialisiert (rfkill, Modul-Reload, NetworkManager & BlueZ).")))
+            b_va = Gtk.Button(label="VA-API / Video-Beschleunigung prüfen")
+            b_va.connect("clicked", lambda *_: (cmd_check_vaapi(False), self.lbl.set_text("VA-API / Hardware-Video-Check ausgeführt (Details siehe Terminal/KCC).")))
+            for btn in (b_rec, b_wbt, b_va):
+                action_bar.append(btn)
+            box.append(action_bar)
 
             grp = Adw.PreferencesGroup(title="Einzelne Hardware-Quirks (jederzeit umkehrbar)")
             for qid, q in st["quirks"].items():
@@ -264,6 +447,12 @@ def main(argv: list[str] | None = None) -> int:
 
     sub.add_parser("apply-recommended", help="Alle erkannten empfohlenen Hardware-Fixes aktivieren")
 
+    p_wb = sub.add_parser("reset-wifi-bt", help="1-Klick WLAN- & Bluetooth-Heiler nach Standby (rfkill, Modul-Reload, Dienste)")
+    p_wb.add_argument("--json", action="store_true")
+
+    p_va = sub.add_parser("check-vaapi", help="Hardware-Video-Beschleunigung (VA-API / H.264 / HEVC / VP9 / AV1) prüfen")
+    p_va.add_argument("--json", action="store_true")
+
     args = parser.parse_args(argv)
     root_dir = Path(args.root_dir)
 
@@ -282,6 +471,10 @@ def main(argv: list[str] | None = None) -> int:
         return cmd_revert(args.quirk, root_dir, args.dry_run)
     if args.command == "apply-recommended":
         return cmd_apply_recommended(root_dir, args.dry_run)
+    if args.command == "reset-wifi-bt":
+        return cmd_reset_wifi_bt(args.dry_run, args.json)
+    if args.command == "check-vaapi":
+        return cmd_check_vaapi(args.json)
     return 1
 
 

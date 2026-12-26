@@ -259,6 +259,130 @@ def cmd_apply_profile(name: str, profiles_path: Path, dry_run: bool) -> int:
     return rc
 
 
+PREFERRED_A2DP_PROFILES = (
+    "a2dp-sink-ldac",
+    "a2dp-sink-aptx_hd",
+    "a2dp-sink-aptx",
+    "a2dp-sink-aac",
+    "a2dp-sink-sbc_xq",
+    "a2dp-sink-sbc",
+    "a2dp-sink",
+)
+
+
+def find_hfp_stuck_bt_cards(cards_text: str) -> list[dict[str, str]]:
+    """Erkennt Bluetooth-Audio-Karten im HFP/HSP-Blechdosen-Modus und ermittelt das beste verfügbare HiFi-A2DP-Profil."""
+    stuck: list[dict[str, str]] = []
+    cur_name = ""
+    cur_active = ""
+    cur_profiles: list[str] = []
+    in_profiles = False
+
+    def _flush() -> None:
+        if not cur_name or "bluez_card" not in cur_name:
+            return
+        act = cur_active.lower()
+        if any(k in act for k in ("headset-head-unit", "handsfree", "hfp", "hsp")):
+            chosen = ""
+            for pref in PREFERRED_A2DP_PROFILES:
+                if pref in cur_profiles:
+                    chosen = pref
+                    break
+            if not chosen:
+                chosen = next((p for p in cur_profiles if "a2dp" in p.lower()), "a2dp-sink")
+            stuck.append({"card": cur_name, "from_profile": cur_active, "to_profile": chosen})
+
+    for raw in cards_text.splitlines():
+        line = raw.rstrip()
+        if line.startswith("Card #"):
+            _flush()
+            cur_name = ""
+            cur_active = ""
+            cur_profiles = []
+            in_profiles = False
+            continue
+        s = line.strip()
+        if s.startswith("Name:"):
+            cur_name = s.split(":", 1)[1].strip()
+            in_profiles = False
+        elif s.startswith("Active Profile:"):
+            cur_active = s.split(":", 1)[1].strip()
+            in_profiles = False
+        elif s == "Profiles:":
+            in_profiles = True
+        elif s.startswith("Ports:") or s.startswith("Properties:"):
+            in_profiles = False
+        elif in_profiles and ":" in s:
+            pname = s.split(":", 1)[0].strip()
+            if pname:
+                cur_profiles.append(pname)
+    _flush()
+    return stuck
+
+
+def cmd_heal(skip_test_tone: bool, dry_run: bool, as_json: bool) -> int:
+    """1-Klick-Audio- & Bluetooth-Blechdosen-Heiler: PipeWire/WirePlumber-Reset, HFP->A2DP, Unmute & Testton."""
+    actions: list[dict[str, Any]] = []
+    reset_cmd = ["systemctl", "--user", "restart", "pipewire.service", "pipewire-pulse.service", "wireplumber.service"]
+    actions.append({"step": "pipewire_restart", "cmd": reset_cmd, "executed": False})
+    if not dry_run and shutil.which("systemctl"):
+        subprocess.run(reset_cmd, check=False)
+        actions[-1]["executed"] = True
+
+    cards_txt = _pactl_out("list", "cards")
+    hfp_cards = find_hfp_stuck_bt_cards(cards_txt)
+    for card_fix in hfp_cards:
+        cmd = ["pactl", "set-card-profile", card_fix["card"], card_fix["to_profile"]]
+        actions.append({"step": "bt_hfp_to_a2dp", "cmd": cmd, "card": card_fix["card"], "from": card_fix["from_profile"], "to": card_fix["to_profile"], "executed": False})
+        if not dry_run and shutil.which("pactl"):
+            subprocess.run(cmd, check=False)
+            actions[-1]["executed"] = True
+
+    unmute_cmd = ["pactl", "set-sink-mute", "@DEFAULT_SINK@", "0"]
+    actions.append({"step": "unmute_default_sink", "cmd": unmute_cmd, "executed": False})
+    if not dry_run and shutil.which("pactl"):
+        subprocess.run(unmute_cmd, check=False)
+        actions[-1]["executed"] = True
+
+    # Falls Standard-Sink auf 0 % steht, auf sichere 65 % anheben
+    sinks_now = parse_pactl_nodes(_pactl_out("list", "sinks"), "Sink #")
+    def_sink = _pactl_out("get-default-sink").strip()
+    cur_sink = next((s for s in sinks_now if s["name"] == def_sink), sinks_now[0] if sinks_now else None)
+    if cur_sink is not None and int(cur_sink.get("volume_pct", 100)) == 0:
+        vol_cmd = ["pactl", "set-sink-volume", "@DEFAULT_SINK@", "65%"]
+        actions.append({"step": "raise_zero_volume", "cmd": vol_cmd, "executed": False})
+        if not dry_run and shutil.which("pactl"):
+            subprocess.run(vol_cmd, check=False)
+            actions[-1]["executed"] = True
+
+    if not skip_test_tone:
+        test_sound = Path("/usr/share/sounds/freedesktop/stereo/audio-channel-front-left.oga")
+        if shutil.which("pw-play") and test_sound.exists():
+            tone_cmd = ["pw-play", str(test_sound)]
+        else:
+            tone_cmd = ["speaker-test", "-t", "wav", "-c", "2", "-l", "1"]
+        actions.append({"step": "test_tone", "cmd": tone_cmd, "executed": False})
+        if not dry_run and shutil.which(tone_cmd[0]):
+            subprocess.run(tone_cmd, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=8, check=False)
+            actions[-1]["executed"] = True
+
+    payload = {
+        "tool": "Kosmio Audio- & Bluetooth-Blechdosen-Heiler",
+        "dry_run": dry_run,
+        "hfp_cards_healed": hfp_cards,
+        "actions": actions,
+    }
+    if as_json:
+        print(json.dumps(payload, indent=2, ensure_ascii=False))
+        return 0
+    print("=== Kosmio OS 1-Klick Audio- & Bluetooth-Blechdosen-Heiler ===")
+    for a in actions:
+        tag = "DRY-RUN" if dry_run else ("OK" if a["executed"] else "ÜBERSPRUNGEN")
+        print(f"  [{tag}] {a['step']}: {' '.join(a['cmd'])}")
+    print(f"Ergebnis: PipeWire/WirePlumber geprüft, {len(hfp_cards)} Bluetooth-HFP-Karte(n) auf HiFi-A2DP korrigiert, Stummschaltung aufgehoben.")
+    return 0
+
+
 def cmd_status(profiles_path: Path, as_json: bool) -> int:
     st = collect_status(profiles_path)
     if as_json:
@@ -361,7 +485,13 @@ def run_gtk4_gui(profiles_path: Path) -> int:
 
             b_save = Gtk.Button(label="Audio-Szene speichern")
             b_save.connect("clicked", self._on_save_prof)
-            box.append(b_save)
+            b_heal = Gtk.Button(label="1-Klick Audio- & BT-Blechdosen-Heiler")
+            b_heal.add_css_class("suggested-action")
+            b_heal.connect("clicked", lambda *_: (cmd_heal(False, False, False), self.lbl.set_text("PipeWire/WirePlumber neu gestartet, BT-A2DP geprüft, Unmute & Testton ausgeführt.")))
+            btn_row = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=8)
+            btn_row.append(b_save)
+            btn_row.append(b_heal)
+            box.append(btn_row)
 
             self.lbl = Gtk.Label(label="Bereit.", xalign=0.0)
             box.append(self.lbl)
@@ -421,6 +551,10 @@ def main(argv: list[str] | None = None) -> int:
     p_ap = sub.add_parser("apply-profile", help="Gespeicherte Audio-Szene mit 1 Klick aktivieren")
     p_ap.add_argument("--name", required=True)
 
+    p_hl = sub.add_parser("heal", help="1-Klick Audio- & Bluetooth-Blechdosen-Heiler (PipeWire-Reset, HFP->A2DP, Unmute, Testton)")
+    p_hl.add_argument("--no-test-tone", action="store_true", help="Keinen Stereo-Testton abspielen")
+    p_hl.add_argument("--json", action="store_true", help="Ergebnis als JSON ausgeben")
+
     args = parser.parse_args(argv)
     prof_path = Path(args.profiles_file)
 
@@ -445,6 +579,8 @@ def main(argv: list[str] | None = None) -> int:
         return cmd_save_profile(args.name, args.label, args.sink, args.source, args.volume, prof_path, args.dry_run)
     if args.command == "apply-profile":
         return cmd_apply_profile(args.name, prof_path, args.dry_run)
+    if args.command == "heal":
+        return cmd_heal(args.no_test_tone, args.dry_run, args.json)
     return 1
 
 

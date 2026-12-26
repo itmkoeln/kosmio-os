@@ -1,10 +1,18 @@
 # Kosmio OS — Changelog
 
-- **Aktuelles Release:** `2026.81.0` — Esperanto-Codename **„Fureto“**
+- **Aktuelles Release:** `2026.82.0` — Esperanto-Codename **„Mustelo“**
 - **Versionsschema:** `Jahr.NewFeature.Fix` (neues Feature = neuer Esperanto-Tiername & Bootscreen; Fix = gleicher Tiername, Fix + 1)
 - **Copyright:** `Copyright © 2026 Thomas Müller (itm)`
 
 ---
+
+## 2026.82.0 — „Mustelo“ (Wiesel) · `NEW FEATURE / MILESTONE` · 2026-12-26
+
+> Explizit als neues Milestone-Release angefordert.
+
+*Bootscreen-Tier:* `mustelo.png` (`#FFB300` / `#00E5FF`)
+
+- Generation 3 Milestone 3 (Mustelo / Wiesel): Hardware, Wayland, Audio, Funk & Treiber-Heiler (#24 15s HiDPI-Bestätigung & Notfall-Reset, #26 1-Klick Audio-/Bluetooth-Blechdosen-Heiler, #32 Wayland ScreenShare- & Portal-Heiler, #33 NVIDIA-Wayland-Suspend/Resume-Härtung ab Werk, #34 Bluetooth-Gamepad- & Kopfhörer-Turbo, #36 Datenschutz-Netzwerk-Defaults, #51 1-Klick WLAN-/BT-Standby-Heiler, #55 VA-API Hardware-Video-Check, #27 Laptop-/Desktop-Schlaf-Schutz mit suspend-then-hibernate & ACPI-Wakeup-Filter + Mustelo Bootscreen & 8 echte Wiesel-Wallpapers)
 
 ## 2026.81.0 — „Fureto“ (Frettchen) · `NEW FEATURE / MILESTONE` · 2026-12-26
 

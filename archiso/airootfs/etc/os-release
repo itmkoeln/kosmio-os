@@ -1,11 +1,11 @@
 NAME="Kosmio OS"
-PRETTY_NAME="Kosmio OS 2026.81.0 (Fureto)"
+PRETTY_NAME="Kosmio OS 2026.82.0 (Mustelo)"
 ID=kosmio
 ID_LIKE=arch
-VERSION="2026.81.0 (Fureto)"
-VERSION_ID="2026.81.0"
-VERSION_CODENAME="fureto"
-BUILD_ID="2026.81.0"
+VERSION="2026.82.0 (Mustelo)"
+VERSION_ID="2026.82.0"
+VERSION_CODENAME="mustelo"
+BUILD_ID="2026.82.0"
 ANSI_COLOR="38;2;0;229;255"
 HOME_URL="https://kosmio-os.local"
 DOCUMENTATION_URL="https://kosmio-os.local/docs"

@@ -19,6 +19,7 @@ import re
 import shutil
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 from typing import Any
 
@@ -183,6 +184,83 @@ def cmd_reset_stack(dry_run: bool) -> int:
     return 0
 
 
+def _write_system_file(target: Path, content: str) -> int:
+    if os.access(target.parent, os.W_OK) or (not target.parent.exists() and str(target).startswith(str(Path.home()))):
+        try:
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_text(content, encoding="utf-8", newline="\n")
+            return 0
+        except OSError:
+            pass
+    try:
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text(content, encoding="utf-8", newline="\n")
+        return 0
+    except OSError:
+        pass
+    with tempfile.NamedTemporaryFile("w", encoding="utf-8", newline="\n", delete=False) as tmp:
+        tmp.write(content)
+        tmp_path = Path(tmp.name)
+    try:
+        return subprocess.run(elevate_cmd(["install", "-D", "-m", "644", str(tmp_path), str(target)]), check=False).returncode
+    finally:
+        tmp_path.unlink(missing_ok=True)
+
+
+def cmd_fix_gamepad(root_dir: Path, dry_run: bool, as_json: bool) -> int:
+    """Bluetooth-Gamepad- & Kopfhörer-Turbo: disable_ertm=1 (Xbox/8BitDo), ClassicBondedOnly=false, UserspaceHID=true & udev/BlueZ Reload."""
+    modprobe_path = root_dir / "etc" / "modprobe.d" / "70-kosmio-bt-gamepad.conf"
+    input_conf_path = root_dir / "etc" / "bluetooth" / "input.conf"
+    modprobe_txt = (
+        "# Kosmio OS Bluetooth-Gamepad-Turbo (Xbox Series/One, 8BitDo, DualSense, Switch Pro)\n"
+        "# Deaktiviert ERTM gegen Verbindungsabbrüche & Input-Lag auf Xbox-/Retro-Controllern\n"
+        "options bluetooth disable_ertm=1\n"
+    )
+    input_txt = (
+        "# Kosmio OS BlueZ HID-Input-Turbo (ermöglicht klassische & moderne Gamepads ohne Pairing-Blockade)\n"
+        "[General]\n"
+        "UserspaceHID=true\n"
+        "ClassicBondedOnly=false\n"
+        "IdleTimeout=0\n"
+    )
+    actions: list[dict[str, Any]] = [
+        {"step": "modprobe_disable_ertm", "target": str(modprobe_path), "executed": False},
+        {"step": "bluez_input_conf", "target": str(input_conf_path), "executed": False},
+    ]
+    if not dry_run:
+        actions[0]["executed"] = _write_system_file(modprobe_path, modprobe_txt) == 0
+        actions[1]["executed"] = _write_system_file(input_conf_path, input_txt) == 0
+        if root_dir == Path("/"):
+            sys_ertm = Path("/sys/module/bluetooth/parameters/disable_ertm")
+            if sys_ertm.exists():
+                subprocess.run(elevate_cmd(["sh", "-c", "echo 1 > /sys/module/bluetooth/parameters/disable_ertm"]), check=False)
+            if shutil.which("systemctl"):
+                subprocess.run(elevate_cmd(["systemctl", "restart", "bluetooth.service"]), check=False)
+            if shutil.which("udevadm"):
+                subprocess.run(elevate_cmd(["udevadm", "control", "--reload-rules"]), check=False)
+
+    payload = {
+        "tool": "Kosmio Bluetooth-Gamepad- & Kopfhörer-Turbo",
+        "root_dir": str(root_dir),
+        "dry_run": dry_run,
+        "modprobe_file": str(modprobe_path),
+        "input_conf_file": str(input_conf_path),
+        "disable_ertm": True,
+        "classic_bonded_only": False,
+        "userspace_hid": True,
+        "actions": actions,
+    }
+    if as_json:
+        print(json.dumps(payload, indent=2, ensure_ascii=False))
+        return 0
+    print("=== Kosmio OS Bluetooth-Gamepad- & Kopfhörer-Turbo ===")
+    for a in actions:
+        tag = "DRY-RUN" if dry_run else ("OK" if a["executed"] else "FEHLER")
+        print(f"  [{tag}] {a['step']} -> {a['target']}")
+    print("Ergebnis: ERTM deaktiviert (disable_ertm=1), ClassicBondedOnly=false & UserspaceHID=true aktiv.")
+    return 0
+
+
 def cmd_status(wp_lock_file: Path, as_json: bool) -> int:
     st = collect_status(wp_lock_file)
     if as_json:
@@ -250,7 +328,10 @@ def run_gtk4_gui(wp_lock_file: Path) -> int:
             b_reset = Gtk.Button(label="1-Klick Bluetooth-Stack zurücksetzen")
             b_reset.add_css_class("destructive-action")
             b_reset.connect("clicked", lambda *_: (cmd_reset_stack(False), self.lbl.set_text("Bluetooth- & WirePlumber-Stack neu gestartet.")))
+            b_pad = Gtk.Button(label="Gamepad-Turbo (Xbox/DualSense/8BitDo)")
+            b_pad.connect("clicked", lambda *_: (cmd_fix_gamepad(Path("/"), False, False), self.lbl.set_text("Bluetooth-Gamepad-Turbo (disable_ertm=1 & UserspaceHID) aktiviert.")))
             row_a.append(b_apply)
+            row_a.append(b_pad)
             row_a.append(b_reset)
             box.append(row_a)
 
@@ -313,6 +394,10 @@ def main(argv: list[str] | None = None) -> int:
 
     sub.add_parser("reset-stack", help="Bluetooth- & WirePlumber-Stack neu starten")
 
+    p_gp = sub.add_parser("fix-gamepad", help="Bluetooth-Gamepad-Turbo (disable_ertm=1, ClassicBondedOnly=false, UserspaceHID=true)")
+    p_gp.add_argument("--root-dir", default="/", help="Ziel-Root-Verzeichnis (Standard: /)")
+    p_gp.add_argument("--json", action="store_true", help="Ergebnis als JSON ausgeben")
+
     args = parser.parse_args(argv)
     wp_lock = Path(args.wp_lock_file)
 
@@ -333,6 +418,8 @@ def main(argv: list[str] | None = None) -> int:
         return cmd_device(args.action, args.mac, args.dry_run)
     if args.command == "reset-stack":
         return cmd_reset_stack(args.dry_run)
+    if args.command == "fix-gamepad":
+        return cmd_fix_gamepad(Path(args.root_dir), args.dry_run, args.json)
     return 1
 
 
