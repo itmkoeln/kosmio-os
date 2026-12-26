@@ -450,10 +450,10 @@ class TestKosmioOS(unittest.TestCase):
     def test_17_retrospective_releases_and_changelog_delivery(self) -> None:
         rel_data = json.loads((REPO_ROOT / "releases" / "releases.json").read_text(encoding="utf-8"))
         versions = [r["version"] for r in rel_data["releases"]]
-        self.assertEqual(versions, ["2026.1.0", "2026.1.1", "2026.2.0", "2026.3.0", "2026.4.0", "2026.5.0", "2026.5.1", "2026.6.0", "2026.6.1", "2026.7.0", "2026.7.1", "2026.7.2", "2026.7.3", "2026.8.0", "2026.9.0", "2026.10.0", "2026.11.0", "2026.11.1", "2026.12.0", "2026.12.1", "2026.13.0", "2026.14.0", "2026.14.1", "2026.14.2", "2026.14.3", "2026.14.4", "2026.14.5", "2026.14.6", "2026.15.0", "2026.15.1", "2026.16.0", "2026.17.0", "2026.17.1", "2026.17.2", "2026.17.3", "2026.17.4", "2026.18.0", "2026.18.1", "2026.19.0", "2026.20.0", "2026.21.0", "2026.22.0", "2026.23.0", "2026.24.0", "2026.25.0", "2026.25.1", "2026.26.0", "2026.27.0", "2026.28.0", "2026.28.1", "2026.28.2", "2026.28.3", "2026.28.4", "2026.29.0", "2026.30.0", "2026.31.0", "2026.32.0", "2026.33.0", "2026.34.0", "2026.35.0", "2026.36.0", "2026.37.0", "2026.38.0", "2026.38.1", "2026.38.2", "2026.38.3", "2026.38.4", "2026.39.0", "2026.40.0", "2026.41.0", "2026.41.1", "2026.42.0", "2026.43.0", "2026.44.0", "2026.45.0", "2026.46.0", "2026.47.0", "2026.48.0", "2026.49.0", "2026.50.0", "2026.51.0", "2026.52.0", "2026.53.0", "2026.54.0", "2026.55.0", "2026.56.0", "2026.57.0", "2026.58.0", "2026.59.0", "2026.60.0", "2026.61.0", "2026.62.0", "2026.63.0", "2026.64.0", "2026.65.0", "2026.66.0", "2026.67.0", "2026.68.0", "2026.69.0", "2026.70.0", "2026.71.0", "2026.72.0", "2026.73.0", "2026.74.0", "2026.75.0", "2026.76.0", "2026.77.0", "2026.77.1", "2026.78.0", "2026.78.1", "2026.78.2", "2026.78.3", "2026.78.4", "2026.79.0", "2026.79.1", "2026.79.2", "2026.79.3"])
+        self.assertEqual(versions, ["2026.1.0", "2026.1.1", "2026.2.0", "2026.3.0", "2026.4.0", "2026.5.0", "2026.5.1", "2026.6.0", "2026.6.1", "2026.7.0", "2026.7.1", "2026.7.2", "2026.7.3", "2026.8.0", "2026.9.0", "2026.10.0", "2026.11.0", "2026.11.1", "2026.12.0", "2026.12.1", "2026.13.0", "2026.14.0", "2026.14.1", "2026.14.2", "2026.14.3", "2026.14.4", "2026.14.5", "2026.14.6", "2026.15.0", "2026.15.1", "2026.16.0", "2026.17.0", "2026.17.1", "2026.17.2", "2026.17.3", "2026.17.4", "2026.18.0", "2026.18.1", "2026.19.0", "2026.20.0", "2026.21.0", "2026.22.0", "2026.23.0", "2026.24.0", "2026.25.0", "2026.25.1", "2026.26.0", "2026.27.0", "2026.28.0", "2026.28.1", "2026.28.2", "2026.28.3", "2026.28.4", "2026.29.0", "2026.30.0", "2026.31.0", "2026.32.0", "2026.33.0", "2026.34.0", "2026.35.0", "2026.36.0", "2026.37.0", "2026.38.0", "2026.38.1", "2026.38.2", "2026.38.3", "2026.38.4", "2026.39.0", "2026.40.0", "2026.41.0", "2026.41.1", "2026.42.0", "2026.43.0", "2026.44.0", "2026.45.0", "2026.46.0", "2026.47.0", "2026.48.0", "2026.49.0", "2026.50.0", "2026.51.0", "2026.52.0", "2026.53.0", "2026.54.0", "2026.55.0", "2026.56.0", "2026.57.0", "2026.58.0", "2026.59.0", "2026.60.0", "2026.61.0", "2026.62.0", "2026.63.0", "2026.64.0", "2026.65.0", "2026.66.0", "2026.67.0", "2026.68.0", "2026.69.0", "2026.70.0", "2026.71.0", "2026.72.0", "2026.73.0", "2026.74.0", "2026.75.0", "2026.76.0", "2026.77.0", "2026.77.1", "2026.78.0", "2026.78.1", "2026.78.2", "2026.78.3", "2026.78.4", "2026.79.0", "2026.79.1", "2026.79.2", "2026.79.3", "2026.79.4"])
         codenames = [r["codename"] for r in rel_data["releases"]]
-        self.assertEqual(codenames, ["Lupo", "Lupo", "Aglo", "Vulpo", "Pantero", "Urso", "Urso", "Delfeno", "Delfeno", "Strigo", "Strigo", "Strigo", "Strigo", "Linko", "Falko", "Leono", "Tigro", "Tigro", "Cervo", "Cervo", "Jaguaro", "Orko", "Orko", "Orko", "Orko", "Orko", "Orko", "Orko", "Kondoro", "Kondoro", "Pumo", "Kastoro", "Kastoro", "Kastoro", "Kastoro", "Kastoro", "Lutro", "Lutro", "Kolibro", "Fenikso", "Papilio", "Drako", "Pegazo", "Cigno", "Korvo", "Korvo", "Gepardo", "Kameleono", "Albatroso", "Albatroso", "Albatroso", "Albatroso", "Albatroso", "Oktopo", "Flamingo", "Pingveno", "Narvalo", "Hirundo", "Testudo", "Pavo", "Gazelo", "Bizono", "Salamandro", "Salamandro", "Salamandro", "Salamandro", "Salamandro", "Tukano", "Pando", "Koalo", "Koalo", "Baleno", "Elefanto", "Kanguruo", "Zebro", "Pelikano", "Leopardo", "Alko", "Krokodilo", "Rinoceronto", "Hipopotamo", "Foko", "Meduzo", "Skorpio", "Manto", "Oceloto", "Kamelo", "Lamo", "Hieno", "Kormorano", "Iguano", "Vombato", "Kapibaro", "Tapiro", "Lemuro", "Surikato", "Antilopo", "Ardeo", "Reno", "Melo", "Marteso", "Ibekso", "Belugo", "Kivio", "Marmoto", "Pufino", "Cikonio", "Cikonio", "Kojoto", "Kojoto", "Kojoto", "Kojoto", "Kojoto", "Erinaco", "Erinaco", "Erinaco", "Erinaco"])
-        self.assertEqual(rel_data["current_version"], "2026.79.3")
+        self.assertEqual(codenames, ["Lupo", "Lupo", "Aglo", "Vulpo", "Pantero", "Urso", "Urso", "Delfeno", "Delfeno", "Strigo", "Strigo", "Strigo", "Strigo", "Linko", "Falko", "Leono", "Tigro", "Tigro", "Cervo", "Cervo", "Jaguaro", "Orko", "Orko", "Orko", "Orko", "Orko", "Orko", "Orko", "Kondoro", "Kondoro", "Pumo", "Kastoro", "Kastoro", "Kastoro", "Kastoro", "Kastoro", "Lutro", "Lutro", "Kolibro", "Fenikso", "Papilio", "Drako", "Pegazo", "Cigno", "Korvo", "Korvo", "Gepardo", "Kameleono", "Albatroso", "Albatroso", "Albatroso", "Albatroso", "Albatroso", "Oktopo", "Flamingo", "Pingveno", "Narvalo", "Hirundo", "Testudo", "Pavo", "Gazelo", "Bizono", "Salamandro", "Salamandro", "Salamandro", "Salamandro", "Salamandro", "Tukano", "Pando", "Koalo", "Koalo", "Baleno", "Elefanto", "Kanguruo", "Zebro", "Pelikano", "Leopardo", "Alko", "Krokodilo", "Rinoceronto", "Hipopotamo", "Foko", "Meduzo", "Skorpio", "Manto", "Oceloto", "Kamelo", "Lamo", "Hieno", "Kormorano", "Iguano", "Vombato", "Kapibaro", "Tapiro", "Lemuro", "Surikato", "Antilopo", "Ardeo", "Reno", "Melo", "Marteso", "Ibekso", "Belugo", "Kivio", "Marmoto", "Pufino", "Cikonio", "Cikonio", "Kojoto", "Kojoto", "Kojoto", "Kojoto", "Kojoto", "Erinaco", "Erinaco", "Erinaco", "Erinaco", "Erinaco"])
+        self.assertEqual(rel_data["current_version"], "2026.79.4")
         self.assertEqual(rel_data["current_codename"], "Erinaco")
 
         for cl_path in (
@@ -463,7 +463,7 @@ class TestKosmioOS(unittest.TestCase):
         ):
             self.assertTrue(cl_path.exists(), f"Changelog fehlt: {cl_path}")
             txt = cl_path.read_text(encoding="utf-8")
-            for ver in ("2026.1.0", "2026.45.0", "2026.79.0", "2026.79.1", "2026.79.2", "2026.79.3", "Erinaco"):
+            for ver in ("2026.1.0", "2026.45.0", "2026.79.0", "2026.79.1", "2026.79.2", "2026.79.3", "2026.79.4", "Erinaco"):
                 self.assertIn(ver, txt)
 
         about_html = (REPO_ROOT / "docs" / "about-preview.html").read_text(encoding="utf-8")
@@ -5393,6 +5393,102 @@ class TestKosmioOS(unittest.TestCase):
         fl_sh = (REPO_ROOT / "tools" / "kosmio-containers" / "kosmio-firstlogin-init.sh").read_text(encoding="utf-8")
         self.assertIn("--with-online-bundles", fl_sh)
         self.assertIn("firefox.desktop", fl_sh)
+
+    def test_111_installation_simplification_pack_12_features(self) -> None:
+        # #1 & #7 & #8: Slim-Exclusion + Merge-Skripte + Node 24 + GHA Cache + SPDX-2.3 SBOM
+        wf = (REPO_ROOT / ".github" / "workflows" / "build-iso-mainline.yml").read_text(encoding="utf-8")
+        for tok in ("actions/checkout@v5", "actions/setup-python@v6", "actions/upload-artifact@v5", "docker/build-push-action@v6", "cache-from: type=gha", "merge-iso.ps1", "merge-iso.sh", "--export-spdx", "Get-FileHash"):
+            self.assertIn(tok, wf)
+
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            # #8: Echtes SPDX-2.3 SBOM generieren & validieren
+            spdx_out = root / "kosmio-test.spdx.json"
+            subprocess.run(
+                [sys.executable, "-W", "error", str(REPO_ROOT / "tools" / "kosmio-notices" / "generate_notices.py"), "--repo-root", str(REPO_ROOT), "--output-json", str(root / "n.json"), "--output-md", str(root / "n.md"), "--export-spdx", str(spdx_out), "--quiet"],
+                check=True, capture_output=True, text=True,
+            )
+            sbom = json.loads(spdx_out.read_text(encoding="utf-8"))
+            self.assertEqual(sbom["spdxVersion"], "SPDX-2.3")
+            self.assertEqual(sbom["SPDXID"], "SPDXRef-DOCUMENT")
+            self.assertGreaterEqual(len(sbom["packages"]), 500)
+
+            # #15: Live-Hardware-Ampel (kosmio-profiles hw-check --json)
+            prof_py = REPO_ROOT / "tools" / "kosmio-profiles" / "kosmio_profiles.py"
+            r_hw = subprocess.run([sys.executable, "-W", "error", str(prof_py), "hw-check", "--json"], check=True, capture_output=True, text=True)
+            hw_data = json.loads(r_hw.stdout)
+            self.assertIn(hw_data["overall"], ("green", "yellow", "red"))
+            self.assertEqual(len(hw_data["checks"]), 8)
+
+            # #16: Arch-Mirror-Turbolader (deterministisch gegen lokale Status-JSON + Backup)
+            st_json = root / "mirrors.json"
+            st_json.write_text(json.dumps({
+                "urls": [
+                    {"url": "https://mirror.de.example/archlinux/", "protocol": "https", "active": True, "completion_pct": 1.0, "country_code": "DE", "country": "Germany", "score": 0.4},
+                    {"url": "https://mirror.at.example/archlinux/", "protocol": "https", "active": True, "completion_pct": 1.0, "country_code": "AT", "country": "Austria", "score": 0.8},
+                    {"url": "http://insecure.de.example/archlinux/", "protocol": "http", "active": True, "completion_pct": 1.0, "country_code": "DE", "country": "Germany", "score": 0.1},
+                ]
+            }), encoding="utf-8")
+            ml_out = root / "mirrorlist"
+            ml_out.write_text("# old\n", encoding="utf-8")
+            r_om = subprocess.run(
+                [sys.executable, "-W", "error", str(prof_py), "optimize-mirrors", "--countries", "DE,AT", "--limit", "5", "--status-file", str(st_json), "--output", str(ml_out), "--json"],
+                check=True, capture_output=True, text=True,
+            )
+            om_data = json.loads(r_om.stdout)
+            self.assertEqual(len(om_data["selected"]), 2)
+            self.assertIn("https://mirror.de.example/archlinux/$repo/os/$arch", ml_out.read_text(encoding="utf-8"))
+            self.assertTrue((root / "mirrorlist.kosmio.bak").exists())
+
+            # #5: Firefox Policies + Firefox/LuxoraView Theme-Sync bei kosmio-theme apply
+            ff_pol = json.loads((REPO_ROOT / "archiso" / "airootfs" / "etc" / "firefox" / "policies" / "policies.json").read_text(encoding="utf-8"))
+            self.assertTrue(ff_pol["policies"]["DisableTelemetry"])
+            ff_prof = root / ".mozilla" / "firefox" / "abc123.default-release"
+            ff_prof.mkdir(parents=True)
+            env = dict(os.environ)
+            env["HOME"] = str(root)
+            env["USERPROFILE"] = str(root)
+            env.pop("XDG_CONFIG_HOME", None)
+            subprocess.run(
+                [sys.executable, "-W", "error", str(REPO_ROOT / "tools" / "kosmio-theme" / "kosmio_theme.py"), "--repo-root", str(REPO_ROOT), "apply", "windows-11", "--mode", "dark"],
+                check=True, capture_output=True, text=True, env=env,
+            )
+            self.assertIn("ui.systemUsesDarkTheme", (ff_prof / "user.js").read_text(encoding="utf-8"))
+            self.assertIn("--kosmio-accent", (ff_prof / "chrome" / "userChrome.css").read_text(encoding="utf-8"))
+            lux_sync = json.loads((root / ".config" / "LuxoraView" / "kosmio-theme-sync.json").read_text(encoding="utf-8"))
+            self.assertEqual(lux_sync["theme_id"], "windows-11")
+            self.assertTrue(lux_sync["is_dark"])
+
+            # #6: Offline-Retry-Queue + Live-Log + retry-pending in kosmio-first-run
+            fr_py = REPO_ROOT / "tools" / "kosmio-containers" / "kosmio_first_run.py"
+            r_off = subprocess.run(
+                [sys.executable, "-W", "error", str(fr_py), "install-bundle", "vivaldi", "discord", "--require-online", "--simulate-offline", "--home", str(root), "--json"],
+                check=True, capture_output=True, text=True,
+            )
+            self.assertEqual(json.loads(r_off.stdout)["status"], "deferred-offline")
+            self.assertTrue((root / ".config" / "kosmio" / "pending-bundles.json").exists())
+            self.assertTrue((root / ".local" / "state" / "kosmio" / "first-run.log").exists())
+            r_rp = subprocess.run(
+                [sys.executable, "-W", "error", str(fr_py), "retry-pending", "--configure-only", "--home", str(root), "--json"],
+                check=True, capture_output=True, text=True,
+            )
+            self.assertEqual(json.loads(r_rp.stdout)["configured"]["vivaldi"], "ok")
+            self.assertFalse((root / ".config" / "kosmio" / "pending-bundles.json").exists())
+
+        # #2, #3, #10, #11, #13: Installer-Profile, Pre-Flight, VM-Blackscreen-Schutz & Autostart-Staffelung
+        for prof_name in ("desktop-single-disk.json", "dualboot-windows.json", "laptop-luks2-tpm2.json"):
+            pdata = json.loads((REPO_ROOT / "docs" / "install-profiles" / prof_name).read_text(encoding="utf-8"))
+            self.assertTrue(pdata["disk"].startswith("/dev/"))
+        inst_sh = (REPO_ROOT / "installer" / "kosmio-install.sh").read_text(encoding="utf-8")
+        self.assertIn("--validate-config", inst_sh)
+        self.assertIn("LIVE_BOOT_SRC", inst_sh)
+        self.assertIn("21474836480", inst_sh)
+        self.assertIn("MOZ_ENABLE_WAYLAND=1", inst_sh)
+        vm_sh = (REPO_ROOT / "archiso" / "airootfs" / "etc" / "profile.d" / "kosmio-vm-graphics.sh").read_text(encoding="utf-8")
+        self.assertIn("hyperv_drm|qxl|bochs|bochs-drm|vboxvideo", vm_sh)
+        gir_auto = (REPO_ROOT / "archiso" / "airootfs" / "etc" / "xdg" / "autostart" / "girancora.desktop").read_text(encoding="utf-8")
+        self.assertIn("/run/archiso", gir_auto)
+        self.assertIn("X-GNOME-Autostart-Delay=3", gir_auto)
 
 
 if __name__ == "__main__":

@@ -61,3 +61,10 @@ handbrake
 mkvtoolnix-gui
 calibre
 xournalpp
+# Weitere optionale Medien-, Foto- & VM-Apps (nachladbar via kosmio-first-run --gui)
+darktable
+shotwell
+gnome-boxes
+strawberry
+aegisub
+vym

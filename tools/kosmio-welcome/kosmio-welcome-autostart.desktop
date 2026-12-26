@@ -7,3 +7,4 @@ Icon=start-here
 Terminal=false
 OnlyShowIn=COSMIC;GNOME;KDE;XFCE;
 X-GNOME-Autostart-enabled=true
+X-GNOME-Autostart-Delay=2

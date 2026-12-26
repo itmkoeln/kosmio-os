@@ -27,16 +27,19 @@ on:
 permissions:
   contents: write
 
+env:
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: "true"
+
 jobs:
   audit-gate:
     name: 3-Runden Release-Audit & Regressionstests
     runs-on: ubuntu-latest
     steps:
       - name: Repository auschecken
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Python 3.13 einrichten
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v6
         with:
           python-version: "3.13"
 
@@ -60,7 +63,7 @@ jobs:
 
       - name: Audit-Bericht als Artifact sichern
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v5
         with:
           name: kosmio-audit-report
           path: |
@@ -79,7 +82,7 @@ jobs:
     timeout-minutes: 180
     steps:
       - name: Repository auschecken
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Runner-Speicherplatz für Archiso maximieren
         run: |
@@ -96,9 +99,18 @@ jobs:
           echo "codename=${KOSMIO_CODENAME}" >> "$GITHUB_OUTPUT"
           echo "edition=slim" >> "$GITHUB_OUTPUT"
 
-      - name: Kosmio Arch-Mainline Docker-Builder bauen
-        run: |
-          docker build -f docker/Dockerfile.builder -t kosmio-os-builder:latest docker
+      - name: Docker Buildx einrichten (für GHA-Layer-Cache)
+        uses: docker/setup-buildx-action@v3
+
+      - name: Kosmio Arch-Mainline Docker-Builder bauen (mit GHA-Cache)
+        uses: docker/build-push-action@v6
+        with:
+          context: docker
+          file: docker/Dockerfile.builder
+          tags: kosmio-os-builder:latest
+          load: true
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
 
       - name: Bootfähige redistribuierbare Kosmio OS Mainline Slim-ISO bauen
         run: |
@@ -125,16 +137,24 @@ jobs:
           fi
           ls -lh out/
 
-      - name: SHA-256 & optionalen 1,9-GiB-Split für GitHub Releases erzeugen
+      - name: SHA-256, SPDX-2.3-SBOM, 1,9-GiB-Split & 1-Klick-Merge-Skripte erzeugen
         if: inputs.check_only != true
         run: |
+          python3 tools/kosmio-notices/generate_notices.py \
+            --repo-root "$PWD" \
+            --export-spdx "out/kosmio-os-${{ steps.meta.outputs.version }}-sbom.spdx.json"
           cd out
           rm -rf release-assets && mkdir -p release-assets
+          cp "kosmio-os-${{ steps.meta.outputs.version }}-sbom.spdx.json" release-assets/
           sha256sum *.iso > SHA256SUMS.txt || true
+          SPLIT_USED=0
+          ISO_BASE=""
           for iso in *.iso; do
             [[ -f "$iso" ]] || continue
+            ISO_BASE="$iso"
             size_bytes=$(stat -c%s "$iso")
             if (( size_bytes > 1990000000 )); then
+              SPLIT_USED=1
               echo "[Split] $iso ($size_bytes Bytes) > 1,9 GiB -> splitte für GitHub Release..."
               split -b 1900M "$iso" "${iso}.part"
               sha256sum "${iso}.part"* >> SHA256SUMS.txt
@@ -143,13 +163,54 @@ jobs:
               cp "$iso" release-assets/
             fi
           done
+          if [[ "$SPLIT_USED" -eq 1 && -n "$ISO_BASE" ]]; then
+            cat > release-assets/merge-iso.sh <<'SHEOF'
+          #!/usr/bin/env bash
+          set -euo pipefail
+          ISO_NAME="$(ls -1 *.iso.partaa | head -n1 | sed 's/\.partaa$//')"
+          echo "[Kosmio] Füge Teile zusammen -> ${ISO_NAME} ..."
+          cat "${ISO_NAME}.part"* > "${ISO_NAME}"
+          echo "[Kosmio] Prüfe SHA-256 Prüfsumme ..."
+          grep "  ${ISO_NAME}$" SHA256SUMS.txt | sha256sum -c -
+          echo "[OK] ${ISO_NAME} vollständig und verifiziert!"
+          SHEOF
+            sed -i 's/^          //' release-assets/merge-iso.sh
+            chmod +x release-assets/merge-iso.sh
+
+            cat > release-assets/merge-iso.ps1 <<'PSEOF'
+          $ErrorActionPreference = "Stop"
+          $first = Get-ChildItem -Filter "*.iso.partaa" | Select-Object -First 1
+          if (-not $first) { throw "Keine *.iso.partaa Datei im aktuellen Ordner gefunden." }
+          $isoName = $first.Name -replace '\.partaa$', ''
+          $parts = Get-ChildItem -Filter "$isoName.part*" | Sort-Object Name
+          Write-Host "[Kosmio] Füge $($parts.Count) Teile zusammen -> $isoName ..."
+          $outStream = [System.IO.File]::Create((Join-Path (Get-Location) $isoName))
+          try {
+              foreach ($p in $parts) {
+                  Write-Host "  + $($p.Name)"
+                  $inStream = [System.IO.File]::OpenRead($p.FullName)
+                  try { $inStream.CopyTo($outStream) } finally { $inStream.Dispose() }
+              }
+          } finally { $outStream.Dispose() }
+          Write-Host "[Kosmio] Prüfe SHA-256 Prüfsumme ..."
+          $actual = (Get-FileHash -Algorithm SHA256 $isoName).Hash.ToLower()
+          $expectedLine = Get-Content "SHA256SUMS.txt" | Where-Object { $_ -match [regex]::Escape($isoName) + '$' } | Select-Object -First 1
+          if ($expectedLine) {
+              $expected = ($expectedLine -split '\s+')[0].ToLower()
+              if ($actual -ne $expected) { throw "SHA-256 Mismatch! Erwartet: $expected, Gefunden: $actual" }
+              Write-Host "[OK] $isoName vollständig und SHA-256 verifiziert ($actual)!"
+          }
+          PSEOF
+            sed -i 's/^          //' release-assets/merge-iso.ps1
+          fi
+          sha256sum "kosmio-os-${{ steps.meta.outputs.version }}-sbom.spdx.json" >> SHA256SUMS.txt || true
           cp SHA256SUMS.txt release-assets/ || true
           cp *.iso.sha256 release-assets/ 2>/dev/null || true
           ls -lh release-assets/
 
-      - name: Slim-ISO-Artifacts hochladen (SHA256 + ISO/Teile)
+      - name: Slim-ISO-Artifacts hochladen (SHA256, SBOM & ISO/Teile)
         if: inputs.check_only != true
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v5
         with:
           name: kosmio-os-${{ steps.meta.outputs.version }}-${{ steps.meta.outputs.codename }}-slim
           path: |
@@ -167,15 +228,27 @@ jobs:
           body: |
             **Kosmio OS ${{ steps.meta.outputs.version }} („${{ steps.meta.outputs.codename }}“)** — Redistribuierbare Arch Mainline Slim-ISO + COSMIC Wayland
 
-            *Copyright © 2026 Thomas Müller (itm) • Build-System lizenziert unter MIT (Drittpakete gemäß `docs/LICENSES.md` & `third-party-notices.json`).*
+            *Copyright © 2026 Thomas Müller (itm) • Build-System lizenziert unter MIT (Drittpakete gemäß `docs/LICENSES.md`, `third-party-notices.json` & beiliegendem SPDX-2.3-SBOM `kosmio-os-${{ steps.meta.outputs.version }}-sbom.spdx.json`).*
 
             ### Hinweis zur Slim-ISO (Redistribution-Compliance)
             - Enthält **keine** nicht weiterverbreitbaren proprietären EULA-Pakete (`discord`, `vivaldi`, `steam`, `docker-desktop`).
-            - Vorinstalliert: **Firefox** (MPL-2.0), **GirAncora v1.23.0** (MIT, optisch an Kosmio OS angeglichen) & **LuxoraView v1.33.0** (MIT).
-            - Discord, Vivaldi, Steam, Docker Desktop & optionale Studio-/Dev-/Office-Suiten lassen sich beim ersten Start per 1-Klick über den **First-Install Nachlade-Assistenten** (`kosmio-first-run --gui` / `kosmio-first-run install-bundle ...`) oder `kosmio-store` laden und vollautomatisch fertig konfigurieren.
+            - Vorinstalliert: **Firefox** (MPL-2.0, Wayland + VA-API), **GirAncora v1.23.0** (MIT, optisch live an alle 11 Kosmio-Themes angeglichen) & **LuxoraView v1.33.0** (MIT).
+            - Discord, Vivaldi, Steam, Docker Desktop & optionale Studio-/Dev-/Office-Suiten lassen sich bereits im **Guided Installer** anhaken oder nach der Installation per 1-Klick über den **First-Install Nachlade-Assistenten** (`kosmio-first-run --gui`) automatisch laden & fertig konfigurieren.
 
-            Falls die ISO größer als 1,9 GiB ist, wurde sie automatisch in `.iso.part*`-Teile aufgeteilt:
+            ### ISO zusammenfügen & SHA-256 prüfen
+            Falls die ISO größer als 1,9 GiB ist, wurden `.iso.part*`-Teile sowie 1-Klick-Merge-Skripte mitgeliefert:
+
+            **Windows (PowerShell):**
+            ```powershell
+            .\merge-iso.ps1
+            # oder manuell prüfen:
+            Get-FileHash -Algorithm SHA256 kosmio-os-${{ steps.meta.outputs.version }}-*.iso
+            ```
+
+            **Linux / macOS:**
             ```bash
+            chmod +x merge-iso.sh && ./merge-iso.sh
+            # oder manuell:
             cat kosmio-os-*.iso.part* > kosmio-os-${{ steps.meta.outputs.version }}.iso
             sha256sum -c SHA256SUMS.txt
             ```

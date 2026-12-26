@@ -5,7 +5,7 @@
 // ============================================================================
 
 // --- BEGIN KOSMIO DYNAMIC METADATA ---
-kosmio_version = "2026.79.3";
+kosmio_version = "2026.79.4";
 kosmio_codename = "Erinaco";
 kosmio_codename_de = "Igel";
 accent_r = 0.00;

@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=GirAncora (Kosmio Ring-Starter)
+Comment=Startet GirAncora nach der Installation zeitversetzt im Kosmio-Design (nicht im Live-Installer)
+Exec=sh -c 'test ! -d /run/archiso && test -x /usr/bin/girancora && sleep 3 && exec /usr/bin/girancora'
+Icon=girancora
+Terminal=false
+OnlyShowIn=COSMIC;GNOME;KDE;XFCE;
+X-GNOME-Autostart-enabled=true
+X-GNOME-Autostart-Delay=3

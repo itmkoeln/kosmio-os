@@ -28,6 +28,7 @@ import html
 import json
 import os
 import shutil
+import socket
 import subprocess
 import sys
 import threading
@@ -90,10 +91,10 @@ ONDEMAND_BUNDLES: dict[str, dict[str, Any]] = {
         "custom_installer": "docker-desktop",
     },
     "creative-studio": {
-        "title": "Kreativ- & Streaming-Studio (Blender, OBS, GIMP, Kdenlive)",
+        "title": "Kreativ-, Foto- & Streaming-Studio (Blender, OBS, GIMP, Darktable, Kdenlive)",
         "category": "profile",
         "license": "GPL / LGPL (Open Source)",
-        "desc": "Installiert Blender, Krita, Kdenlive, OBS Studio, GIMP, Inkscape, Audacity, HandBrake & MKVToolNix und richtet OBS AV1/NVENC + Audio-Kabel ein",
+        "desc": "Installiert Blender, Krita, Kdenlive, OBS Studio, GIMP, Inkscape, Audacity, Darktable, Shotwell, Strawberry, Aegisub, HandBrake & MKVToolNix und richtet OBS AV1/NVENC + Audio-Kabel ein",
         "packages": [
             "blender",
             "krita",
@@ -104,16 +105,20 @@ ONDEMAND_BUNDLES: dict[str, dict[str, Any]] = {
             "audacity",
             "handbrake",
             "mkvtoolnix-gui",
+            "darktable",
+            "shotwell",
+            "strawberry",
+            "aegisub",
         ],
         "detect_bin": "obs",
         "profile_key": "ENABLE_CREATIVE",
     },
     "office-reading": {
-        "title": "Office, E-Books & Handschrift (LibreOffice DE, Calibre, Xournal++)",
+        "title": "Office, Mindmaps, E-Books & Handschrift (LibreOffice DE, Calibre, Xournal++, VYM)",
         "category": "profile",
         "license": "MPL-2.0 / GPL-3.0 (Open Source)",
-        "desc": "Installiert LibreOffice Fresh (Deutsch), Calibre & Xournal++ inkl. deutscher Büro-Voreinstellungen",
-        "packages": ["libreoffice-fresh", "libreoffice-fresh-de", "calibre", "xournalpp"],
+        "desc": "Installiert LibreOffice Fresh (Deutsch), Calibre, Xournal++ & VYM inkl. deutscher Büro-Voreinstellungen",
+        "packages": ["libreoffice-fresh", "libreoffice-fresh-de", "calibre", "xournalpp", "vym"],
         "detect_bin": "libreoffice",
         "profile_key": None,
     },
@@ -136,11 +141,11 @@ ONDEMAND_BUNDLES: dict[str, dict[str, Any]] = {
         "profile_key": "ENABLE_PROAUDIO",
     },
     "virt-full": {
-        "title": "QEMU Voll-Emulatoren & ARM64-UEFI (macOS / Classic Mac / iOS)",
+        "title": "QEMU Voll-Emulatoren, GNOME Boxes & ARM64-UEFI (macOS / Classic Mac / iOS)",
         "category": "profile",
-        "license": "GPL-2.0 / BSD (Open Source)",
-        "desc": "Installiert qemu-full & edk2-aarch64 und richtet alle VM-Arbeitsverzeichnisse für Multi-OS-Welten ein",
-        "packages": ["qemu-full", "edk2-aarch64"],
+        "license": "GPL-2.0 / LGPL-2.0 / BSD (Open Source)",
+        "desc": "Installiert qemu-full, edk2-aarch64 & gnome-boxes und richtet alle VM-Arbeitsverzeichnisse für Multi-OS-Welten ein",
+        "packages": ["qemu-full", "edk2-aarch64", "gnome-boxes"],
         "detect_bin": "qemu-system-aarch64",
         "profile_key": "ENABLE_MACOS",
     },
@@ -162,6 +167,68 @@ def _report_file(home: Path | None = None) -> Path:
 
 def _bundles_report_file(home: Path | None = None) -> Path:
     return (home or Path.home()) / ".config" / "kosmio" / "ondemand-bundles.json"
+
+
+def _pending_bundles_file(home: Path | None = None) -> Path:
+    return (home or Path.home()) / ".config" / "kosmio" / "pending-bundles.json"
+
+
+def _log_file(home: Path | None = None) -> Path:
+    return (home or Path.home()) / ".local" / "state" / "kosmio" / "first-run.log"
+
+
+def _append_log(msg: str, home: Path | None = None) -> None:
+    try:
+        lf = _log_file(home)
+        lf.parent.mkdir(parents=True, exist_ok=True)
+        ts = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+        with lf.open("a", encoding="utf-8", newline="\n") as fh:
+            fh.write(f"[{ts}] {msg}\n")
+    except OSError:
+        pass
+
+
+def _notify_user(title: str, body: str) -> None:
+    if shutil.which("notify-send") and (os.environ.get("WAYLAND_DISPLAY") or os.environ.get("DISPLAY")):
+        subprocess.run(["notify-send", title, body], capture_output=True, check=False)
+
+
+def _has_internet(timeout: float = 2.5) -> bool:
+    for host in ("archlinux.org", "github.com"):
+        try:
+            with socket.create_connection((host, 443), timeout=timeout):
+                return True
+        except OSError:
+            continue
+    return False
+
+
+def _save_pending_bundles(bundles: list[str], reason: str, home: Path | None = None) -> Path:
+    pf = _pending_bundles_file(home)
+    pf.parent.mkdir(parents=True, exist_ok=True)
+    existing: list[str] = []
+    if pf.exists():
+        try:
+            existing = list(json.loads(pf.read_text(encoding="utf-8")).get("pending", []))
+        except Exception:
+            existing = []
+    merged = list(dict.fromkeys([*existing, *bundles]))
+    payload = {
+        "updated_at": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
+        "reason": reason,
+        "pending": merged,
+    }
+    pf.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
+    return pf
+
+
+def _clear_pending_bundles(home: Path | None = None) -> None:
+    pf = _pending_bundles_file(home)
+    if pf.exists():
+        try:
+            pf.unlink()
+        except OSError:
+            pass
 
 
 def parse_env_conf(path: Path, defaults: dict[str, bool]) -> dict[str, bool]:
@@ -586,6 +653,8 @@ def install_and_configure_bundles(
     home: Path | None = None,
     dry_run: bool = False,
     skip_pkg_install: bool = False,
+    require_online: bool = False,
+    assume_offline: bool = False,
 ) -> dict[str, Any]:
     target_home = home or Path.home()
     resolved: list[str] = []
@@ -603,6 +672,22 @@ def install_and_configure_bundles(
             elif t in ONDEMAND_BUNDLES and t not in resolved:
                 resolved.append(t)
 
+    if require_online and not dry_run and not skip_pkg_install and (assume_offline or not _has_internet()):
+        pf = _save_pending_bundles(resolved, reason="offline-deferred", home=target_home)
+        _append_log(f"Offline erkannt -> {len(resolved)} Bundles in Retry-Queue vorgemerkt: {', '.join(resolved)}", target_home)
+        _notify_user(
+            "Kosmio OS — Nachladen wartet auf Internet",
+            f"{len(resolved)} ausgewählte Bundles ({', '.join(resolved)}) werden geladen, sobald WLAN/LAN aktiv ist.",
+        )
+        return {
+            "updated_at": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
+            "status": "deferred-offline",
+            "pending_file": str(pf),
+            "bundles": resolved,
+            "install_steps": [],
+            "configured": {bid: "deferred-offline" for bid in resolved},
+        }
+
     pacman_pkgs: list[str] = []
     custom_docker = False
     for bid in resolved:
@@ -615,7 +700,14 @@ def install_and_configure_bundles(
                     pacman_pkgs.append(p)
 
     install_steps: list[dict[str, Any]] = []
+    if not dry_run and resolved:
+        _append_log(f"Starte Bundle-Verarbeitung: {', '.join(resolved)}", target_home)
+        _notify_user("Kosmio OS — Lade & konfiguriere Bundles", f"Aktive Bundles: {', '.join(resolved)}")
+
     if not skip_pkg_install and pacman_pkgs:
+        # Vor großen Slim-Downloads automatisch die schnellsten HTTPS-Mirrors setzen (wenn root & online)
+        if not dry_run and hasattr(os, "geteuid") and os.geteuid() == 0:
+            _run_tool_if_present("kosmio-profiles", ["optimize-mirrors"], dry_run=False, timeout=20)
         cmd = _elevate_cmd(["pacman", "-S", "--noconfirm", "--needed", *pacman_pkgs])
         if dry_run:
             install_steps.append({"step": "pacman", "cmd": cmd, "status": "dry-run", "packages": pacman_pkgs})
@@ -627,19 +719,25 @@ def install_and_configure_bundles(
                 "status": "ok" if proc.returncode == 0 else f"warn (rc={proc.returncode})",
                 "packages": pacman_pkgs,
             })
+            _append_log(f"pacman -S ({len(pacman_pkgs)} Pakete) -> rc={proc.returncode}", target_home)
         else:
             install_steps.append({"step": "pacman", "cmd": cmd, "status": "skipped (pacman not present)", "packages": pacman_pkgs})
 
     if not skip_pkg_install and custom_docker:
         dd_res = _run_tool_if_present("kosmio-containers", ["setup-docker-desktop"], dry_run, timeout=300)
         install_steps.append({"step": "docker-desktop", "status": dd_res})
+        _append_log(f"docker-desktop setup -> {dd_res}", target_home)
 
     configured: dict[str, str] = {}
     for bid in resolved:
         configured[bid] = _configure_bundle(bid, target_home, dry_run=dry_run)
+        if not dry_run:
+            _append_log(f"Konfiguriert: {bid} -> {configured[bid]}", target_home)
 
     payload = {
         "updated_at": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
+        "status": "dry-run" if dry_run else "ok",
+        "log_file": str(_log_file(target_home)),
         "bundles": resolved,
         "install_steps": install_steps,
         "configured": configured,
@@ -648,6 +746,8 @@ def install_and_configure_bundles(
         brf = _bundles_report_file(target_home)
         brf.parent.mkdir(parents=True, exist_ok=True)
         brf.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
+        _clear_pending_bundles(target_home)
+        _notify_user("Kosmio OS — Bundles fertig eingerichtet", f"{len(resolved)} Bundle(s) erfolgreich geladen & konfiguriert.")
     return payload
 
 
@@ -694,8 +794,8 @@ def cmd_run(
     if with_online_bundles:
         queued = parse_bundles_conf(bundles_conf)
         if queued:
-            b_res = install_and_configure_bundles(queued, home=home, dry_run=dry_run)
-            results["ondemand_bundles"] = f"{'dry-run' if dry_run else 'ok'} ({', '.join(b_res['bundles'])})"
+            b_res = install_and_configure_bundles(queued, home=home, dry_run=dry_run, require_online=True)
+            results["ondemand_bundles"] = f"{b_res.get('status', 'ok')} ({', '.join(b_res['bundles'])})"
         else:
             results["ondemand_bundles"] = "none-queued (via kosmio-first-run --gui nachladbar)"
 
@@ -925,7 +1025,14 @@ def main(argv: list[str] | None = None) -> int:
     p_ib.add_argument("bundles", nargs="+", help="Bundle-IDs (z. B. vivaldi discord steam-gaming docker-desktop, oder all-proprietary / all)")
     p_ib.add_argument("--home", type=Path, default=None, help="Alternatives Benutzer-Home-Verzeichnis")
     p_ib.add_argument("--configure-only", action="store_true", help="Nur Konfigurations-Routine ohne Paket-Download ausführen")
+    p_ib.add_argument("--require-online", action="store_true", help="Bei Offline-Status sauber in Retry-Queue vormerken")
+    p_ib.add_argument("--simulate-offline", action="store_true", help="Offline-Retry-Queue-Verhalten deterministisch testen")
     p_ib.add_argument("--json", action="store_true", help="Ergebnis als JSON ausgeben")
+
+    p_rp = sub.add_parser("retry-pending", help="Offline vorgemerkte Nachlade-Bundles jetzt fortsetzen")
+    p_rp.add_argument("--home", type=Path, default=None, help="Alternatives Benutzer-Home-Verzeichnis")
+    p_rp.add_argument("--configure-only", action="store_true", help="Nur Konfiguration ohne Paket-Download")
+    p_rp.add_argument("--json", action="store_true", help="Ergebnis als JSON ausgeben")
 
     p_run = sub.add_parser("run", help="Alle ausgewählten Apps, Profile & Subsysteme jetzt vorprovisionieren")
     p_run.add_argument("--with-online-flatpaks", action="store_true", help="Bei Internetverbindung auch Heroic Flatpak im Hintergrund laden")
@@ -944,13 +1051,31 @@ def main(argv: list[str] | None = None) -> int:
             home=args.home,
             dry_run=args.dry_run,
             skip_pkg_install=args.configure_only,
+            require_online=args.require_online,
+            assume_offline=args.simulate_offline,
         )
         if args.json:
             print(json.dumps(res, indent=2, ensure_ascii=False))
         else:
-            print(f"[First-Install] Bundles verarbeitet: {', '.join(res['bundles'])}")
+            print(f"[First-Install] Bundles verarbeitet ({res.get('status')}): {', '.join(res['bundles'])}")
             for bid, st in res["configured"].items():
                 print(f"  • {bid:<20} : {st}")
+        return 0
+    if args.command == "retry-pending":
+        pf = _pending_bundles_file(args.home)
+        pending = json.loads(pf.read_text(encoding="utf-8")).get("pending", []) if pf.exists() else []
+        if not pending:
+            out = {"status": "empty", "bundles": [], "configured": {}}
+            print(json.dumps(out, indent=2) if args.json else "[First-Install] Keine offenen Bundles in der Retry-Queue.")
+            return 0
+        res = install_and_configure_bundles(
+            pending,
+            home=args.home,
+            dry_run=args.dry_run,
+            skip_pkg_install=args.configure_only,
+            require_online=not args.configure_only,
+        )
+        print(json.dumps(res, indent=2, ensure_ascii=False) if args.json else f"[First-Install] Retry-Queue verarbeitet: {', '.join(res['bundles'])}")
         return 0
     if args.command == "run":
         return cmd_run(

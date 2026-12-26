@@ -1068,11 +1068,78 @@ def generate_notices(repo_root: Path | None, output_json: Path, output_md: Path)
     return payload
 
 
+def export_spdx_sbom(payload: dict[str, Any], output_spdx: Path) -> Path:
+    """Exportiert ein standardkonformes SPDX-2.3-JSON-SBOM aus den gesammelten Notices."""
+    ver = str(payload.get("os_version", "2026.79.4"))
+    code = str(payload.get("os_codename", "Erinaco"))
+    created = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    packages: list[dict[str, Any]] = [
+        {
+            "SPDXID": "SPDXRef-KosmioOS",
+            "name": f"Kosmio OS ({code})",
+            "versionInfo": ver,
+            "supplier": "Person: Thomas Müller (itm)",
+            "downloadLocation": "https://github.com/itmkoeln/kosmio-os",
+            "filesAnalyzed": False,
+            "licenseConcluded": "MIT",
+            "licenseDeclared": "MIT",
+            "copyrightText": "Copyright © 2026 Thomas Müller (itm)",
+        }
+    ]
+    relationships: list[dict[str, str]] = [
+        {
+            "spdxElementId": "SPDXRef-DOCUMENT",
+            "relationshipType": "DESCRIBES",
+            "relatedSpdxElement": "SPDXRef-KosmioOS",
+        }
+    ]
+    for idx, entry in enumerate(payload.get("entries", []), 1):
+        safe_id = f"SPDXRef-Pkg-{idx}"
+        lic = str(entry.get("license") or "NOASSERTION").strip() or "NOASSERTION"
+        url = str(entry.get("url") or "NOASSERTION").strip() or "NOASSERTION"
+        packages.append({
+            "SPDXID": safe_id,
+            "name": str(entry.get("name", f"pkg-{idx}")),
+            "versionInfo": str(entry.get("version", "mainline")),
+            "downloadLocation": url,
+            "filesAnalyzed": False,
+            "licenseConcluded": "NOASSERTION",
+            "licenseDeclared": lic,
+            "copyrightText": str(entry.get("notice") or "NOASSERTION")[:240],
+        })
+        relationships.append({
+            "spdxElementId": "SPDXRef-KosmioOS",
+            "relationshipType": "CONTAINS",
+            "relatedSpdxElement": safe_id,
+        })
+    sbom = {
+        "spdxVersion": "SPDX-2.3",
+        "dataLicense": "CC0-1.0",
+        "SPDXID": "SPDXRef-DOCUMENT",
+        "name": f"kosmio-os-{ver}-{code.lower()}-sbom",
+        "documentNamespace": f"https://github.com/itmkoeln/kosmio-os/releases/tag/v{ver}#spdx",
+        "creationInfo": {
+            "created": created,
+            "creators": [
+                "Person: Thomas Müller (itm)",
+                "Tool: kosmio-notices-spdx-2.3",
+            ],
+            "licenseListVersion": "3.25",
+        },
+        "packages": packages,
+        "relationships": relationships,
+    }
+    output_spdx.parent.mkdir(parents=True, exist_ok=True)
+    output_spdx.write_text(json.dumps(sbom, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
+    return output_spdx
+
+
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="Kosmio OS Third-Party Notices Generator")
+    parser = argparse.ArgumentParser(description="Kosmio OS Third-Party Notices & SPDX-2.3 SBOM Generator")
     parser.add_argument("--repo-root", type=Path, default=None, help="Pfad zum Kosmio-Repository")
     parser.add_argument("--output-json", type=Path, default=None, help="Zielpfad für JSON")
     parser.add_argument("--output-md", type=Path, default=None, help="Zielpfad für Markdown")
+    parser.add_argument("--export-spdx", type=Path, default=None, help="Optionales SPDX-2.3-JSON-SBOM schreiben")
     parser.add_argument("--quiet", action="store_true", help="Nur bei Fehlern ausgeben")
     args = parser.parse_args(argv)
 
@@ -1094,11 +1161,15 @@ def main(argv: list[str] | None = None) -> int:
 
     out_md = args.output_md or out_json.with_name("THIRD_PARTY_NOTICES.md")
     result = generate_notices(repo_root, out_json, out_md)
+    if args.export_spdx:
+        export_spdx_sbom(result, args.export_spdx)
     if not args.quiet:
         print(
             f"[Notices] {result['total_entries']} Einträge synchronisiert "
             f"(Version: {result['os_version']}, Modus: {result['source_mode']}, Stand: {result['generated_at']}) -> {out_json}"
         )
+        if args.export_spdx:
+            print(f"[SBOM] SPDX-2.3 SBOM geschrieben -> {args.export_spdx}")
     return 0
 
 

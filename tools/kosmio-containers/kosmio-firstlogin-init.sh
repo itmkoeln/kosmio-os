@@ -60,9 +60,11 @@ if [[ -f /usr/lib/systemd/user/docker-desktop.service ]] && command -v systemctl
     systemctl --user enable docker-desktop.service >/dev/null 2>&1 || true
 fi
 
-# 5. Vollständiges First-Run Preprovisioning aller ausgewählten Apps, Profile, Subsysteme & vorgemerkter Slim-Bundles
+# 5. Vollständiges First-Run Preprovisioning inkl. sichtbarem Log (~/.local/state/kosmio/first-run.log) & Retry-Queue
+LOG_DIR="${HOME}/.local/state/kosmio"
+mkdir -p "${LOG_DIR}"
 if [[ -x /usr/local/bin/kosmio-first-run ]]; then
-    /usr/local/bin/kosmio-first-run run --with-online-flatpaks --with-online-bundles >/dev/null 2>&1 || true
+    /usr/local/bin/kosmio-first-run run --with-online-flatpaks --with-online-bundles >> "${LOG_DIR}/first-run.log" 2>&1 || true
 else
     if [[ -f /etc/kosmio/subsystems.conf ]]; then
         # shellcheck disable=SC1091

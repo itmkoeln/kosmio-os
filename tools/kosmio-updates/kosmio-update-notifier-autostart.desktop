@@ -2,6 +2,7 @@
 Type=Application
 Name=Kosmio Update-Notifier
 Comment=Prüft beim Login im installierten System auf Arch-, Flatpak-, Snap- & LVFS-Firmware-Updates
-Exec=/usr/local/bin/kosmio-updates check --notify
+Exec=sh -c 'test ! -d /run/archiso && sleep 15 && exec /usr/local/bin/kosmio-updates check --notify'
 X-GNOME-Autostart-enabled=true
+X-GNOME-Autostart-Delay=15
 NoDisplay=true

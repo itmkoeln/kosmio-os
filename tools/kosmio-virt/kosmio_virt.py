@@ -134,13 +134,27 @@ def cmd_auto_start(dry_run: bool, force_hv: str | None) -> int:
             # --no-block verhindert systemd-Deadlock mit Before=cosmic-greeter.service!
             subprocess.run(["systemctl", "start", "--no-block", str(svc)], check=False)
 
-    # COSMIC Wayland / Smithay / Iced VM-Rendering-Kompatibilität (verhindert schwarzen Bildschirm in VMware/VBox/Hyper-V)
+    # COSMIC Wayland / Smithay / Iced VM-Rendering-Kompatibilität (verhindert schwarzen Bildschirm in VMware/VBox/Hyper-V/QEMU)
+    drm_drivers: set[str] = set()
+    drm_root = Path("/sys/class/drm")
+    if drm_root.exists():
+        for drv_link in drm_root.glob("card*/device/driver"):
+            try:
+                drm_drivers.add(drv_link.resolve().name)
+            except OSError:
+                pass
     env_lines = [
         "ICED_BACKEND=tiny-skia",
         "WGPU_BACKEND=gl",
         "WLR_NO_HARDWARE_CURSORS=1",
+        "COSMIC_DATA_CONTROL_ENABLED=1",
     ]
-    if not Path("/dev/dri/renderD128").exists():
+    needs_sw = (
+        not Path("/dev/dri/renderD128").exists()
+        or hv in ("microsoft", "oracle")
+        or bool(drm_drivers & {"hyperv_drm", "qxl", "bochs", "bochs-drm", "vboxvideo"})
+    )
+    if needs_sw:
         env_lines.extend(["LIBGL_ALWAYS_SOFTWARE=1", "GALLIUM_DRIVER=llvmpipe"])
     print(f"  -> Schreibe VM-COSMIC-Grafikumgebung nach {VM_COSMIC_ENV_FILE}: {', '.join(env_lines)}")
     if not dry_run:

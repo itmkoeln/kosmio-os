@@ -114,11 +114,95 @@ def _build_default_girancora_xml(design: str, back_rgb: int, accent_rgb: int, op
     )
 
 
+def _reload_running_girancora() -> bool:
+    """Startet ein bereits laufendes GirAncora sanft neu, damit Theme-Wechsel sofort live sichtbar werden."""
+    if os.name != "posix" or not (os.environ.get("WAYLAND_DISPLAY") or os.environ.get("DISPLAY")):
+        return False
+    gir_bin = shutil.which("girancora") or ("/usr/bin/girancora" if Path("/usr/bin/girancora").exists() else None)
+    if not gir_bin or not shutil.which("pgrep"):
+        return False
+    chk = subprocess.run(["pgrep", "-f", "GirAncora.Desktop"], capture_output=True, text=True, check=False)
+    if chk.returncode != 0 or not chk.stdout.strip():
+        return False
+    if shutil.which("pkill"):
+        subprocess.run(["pkill", "-TERM", "-f", "GirAncora.Desktop"], capture_output=True, check=False)
+    subprocess.Popen([gir_bin], stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, start_new_session=True)
+    return True
+
+
+def sync_firefox_and_luxoraview_theme(
+    theme: dict[str, Any] | None,
+    mode: str = "dark",
+    home: Path | None = None,
+    dry_run: bool = False,
+) -> dict[str, Any]:
+    """Synchronisiert Firefox (Wayland/VA-API + Kosmio Akzent/Dark-Mode) & LuxoraView mit dem aktiven Kosmio-Theme."""
+    target_home = home or Path.home()
+    theme_id = theme["id"] if theme else "kosmio-default"
+    pal = theme[mode] if theme else KOSMIO_DEFAULT_PALETTE.get(mode, KOSMIO_DEFAULT_PALETTE["dark"])
+    is_dark = mode == "dark"
+
+    ff_js_path = target_home / ".config" / "kosmio" / "firefox-kosmio-theme.js"
+    lux_sync_path = target_home / ".config" / "LuxoraView" / "kosmio-theme-sync.json"
+
+    user_js_body = (
+        f"// Kosmio OS Firefox Surface Theme Sync: {theme_id} ({mode})\n"
+        f'user_pref("ui.systemUsesDarkTheme", {1 if is_dark else 0});\n'
+        f'user_pref("layout.css.prefers-color-scheme.content-override", {0 if is_dark else 1});\n'
+        'user_pref("media.ffmpeg.vaapi.enabled", true);\n'
+        'user_pref("gfx.webrender.all", true);\n'
+        'user_pref("toolkit.legacyUserProfileCustomizations.stylesheets", true);\n'
+        'user_pref("widget.use-xdg-desktop-portal.file-picker", 1);\n'
+    )
+    user_chrome_css = (
+        f"/* Kosmio OS Firefox Surface Accent: {theme_id} ({mode}) */\n"
+        f":root {{ --kosmio-accent: {pal['accent']}; --kosmio-surface: {pal['surface']}; --kosmio-panel: {pal['panel']}; }}\n"
+        ".tabbrowser-tab[selected='true'] .tab-background { border-top: 2px solid var(--kosmio-accent) !important; }\n"
+        "#urlbar[focused='true'] > #urlbar-background { border-color: var(--kosmio-accent) !important; }\n"
+    )
+    lux_payload = {
+        "source": "kosmio-theme",
+        "theme_id": theme_id,
+        "mode": mode,
+        "is_dark": is_dark,
+        "accent": pal["accent"],
+        "surface": pal["surface"],
+        "background": pal["bg"],
+        "foreground": pal["fg"],
+    }
+
+    synced_profiles: list[str] = []
+    if not dry_run:
+        ff_js_path.parent.mkdir(parents=True, exist_ok=True)
+        ff_js_path.write_text(user_js_body, encoding="utf-8", newline="\n")
+        ff_root = target_home / ".mozilla" / "firefox"
+        if ff_root.exists():
+            for prof in sorted(ff_root.glob("*.default*")):
+                if not prof.is_dir():
+                    continue
+                (prof / "user.js").write_text(user_js_body, encoding="utf-8", newline="\n")
+                chrome_dir = prof / "chrome"
+                chrome_dir.mkdir(parents=True, exist_ok=True)
+                (chrome_dir / "userChrome.css").write_text(user_chrome_css, encoding="utf-8", newline="\n")
+                synced_profiles.append(prof.name)
+        lux_sync_path.parent.mkdir(parents=True, exist_ok=True)
+        lux_sync_path.write_text(json.dumps(lux_payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
+
+    return {
+        "theme_id": theme_id,
+        "mode": mode,
+        "firefox_template": str(ff_js_path),
+        "firefox_profiles_synced": synced_profiles,
+        "luxoraview_sync": str(lux_sync_path),
+    }
+
+
 def sync_girancora_theme(
     theme: dict[str, Any] | None,
     mode: str = "dark",
     home: Path | None = None,
     dry_run: bool = False,
+    reload_running: bool = True,
 ) -> dict[str, Any]:
     """Gleicht GirAncora (GirAncora.xml) optisch an die aktive Kosmio OS Oberfläche an."""
     theme_id = theme["id"] if theme else "kosmio-default"
@@ -181,6 +265,7 @@ def sync_girancora_theme(
             tmp_path = xml_path.with_suffix(".xml.tmp")
             tree.write(tmp_path, encoding="utf-8", xml_declaration=True)
             os.replace(tmp_path, xml_path)
+            info["reloaded"] = _reload_running_girancora() if (reload_running and home is None) else False
             return info
         except ET.ParseError:
             pass
@@ -188,6 +273,7 @@ def sync_girancora_theme(
     tmp_path = xml_path.with_suffix(".xml.tmp")
     tmp_path.write_text(_build_default_girancora_xml(design, back_rgb, accent_rgb, opacity, glow), encoding="utf-8", newline="\n")
     os.replace(tmp_path, xml_path)
+    info["reloaded"] = _reload_running_girancora() if (reload_running and home is None) else False
     return info
 
 
@@ -452,8 +538,9 @@ def apply_surface_theme(
     _update_gtk_settings_ini(home / ".config" / "gtk-4.0" / "settings.ini", is_dark)
     _update_gtk_settings_ini(home / ".config" / "gtk-3.0" / "settings.ini", is_dark)
 
-    # GirAncora visuell an die aktive Kosmio OS Oberfläche & Akzentfarbe angleichen
-    gir_res = sync_girancora_theme(theme, mode, home=home, dry_run=False)
+    # GirAncora, Firefox & LuxoraView visuell an die aktive Kosmio OS Oberfläche & Akzentfarbe angleichen
+    gir_res = sync_girancora_theme(theme, mode, home=home, dry_run=False, reload_running=(home == Path.home()))
+    ff_lux_res = sync_firefox_and_luxoraview_theme(theme, mode, home=home, dry_run=False)
 
     # XDG Desktop Portal / GNOME / Electron / Vivaldi Light/Dark-Signal setzen
     if shutil.which("gsettings"):
@@ -466,9 +553,15 @@ def apply_surface_theme(
 
     print(
         f"[Theme] Angewendet: {theme['name']} ({mode.upper()}) • Panel: {layout['panel_anchor']} • "
-        f"Akzent {pal['accent']} • GirAncora: {gir_res['design']} • Wallpaper {wp_file.name}"
+        f"Akzent {pal['accent']} • GirAncora: {gir_res['design']} • Firefox/LuxoraView: OK • Wallpaper {wp_file.name}"
     )
-    return {"theme": theme["id"], "mode": mode, "wallpaper": str(wp_file), "girancora": gir_res["design"]}
+    return {
+        "theme": theme["id"],
+        "mode": mode,
+        "wallpaper": str(wp_file),
+        "girancora": gir_res["design"],
+        "firefox_luxoraview": ff_lux_res["luxoraview_sync"],
+    }
 
 
 def export_html_preview(catalog: dict[str, Any], out_path: Path) -> int:

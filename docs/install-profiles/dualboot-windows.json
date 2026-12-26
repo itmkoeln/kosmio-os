@@ -1,0 +1,22 @@
+{
+  "disk": "/dev/nvme0n1",
+  "install_mode": "coexist",
+  "coexist_kosmio_gb": 160,
+  "locale": "de_DE.UTF-8",
+  "keymap": "de-latin1",
+  "timezone": "Europe/Berlin",
+  "display_scale": "auto",
+  "username": "kosmio",
+  "fullname": "Kosmio Dual-Boot Benutzer",
+  "hostname": "kosmio-dualboot",
+  "enable_secure_boot": true,
+  "enable_luks": false,
+  "enable_tpm2": true,
+  "enable_gaming_stack": true,
+  "profile_developer": true,
+  "profile_creative_studio": false,
+  "bundle_vivaldi": true,
+  "bundle_discord": true,
+  "bundle_docker_desktop": false,
+  "bundle_office_reading": true
+}

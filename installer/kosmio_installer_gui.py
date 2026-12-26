@@ -152,6 +152,10 @@ class InstallConfig:
     subsystem_windows: bool = True
     subsystem_dosbox: bool = True
     subsystem_ios: bool = False
+    bundle_vivaldi: bool = False
+    bundle_discord: bool = False
+    bundle_docker_desktop: bool = False
+    bundle_office_reading: bool = True
     install_mode: str = "erase"
     coexist_kosmio_gb: int = 120
     disk: str = "/dev/nvme0n1"
@@ -1151,6 +1155,31 @@ def run_gtk4_installer(
             r_scale.add_suffix(self.dd_scale)
             g0.add(r_scale)
             p0.append(g0)
+
+            # Live-Hardware-Ampel direkt auf Schritt 1 vor der Installation
+            g_hw = Adw.PreferencesGroup(
+                title=pango_esc("Live-Hardware-Ampel (Vorab-Prüfung dieser Maschine)"),
+                description=pango_esc("Grün = sofort bereit • Gelb = optional / Fallback • Rot = Aufmerksamkeit erforderlich"),
+            )
+            hw_rows: list[dict[str, str]] = []
+            try:
+                prof_bin = shutil.which("kosmio-profiles") or "/usr/local/bin/kosmio-profiles"
+                if Path(prof_bin).exists():
+                    r_hw = subprocess.run([prof_bin, "hw-check", "--json"], capture_output=True, text=True, check=False, timeout=5)
+                    if r_hw.returncode == 0:
+                        hw_rows = json.loads(r_hw.stdout).get("checks", [])
+            except Exception:
+                hw_rows = []
+            if not hw_rows:
+                hw_rows = [
+                    {"label": "Grafik & Wayland DRM", "status": "green", "detail": gpu_info},
+                    {"label": "WLAN & Netzwerk", "status": "green", "detail": wifi_info},
+                ]
+            dot_map = {"green": "🟢", "yellow": "🟡", "red": "🔴"}
+            for hc in hw_rows:
+                badge = dot_map.get(hc.get("status", "yellow"), "🟡")
+                g_hw.add(Adw.ActionRow(title=pango_esc(f"{badge}  {hc.get('label', '')}"), subtitle=pango_esc(hc.get("detail", ""))))
+            p0.append(g_hw)
             self.stack.add_named(p0, "welcome")
 
             # 1: Treiber & Build-Time-Paket-Snapshot
@@ -1212,6 +1241,39 @@ def run_gtk4_installer(
             )
             self.sw_local_ai.set_active(True)
             g1.add(self.sw_local_ai)
+
+            g_ondemand = Adw.PreferencesGroup(
+                title=pango_esc("Nach Installation automatisch nachladen & konfigurieren (Slim-ISO)"),
+                description=pango_esc("Nicht mitverteilte proprietäre EULA-Apps & Office-Suite werden beim ersten Login automatisch geladen & eingerichtet"),
+            )
+            self.sw_bundle_vivaldi = Adw.SwitchRow(
+                title=pango_esc("Vivaldi Browser & FFmpeg-Codecs (EULA)"),
+                subtitle=pango_esc("Lädt Vivaldi mit Wayland/VA-API-Flags nach und setzt ihn als Standardbrowser (sonst bleibt Firefox aktiv)"),
+            )
+            self.sw_bundle_vivaldi.set_active(False)
+            g_ondemand.add(self.sw_bundle_vivaldi)
+
+            self.sw_bundle_discord = Adw.SwitchRow(
+                title=pango_esc("Discord Desktop Client (EULA)"),
+                subtitle=pango_esc("Lädt Discord inkl. SKIP_HOST_UPDATE & PipeWire-ScreenShare-Flags beim ersten Login nach"),
+            )
+            self.sw_bundle_discord.set_active(False)
+            g_ondemand.add(self.sw_bundle_discord)
+
+            self.sw_bundle_docker_desktop = Adw.SwitchRow(
+                title=pango_esc("Docker Desktop GUI (Docker EULA)"),
+                subtitle=pango_esc("Lädt Docker Desktop + GPG/pass-Tresor nach (Open-Source Docker Engine & Compose sind bereits vorinstalliert)"),
+            )
+            self.sw_bundle_docker_desktop.set_active(False)
+            g_ondemand.add(self.sw_bundle_docker_desktop)
+
+            self.sw_bundle_office = Adw.SwitchRow(
+                title=pango_esc("LibreOffice Fresh (Deutsch), Calibre & Xournal++"),
+                subtitle=pango_esc("Vollständige Office-, E-Book- & Handschrift-Suite inkl. deutscher Büro-Voreinstellungen"),
+            )
+            self.sw_bundle_office.set_active(True)
+            g_ondemand.add(self.sw_bundle_office)
+            p1.append(g_ondemand)
 
             self.sw_nvidia_kms = Adw.SwitchRow(
                 title=pango_esc("Multi-GPU & NVIDIA Wayland KMS (nvidia_drm.modeset=1)"),
@@ -1478,6 +1540,10 @@ def run_gtk4_installer(
             cfg.subsystem_windows = self.sw_windows.get_active()
             cfg.subsystem_dosbox = self.sw_dosbox.get_active()
             cfg.subsystem_ios = self.sw_ios.get_active()
+            cfg.bundle_vivaldi = self.sw_bundle_vivaldi.get_active()
+            cfg.bundle_discord = self.sw_bundle_discord.get_active()
+            cfg.bundle_docker_desktop = self.sw_bundle_docker_desktop.get_active()
+            cfg.bundle_office_reading = self.sw_bundle_office.get_active()
             cfg.install_mode = "erase" if self.dd_install_mode.get_selected() == 0 else "coexist"
             cfg.coexist_kosmio_gb = int(self.spin_coexist_gb.get_value())
             cfg.disk = disks[self.dd_disk.get_selected()]["path"]

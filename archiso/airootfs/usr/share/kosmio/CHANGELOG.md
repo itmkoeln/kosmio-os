@@ -1,10 +1,18 @@
 # Kosmio OS — Changelog
 
-- **Aktuelles Release:** `2026.79.3` — Esperanto-Codename **„Erinaco“**
+- **Aktuelles Release:** `2026.79.4` — Esperanto-Codename **„Erinaco“**
 - **Versionsschema:** `Jahr.NewFeature.Fix` (neues Feature = neuer Esperanto-Tiername & Bootscreen; Fix = gleicher Tiername, Fix + 1)
 - **Copyright:** `Copyright © 2026 Thomas Müller (itm)`
 
 ---
+
+## 2026.79.4 — „Erinaco“ (Igel) · `FIX SHIPPING` · 2026-12-26
+
+> Explizit als FixShipping angefordert (gleicher Milestone & Tier-Codename).
+
+*Bootscreen-Tier:* `erinaco.png` (`#00E5FF` / `#76FF03`)
+
+- Installations- & First-Boot-Vereinfachungspaket (12 echte Backend-Features): Slim-Verschlankung (54 Pakete) + merge-iso.ps1/.sh, Guided Installer EULA-Nachlade-Switches + Live-Hardware-Ampel (Schritt 1), harter Pre-Flight-Schutz (--validate-config + 3 JSON-Profile), Arch-Mirror-Turbolader, GirAncora Autostart + Live-Reload, Firefox/LuxoraView Theme- & Wayland-Sync, First-Run Live-Log + Offline-Retry-Queue, VM-Blackscreen-Schutz, Autostart-Staffelung, SPDX-2.3-SBOM & CI Node 24 + Docker GHA Cache
 
 ## 2026.79.3 — „Erinaco“ (Igel) · `FIX SHIPPING` · 2026-12-26
 

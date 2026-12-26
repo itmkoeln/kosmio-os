@@ -50,6 +50,11 @@ ENABLE_CLASSIC_MACOS="true"
 ENABLE_WINDOWS="true"
 ENABLE_DOSBOX="true"
 ENABLE_IOS="false"
+BUNDLE_VIVALDI="false"
+BUNDLE_DISCORD="false"
+BUNDLE_DOCKER_DESKTOP="false"
+BUNDLE_OFFICE_READING="true"
+VALIDATE_ONLY="false"
 AUTO_CONFIRM="false"
 
 while [[ $# -gt 0 ]]; do
@@ -57,6 +62,11 @@ while [[ $# -gt 0 ]]; do
         --config)
             CONFIG_JSON="${2:-}"
             AUTO_CONFIRM="true"
+            shift 2
+            ;;
+        --validate-config)
+            CONFIG_JSON="${2:-}"
+            VALIDATE_ONLY="true"
             shift 2
             ;;
         --yes)
@@ -77,13 +87,34 @@ if [[ -n "${CONFIG_JSON}" ]]; then
         echo "[FEHLER] Konfigurationsdatei nicht gefunden: ${CONFIG_JSON}" >&2
         exit 1
     fi
-    eval "$(python3 - "${CONFIG_JSON}" <<'PYEOF'
-import json, shlex, sys
+    eval "$(python3 - "${CONFIG_JSON}" "${VALIDATE_ONLY}" <<'PYEOF'
+import json, re, shlex, sys
 with open(sys.argv[1], encoding="utf-8") as fh:
     cfg = json.load(fh)
+if not isinstance(cfg, dict):
+    print("echo '[FEHLER] JSON-Konfiguration muss ein Objekt sein' >&2; exit 1")
+    sys.exit(0)
+errs = []
+disk = str(cfg.get("disk", "")).strip()
+if not disk.startswith("/dev/"):
+    errs.append(f"Ungültiger Laufwerkspfad '{disk}' (muss mit /dev/ beginnen)")
+uname = str(cfg.get("username", "kosmio")).strip()
+if not re.match(r"^[a-z_][a-z0-9_-]{0,31}$", uname):
+    errs.append(f"Ungültiger Benutzername '{uname}'")
+imode = str(cfg.get("install_mode", "erase")).strip()
+if imode not in ("erase", "coexist"):
+    errs.append(f"Ungültiger install_mode '{imode}' (erlaubt: erase, coexist)")
+coex_gb = int(cfg.get("coexist_kosmio_gb", 120))
+if coex_gb < 20:
+    errs.append(f"coexist_kosmio_gb ({coex_gb} GB) zu klein (Mindestgröße: 20 GB)")
+if errs:
+    for e in errs:
+        print(f"echo {shlex.quote('[Pre-Flight FEHLER] ' + e)} >&2")
+    print("exit 1")
+    sys.exit(0)
 mapping = {
-    "DISK": cfg.get("disk", ""),
-    "USERNAME": cfg.get("username", "kosmio"),
+    "DISK": disk,
+    "USERNAME": uname,
     "FULLNAME": cfg.get("fullname", "Kosmio Benutzer"),
     "PASSWORD": cfg.get("password", "kosmio"),
     "HOSTNAME_VAL": cfg.get("hostname", "kosmio"),
@@ -96,8 +127,8 @@ mapping = {
     "ENABLE_LUKS": "true" if cfg.get("enable_luks", False) else "false",
     "ENABLE_TPM2": "true" if cfg.get("enable_tpm2", True) else "false",
     "LUKS_PASSPHRASE": cfg.get("luks_passphrase", ""),
-    "INSTALL_MODE": cfg.get("install_mode", "erase"),
-    "COEXIST_KOSMIO_GB": str(cfg.get("coexist_kosmio_gb", 120)),
+    "INSTALL_MODE": imode,
+    "COEXIST_KOSMIO_GB": str(coex_gb),
     "ENABLE_GAMING": "true" if cfg.get("enable_gaming_stack", True) else "false",
     "ENABLE_DEV": "true" if cfg.get("profile_developer", True) else "false",
     "ENABLE_CREATIVE": "true" if cfg.get("profile_creative_studio", True) else "false",
@@ -111,11 +142,20 @@ mapping = {
     "ENABLE_WINDOWS": "true" if cfg.get("subsystem_windows", True) else "false",
     "ENABLE_DOSBOX": "true" if cfg.get("subsystem_dosbox", True) else "false",
     "ENABLE_IOS": "true" if cfg.get("subsystem_ios", False) else "false",
+    "BUNDLE_VIVALDI": "true" if cfg.get("bundle_vivaldi", False) else "false",
+    "BUNDLE_DISCORD": "true" if cfg.get("bundle_discord", False) else "false",
+    "BUNDLE_DOCKER_DESKTOP": "true" if cfg.get("bundle_docker_desktop", False) else "false",
+    "BUNDLE_OFFICE_READING": "true" if cfg.get("bundle_office_reading", True) else "false",
 }
 for k, v in mapping.items():
     print(f"{k}={shlex.quote(str(v))}")
 PYEOF
 )"
+fi
+
+if [[ "${VALIDATE_ONLY}" == "true" ]]; then
+    echo "[Pre-Flight OK] Konfigurationsdatei gültig: disk=${DISK}, mode=${INSTALL_MODE}, user=${USERNAME}, bundles(vivaldi=${BUNDLE_VIVALDI}, discord=${BUNDLE_DISCORD}, docker_desktop=${BUNDLE_DOCKER_DESKTOP}, office=${BUNDLE_OFFICE_READING})"
+    exit 0
 fi
 
 if [[ "${EUID}" -ne 0 ]]; then
@@ -126,6 +166,29 @@ fi
 if [[ -z "${DISK}" || ! -b "${DISK}" ]]; then
     echo "Verwendung: sudo kosmio-install /dev/nvme0n1  oder  --config <config.json>" >&2
     lsblk -d -o NAME,SIZE,MODEL,TYPE >&2 || true
+    exit 1
+fi
+
+# Harter Pre-Flight-Schutz: Live-USB-Stick selbst darf NIEMALS formatiert werden!
+LIVE_BOOT_SRC="$(findmnt -no SOURCE /run/archiso/bootmnt 2>/dev/null || true)"
+if [[ -n "${LIVE_BOOT_SRC}" ]]; then
+    LIVE_PARENT="/dev/$(lsblk -no PKNAME "${LIVE_BOOT_SRC}" 2>/dev/null | head -n1 || true)"
+    if [[ "${DISK}" == "${LIVE_BOOT_SRC}" || ( "${LIVE_PARENT}" != "/dev/" && "${DISK}" == "${LIVE_PARENT}" ) ]]; then
+        echo "[Pre-Flight FEHLER] Abbruch: Ziellaufwerk ${DISK} ist das aktive Kosmio-Live-Medium (${LIVE_BOOT_SRC})!" >&2
+        exit 1
+    fi
+fi
+
+# Harter Pre-Flight-Schutz: Mindestgröße 20 GiB prüfen
+DISK_BYTES="$(blockdev --getsize64 "${DISK}" 2>/dev/null || echo 0)"
+if [[ "${DISK_BYTES}" -gt 0 && "${DISK_BYTES}" -lt 21474836480 ]]; then
+    echo "[Pre-Flight FEHLER] Abbruch: Ziellaufwerk ${DISK} ist kleiner als 20 GiB (${DISK_BYTES} Bytes)!" >&2
+    exit 1
+fi
+
+# Harter Pre-Flight-Schutz: UEFI-Modus prüfen
+if [[ ! -d /sys/firmware/efi ]]; then
+    echo "[Pre-Flight FEHLER] Abbruch: System wurde im Legacy-BIOS-Modus gestartet; Kosmio OS benötigt UEFI (GPT + systemd-boot)." >&2
     exit 1
 fi
 
@@ -523,6 +586,7 @@ KOSMIO_FIRST_INSTALL_BUNDLES=${KOSMIO_FIRST_INSTALL_BUNDLES:-}
 BUNDLE_VIVALDI=${BUNDLE_VIVALDI:-false}
 BUNDLE_DISCORD=${BUNDLE_DISCORD:-false}
 BUNDLE_DOCKER_DESKTOP=${BUNDLE_DOCKER_DESKTOP:-false}
+BUNDLE_OFFICE_READING=${BUNDLE_OFFICE_READING:-true}
 BUNDLE_STEAM_GAMING=${ENABLE_GAMING}
 BUNDLE_CREATIVE_STUDIO=${ENABLE_CREATIVE}
 BUNDLE_DEV_TOOLCHAINS=${ENABLE_DEV}
@@ -540,6 +604,7 @@ KOSMIO_HIDPI_SCALE=${DISPLAY_SCALE}
 QT_ENABLE_HIGHDPI_SCALING=1
 QT_AUTO_SCREEN_SCALE_FACTOR=1
 ELECTRON_OZONE_PLATFORM_HINT=auto
+MOZ_ENABLE_WAYLAND=1
 EOF
 
 # Abgewählte Subsysteme & Workstation-Profile im Zielsystem sauber berücksichtigen

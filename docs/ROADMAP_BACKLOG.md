@@ -211,6 +211,29 @@ Dieses Dokument hält alle großen Architektur-Ideen fest, die bewusst für kün
   - ✅ **Kosmio FontPair (`kosmio-fontpair`)** — Typografie- & Variable-Font-Studio mit echtem SFNT/`fvar`-Binär-Inspektor & interaktiver HTML5-Schriftpaarung.
   - ✅ **Plattform-Abschluss:** GTK4 Domain-Aktions-Panel in allen 100 gehärteten Tools, +14 verifizierte Arch-`extra`-Pakete, Wallpaper-Symlink-Deduplizierung & 0-Stub-Audit-Gate.
 
+- **2026.79.4 („Erinaco“ — Installations- & First-Boot-Vereinfachungspaket, 12 Backend-Features):**
+  - ✅ **#1 Slim-ISO-Verschlankung & 1-Klick-Merge-Skripte:** +6 optionale Apps in `slim-exclude.txt` (`54` Pakete, 100 % abgedeckt) + automatische `merge-iso.ps1` (Windows) & `merge-iso.sh` (Linux/macOS) inkl. SHA-256-Prüfung im GitHub Release.
+  - ✅ **#2 Guided Installer GUI EULA-/Nachlade-Checkboxen:** `bundle_vivaldi`, `bundle_discord`, `bundle_docker_desktop`, `bundle_office_reading` in `InstallConfig` → `kosmio-install.sh` → `/etc/kosmio/first-install-bundles.conf`.
+  - ✅ **#3 GirAncora Autostart & Live-Reload:** `/etc/xdg/autostart/girancora.desktop` (zeitversetzt & ohne Live-ISO) + sanfter Auto-Restart bei `kosmio-theme apply`.
+  - ✅ **#5 Firefox & LuxoraView Kosmio-Theme- & Wayland-Sync:** `/etc/firefox/policies/policies.json`, `MOZ_ENABLE_WAYLAND=1` + `user.js`/`userChrome.css` & `LuxoraView/kosmio-theme-sync.json` Sync in `kosmio-theme`.
+  - ✅ **#6 Sichtbarer First-Install-Fortschritt & Offline-Retry-Queue:** `~/.local/state/kosmio/first-run.log`, HTTPS-Online-Check, `pending-bundles.json` + `kosmio-first-run retry-pending` & Desktop-Benachrichtigungen.
+  - ✅ **#7 GitHub Actions Node.js 24 & Docker-Builder-Caching:** `checkout@v5`, `setup-python@v6`, `upload-artifact@v5`, `FORCE_JAVASCRIPT_ACTIONS_TO_NODE24=true` & `docker/build-push-action@v6` GHA-Cache.
+  - ✅ **#8 SPDX-2.3-SBOM & Windows/Linux-Verify-Anleitung:** `kosmio-notices --export-spdx` erzeugt `kosmio-os-<ver>-sbom.spdx.json` direkt als Release-Asset.
+  - ✅ **#10 Harter Installer-Pre-Flight-Schutz & `--validate-config`:** Live-USB-Stick-Schutz, >= 20-GiB-Prüfung, UEFI-Check & 3 fertige Beispiel-JSONs unter `docs/install-profiles/`.
+  - ✅ **#11 VM- & Live-Boot-Blackscreen-Schutz:** Gehärtete DRM-Treiber-Erkennung (`hyperv_drm`, `vboxvideo`, `vmwgfx`, `qxl`, `bochs`, `virtio-pci`) in `kosmio-virt` & `kosmio-vm-graphics.sh`.
+  - ✅ **#13 Live-ISO- & First-Login-Autostart-Entzerrung:** Live-ISO zeigt fokussiert den Guided Installer; installiertes System staffelt `firstlogin-init` → `kosmio-welcome` (2 s) → `girancora` (3 s) → `kosmio-updates` (15 s).
+  - ✅ **#15 Live-Hardware-Ampel vor Installation:** `kosmio-profiles hw-check --json` (8 echte Hardware-Checks) + direkte Einbettung auf Schritt 1 des Guided Installers.
+  - ✅ **#16 Eingebauter Arch-Mirror-Turbolader:** `kosmio-profiles optimize-mirrors` (0 Zusatzpakete, HTTPS-Status-API + TCP-Latenzmessung + Backup) mit automatischem Aufruf vor Slim-Bundle-Downloads.
+
+---
+
+## Do-Liste (Ja — Nächste Umsetzung)
+
+4. **Automatischer GitHub-Release-Updater für GirAncora & LuxoraView:** `kosmio-store update-partner-apps` (+ KCC-Button & Einbindung in `kosmio-upgrade`) prüft gegen `itmkoeln/GirAncora-Releases` & `itmkoeln/LuxoraView-Linux`, verifiziert SHA-256 und aktualisiert per `pacman -U --noconfirm`.
+9. **Kosmio GitHub-Release-Sync im `kosmio-upgrade`:** `kosmio-upgrade check-github` & Update-Sync gegen `itmkoeln/kosmio-os` (mit Pre-Update-Btrfs-Snapshot + KCC-Integration), zeigt neue Release-Notes & Esperanto-Tier-Codenamen an und aktualisiert Kosmio-Tools/Assets sicher.
+12. **Öffentliche GitHub-Repo-Politur (`SECURITY.md`, `CONTRIBUTING.md` & Issue-Templates):** Strukturierte `.github/ISSUE_TEMPLATE/`-Formulare (Bug-Report inkl. `kosmio-logs export-anon`, Hardware-Report, Feature-Vorschlag), `CONTRIBUTING.md` (3-Runden-Audit-Gate) und `SECURITY.md`.
+14. **1-Tasten-Spickzettel für Windows-/macOS-Umsteiger (`Super + F1`):** Offline GTK4-Spickzettel mit allen wichtigen Tastenkürzeln, GirAncora-Bedienung, Slim-Nachlade-Assistent & Btrfs-Notfall-Rollback.
+
 ---
 
 ## Machen wir irgendwann (Geplante größere Builds)

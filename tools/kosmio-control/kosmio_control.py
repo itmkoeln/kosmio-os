@@ -675,6 +675,9 @@ def build_modules_catalog(paths: dict[str, Path], rel: dict[str, str]) -> list[d
             "subtitle": f"{rel['KOSMIO_NAME']} {rel['KOSMIO_VERSION']} „{rel['KOSMIO_CODENAME']}“ — Zentrale Steuerung",
             "actions": [
                 {"label": "Systemstatus prüfen", "desc": "Prüft Virtualisierung, Funkmodule, Profile & Boot-Sicherheit", "tool": "kosmio-profiles", "args": ["status"], "accent": True},
+                {"label": "Live-Hardware-Ampel prüfen", "desc": "Grün/Gelb/Rot-Check für GPU/DRM, WLAN, Bluetooth, PipeWire, NVMe, UEFI, TPM2 & KVM", "tool": "kosmio-profiles", "args": ["hw-check"], "accent": True},
+                {"label": "Arch-Mirrors optimieren (Turbolader)", "desc": "Ermittelt die 5 schnellsten synchronen HTTPS-Mirrors (DE/AT/CH/EU) per Latenzmessung", "tool": "kosmio-profiles", "args": ["optimize-mirrors"]},
+                {"label": "Offene Slim-Nachlade-Queue fortsetzen", "desc": "Installiert & konfiguriert offline vorgemerkte Slim-Bundles nach", "tool": "kosmio-first-run", "args": ["retry-pending"]},
                 {"label": "A/B-Upgrade prüfen", "desc": "Prüft atomares Btrfs-Slot-A/B-Upgrade & Snapshots", "tool": "kosmio-upgrade", "args": ["status"]},
                 {"label": "Über Kosmio & Notices", "desc": f"Öffnet About-Dialog inkl. {notices_count} Third-Party Notices", "tool": "kosmio-about", "args": []},
                 {"label": "Welcome Assistent öffnen", "desc": "Startet den Kosmio First-Launch & Einrichtungs-Assistenten erneut", "tool": "kosmio-welcome", "args": []},
