@@ -59,9 +59,10 @@ jobs:
           RC=$?
           if [[ -f docs/AUDIT_REPORT.md ]]; then
             cat docs/AUDIT_REPORT.md >> "$GITHUB_STEP_SUMMARY"
-            grep -E '^\- \*\*(ERROR|WARNING)' docs/AUDIT_REPORT.md | while IFS= read -r ln; do
-              echo "::error::${ln}"
-            done || true
+            if [[ "$RC" -ne 0 ]]; then
+              SUMMARY_ERR="$(tail -n 25 docs/AUDIT_REPORT.md | tr '\n' ' ' | cut -c1-900)"
+              echo "::error::${SUMMARY_ERR}"
+            fi
           fi
           exit $RC
 
